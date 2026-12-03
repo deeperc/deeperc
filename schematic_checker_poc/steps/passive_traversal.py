@@ -136,8 +136,38 @@ _FLOAT_RE   = re.compile(r'^[\d.]+$')
 _CONFIDENCE_ORDER = [Confidence.HIGH, Confidence.MEDIUM, Confidence.LOW]
 
 
+# TODO-612 decision 10: value spellings with a footprint or tolerance part. The value
+# is split on "_", "/" and whitespace; leading tokens that are "R" or "R" plus digits
+# (an R footprint name: R, R0402) are skipped; the first remaining token must start
+# with a digit and is read by the plain parser, with "E" as the decimal point (0E = 0,
+# 4E7 = 4.7). A token ending in "%" is never the value. Examples: 0E -> 0,
+# R_0R_0402 -> 0, R0402_2R2_1% -> 2.2, 10k/R0603 -> 10000; NA/R0603 and
+# FB0805/600R/2A stay unparsed (None).
+_VALUE_TOKEN_SPLIT_RE = re.compile(r"[_/\s]+")
+_R_FOOTPRINT_TOKEN_RE = re.compile(r"^[Rr]\d*$")
+_E_DECIMAL_RE = re.compile(r"^(\d+)[Ee](\d*)$")
+
+
 def parse_resistor_value(value_str: str) -> Optional[float]:
-    """Parse a resistor value string to ohms. Returns None if unparseable."""
+    """Parse a resistor value string to ohms. Returns None if unparseable.
+
+    The whole string is read first (unchanged rules); only when that fails is the
+    TODO-612 decision-10 token form tried (see _VALUE_TOKEN_SPLIT_RE above)."""
+    v = _parse_resistor_plain(value_str)
+    if v is not None:
+        return v
+    for tok in _VALUE_TOKEN_SPLIT_RE.split(str(value_str or "").strip()):
+        if not tok or _R_FOOTPRINT_TOKEN_RE.match(tok):
+            continue
+        if not tok[0].isdigit() or tok.endswith("%"):
+            return None
+        tok = _E_DECIMAL_RE.sub(lambda m: m.group(1) + "R" + m.group(2), tok)
+        return _parse_resistor_plain(tok)
+    return None
+
+
+def _parse_resistor_plain(value_str: str) -> Optional[float]:
+    """The whole-string resistor value rules (parse_resistor_value before TODO-612)."""
     if not value_str:
         return None
     s = value_str.strip()

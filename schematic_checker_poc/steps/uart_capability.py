@@ -112,6 +112,7 @@ from dataclasses import dataclass, field
 from .peripheral_kb import Peripheral
 from .step_08d_peripheral_checker import (
     _resolve_pin, _is_passive_refdes, _LookupStatus, canonicalize_mpn_for_kb,  # noqa: F401
+    _is_kb_coverage_exempt,
 )
 
 try:
@@ -201,6 +202,8 @@ def classify_netlist_uart(netlist, kb, peripheral_routing, board: str | None = N
         confirming: list[ConfirmingEndpoint] = []
         for refdes, pin_id in non_passive:
             comp = comps_by_refdes[refdes]
+            if _is_kb_coverage_exempt(comp):   # TODO-268: a TestPoint is neither endpoint nor candidate
+                continue
             pname = pinname_by_ref_id.get((refdes, pin_id))
             status, entry = _resolve_pin(comp.effective_mpn, pin_id, kb, peripheral_routing, pname,
                                           peripheral=Peripheral.UART)

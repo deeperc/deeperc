@@ -1,0 +1,38 @@
+{
+  "fixture_id": "m12_wild_shaped_swap",
+  "bad_file": "mutants/m12_wild_shaped_swap.net",
+  "source_file": null,
+  "injected": true,
+  "error_type": "semantic",
+  "operator_id": "M12_SPI_MOSI_MISO_SWAP",
+  "operator_name": "SPI MOSI and MISO swapped",
+  "severity": "high",
+  "description": "SPI MOSI/MISO swapped on U2 (netlist node-membership); both nets named in a D2-wrapped + Direction-4 tilde-brace shape (Net-(U1-~{SPI0_MOSI}{slash}PA7) / Net-(U1-~{SPI0_MISO}{slash}PA6)) - TODO-303 2d constructed fixture",
+  "detection_difficulty": "requires_pin_role_map",
+  "expect_parser_behavior": "should_parse_but_flag",
+  "expected_checker_outcome": {
+    "catchable_today": true,
+    "precondition": null,
+    "expected_finding": "peripheral:ROLE_MISMATCH:FAIL",
+    "gap_category": "CATCHABLE",
+    "blocked_on": null
+  },
+  "mutation_details": {
+    "edit": "swap",
+    "original_value": "MOSI|MISO",
+    "new_value": "MISO|MOSI",
+    "location_hint": "U2.1(MOSI) <-> U2.2(MISO), wild-shaped D2+D4 net names"
+  },
+  "affected_nets": [
+    "Net-(U1-~{SPI0_MOSI}{slash}PA7)",
+    "Net-(U1-~{SPI0_MISO}{slash}PA6)"
+  ],
+  "affected_components": [
+    "U2"
+  ],
+  "ground_truth_rule": "SPI MOSI/MISO swapped on U2 (netlist node-membership); both nets named in a D2-wrapped + Direction-4 tilde-brace shape (Net-(U1-~{SPI0_MOSI}{slash}PA7) / Net-(U1-~{SPI0_MISO}{slash}PA6)) - TODO-303 2d constructed fixture",
+  "seed_sha256": null,
+  "mutant_sha256": "75fd5b2e76ef9a3865d51ad91751971e163ea41eeb48ce7a5bd685ae062408ae",
+  "construction": "own work, hand-authored already-swapped fixture (TODO-303 2d); no seed: scored directly on the mutant",
+  "generated_by": "carried into eval/ from the private recall corpus (LT-9)"
+}

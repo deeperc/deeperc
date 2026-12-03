@@ -1,0 +1,41 @@
+{
+  "fixture_id": "lt9_m7_a",
+  "bad_file": "mutants/lt9_m7_a.net",
+  "source_file": "seeds/lt9_s1_f103_i2c_eeprom.net",
+  "error_type": "semantic",
+  "operator_id": "M7_VDD_FLOATING",
+  "operator_name": "VDD power pin disconnected (floating)",
+  "severity": "critical",
+  "description": "VDD power pin disconnected (floating)",
+  "detection_difficulty": "deterministic_from_power_pins",
+  "expect_parser_behavior": "should_parse_but_flag",
+  "expected_checker_outcome": {
+    "catchable_today": true,
+    "precondition": "mutation_netlist_visible",
+    "expected_finding": "structural:floating_power:FAIL|WARN",
+    "gap_category": "CATCHABLE",
+    "blocked_on": null
+  },
+  "mutation_details": {
+    "edit": "move",
+    "args": [
+      "U1",
+      "48",
+      "+3V3",
+      "FLOATING_U1_48"
+    ],
+    "location_hint": "U1.48 (VDD) moved from +3V3 to single-pin orphan net FLOATING_U1_48"
+  },
+  "affected_nets": [
+    "+3V3",
+    "FLOATING_U1_48"
+  ],
+  "affected_components": [
+    "U1"
+  ],
+  "ground_truth_rule": "Floating power pin: U1.VDD (pin 48) of the STM32F103C8T6 on a single-pin net (no supply)",
+  "seed_sha256": "41495ddb47fca50f676424cabeeb667a305867cf43f2d755fb04e18c574bbfec",
+  "mutant_sha256": "b7b40549376092bd26c3fe1fa5e15f63aa4226ee88edc3fac8735f584bfa6699",
+  "construction": "own work, hand-authored for LT-9 (seed written from scratch; one named edit)",
+  "generated_by": "lt9_fixtures v1"
+}

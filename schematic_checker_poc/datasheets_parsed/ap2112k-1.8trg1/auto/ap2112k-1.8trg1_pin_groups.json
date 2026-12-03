@@ -114,11 +114,9 @@
       },
       "example_pins_by_package": {
         "SOIC-8": [
-          "5|VOUT",
           "1|VOUT"
         ],
         "SOT-89-5": [
-          "5|VOUT",
           "1|VOUT"
         ]
       }
@@ -160,15 +158,7 @@
         }
       },
       "VIH_source": "p. 4",
-      "abs_max_source": "p. 4",
-      "example_pins_by_package": {
-        "SOIC-8": [
-          "5|EN"
-        ],
-        "SOT-89-5": [
-          "5|EN"
-        ]
-      }
+      "abs_max_source": "p. 4"
     },
     {
       "group_name": "NC - No Connection",
@@ -300,43 +290,7 @@
         {
           "group": 2,
           "name": "VOUT",
-          "number": "5",
-          "package": "SOIC-8",
-          "source": "pdf_table",
-          "page": 2,
-          "confirmer": null
-        },
-        {
-          "group": 2,
-          "name": "VOUT",
           "number": "1",
-          "package": "SOT-89-5",
-          "source": "pdf_table",
-          "page": 2,
-          "confirmer": null
-        },
-        {
-          "group": 2,
-          "name": "VOUT",
-          "number": "5",
-          "package": "SOT-89-5",
-          "source": "pdf_table",
-          "page": 2,
-          "confirmer": null
-        },
-        {
-          "group": 3,
-          "name": "EN",
-          "number": "5",
-          "package": "SOIC-8",
-          "source": "pdf_table",
-          "page": 2,
-          "confirmer": null
-        },
-        {
-          "group": 3,
-          "name": "EN",
-          "number": "5",
           "package": "SOT-89-5",
           "source": "pdf_table",
           "page": 2,
@@ -348,7 +302,57 @@
         "contradicted": 9,
         "not_shown": 34,
         "no_table": 0
-      }
+      },
+      "dropped": [
+        {
+          "group": 2,
+          "name": "VOUT",
+          "number": "5",
+          "package": "SOIC-8",
+          "source": "pdf_table",
+          "page": 2,
+          "confirmer": null,
+          "reason": "two conflicting names for one pin number in one package; number dropped, the name match stays",
+          "todo": "TODO-594",
+          "date": "2026-11-27"
+        },
+        {
+          "group": 2,
+          "name": "VOUT",
+          "number": "5",
+          "package": "SOT-89-5",
+          "source": "pdf_table",
+          "page": 2,
+          "confirmer": null,
+          "reason": "two conflicting names for one pin number in one package; number dropped, the name match stays",
+          "todo": "TODO-594",
+          "date": "2026-11-27"
+        },
+        {
+          "group": 3,
+          "name": "EN",
+          "number": "5",
+          "package": "SOIC-8",
+          "source": "pdf_table",
+          "page": 2,
+          "confirmer": null,
+          "reason": "two conflicting names for one pin number in one package; number dropped, the name match stays",
+          "todo": "TODO-594",
+          "date": "2026-11-27"
+        },
+        {
+          "group": 3,
+          "name": "EN",
+          "number": "5",
+          "package": "SOT-89-5",
+          "source": "pdf_table",
+          "page": 2,
+          "confirmer": null,
+          "reason": "two conflicting names for one pin number in one package; number dropped, the name match stays",
+          "todo": "TODO-594",
+          "date": "2026-11-27"
+        }
+      ]
     }
   },
   "provenance": {

@@ -76,8 +76,8 @@ Run the test suite:
 
     make test
 
-The shipped `Makefile` has three targets — `help`, `test`, and
-`examples-smoke`. That is deliberate: the private development repo's
+The shipped `Makefile` has four targets — `help`, `test`,
+`examples-smoke` and `eval-check`. That is deliberate: the private development repo's
 other targets all reach corpus data and tooling that don't ship, so
 the public file carries only what a clone can actually run. `make test`
 expects the `venv/` layout from the README's Install section, installs
@@ -89,7 +89,13 @@ fresh and its findings diffed against the `expected_verdict` block in
 its own `provenance.json`. A fixture whose actual output has drifted
 from what its sidecar documents fails the gate; this is the mechanism
 that keeps the "a skip on a fixture-backed test is a bug" rule below
-honest for verdicts, not just for whether the test runs at all.
+honest for verdicts, not just for whether the test runs at all. Last,
+`eval-check` runs `eval/run_eval.py --check`: the checker is run on the
+small hand-written fixtures under `eval/fixtures/` and every score must
+match `eval/expected_results.json` (see `eval/README.md`). If your change
+moves a score on purpose, regenerate that file with
+`venv/bin/python3 eval/run_eval.py --write-expected`, commit it with the
+change, and say in the PR which pairs moved and why.
 
 Skips are normal and environment-conditional: some tests skip when
 optional inputs aren't present, and the count varies between
@@ -97,8 +103,8 @@ environments and releases, so don't expect a specific number. One
 exception: a skip on a test whose fixture ships in `examples/` is a
 bug — please report it.
 
-The same `make test` runs on every pull request through GitHub Actions
-(`.github/workflows/tests.yml`), with no secrets. On a first-time
+The same `make test`, eval check included, runs on every pull request
+through GitHub Actions (`.github/workflows/tests.yml`), with no secrets. On a first-time
 contributor's pull request the run may wait for a maintainer to approve
 it before it starts.
 
@@ -111,6 +117,7 @@ repo root:
     ../venv/bin/python3 -m pytest -q -m "not integration and not gemma_smoke"
     cd ..
     venv/bin/python3 examples_smoke.py
+    venv/bin/python3 eval/run_eval.py --check
 
 ## How pull requests land
 

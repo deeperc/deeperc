@@ -1,0 +1,41 @@
+{
+  "fixture_id": "lt9_m99_a",
+  "bad_file": "mutants/lt9_m99_a.net",
+  "source_file": "seeds/lt9_s3_f103_spi_flash.net",
+  "error_type": "semantic",
+  "operator_id": "M99_SPI_SCK_SWAP",
+  "operator_name": "SPI SCK and MOSI swapped",
+  "severity": "high",
+  "description": "SPI SCK and MOSI swapped",
+  "detection_difficulty": "requires_pin_role_map",
+  "expect_parser_behavior": "should_parse_but_flag",
+  "expected_checker_outcome": {
+    "catchable_today": true,
+    "precondition": null,
+    "expected_finding": "peripheral:ROLE_MISMATCH:FAIL",
+    "gap_category": "CATCHABLE",
+    "blocked_on": null
+  },
+  "mutation_details": {
+    "edit": "swap",
+    "args": [
+      "U1",
+      "15",
+      "U1",
+      "17"
+    ],
+    "location_hint": "swap: [\"U1\", \"15\", \"U1\", \"17\"]"
+  },
+  "affected_nets": [
+    "SPI1_SCK",
+    "SPI1_MOSI"
+  ],
+  "affected_components": [
+    "U1"
+  ],
+  "ground_truth_rule": "SCK/MOSI swapped on U1 (STM32F103 PA5 SPI1 SCK <-> PA7 SPI1 MOSI, KB roles; corroborated by the BMP280 SCK / SDI pin functions on the same nets)",
+  "seed_sha256": "aa548d6c86902f00a94e57ad94d9b472e89b85ee508401454ab1fe18dafaadc1",
+  "mutant_sha256": "96d58b0f46be5ad3ff01d55069f2e273d84b017454e979fac1eee36b2b7d56be",
+  "construction": "own work, hand-authored for LT-9 (seed written from scratch; one named edit)",
+  "generated_by": "lt9_fixtures v1"
+}

@@ -38,6 +38,7 @@ from .peripheral_coherence import check_i2c_coherence, check_spi_coherence
 from .net_name_utils import normalize_net_name
 from .component_values import resistance_ohms
 from .peripheral_roles import is_i3c_net_name
+from .part_class import classify_part
 
 
 # ── Output types ─────────────────────────────────────────────────────────────
@@ -184,6 +185,24 @@ def _is_passive_refdes(refdes: str) -> bool:
     """True for passives (R*, C*, L*, FB*) that should not be KB-looked-up."""
     r = refdes.upper()
     return r.startswith(("R", "C", "L")) or r.startswith("FB")
+
+
+def _is_kb_coverage_exempt(comp) -> bool:
+    """TODO-268: True for a TestPoint (part_class.classify_part class "testpoint").
+
+    A test point is a probe pad, not a part with pin functions: its value field is
+    often a bus label ("I2C1", "UART2 RX"), which can never match a KB entry, so as
+    a KB-coverage candidate it kept a net UNRESOLVABLE ("MPN(s) not in KB: ['I2C1']")
+    on its own. It is skipped ONLY where a walk lists KB-coverage candidates: Step 2
+    below (the Results that feed Steps 3-7) and uart_capability's per-pin candidate
+    loop (M15). It still counts wherever a walk asks whether a net is in use
+    (step_08g's two-part gate, uart_capability's two-endpoint gate): a probe on a
+    net is evidence the net is used. _is_passive_refdes is deliberately unchanged
+    (five files share it). Connectors are NOT exempt: a connector stands for an
+    off-board part whose KB entry is unknown. Rulings 2026-11-29 decisions 2-7.
+    """
+    cls = classify_part(comp)
+    return cls is not None and cls[0] == "testpoint"
 
 
 # TODO-417 H2 (scope item 3): CoherenceViolation.guard -> FindingReason, for the
@@ -553,6 +572,8 @@ def check_peripheral_buses(
         for refdes, pin_id in net.pins:
             comp = comps_by_refdes.get(refdes)
             if comp is None or _is_passive_refdes(comp.refdes):
+                continue
+            if _is_kb_coverage_exempt(comp):   # TODO-268: a TestPoint is not a KB-coverage candidate
                 continue
             status, entry = _resolve_pin(comp.effective_mpn, pin_id, kb, peripheral_routing,
                                          pinname_by_ref_id.get((refdes, pin_id)))

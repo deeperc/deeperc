@@ -46,11 +46,6 @@
           "pins_total": 1,
           "new_status": null
         }
-      },
-      "example_pins_by_package": {
-        "SOT-23-5": [
-          "5|VS"
-        ]
       }
     },
     {
@@ -113,8 +108,7 @@
           "3|IN+"
         ],
         "SOT-23-5": [
-          "3|IN+",
-          "4|IN\u2013"
+          "3|IN+"
         ]
       }
     },
@@ -227,12 +221,7 @@
       "supply_rail_name": null,
       "citations": {},
       "VIH_source": null,
-      "abs_max_source": null,
-      "example_pins_by_package": {
-        "SOT-23-5": [
-          "4|GND"
-        ]
-      }
+      "abs_max_source": null
     },
     {
       "group_name": "Analog Input Pins (IN+1, IN\u20131) - INA2180",
@@ -299,9 +288,6 @@
       "abs_max_source": "7.1 Absolute Maximum Ratings",
       "example_pins_by_package": {
         "DFN-8": [
-          "5|IN+2"
-        ],
-        "SOT-23-5": [
           "5|IN+2"
         ]
       }
@@ -512,9 +498,6 @@
       "example_pins_by_package": {
         "DFN-8": [
           "5|IN+2"
-        ],
-        "SOT-23-5": [
-          "5|IN+2"
         ]
       }
     },
@@ -658,15 +641,6 @@
       ],
       "restored": [
         {
-          "group": 0,
-          "name": "VS",
-          "number": "5",
-          "package": "SOT-23-5",
-          "source": "pdf_table",
-          "page": 4,
-          "confirmer": null
-        },
-        {
           "group": 1,
           "name": "GND",
           "number": "2",
@@ -703,15 +677,6 @@
           "confirmer": null
         },
         {
-          "group": 2,
-          "name": "IN\u2013",
-          "number": "4",
-          "package": "SOT-23-5",
-          "source": "pdf_table",
-          "page": 4,
-          "confirmer": null
-        },
-        {
           "group": 3,
           "name": "OUT",
           "number": "1",
@@ -730,15 +695,6 @@
           "confirmer": null
         },
         {
-          "group": 5,
-          "name": "GND",
-          "number": "4",
-          "package": "SOT-23-5",
-          "source": "pdf_table",
-          "page": 5,
-          "confirmer": null
-        },
-        {
           "group": 6,
           "name": "IN+1",
           "number": "3",
@@ -761,15 +717,6 @@
           "name": "IN+2",
           "number": "5",
           "package": "DFN-8",
-          "source": "pdf_table",
-          "page": 5,
-          "confirmer": null
-        },
-        {
-          "group": 7,
-          "name": "IN+2",
-          "number": "5",
-          "package": "SOT-23-5",
           "source": "pdf_table",
           "page": 5,
           "confirmer": null
@@ -838,15 +785,6 @@
           "confirmer": null
         },
         {
-          "group": 12,
-          "name": "IN+2",
-          "number": "5",
-          "package": "SOT-23-5",
-          "source": "pdf_table",
-          "page": 5,
-          "confirmer": null
-        },
-        {
           "group": 15,
           "name": "OUT1",
           "number": "1",
@@ -879,7 +817,69 @@
         "contradicted": 7,
         "not_shown": 77,
         "no_table": 0
-      }
+      },
+      "dropped": [
+        {
+          "group": 0,
+          "name": "VS",
+          "number": "5",
+          "package": "SOT-23-5",
+          "source": "pdf_table",
+          "page": 4,
+          "confirmer": null,
+          "reason": "two conflicting names for one pin number in one package; number dropped, the name match stays",
+          "todo": "TODO-594",
+          "date": "2026-11-27"
+        },
+        {
+          "group": 2,
+          "name": "IN\u2013",
+          "number": "4",
+          "package": "SOT-23-5",
+          "source": "pdf_table",
+          "page": 4,
+          "confirmer": null,
+          "reason": "two conflicting names for one pin number in one package; number dropped, the name match stays",
+          "todo": "TODO-594",
+          "date": "2026-11-27"
+        },
+        {
+          "group": 5,
+          "name": "GND",
+          "number": "4",
+          "package": "SOT-23-5",
+          "source": "pdf_table",
+          "page": 5,
+          "confirmer": null,
+          "reason": "two conflicting names for one pin number in one package; number dropped, the name match stays",
+          "todo": "TODO-594",
+          "date": "2026-11-27"
+        },
+        {
+          "group": 7,
+          "name": "IN+2",
+          "number": "5",
+          "package": "SOT-23-5",
+          "source": "pdf_table",
+          "page": 5,
+          "confirmer": null,
+          "reason": "two conflicting names for one pin number in one package; number dropped, the name match stays",
+          "todo": "TODO-594",
+          "date": "2026-11-27"
+        },
+        {
+          "group": 12,
+          "name": "IN+2",
+          "number": "5",
+          "package": "SOT-23-5",
+          "source": "pdf_table",
+          "page": 5,
+          "confirmer": null,
+          "reason": "two conflicting names for one pin number in one package; number dropped, the name match stays",
+          "todo": "TODO-594",
+          "date": "2026-11-27"
+        }
+      ]
     }
   },
   "provenance": {

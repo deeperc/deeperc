@@ -1,0 +1,41 @@
+{
+  "fixture_id": "lt9_m1_b",
+  "bad_file": "mutants/lt9_m1_b.net",
+  "source_file": "seeds/lt9_s4_esp32_i2c_spi.net",
+  "error_type": "semantic",
+  "operator_id": "M1_VOLTAGE_CROSSOVER",
+  "operator_name": "Voltage domain crossover",
+  "severity": "critical",
+  "description": "supply pin U1.3V3 moved from +3V3 to +5V",
+  "detection_difficulty": "requires_datasheet_kb",
+  "expect_parser_behavior": "should_parse_but_flag",
+  "expected_checker_outcome": {
+    "catchable_today": true,
+    "precondition": "supply_pin_on_part_with_resolved_supply_abs_max",
+    "expected_finding": "supply:overvoltage:FAIL",
+    "gap_category": "CATCHABLE",
+    "blocked_on": null
+  },
+  "mutation_details": {
+    "edit": "move",
+    "args": [
+      "U1",
+      "2",
+      "+3V3",
+      "+5V"
+    ],
+    "location_hint": "supply pin U1.3V3 label @ (pin 2)"
+  },
+  "affected_nets": [
+    "+3V3",
+    "+5V"
+  ],
+  "affected_components": [
+    "U1"
+  ],
+  "ground_truth_rule": "supply pin U1.3V3 (pin 2) of the ESP32-WROOM-32E module moved from +3V3 (3.3V) to +5V (5.0V) \u2014 over the 3.6V supply abs max",
+  "seed_sha256": "65140bdc6046bbbd98eb4cdc8ba8d989164e6cb02b05e524379e2cc9d3ab1cd4",
+  "mutant_sha256": "637341660792c4049c149a88c21d669b530627f110c5f93dca342e00a136031e",
+  "construction": "own work, hand-authored for LT-9 (seed written from scratch; one named edit)",
+  "generated_by": "lt9_fixtures v1"
+}

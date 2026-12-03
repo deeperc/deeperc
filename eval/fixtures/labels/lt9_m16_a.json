@@ -1,0 +1,50 @@
+{
+  "fixture_id": "lt9_m16_a",
+  "bad_file": "mutants/lt9_m16_a.net",
+  "source_file": "seeds/lt9_s7_f103_ahc_signal.net",
+  "error_type": "semantic",
+  "operator_id": "M16_SIGNAL_DRIVER_DOMAIN_LIFT",
+  "operator_name": "Signal driver supply moved to a higher domain than its receiver's input limit",
+  "severity": "critical",
+  "description": "Signal driver supply moved to a higher domain than its receiver's input limit",
+  "detection_difficulty": "requires_datasheet_kb",
+  "expect_parser_behavior": "should_parse_but_flag",
+  "expected_checker_outcome": {
+    "catchable_today": true,
+    "precondition": "explicit_pushpull_driver_and_receiver_abs_max_resolved",
+    "expected_finding": "signal:overvoltage:FAIL",
+    "gap_category": "CATCHABLE",
+    "blocked_on": null
+  },
+  "mutation_details": {
+    "edit": "move",
+    "args": [
+      "U2",
+      "5",
+      "+3V3",
+      "+5V"
+    ],
+    "location_hint": "move: [\"U2\", \"5\", \"+3V3\", \"+5V\"]"
+  },
+  "affected_nets": [
+    "SIGNAL_DRV",
+    "+3V3",
+    "+5V"
+  ],
+  "affected_components": [
+    "U2",
+    "U1"
+  ],
+  "ground_truth_rule": "74AHC1G14 U2 supply (VCC, pin 5) moved from +3V3 to +5V; its output Y drives U1.PA1 (STM32F103 standard I/O, abs max 3.6 V) at 5.0 V",
+  "signal_target": {
+    "net": "SIGNAL_DRV",
+    "driver_refdes": "U2",
+    "receiver_refdes": "U1",
+    "receiver_pin_name": "PA1",
+    "receiver_pin_id": "11"
+  },
+  "seed_sha256": "12fe71da026a4906ec3021df9268e169b686e44359084a0c3a45ad06e0104042",
+  "mutant_sha256": "3c7e4eecba06b1c2536e986a3324f01911b0509cc406bda2a730e9a0f200133e",
+  "construction": "own work, hand-authored for LT-9 (seed written from scratch; one named edit)",
+  "generated_by": "lt9_fixtures v1"
+}

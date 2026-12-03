@@ -99,7 +99,9 @@
   `extraction_meta.pin_numbers_removed`. v0.5.0 restores pin numbers on
   39 of those 95, per package, where each number was checked against the
   datasheet's own pin table (834 pin-number pairs, under
-  `example_pins_by_package`). On those 39 parts a pin binds by number
+  `example_pins_by_package`). v0.6.0 drops 25 of them, on four parts
+  where one package's map gave a pin number two different names, so
+  809 ship. On those 39 parts a pin binds by number
   when the board's footprint names a package the datasheet lists, and by
   name otherwise; on the other 56 a pin binds by name. A pin that binds
   by name and whose symbol name is not a datasheet pin name, common on

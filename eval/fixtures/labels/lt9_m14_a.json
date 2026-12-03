@@ -1,0 +1,47 @@
+{
+  "fixture_id": "lt9_m14_a",
+  "bad_file": "mutants/lt9_m14_a.net",
+  "source_file": "seeds/lt9_s1_f103_i2c_eeprom.net",
+  "error_type": "semantic",
+  "operator_id": "M14_I2C_CAPABILITY_MISROUTE",
+  "operator_name": "I2C SDA/SCL routed to a KB-incapable pin",
+  "severity": "high",
+  "description": "I2C SDA/SCL routed to a KB-incapable pin",
+  "detection_difficulty": "requires_pin_capability_kb",
+  "expect_parser_behavior": "should_parse_but_flag",
+  "expected_checker_outcome": {
+    "catchable_today": true,
+    "precondition": "kb_confirmed_incapable_pin_on_paired_i2c_bus",
+    "expected_finding": "peripheral:CAPABILITY_MISMATCH:FAIL",
+    "gap_category": "CATCHABLE",
+    "blocked_on": null
+  },
+  "mutation_details": {
+    "edit": "reroute",
+    "args": [
+      "I2C1_SCL",
+      [
+        "U1",
+        "42"
+      ],
+      [
+        "U1",
+        "10"
+      ],
+      "unconnected-(U1-PB6-Pad42)"
+    ],
+    "location_hint": "reroute: [\"I2C1_SCL\", [\"U1\", \"42\"], [\"U1\", \"10\"], \"unconnected-(U1-PB6-Pad42)\"]"
+  },
+  "affected_nets": [
+    "I2C1_SCL",
+    "unconnected-(U1-PB6-Pad42)"
+  ],
+  "affected_components": [
+    "U1"
+  ],
+  "ground_truth_rule": "I2C1_SCL rerouted from U1.PB6 (pin 42, KB I2C1 SCL) onto U1.PA0 (pin 10) \u2014 PA0 has no I2C role per KB; PB6 parked. Capability dead bus.",
+  "seed_sha256": "41495ddb47fca50f676424cabeeb667a305867cf43f2d755fb04e18c574bbfec",
+  "mutant_sha256": "6dbe85a95dc7e694e0c66f202d25b7e0fe98757ac5113208867d0f85e1ecfa19",
+  "construction": "own work, hand-authored for LT-9 (seed written from scratch; one named edit)",
+  "generated_by": "lt9_fixtures v1"
+}

@@ -130,10 +130,28 @@ def _cache_path_for_pdf(pdf_path: str, parsed_dir: str) -> Path:
     return cache_paths.pin_groups_cache_path(parsed_dir, stem)
 
 
-def current_cache_source_hash(pdf_path: str, parsed_dir: str) -> tuple[str | None, str]:
+def _cache_path_for_meta(meta: dict, parsed_dir: str) -> Path | None:
+    """The pin-groups cache a report part was served from (TODO-498): derived from its
+    pdf_path when there is one (as before), else from the stamped extraction_metadata
+    cache_stem (a cache served without a PDF — the PDF-free caches, pdf_path None). Always
+    under parsed_dir (the canonical tier), as the pdf_path branch has always been: a part
+    served from the staged tier therefore compares against the canonical copy, which can
+    only read stale, never falsely current. None if the report names neither."""
+    pdf_path = (meta or {}).get("pdf_path")
+    if pdf_path:
+        return _cache_path_for_pdf(pdf_path, parsed_dir)
+    stem = (meta or {}).get("cache_stem")
+    if stem:
+        return cache_paths.pin_groups_cache_path(parsed_dir, stem)
+    return None
+
+
+def current_cache_source_hash(pdf_path: str, parsed_dir: str,
+                              cache_path: Path | None = None) -> tuple[str | None, str]:
     """Returns (source_hash | None, status) for the CURRENT on-disk cache of this part.
-    status ∈ 'ok' | 'missing' | 'unreadable' | 'no_hash'."""
-    cp = _cache_path_for_pdf(pdf_path, parsed_dir)
+    status ∈ 'ok' | 'missing' | 'unreadable' | 'no_hash'. cache_path (TODO-498), when given,
+    is used as-is instead of deriving it from pdf_path."""
+    cp = cache_path if cache_path is not None else _cache_path_for_pdf(pdf_path, parsed_dir)
     if not cp.exists():
         return None, "missing"
     try:
@@ -170,6 +188,11 @@ def check_report_provenance(report: dict, parsed_dir: str,
     routes to legacy_unverified so the harness re-runs it under the new code. (All post-1.4 reports
     stamp all three fields, so matching runs still read 'current' → idempotent.)
     "Can't confirm current" (cache/netlist/source missing or unreadable) counts as a mismatch.
+    A part with no pdf_path is found by its stamped cache_stem (TODO-498); with neither, it is
+    a mismatch ("no_pdf_path_in_report").
+
+    Since TODO-498 the recall harness no longer reuses reports (it regenerates every one), so
+    this verdict decides nothing there; run_checks --resume logs it.
 
     Returns (verdict, issues) where issues is a list of dicts for logging.
     """
@@ -185,13 +208,13 @@ def check_report_provenance(report: dict, parsed_dir: str,
         for part, stamped_hash in stamped.items():
             if stamped_hash is None:
                 continue  # unresolved / legacy — nothing to compare (vacuous match)
-            pdf_path = (em.get(part) or {}).get("pdf_path")
-            if not pdf_path:
+            cp = _cache_path_for_meta(em.get(part) or {}, parsed_dir)
+            if cp is None:
                 issues.append({"axis": "cache", "part": part, "reason": "no_pdf_path_in_report",
                                "stamped": stamped_hash, "current": None})
                 mismatch = True
                 continue
-            cur, status = current_cache_source_hash(pdf_path, parsed_dir)
+            cur, status = current_cache_source_hash(None, parsed_dir, cache_path=cp)
             if status != "ok":
                 issues.append({"axis": "cache", "part": part, "reason": f"cache_{status}",
                                "stamped": stamped_hash, "current": None})
@@ -208,14 +231,14 @@ def check_report_provenance(report: dict, parsed_dir: str,
         for part, stamped_sha in stamped_body.items():
             if stamped_sha is None:
                 continue  # unresolved / fresh / legacy — vacuous match
-            pdf_path = (em.get(part) or {}).get("pdf_path")
-            if not pdf_path:
+            cp = _cache_path_for_meta(em.get(part) or {}, parsed_dir)
+            if cp is None:
                 issues.append({"axis": "cache_body", "part": part,
                                "reason": "no_pdf_path_in_report",
                                "stamped": stamped_sha, "current": None})
                 mismatch = True
                 continue
-            cur = sha256_file(_cache_path_for_pdf(pdf_path, parsed_dir))
+            cur = sha256_file(cp)
             if cur is None:
                 issues.append({"axis": "cache_body", "part": part,
                                "reason": "cache_missing_or_unreadable",

@@ -1,0 +1,71 @@
+(export (version "E")
+	(design
+		(source "ferrite_supply_fragment.net")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "DeepERC test fixture: ferrite-bead supply branch (synthetic)")
+				(comment (number "1") (value "Hand-written for test_passive_traversal.py (TODO-643). Not derived from any board."))
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "10uF")
+		)
+		(comp
+			(ref "FB1")
+			(value "TEST_FERRITE")
+		)
+		(comp
+			(ref "U1")
+			(value "TEST_LOAD_IC")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "GND")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "+3V3")
+			(class "Default")
+			(node
+				(ref "FB1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "Net-(U1-VDD)")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "FB1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "VDD")
+				(pintype "power_in")
+			)
+		)
+	)
+)

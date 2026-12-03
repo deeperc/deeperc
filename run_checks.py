@@ -315,7 +315,8 @@ def classify_netlist_status(report: dict) -> str:
 def newest_checker_source_mtime() -> float:
     """Most-recent mtime across the checker source tree.
 
-    Used by ``--resume`` as a freshness guard: a report older than the newest
+    Used by ``--resume`` as a freshness guard (TODO-498: the kb/vendor JSON counts as
+    source here): a report older than the newest
     source file was produced by code that has since changed, so it must be
     re-run rather than reused. One mtime comparison covers both resume cases —
     a genuine mid-run crash (reports written during the run are newer than the
@@ -331,9 +332,11 @@ def newest_checker_source_mtime() -> float:
                 newest = max(newest, py.stat().st_mtime)
             except OSError:
                 continue
-    # The runner itself, corpus_baseline, and the repo-root role modules.
+    # The runner itself, corpus_baseline, the repo-root role modules, and (TODO-498) the
+    # peripheral KB data step_08d reads at verdict time (kb/vendor/**/*.json, as load_kb walks it).
     for extra in (Path(__file__), PROJECT_ROOT / "corpus_baseline.py",
-                  *PROJECT_ROOT.glob("peripheral_*.py")):
+                  *PROJECT_ROOT.glob("peripheral_*.py"),
+                  *(PROJECT_ROOT / "kb" / "vendor").rglob("*.json")):
         try:
             newest = max(newest, extra.stat().st_mtime)
         except OSError:

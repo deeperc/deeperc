@@ -199,9 +199,13 @@ def test_i2c_sys_bus_residue_is_fully_accounted_for():
     and no less:
 
     - `peripherals.net` (U54/U71/U14's local sheet, no INA219 units present):
-      exactly {TP_0.75mm_SMD} -- the test point, never KB-able.
-    - top-level (merged) board: exactly {ASP-218650-01, TP_0.75mm_SMD,
-      NTS0104BQ} -- the connector and test point (never KB-able) PLUS
+      NO Step-7 residue at all. Its only blocker was the test point
+      (TP_0.75mm_SMD, never KB-able); TODO-268 (2026-11-29, Rulings decisions
+      2-4) skips a TestPoint as a KB-coverage candidate, so both Step-7
+      UNRESOLVABLEs are gone -- the pre-declared expected diff of that card
+      (runner trial t268_trial1: recall seed 716cbafff7, the same sheet).
+    - top-level (merged) board: exactly {ASP-218650-01, NTS0104BQ} -- the
+      connector (never KB-able; connectors still block under TODO-268) PLUS
       `NTS0104BQ` (a real watch-list part, never landed). `INA219AIDCNR` is
       GONE from this residue as of Todo 240 Phase 2 (2026-07-15): U60/U66's A0
       address-strap pins are now KB'd strap-marked (kb/vendor/ti/
@@ -221,10 +225,10 @@ def test_i2c_sys_bus_residue_is_fully_accounted_for():
     _repo_root = os.path.join(_HERE, "..", "..")
     expected = {
         "netlist_corpus/exported/kicad_official/demos/demos/"
-        "jetson-agx-thor-baseboard/peripherals.net": {"TP_0.75mm_SMD"},
+        "jetson-agx-thor-baseboard/peripherals.net": None,   # TODO-268: no Step-7 row
         "netlist_corpus/exported/kicad_official/demos/demos/"
         "jetson-agx-thor-baseboard/jetson-agx-thor-baseboard.net": {
-            "ASP-218650-01", "TP_0.75mm_SMD", "NTS0104BQ",
+            "ASP-218650-01", "NTS0104BQ",   # TODO-268: TP_0.75mm_SMD no longer listed
         },
     }
     for relpath, expected_residue in expected.items():
@@ -243,7 +247,10 @@ def test_i2c_sys_bus_residue_is_fully_accounted_for():
         # all before this cycle). The pre-existing 2 (KB_MISSING, the test
         # point(s)) are unchanged; this is a pre-declared, expected diff, same
         # shape as the Todo 240 INA219 A0-strap note above.
-        assert len(unresolvable) == 4, f"{relpath}: {unresolvable}"
+        # TODO-268: on peripherals.net the 2 Step-7 rows are gone (their only
+        # blocker was the test point), so 2 remain there; 4 on the top level.
+        want = 2 if expected_residue is None else 4
+        assert len(unresolvable) == want, f"{relpath}: {unresolvable}"
         # The residue check below is specific to the Step-7 "MPN(s) not in KB"
         # shape (reason KB_MISSING/PIN_NOT_IN_KB/NO_MPN); the +2 new
         # M14_CONSENSUS_MINORITY findings (TODO-417 H2/TODO-433) have a
@@ -252,6 +259,7 @@ def test_i2c_sys_bus_residue_is_fully_accounted_for():
         minority = [f for f in unresolvable if f.reason == FindingReason.M14_CONSENSUS_MINORITY]
         assert len(minority) == 2 and {f.net for f in minority} == {
             "/I2C_{SYS}.SCL", "/I2C_{SYS}.SDA"}
+        assert len(step7) == (0 if expected_residue is None else 2), f"{relpath}: {step7}"
         for f in step7:
             residue = set(ast.literal_eval(f.evidence.split("MPN(s) not in KB: ", 1)[1].rstrip(".")))
             assert residue == expected_residue, (

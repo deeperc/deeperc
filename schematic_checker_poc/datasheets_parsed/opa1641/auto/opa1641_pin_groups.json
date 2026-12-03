@@ -49,15 +49,13 @@
       },
       "example_pins_by_package": {
         "MSOP-8": [
-          "7|V+",
-          "8|V+"
+          "7|V+"
         ],
         "SOIC-14": [
           "4|V+"
         ],
         "SOIC-8": [
-          "7|V+",
-          "8|V+"
+          "7|V+"
         ],
         "TSSOP-14": [
           "4|V+"
@@ -183,8 +181,7 @@
       "example_pins_by_package": {
         "MSOP-8": [
           "3|+IN",
-          "3|+INA",
-          "5|+INB"
+          "3|+INA"
         ],
         "SOIC-14": [
           "3|+INA",
@@ -194,8 +191,7 @@
         ],
         "SOIC-8": [
           "3|+IN",
-          "3|+INA",
-          "5|+INB"
+          "3|+INA"
         ],
         "TSSOP-14": [
           "3|+INA",
@@ -279,8 +275,7 @@
       ],
       "example_pins_by_package": {
         "MSOP-8": [
-          "6|OUT",
-          "1|OUTA"
+          "6|OUT"
         ],
         "SOIC-14": [
           "1|OUTA",
@@ -289,8 +284,7 @@
           "14|OUTD"
         ],
         "SOIC-8": [
-          "6|OUT",
-          "1|OUTA"
+          "6|OUT"
         ],
         "TSSOP-14": [
           "1|OUTA",
@@ -318,19 +312,7 @@
       "supply_rail_name": null,
       "citations": {},
       "VIH_source": null,
-      "abs_max_source": null,
-      "example_pins_by_package": {
-        "MSOP-8": [
-          "1|NC",
-          "5|NC",
-          "8|NC"
-        ],
-        "SOIC-8": [
-          "1|NC",
-          "5|NC",
-          "8|NC"
-        ]
-      }
+      "abs_max_source": null
     }
   ],
   "default_group": "Output",
@@ -380,15 +362,6 @@
         {
           "group": 0,
           "name": "V+",
-          "number": "8",
-          "package": "MSOP-8",
-          "source": "pdf_table",
-          "page": 4,
-          "confirmer": null
-        },
-        {
-          "group": 0,
-          "name": "V+",
           "number": "4",
           "package": "SOIC-14",
           "source": "pdf_table",
@@ -399,15 +372,6 @@
           "group": 0,
           "name": "V+",
           "number": "7",
-          "package": "SOIC-8",
-          "source": "pdf_table",
-          "page": 4,
-          "confirmer": null
-        },
-        {
-          "group": 0,
-          "name": "V+",
-          "number": "8",
           "package": "SOIC-8",
           "source": "pdf_table",
           "page": 4,
@@ -478,15 +442,6 @@
         },
         {
           "group": 3,
-          "name": "+INB",
-          "number": "5",
-          "package": "MSOP-8",
-          "source": "pdf_table",
-          "page": 4,
-          "confirmer": null
-        },
-        {
-          "group": 3,
           "name": "+INC",
           "number": "10",
           "package": "SOIC-14",
@@ -541,15 +496,6 @@
         },
         {
           "group": 3,
-          "name": "+INB",
-          "number": "5",
-          "package": "SOIC-8",
-          "source": "pdf_table",
-          "page": 4,
-          "confirmer": null
-        },
-        {
-          "group": 3,
           "name": "+INC",
           "number": "10",
           "package": "TSSOP-14",
@@ -586,15 +532,6 @@
         },
         {
           "group": 4,
-          "name": "OUTA",
-          "number": "1",
-          "package": "MSOP-8",
-          "source": "pdf_table",
-          "page": 4,
-          "confirmer": null
-        },
-        {
-          "group": 4,
           "name": "OUT",
           "number": "6",
           "package": "MSOP-8",
@@ -640,15 +577,6 @@
         },
         {
           "group": 4,
-          "name": "OUTA",
-          "number": "1",
-          "package": "SOIC-8",
-          "source": "pdf_table",
-          "page": 4,
-          "confirmer": null
-        },
-        {
-          "group": 4,
           "name": "OUT",
           "number": "6",
           "package": "SOIC-8",
@@ -690,60 +618,6 @@
           "package": "TSSOP-14",
           "source": "pdf_table",
           "page": 5,
-          "confirmer": null
-        },
-        {
-          "group": 5,
-          "name": "NC",
-          "number": "1",
-          "package": "MSOP-8",
-          "source": "pdf_table",
-          "page": 4,
-          "confirmer": null
-        },
-        {
-          "group": 5,
-          "name": "NC",
-          "number": "5",
-          "package": "MSOP-8",
-          "source": "pdf_table",
-          "page": 4,
-          "confirmer": null
-        },
-        {
-          "group": 5,
-          "name": "NC",
-          "number": "8",
-          "package": "MSOP-8",
-          "source": "pdf_table",
-          "page": 4,
-          "confirmer": null
-        },
-        {
-          "group": 5,
-          "name": "NC",
-          "number": "1",
-          "package": "SOIC-8",
-          "source": "pdf_table",
-          "page": 4,
-          "confirmer": null
-        },
-        {
-          "group": 5,
-          "name": "NC",
-          "number": "5",
-          "package": "SOIC-8",
-          "source": "pdf_table",
-          "page": 4,
-          "confirmer": null
-        },
-        {
-          "group": 5,
-          "name": "NC",
-          "number": "8",
-          "package": "SOIC-8",
-          "source": "pdf_table",
-          "page": 4,
           "confirmer": null
         }
       ],
@@ -752,7 +626,153 @@
         "contradicted": 12,
         "not_shown": 40,
         "no_table": 0
-      }
+      },
+      "dropped": [
+        {
+          "group": 0,
+          "name": "V+",
+          "number": "8",
+          "package": "MSOP-8",
+          "source": "pdf_table",
+          "page": 4,
+          "confirmer": null,
+          "reason": "two conflicting names for one pin number in one package; number dropped, the name match stays",
+          "todo": "TODO-594",
+          "date": "2026-11-27"
+        },
+        {
+          "group": 0,
+          "name": "V+",
+          "number": "8",
+          "package": "SOIC-8",
+          "source": "pdf_table",
+          "page": 4,
+          "confirmer": null,
+          "reason": "two conflicting names for one pin number in one package; number dropped, the name match stays",
+          "todo": "TODO-594",
+          "date": "2026-11-27"
+        },
+        {
+          "group": 3,
+          "name": "+INB",
+          "number": "5",
+          "package": "MSOP-8",
+          "source": "pdf_table",
+          "page": 4,
+          "confirmer": null,
+          "reason": "two conflicting names for one pin number in one package; number dropped, the name match stays",
+          "todo": "TODO-594",
+          "date": "2026-11-27"
+        },
+        {
+          "group": 3,
+          "name": "+INB",
+          "number": "5",
+          "package": "SOIC-8",
+          "source": "pdf_table",
+          "page": 4,
+          "confirmer": null,
+          "reason": "two conflicting names for one pin number in one package; number dropped, the name match stays",
+          "todo": "TODO-594",
+          "date": "2026-11-27"
+        },
+        {
+          "group": 4,
+          "name": "OUTA",
+          "number": "1",
+          "package": "MSOP-8",
+          "source": "pdf_table",
+          "page": 4,
+          "confirmer": null,
+          "reason": "two conflicting names for one pin number in one package; number dropped, the name match stays",
+          "todo": "TODO-594",
+          "date": "2026-11-27"
+        },
+        {
+          "group": 4,
+          "name": "OUTA",
+          "number": "1",
+          "package": "SOIC-8",
+          "source": "pdf_table",
+          "page": 4,
+          "confirmer": null,
+          "reason": "two conflicting names for one pin number in one package; number dropped, the name match stays",
+          "todo": "TODO-594",
+          "date": "2026-11-27"
+        },
+        {
+          "group": 5,
+          "name": "NC",
+          "number": "1",
+          "package": "MSOP-8",
+          "source": "pdf_table",
+          "page": 4,
+          "confirmer": null,
+          "reason": "two conflicting names for one pin number in one package; number dropped, the name match stays",
+          "todo": "TODO-594",
+          "date": "2026-11-27"
+        },
+        {
+          "group": 5,
+          "name": "NC",
+          "number": "5",
+          "package": "MSOP-8",
+          "source": "pdf_table",
+          "page": 4,
+          "confirmer": null,
+          "reason": "two conflicting names for one pin number in one package; number dropped, the name match stays",
+          "todo": "TODO-594",
+          "date": "2026-11-27"
+        },
+        {
+          "group": 5,
+          "name": "NC",
+          "number": "8",
+          "package": "MSOP-8",
+          "source": "pdf_table",
+          "page": 4,
+          "confirmer": null,
+          "reason": "two conflicting names for one pin number in one package; number dropped, the name match stays",
+          "todo": "TODO-594",
+          "date": "2026-11-27"
+        },
+        {
+          "group": 5,
+          "name": "NC",
+          "number": "1",
+          "package": "SOIC-8",
+          "source": "pdf_table",
+          "page": 4,
+          "confirmer": null,
+          "reason": "two conflicting names for one pin number in one package; number dropped, the name match stays",
+          "todo": "TODO-594",
+          "date": "2026-11-27"
+        },
+        {
+          "group": 5,
+          "name": "NC",
+          "number": "5",
+          "package": "SOIC-8",
+          "source": "pdf_table",
+          "page": 4,
+          "confirmer": null,
+          "reason": "two conflicting names for one pin number in one package; number dropped, the name match stays",
+          "todo": "TODO-594",
+          "date": "2026-11-27"
+        },
+        {
+          "group": 5,
+          "name": "NC",
+          "number": "8",
+          "package": "SOIC-8",
+          "source": "pdf_table",
+          "page": 4,
+          "confirmer": null,
+          "reason": "two conflicting names for one pin number in one package; number dropped, the name match stays",
+          "todo": "TODO-594",
+          "date": "2026-11-27"
+        }
+      ]
     }
   },
   "provenance": {

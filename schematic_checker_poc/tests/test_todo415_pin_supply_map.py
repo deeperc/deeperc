@@ -37,6 +37,8 @@ RULED_IDS = {
     "rp2040.GPIO", "rp2040.GPIO_ADC", "rp2040.QSPI", "rp2040.SWD", "rp2040.RUN",
     "sn74lvch16t245.A", "sn74lvch16t245.B", "sn74lvch16t245.DIR", "sn74lvch16t245.OE",
     "xczu.BANK",
+    "tps65988.GPIO", "tps65988.SPI", "usb7252.PF",   # TODO-613
+    "xczu.PS500", "xczu.PS501", "xczu.PS502",        # TODO-585
 }
 
 
@@ -79,13 +81,14 @@ def test_no_family_prefix_shadows_another():
     ("SN74LVC1T45DCKT", "sn74lvc1t45"), ("TXB0108DQSR", "txb0108"),
     ("NTS0104BQ", "nts0104"), ("RP2040", "rp2040"), (" rp2040 ", "rp2040"),
     ("SN74LVCH16T245DGG", "sn74lvch16t245"), ("XCZU4CG-1SFVC784E", "xczu"),
+    ("TPS65988DHRSHR", "tps65988"), (" USB7252CT-I/KDX ", "usb7252"),   # TODO-613
 ])
 def test_family_for_ruled_parts(pn, prefix):
     assert psm.family_for(pn).prefix == prefix
 
 
 @pytest.mark.parametrize("pn", [
-    "USB7252CT-I/KDX", "TPS65988DHRSHR", "HD3SS3220IRNHR", "SI5340B-D-GM",
+    "HD3SS3220IRNHR", "SI5340B-D-GM",
     "ESP32-S3-MINI-1-N8", "LMV358IDGKR", "74LVC1T45", "", None,
 ])
 def test_family_for_parts_with_no_rule(pn):
@@ -226,7 +229,8 @@ def test_xczu_bank_rule_voltages():
     fp = _fpga()
     want = {"IO_L1P_AD15P_44_Y13": 3.3,                  # two VCCO_44 pins
             "IO_L10N_T1U_N7_QBC_AD4N_64_AG5": "SILENT",  # no VCCO_64 pin (644 is not 64)
-            "PS_MIO31_H16": "SILENT", "PS_POR_B_P16": "SILENT",   # PS pins: no rule
+            "PS_MIO31_H16": "SILENT",    # TODO-585 rule, but no VCCO_PSIO1_501 pin here
+            "PS_POR_B_P16": "SILENT",    # PS config pin: no rule
             "IO_L2P_66_Q9": "SILENT", "IO_L3P_T0_65": 1.8, "IO_500_K5": "SILENT",
             "IO_L5P_HDGC_43_A1": 3.3,
             "IO_L6P_HDGC_45_C1": "SILENT",               # VCCO_45_ZZ9 is not a VCCO_45 pin

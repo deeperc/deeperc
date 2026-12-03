@@ -33,6 +33,7 @@ from steps import (
 )
 from steps import m2_output_conflict
 from steps import merged_refdes
+from steps import step_02_parser
 
 
 class VerdictRole(Enum):
@@ -48,26 +49,35 @@ def _status_reader(results: list[dict]) -> list[str]:
 def _run_signal(ctx) -> list:
     """Signal adapter: the checker (which appends its NON_IC_PART disclosures),
     then the TODO-569 merged-refdes relabel, then one MERGED_REFDES disclosure per
-    merged ref appended AFTER the checker's own entries (decision 12)."""
+    merged ref appended AFTER the checker's own entries (decision 12), then one
+    NOT_FITTED disclosure per part the parser left out as not fitted (TODO-606
+    decision 4). The served pin-groups caches feed the TODO-596 power-pin
+    endpoint test."""
     results = merged_refdes.relabel_signal(step_08_checker.run(
         ctx.ir, ctx.pin_specs, ctx.confirmed_voltages,
         rail_provenance=ctx.rail_provenance,
-        not_checked_out=ctx.not_checked_parts), ctx.ir)
+        not_checked_out=ctx.not_checked_parts,
+        pin_groups=getattr(ctx, "seen_parts", None)), ctx.ir)
     ctx.not_checked_parts.extend(merged_refdes.disclosures(ctx.ir))
+    ctx.not_checked_parts.extend(step_02_parser.not_fitted_disclosures(ctx.ir))
     return results
 
 
 def _run_supply(ctx) -> list:
     """Supply adapter: the checker (which appends its OWN_SUPPLY_PIN pin disclosures,
     TODO-556 decision 19, and one NON_IC_PART entry per connector it skips, decision 27,
-    after the signal checker's entries), then the TODO-569 merged-refdes relabel."""
+    after the signal checker's entries), then the TODO-569 merged-refdes relabel. The
+    netlist's nets, pin types and ground nets feed the TODO-612 power-path walk."""
     return merged_refdes.relabel_supply(
         step_08b_supply_checker.check_component_supplies(
             components=ctx.ir.components, pin_groups=ctx.seen_parts,
             confirmed_voltages=ctx.confirmed_voltages,
             derived_provenance=ctx.derived_provenance,
             not_checked_pins_out=getattr(ctx, "not_checked_pins", None),
-            not_checked_out=getattr(ctx, "not_checked_parts", None)), ctx.ir)
+            not_checked_out=getattr(ctx, "not_checked_parts", None),
+            nets=getattr(ctx.ir, "nets", None),
+            pintypes=getattr(ctx.ir, "pintypes", None),
+            ground_nets=getattr(ctx.ir, "ground_nets", None)), ctx.ir)
 
 
 def _severity_reader(results: list[dict]) -> list[str]:

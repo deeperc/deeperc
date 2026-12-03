@@ -1,0 +1,38 @@
+{
+  "fixture_id": "lt9_m4_b",
+  "bad_file": "mutants/lt9_m4_b.net",
+  "source_file": "seeds/lt9_s4_esp32_i2c_spi.net",
+  "error_type": "semantic",
+  "operator_id": "M4_PULLUP_VALUE_WRONG",
+  "operator_name": "Pull-up resistor value out of specification",
+  "severity": "medium",
+  "description": "Pull-up resistor value out of specification",
+  "detection_difficulty": "requires_value_range_rules",
+  "expect_parser_behavior": "should_parse_but_flag",
+  "expected_checker_outcome": {
+    "catchable_today": true,
+    "precondition": null,
+    "expected_finding": "pullup_value:PULLUP_VALUE_OUT_OF_RANGE:FAIL|WARN",
+    "gap_category": "CATCHABLE",
+    "blocked_on": null
+  },
+  "mutation_details": {
+    "edit": "value",
+    "args": [
+      "R1",
+      "100"
+    ],
+    "location_hint": "value: [\"R1\", \"100\"]"
+  },
+  "affected_nets": [
+    "I2C_SDA"
+  ],
+  "affected_components": [
+    "R1"
+  ],
+  "ground_truth_rule": "Too strong: 100\u03a9 pull-up on I2C_SDA exceeds the I2C sink current",
+  "seed_sha256": "65140bdc6046bbbd98eb4cdc8ba8d989164e6cb02b05e524379e2cc9d3ab1cd4",
+  "mutant_sha256": "ad28df19418e694fadfd7fa814f01bf9a801b6fc2fb2d131e779d1c08e8a2dcd",
+  "construction": "own work, hand-authored for LT-9 (seed written from scratch; one named edit)",
+  "generated_by": "lt9_fixtures v1"
+}

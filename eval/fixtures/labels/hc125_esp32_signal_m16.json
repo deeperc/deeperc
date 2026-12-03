@@ -1,0 +1,50 @@
+{
+  "fixture_id": "hc125_esp32_signal_m16",
+  "bad_file": "mutants/hc125_esp32_signal_m16.net",
+  "source_file": "seeds/hc125_esp32_signal_seed.net",
+  "error_type": "semantic",
+  "operator_id": "M16_SIGNAL_DRIVER_DOMAIN_LIFT",
+  "operator_name": "Signal driver supply moved to a higher domain than its receiver's input limit",
+  "severity": "critical",
+  "description": "Signal driver supply moved to a higher domain than its receiver's input limit",
+  "detection_difficulty": "requires_datasheet_kb",
+  "expect_parser_behavior": "should_parse_but_flag",
+  "expected_checker_outcome": {
+    "catchable_today": true,
+    "precondition": "explicit_pushpull_driver_and_receiver_abs_max_resolved",
+    "expected_finding": "signal:overvoltage:FAIL",
+    "gap_category": "CATCHABLE",
+    "blocked_on": null
+  },
+  "mutation_details": {
+    "edit": "move",
+    "args": [
+      "U2",
+      "14",
+      "VCC_3V3",
+      "VCC_5V"
+    ],
+    "location_hint": "supply pin(s) U2.14 moved VCC_3V3 -> VCC_5V; target receiver pin U1.IO34 (pin 6) on SIGNAL_DRV"
+  },
+  "affected_nets": [
+    "SIGNAL_DRV",
+    "VCC_3V3",
+    "VCC_5V"
+  ],
+  "affected_components": [
+    "U2",
+    "U1"
+  ],
+  "ground_truth_rule": "U2 (74HC125) is a 5 V-rated push-pull driver; with every supply node on VCC_5V (5.0 V) its output on SIGNAL_DRV swings to 5 V into U1.IO34 (ESP32-WROOM-32D), whose absolute maximum is below that. The driver's own supply stays within its rating, so no supply FAIL accompanies the signal FAIL.",
+  "signal_target": {
+    "net": "SIGNAL_DRV",
+    "driver_refdes": "U2",
+    "receiver_refdes": "U1",
+    "receiver_pin_name": "IO34",
+    "receiver_pin_id": "6"
+  },
+  "seed_sha256": "a2aae96b56d3f60f017745f6cfbc5877d6839bb9762f3b0607c309b0ed2ff561",
+  "mutant_sha256": "d4813f6bb7d927cdd7ab881c295d4c5563eb8b8393ce0f3f4057fc7f85c3f3e5",
+  "construction": "own work, constructed from scratch for the M16 operator (TODO-264); mutant = every U2 supply node moved VCC_3V3 -> VCC_5V",
+  "generated_by": "carried into eval/ from the private recall corpus (LT-9)"
+}

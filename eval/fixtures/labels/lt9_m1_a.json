@@ -1,0 +1,41 @@
+{
+  "fixture_id": "lt9_m1_a",
+  "bad_file": "mutants/lt9_m1_a.net",
+  "source_file": "seeds/lt9_s1_f103_i2c_eeprom.net",
+  "error_type": "semantic",
+  "operator_id": "M1_VOLTAGE_CROSSOVER",
+  "operator_name": "Voltage domain crossover",
+  "severity": "critical",
+  "description": "supply pin U1.VDD moved from +3V3 to +5V",
+  "detection_difficulty": "requires_datasheet_kb",
+  "expect_parser_behavior": "should_parse_but_flag",
+  "expected_checker_outcome": {
+    "catchable_today": true,
+    "precondition": "supply_pin_on_part_with_resolved_supply_abs_max",
+    "expected_finding": "supply:overvoltage:FAIL",
+    "gap_category": "CATCHABLE",
+    "blocked_on": null
+  },
+  "mutation_details": {
+    "edit": "move",
+    "args": [
+      "U1",
+      "24",
+      "+3V3",
+      "+5V"
+    ],
+    "location_hint": "supply pin U1.VDD label @ (pin 24)"
+  },
+  "affected_nets": [
+    "+3V3",
+    "+5V"
+  ],
+  "affected_components": [
+    "U1"
+  ],
+  "ground_truth_rule": "supply pin U1.VDD (pin 24) of the STM32F103C8T6 moved from +3V3 (3.3V) to +5V (5.0V) \u2014 over the 4.0V supply abs max",
+  "seed_sha256": "41495ddb47fca50f676424cabeeb667a305867cf43f2d755fb04e18c574bbfec",
+  "mutant_sha256": "52b80f5fc372b8216c3b0017e2db81d52ee44fa3f4d7072a7feb0cd8dd022eeb",
+  "construction": "own work, hand-authored for LT-9 (seed written from scratch; one named edit)",
+  "generated_by": "lt9_fixtures v1"
+}

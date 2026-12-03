@@ -372,11 +372,21 @@ def _same_instance_disclosure():
     return out
 
 
+def _not_fitted_disclosure():
+    """TODO-606: the parser's NOT_FITTED entry for a part it left out."""
+    from steps.step_02_parser import NotFitted, not_fitted_disclosures
+    ir = _ir([])
+    ir.not_fitted = [NotFitted(refdes="U8", part_number="NA(NCP303LSN27T1G(SOT-23-5))",
+                               value="NA(NCP303LSN27T1G(SOT-23-5))", marker="NA_PAREN")]
+    return not_fitted_disclosures(ir)
+
+
 def test_not_checked_parts_reasons_match_the_producers():
     _, _, ncp = _signal_rows_and_disclosures()
-    produced = {e["reason"] for e in ncp + _merged_disclosure() + _same_instance_disclosure()}
+    produced = {e["reason"] for e in ncp + _merged_disclosure() + _same_instance_disclosure()
+                + _not_fitted_disclosure()}
     assert produced == _ncp_known() == {"NON_IC_PART", merged_refdes.MERGED_REFDES,
-                                        "SAME_INSTANCE"}
+                                        "SAME_INSTANCE", "NOT_FITTED"}
 
 
 def test_every_reason_code_matches_the_code_pattern():

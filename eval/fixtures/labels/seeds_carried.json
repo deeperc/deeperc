@@ -1,0 +1,12 @@
+{
+  "hc125_esp32_signal_seed": {
+    "seed_file": "seeds/hc125_esp32_signal_seed.net",
+    "title": "ESP32-WROOM-32D with a 74HC125 buffer on VCC_3V3 driving IO34 (net SIGNAL_DRV); a 5 V rail VCC_5V on J1",
+    "parts": [
+      "74HC125",
+      "ESP32-WROOM-32D"
+    ],
+    "expected_findings": "none (clean seed: no FAIL or WARN from any checker)",
+    "construction": "own work, constructed from scratch for the M16 operator (TODO-264); no third-party design"
+  }
+}

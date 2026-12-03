@@ -145,13 +145,10 @@ def test_mixed_null_and_match_is_current(tmp_path):
     assert verdict == "current"
 
 
-# ── harness integration: run_pipeline reuses only when current, else re-runs ──
-def test_harness_run_pipeline_rejects_stale(tmp_path, monkeypatch):
+# ── harness integration (TODO-498): run_pipeline never reuses a stored report ──
+def test_harness_run_pipeline_replaces_stale(tmp_path, monkeypatch):
     rrh = pytest.importorskip("run_recall_harness")  # heavy import; skip if env can't
-    # point the guard at a tmp caches dir where FOO's current hash != the report's stamp
-    _make_cache(tmp_path, "foo", "CURRENT_HASH")
-    monkeypatch.setattr(rrh, "_PARSED_DIR_ABS", str(tmp_path))
-    rrh._REPORT_FRESHNESS.update(reused_fresh=0, generated_new=0, rerun_stale=[])
+    rrh._REPORT_FRESHNESS.update(reused_fresh=0, generated_new=0, regenerated=0, rerun_stale=[])
 
     report_path = tmp_path / "rep.json"
     report_path.write_text(json.dumps(_report({"FOO": "OLD_HASH"}, {"FOO": "/ds/FOO.pdf"})
@@ -164,29 +161,35 @@ def test_harness_run_pipeline_rejects_stale(tmp_path, monkeypatch):
 
     out = rrh.run_pipeline(tmp_path / "x.net", report_path)
     assert out.get("marker") == "FRESH"          # did NOT return the stale content
-    assert len(rrh._REPORT_FRESHNESS["rerun_stale"]) == 1
+    assert rrh._REPORT_FRESHNESS["regenerated"] == 1
+    assert rrh._REPORT_FRESHNESS["rerun_stale"] == []
 
 
-def test_harness_run_pipeline_reuses_fresh(tmp_path, monkeypatch):
+def test_harness_run_pipeline_regenerates_even_a_current_report(tmp_path, monkeypatch):
+    # TODO-498 (was test_harness_run_pipeline_reuses_fresh): a report that reads 'current' on
+    # every stamped axis is still regenerated — kb/vendor and other unstamped inputs are on no axis.
     rrh = pytest.importorskip("run_recall_harness")
     _make_cache(tmp_path, "foo", "HASH1")
-    monkeypatch.setattr(rrh, "_PARSED_DIR_ABS", str(tmp_path))
-    rrh._REPORT_FRESHNESS.update(reused_fresh=0, generated_new=0, rerun_stale=[])
+    rrh._REPORT_FRESHNESS.update(reused_fresh=0, generated_new=0, regenerated=0, rerun_stale=[])
     net = tmp_path / "in.net"; net.write_text("(export)")
-    rep = _report({"FOO": "HASH1"}, {"FOO": "/ds/FOO.pdf"}) | {"marker": "REUSED",
+    rep = _report({"FOO": "HASH1"}, {"FOO": "/ds/FOO.pdf"}) | {"marker": "STORED",
                                                                "source_netlist": str(net)}
-    rep["provenance"]["input_netlist_sha256"] = sha256_file(net)   # full 3-axis → current → reused
+    rep["provenance"]["input_netlist_sha256"] = sha256_file(net)
     rep["provenance"]["checker_code_hash"] = _LIVE_CODE
+    assert check_report_provenance(rep, str(tmp_path))[0] == "current"
     report_path = tmp_path / "rep.json"
     report_path.write_text(json.dumps(rep))
+    calls = []
 
-    def fail_run_one(**kw):
-        raise AssertionError("run_one must NOT be called for a fresh report")
-    monkeypatch.setattr(rrh.rct, "run_one", fail_run_one)
+    def fake_run_one(**kw):
+        calls.append(kw)
+        report_path.write_text(json.dumps({"marker": "REGENERATED"}))
+    monkeypatch.setattr(rrh.rct, "run_one", fake_run_one)
 
     out = rrh.run_pipeline(tmp_path / "x.net", report_path)
-    assert out.get("marker") == "REUSED"
-    assert rrh._REPORT_FRESHNESS["reused_fresh"] == 1
+    assert len(calls) == 1 and out.get("marker") == "REGENERATED"
+    assert rrh._REPORT_FRESHNESS["reused_fresh"] == 0
+    assert rrh._REPORT_FRESHNESS["regenerated"] == 1
 
 
 # ── Part D: check_report_provenance input axis ───────────────────────────────

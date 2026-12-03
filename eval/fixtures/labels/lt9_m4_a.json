@@ -1,0 +1,38 @@
+{
+  "fixture_id": "lt9_m4_a",
+  "bad_file": "mutants/lt9_m4_a.net",
+  "source_file": "seeds/lt9_s1_f103_i2c_eeprom.net",
+  "error_type": "semantic",
+  "operator_id": "M4_PULLUP_VALUE_WRONG",
+  "operator_name": "Pull-up resistor value out of specification",
+  "severity": "medium",
+  "description": "Pull-up resistor value out of specification",
+  "detection_difficulty": "requires_value_range_rules",
+  "expect_parser_behavior": "should_parse_but_flag",
+  "expected_checker_outcome": {
+    "catchable_today": true,
+    "precondition": null,
+    "expected_finding": "pullup_value:PULLUP_VALUE_OUT_OF_RANGE:FAIL|WARN",
+    "gap_category": "CATCHABLE",
+    "blocked_on": null
+  },
+  "mutation_details": {
+    "edit": "value",
+    "args": [
+      "R1",
+      "100k"
+    ],
+    "location_hint": "value: [\"R1\", \"100k\"]"
+  },
+  "affected_nets": [
+    "I2C1_SCL"
+  ],
+  "affected_components": [
+    "R1"
+  ],
+  "ground_truth_rule": "Too weak: 100k\u03a9 pull-up on I2C1_SCL cannot meet I2C rise time",
+  "seed_sha256": "41495ddb47fca50f676424cabeeb667a305867cf43f2d755fb04e18c574bbfec",
+  "mutant_sha256": "454d0213800a220ec4bb51407b804fc643f3f117103b6bad5c77a922a3fc0a7e",
+  "construction": "own work, hand-authored for LT-9 (seed written from scratch; one named edit)",
+  "generated_by": "lt9_fixtures v1"
+}

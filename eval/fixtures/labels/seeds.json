@@ -1,0 +1,80 @@
+{
+  "lt9_s1_f103_i2c_eeprom": {
+    "seed_file": "seeds/lt9_s1_f103_i2c_eeprom.net",
+    "title": "STM32F103C8T6 with an AT24CM02 EEPROM on I2C1 (PB6 SCL, PB7 SDA), 4.7k pull-ups to +3V3, AMS1117-3.3 from +5V",
+    "parts": [
+      "AMS1117-3.3",
+      "AT24CM02-SSHD-B",
+      "STM32F103C8T6"
+    ],
+    "expected_findings": "none (clean seed: no FAIL or WARN from any checker)",
+    "construction": "own work, written from scratch for LT-9; no third-party design"
+  },
+  "lt9_s2_f407_i2c_baro": {
+    "seed_file": "seeds/lt9_s2_f407_i2c_baro.net",
+    "title": "STM32F407VGT6 with a BMP280 on I2C1 (PB6 SCL, PB7 SDA), 4.7k pull-ups to +3V3, AMS1117-3.3 from +5V",
+    "parts": [
+      "AMS1117-3.3",
+      "BMP280",
+      "STM32F407VGT6"
+    ],
+    "expected_findings": "none (clean seed: no FAIL or WARN from any checker)",
+    "construction": "own work, written from scratch for LT-9; no third-party design"
+  },
+  "lt9_s3_f103_spi_flash": {
+    "seed_file": "seeds/lt9_s3_f103_spi_flash.net",
+    "title": "STM32F103C8T6 with a W25Q16JV SPI flash (CS PA4) and a BMP280 in SPI mode (CS PB0) on SPI1 (PA5 SCK, PA6 MISO, PA7 MOSI), AMS1117-3.3 from +5V",
+    "parts": [
+      "AMS1117-3.3",
+      "BMP280",
+      "STM32F103C8T6",
+      "W25Q16JVSS"
+    ],
+    "expected_findings": "none (clean seed: no FAIL or WARN from any checker)",
+    "construction": "own work, written from scratch for LT-9; no third-party design"
+  },
+  "lt9_s4_esp32_i2c_spi": {
+    "seed_file": "seeds/lt9_s4_esp32_i2c_spi.net",
+    "title": "ESP32-WROOM-32E-N4 with a BMP280 on I2C (IO21 SDA, IO22 SCL, 4.7k pull-ups) and a second BMP280 in SPI mode on VSPI (IO5 CS, IO18 SCK, IO19 MISO, IO23 MOSI), AMS1117-3.3 from +5V",
+    "parts": [
+      "AMS1117-3.3",
+      "BMP280",
+      "ESP32-WROOM-32E-N4"
+    ],
+    "expected_findings": "none (clean seed: no FAIL or WARN from any checker)",
+    "construction": "own work, written from scratch for LT-9; no third-party design"
+  },
+  "lt9_s5_logic_buffers": {
+    "seed_file": "seeds/lt9_s5_logic_buffers.net",
+    "title": "Logic buffers on +5V: two 74LS541 octal buffers, an SN74LVC2G126 dual buffer and a 74AHC1G14 inverter, each output on its own net into a connector",
+    "parts": [
+      "74AHC1G14",
+      "74LS541",
+      "SN74LVC2G126DCT"
+    ],
+    "expected_findings": "none (clean seed: no FAIL or WARN from any checker)",
+    "construction": "own work, written from scratch for LT-9; no third-party design"
+  },
+  "lt9_s6_f303_uart_bridge": {
+    "seed_file": "seeds/lt9_s6_f303_uart_bridge.net",
+    "title": "STM32F303RCT6 with an FT230XQ USB-UART bridge on USART1 (PA9 TX -> RXD, TXD -> PA10 RX), AMS1117-3.3 from USB +5V",
+    "parts": [
+      "AMS1117-3.3",
+      "FT230XQ-R",
+      "STM32F303RCT6"
+    ],
+    "expected_findings": "none (clean seed: no FAIL or WARN from any checker)",
+    "construction": "own work, written from scratch for LT-9; no third-party design"
+  },
+  "lt9_s7_f103_ahc_signal": {
+    "seed_file": "seeds/lt9_s7_f103_ahc_signal.net",
+    "title": "STM32F103C8T6 with a 74AHC1G14 inverter on +3V3 driving PA1 (net SIGNAL_DRV), AMS1117-3.3 from +5V",
+    "parts": [
+      "74AHC1G14",
+      "AMS1117-3.3",
+      "STM32F103C8T6"
+    ],
+    "expected_findings": "none (clean seed: no FAIL or WARN from any checker)",
+    "construction": "own work, written from scratch for LT-9; no third-party design"
+  }
+}

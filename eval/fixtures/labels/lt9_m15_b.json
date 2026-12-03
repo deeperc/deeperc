@@ -1,0 +1,41 @@
+{
+  "fixture_id": "lt9_m15_b",
+  "bad_file": "mutants/lt9_m15_b.net",
+  "source_file": "seeds/lt9_s6_f303_uart_bridge.net",
+  "error_type": "semantic",
+  "operator_id": "M15_UART_WRONG_DESTINATION",
+  "operator_name": "UART link routed to a KB-UART-incapable pin",
+  "severity": "high",
+  "description": "UART link routed to a KB-UART-incapable pin",
+  "detection_difficulty": "requires_pin_capability_kb",
+  "expect_parser_behavior": "should_parse_but_flag",
+  "expected_checker_outcome": {
+    "catchable_today": true,
+    "precondition": "kb_confirmed_uart_incapable_pin_on_endpoint_confirmed_usart_net",
+    "expected_finding": "peripheral:UART_CAPABILITY_MISMATCH:FAIL",
+    "gap_category": "CATCHABLE",
+    "blocked_on": null
+  },
+  "mutation_details": {
+    "edit": "swap",
+    "args": [
+      "U1",
+      "42",
+      "U1",
+      "2"
+    ],
+    "location_hint": "swap: [\"U1\", \"42\", \"U1\", \"2\"]"
+  },
+  "affected_nets": [
+    "UART_MCU_TX",
+    "PC13"
+  ],
+  "affected_components": [
+    "U1"
+  ],
+  "ground_truth_rule": "UART_MCU_TX stays a confirmed USART net (FT230X U2.4, pin function RXD, untouched); U1.PC13 (pin 2) now lands on it and U1.PA9 (USART1 TX) is displaced to PC13's net. PC13 has no UART role per KB.",
+  "seed_sha256": "a0e46569e26f247d54ebd59fe426c17329d949988c2ad7664ec5138809672067",
+  "mutant_sha256": "456d586c4a279de93be254723942dde5f15ba93371c16a00bdc336464b38a098",
+  "construction": "own work, hand-authored for LT-9 (seed written from scratch; one named edit)",
+  "generated_by": "lt9_fixtures v1"
+}

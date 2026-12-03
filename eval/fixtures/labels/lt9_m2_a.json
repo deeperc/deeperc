@@ -1,0 +1,40 @@
+{
+  "fixture_id": "lt9_m2_a",
+  "bad_file": "mutants/lt9_m2_a.net",
+  "source_file": "seeds/lt9_s5_logic_buffers.net",
+  "error_type": "semantic",
+  "operator_id": "M2_OUTPUT_SHORT",
+  "operator_name": "Output-to-output short",
+  "severity": "critical",
+  "description": "Output-to-output short",
+  "detection_difficulty": "deterministic_from_pin_types",
+  "expect_parser_behavior": "should_parse_but_flag",
+  "expected_checker_outcome": {
+    "catchable_today": true,
+    "precondition": null,
+    "expected_finding": "output_conflict:OUTPUT_CONFLICT:FAIL",
+    "gap_category": "CATCHABLE",
+    "blocked_on": null
+  },
+  "mutation_details": {
+    "edit": "merge",
+    "args": [
+      "OUT_A",
+      "OUT_B"
+    ],
+    "location_hint": "merge: [\"OUT_A\", \"OUT_B\"]"
+  },
+  "affected_nets": [
+    "OUT_B",
+    "OUT_A"
+  ],
+  "affected_components": [
+    "U1",
+    "U2"
+  ],
+  "ground_truth_rule": "Output conflict: U1.18 (1Y1) and U2.18 (1Y1), two 74LS541 push-pull outputs, both drive OUT_A",
+  "seed_sha256": "686c0b0f1631da56aadbcd71160640be75051713168b14b0f8fb55a3b0d5f36f",
+  "mutant_sha256": "86c0d5a377440560c1a856a9a40a51a035a84fe6bc82153fe735c0dff88c995a",
+  "construction": "own work, hand-authored for LT-9 (seed written from scratch; one named edit)",
+  "generated_by": "lt9_fixtures v1"
+}

@@ -1,0 +1,35 @@
+{
+  "fixture_id": "lt9_m3_b",
+  "bad_file": "mutants/lt9_m3_b.net",
+  "source_file": "seeds/lt9_s2_f407_i2c_baro.net",
+  "error_type": "semantic",
+  "operator_id": "M3_MISSING_I2C_PULLUP",
+  "operator_name": "Missing I2C pull-up resistor",
+  "severity": "high",
+  "description": "Missing I2C pull-up resistor",
+  "detection_difficulty": "requires_net_topology_analysis",
+  "expect_parser_behavior": "should_parse_but_flag",
+  "expected_checker_outcome": {
+    "catchable_today": "conditional",
+    "precondition": "mcu_in_peripheral_kb_with_fixed_i2c",
+    "expected_finding": "step_08d:NO_PULLUP_DETECTED:WARN",
+    "gap_category": "CATCHABLE",
+    "blocked_on": null
+  },
+  "mutation_details": {
+    "edit": "delete",
+    "args": "R1",
+    "location_hint": "delete: \"R1\""
+  },
+  "affected_nets": [
+    "I2C1_SCL"
+  ],
+  "affected_components": [
+    "R1"
+  ],
+  "ground_truth_rule": "Missing I2C pull-up: I2C1_SCL (STM32F407 PB6, fixed I2C1 per KB) has no pull-up after R1 is removed",
+  "seed_sha256": "b6d69f5d53a459b07e4d4b15f3c759f8d132b87b3006376ceb1e2326436d6225",
+  "mutant_sha256": "e9871c41e26d9c5e204d4cb7bfe39ebdc5b6eb982df08aab969773ba10b57c64",
+  "construction": "own work, hand-authored for LT-9 (seed written from scratch; one named edit)",
+  "generated_by": "lt9_fixtures v1"
+}

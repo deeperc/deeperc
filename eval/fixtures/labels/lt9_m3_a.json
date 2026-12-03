@@ -1,0 +1,35 @@
+{
+  "fixture_id": "lt9_m3_a",
+  "bad_file": "mutants/lt9_m3_a.net",
+  "source_file": "seeds/lt9_s1_f103_i2c_eeprom.net",
+  "error_type": "semantic",
+  "operator_id": "M3_MISSING_I2C_PULLUP",
+  "operator_name": "Missing I2C pull-up resistor",
+  "severity": "high",
+  "description": "Missing I2C pull-up resistor",
+  "detection_difficulty": "requires_net_topology_analysis",
+  "expect_parser_behavior": "should_parse_but_flag",
+  "expected_checker_outcome": {
+    "catchable_today": "conditional",
+    "precondition": "mcu_in_peripheral_kb_with_fixed_i2c",
+    "expected_finding": "step_08d:NO_PULLUP_DETECTED:WARN",
+    "gap_category": "CATCHABLE",
+    "blocked_on": null
+  },
+  "mutation_details": {
+    "edit": "delete",
+    "args": "R2",
+    "location_hint": "delete: \"R2\""
+  },
+  "affected_nets": [
+    "I2C1_SDA"
+  ],
+  "affected_components": [
+    "R2"
+  ],
+  "ground_truth_rule": "Missing I2C pull-up: I2C1_SDA (STM32F103 PB7, fixed I2C1 per KB) has no pull-up after R2 is removed",
+  "seed_sha256": "41495ddb47fca50f676424cabeeb667a305867cf43f2d755fb04e18c574bbfec",
+  "mutant_sha256": "3ed8362555283c3d66bf5eeea8f385c69038e29d9993505a935a4029f630489d",
+  "construction": "own work, hand-authored for LT-9 (seed written from scratch; one named edit)",
+  "generated_by": "lt9_fixtures v1"
+}

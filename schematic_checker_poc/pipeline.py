@@ -789,7 +789,10 @@ def run_board(ctx: PipelineContext):
                     VIH_min_alts=raw_group.get("VIH_min_alts"),
                     absolute_max_voltage_expr=raw_group.get("absolute_max_voltage_expr"),
                     absolute_max_voltage_alts=raw_group.get("absolute_max_voltage_alts"),
-                    rails=[(p.pin_name, confirmed_voltages.get(p.net)) for p in comp.pins],
+                    # TODO-596 decision 2: each pin's symbol name rides along;
+                    # step_05 matches a rail by pin name or symbol name.
+                    rails=[(p.pin_name, confirmed_voltages.get(p.net),
+                            getattr(p, "symbol_name", "")) for p in comp.pins],
                 )
                 spec.pin_type_exact, spec.open_drain = (
                     step_04b_extractor.pin_match_meta(

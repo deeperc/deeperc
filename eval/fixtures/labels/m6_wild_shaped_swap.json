@@ -1,0 +1,38 @@
+{
+  "fixture_id": "m6_wild_shaped_swap",
+  "bad_file": "mutants/m6_wild_shaped_swap.net",
+  "source_file": null,
+  "injected": true,
+  "error_type": "semantic",
+  "operator_id": "M6_I2C_SDA_SCL_SWAP",
+  "operator_name": "I2C SDA and SCL swapped",
+  "severity": "high",
+  "description": "SDA/SCL swapped on U2 (netlist node-membership); both nets named in the Direction-2 auto-gen wrapper shape (Net-(U1-I2C1_SCL{slash}PB6) / Net-(U1-I2C1_SDA{slash}PB7)) - TODO-303 2d constructed fixture",
+  "detection_difficulty": "requires_pin_role_map",
+  "expect_parser_behavior": "should_parse_but_flag",
+  "expected_checker_outcome": {
+    "catchable_today": true,
+    "precondition": null,
+    "expected_finding": "peripheral:ROLE_MISMATCH:FAIL",
+    "gap_category": "CATCHABLE",
+    "blocked_on": null
+  },
+  "mutation_details": {
+    "edit": "swap",
+    "original_value": "SDA|SCL",
+    "new_value": "SCL|SDA",
+    "location_hint": "U2.1(SDA) <-> U2.2(SCL), wild-shaped D2-wrapped net names"
+  },
+  "affected_nets": [
+    "Net-(U1-I2C1_SCL{slash}PB6)",
+    "Net-(U1-I2C1_SDA{slash}PB7)"
+  ],
+  "affected_components": [
+    "U2"
+  ],
+  "ground_truth_rule": "SDA/SCL swapped on U2 (netlist node-membership); both nets named in the Direction-2 auto-gen wrapper shape (Net-(U1-I2C1_SCL{slash}PB6) / Net-(U1-I2C1_SDA{slash}PB7)) - TODO-303 2d constructed fixture",
+  "seed_sha256": null,
+  "mutant_sha256": "4110a3a3b67fe1e77ffa1cbfe84dd675d6b9b3be344d8f734e9dc98c9b69b3a6",
+  "construction": "own work, hand-authored already-swapped fixture (TODO-303 2d); no seed: scored directly on the mutant",
+  "generated_by": "carried into eval/ from the private recall corpus (LT-9)"
+}

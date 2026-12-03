@@ -224,19 +224,37 @@ def _norm_rail_name(name: str) -> str:
     return re.sub(r"^\+", "", re.sub(r"[\s_\-]", "", str(name))).upper()
 
 
+def _rail_names(rails) -> list[tuple[str, float | None]]:
+    """(name, voltage) pairs of a rails list. An entry is (pin_name, voltage) or
+    (pin_name, voltage, symbol_name); a non-empty symbol name that differs from the
+    pin name is a second name for the same pin (TODO-596 decision 2: the netlist pin
+    name is often a number, and the rail is named on the symbol)."""
+    out = []
+    for r in rails or ():
+        name, v = r[0], r[1]
+        out.append((name, v))
+        sym = r[2] if len(r) > 2 else ""
+        if sym and sym != name:
+            out.append((sym, v))
+    return out
+
+
 def resolve_rail_voltage(symbol: str, rails, notes: list | None = None
                          ) -> tuple[float | None, str | None]:
     """Voltage of the receiver part's pin(s) whose normalized name equals the
-    expression's rail symbol. rails: iterable of (pin_name, voltage|None).
+    expression's rail symbol. rails: iterable of (pin_name, voltage|None) or
+    (pin_name, voltage|None, symbol_name); a pin matches by its pin name or its
+    symbol name (the union, TODO-596 decision 2).
     Returns (voltage, None) or (None, reason). Footnote fallback (TODO-509 fork
     (d)): a symbol that is not on the part and ends in a digit ("VDD1", a footnote
     marker glued to the rail) is retried once with that digit stripped; the
     substitution is appended to `notes` when one is passed."""
+    named = _rail_names(rails)
     want = _norm_rail_name(symbol)
-    matched = [v for name, v in (rails or ()) if _norm_rail_name(name) == want]
+    matched = [v for name, v in named if _norm_rail_name(name) == want]
     if not matched and want[-1:].isdigit():
         base = want[:-1]
-        matched = [v for name, v in (rails or ()) if _norm_rail_name(name) == base]
+        matched = [v for name, v in named if _norm_rail_name(name) == base]
         if matched and notes is not None:
             notes.append(f"footnote fallback {symbol}→{base}")
     if not matched:
@@ -310,12 +328,14 @@ def validate(
     VIH_min_alts: list | None = None,
     absolute_max_voltage_expr: str | None = None,
     absolute_max_voltage_alts: list | None = None,
-    rails: list[tuple[str, float | None]] | None = None,
+    rails: list[tuple] | None = None,
 ) -> ValidatedPinSpec:
     """VIH_min / absolute_max_voltage take the raw extracted value (a float, a
     string, or None); step_05 owns the string→number decision (TODO-336). The
     keyword-only _expr/_alts/rails inputs default to absent, so a caller passing
-    plain floats gets exactly the pre-336 result with empty expr_notes."""
+    plain floats gets exactly the pre-336 result with empty expr_notes. rails
+    entries are (pin_name, voltage) or (pin_name, voltage, symbol_name)
+    (resolve_rail_voltage)."""
     expr_notes: list[str] = []
     VIH_min, note = resolve_field("VIH_min", VIH_min, VIH_min_expr, VIH_min_alts, rails)
     if note:

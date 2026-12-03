@@ -381,7 +381,7 @@
           },
           "unresolvable_reason": {
             "$ref": "#/$defs/reason_code_or_null",
-            "description": "Why the row is UNRESOLVABLE; null otherwise (signal checker, step_08). Open code list: a reader must tolerate a code it does not know. Known codes: NO_DRIVER_VOLTAGE_NO_RECEIVER_SPECS, DRIVER_NO_DATASHEET, DRIVER_NO_CONFIRMED_RAIL, DRIVER_DOMAIN_AMBIGUOUS, RECEIVER_SPECS_NOT_EXTRACTED, DRIVER_NOT_PUSH_PULL, RECEIVER_DEFAULT_GROUP, RECEIVER_SPECS_UNRESOLVED, NO_DRIVER_ON_NET, MERGED_REFDES.",
+            "description": "Why the row is UNRESOLVABLE; null otherwise (signal checker, step_08). Open code list: a reader must tolerate a code it does not know. Known codes: NO_DRIVER_VOLTAGE_NO_RECEIVER_SPECS, DRIVER_NO_DATASHEET, DRIVER_NO_CONFIRMED_RAIL, DRIVER_DOMAIN_AMBIGUOUS, RECEIVER_SPECS_NOT_EXTRACTED, DRIVER_NOT_PUSH_PULL, RECEIVER_DEFAULT_GROUP, RECEIVER_SPECS_UNRESOLVED, NO_DRIVER_ON_NET, MERGED_REFDES, RECEIVER_IS_OUTPUT.",
             "x-known-codes": [
               "NO_DRIVER_VOLTAGE_NO_RECEIVER_SPECS",
               "DRIVER_NO_DATASHEET",
@@ -392,7 +392,8 @@
               "RECEIVER_DEFAULT_GROUP",
               "RECEIVER_SPECS_UNRESOLVED",
               "NO_DRIVER_ON_NET",
-              "MERGED_REFDES"
+              "MERGED_REFDES",
+              "RECEIVER_IS_OUTPUT"
             ]
           },
           "explanation": {
@@ -897,11 +898,12 @@
           },
           "reason": {
             "$ref": "#/$defs/reason_code",
-            "description": "Why the part was not checked. Open code list: a reader must tolerate a code it does not know (an entry with an unknown reason is checked on these common keys only). Known codes: NON_IC_PART, MERGED_REFDES, SAME_INSTANCE.",
+            "description": "Why the part was not checked. Open code list: a reader must tolerate a code it does not know (an entry with an unknown reason is checked on these common keys only). Known codes: NON_IC_PART, MERGED_REFDES, SAME_INSTANCE, NOT_FITTED.",
             "x-known-codes": [
               "NON_IC_PART",
               "MERGED_REFDES",
-              "SAME_INSTANCE"
+              "SAME_INSTANCE",
+              "NOT_FITTED"
             ]
           },
           "part_class": {
@@ -962,6 +964,12 @@
             }
           },
           "test": {
+            "type": "string"
+          },
+          "marker": {
+            "type": "string"
+          },
+          "value": {
             "type": "string"
           }
         },
@@ -1033,6 +1041,25 @@
                 "pins_with_rows"
               ],
               "description": "SAME_INSTANCE (TODO-556 decision 16, TODO-567): signal rows whose receiver is the same part instance as the net's driver are not emitted; one entry per part names the nets and pins of those rows, and pins_with_rows counts the part's own (net, pin) receiver rows that remain."
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "reason": {
+                  "const": "NOT_FITTED"
+                }
+              },
+              "required": [
+                "reason"
+              ]
+            },
+            "then": {
+              "required": [
+                "marker",
+                "value"
+              ],
+              "description": "NOT_FITTED (TODO-606): the netlist marks the part not fitted, so the parser left it out (the part, its pins on every net and their pin types; a net left with no node is gone) and no checker saw it; checker is all. marker is the class that matched: NA_PAREN, NA_SEP, EXACT_STRONG, EXACT_SHORT or AFFIX_STRONG on the value or the part number, else KICAD_DNP (the (comp) record's dnp flag); value is the value as written."
             }
           }
         ]

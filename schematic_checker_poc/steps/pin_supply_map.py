@@ -20,9 +20,13 @@ inside a bracketed note in the evidence label). Page numbers are PDF page indexe
 document's words with subscripts written inline (V CCA -> VCCA); a table row is
 quoted as its text and the row is named in brackets.
 
-Not in the map, by ruling: USB7252, TPS65988, HD3SS3220 (USB / CC / high-speed
-pins, not logic outputs at a supply level), SI5340B, ESP32-S3 modules, and the
-PS pins of XCZU parts (the pin name does not carry the bank).
+Not in the map, by ruling: HD3SS3220 (USB / CC / high-speed pins, not logic
+outputs at a supply level), SI5340B, ESP32-S3 modules, and the PS config pins of
+XCZU parts (PS_POR_B, PS_DONE, PS_JTAG_*, ...: TODO-585 ruled MIO pins only).
+XCZU PS MIO pins have one rule per MIO bank (TODO-585). TPS65988 and USB7252 have rules for
+their push-pull logic outputs only (TODO-613); their USB / CC / high-speed pins,
+their open-drain pins (I2C SCL / SDA / IRQ) and their input-only pins (SPI_POCI,
+HRESET, RESET_N, CFG_STRAP, TEST) stay out.
 
 Pure and I/O-free: standard library only. It must not import step_08_checker
 (which imports this module). It is a CORE_PIPELINE_FILES member (provenance.py):
@@ -40,6 +44,7 @@ class Rule(NamedTuple):
     supply: str              # supply pin name ("VCCO_<bank>" for a "bank" family)
     page: str                # where the quote is
     quote: str               # the words that name the supply
+    document: "str | None" = None   # the rule's own document when not the family's (TODO-585)
 
 
 class Family(NamedTuple):
@@ -51,6 +56,9 @@ class Family(NamedTuple):
 
 # Enable-pin spellings after norm(): OE, ~{OE}, OE_N, OEN, NOE, N_OE, OE_B, OEB.
 _EN = r"n?_?oe(?:_?[nb])?"
+
+# TODO-585: the document of the XCZU PS MIO rules.
+_UG1087 = "AMD UG1087 v1.11 Zynq UltraScale+ Devices Register Reference"
 
 FAMILIES: "tuple[Family, ...]" = (
     Family("sn74lxch8t245", "named", "TI SN74LXCH8T245 datasheet SCES917B", (
@@ -116,15 +124,48 @@ FAMILIES: "tuple[Family, ...]" = (
         Rule("OE", r"n?_?[12]oe(?:_?[nb])?", "VCCA", "p. 5",
              "Tri-State output-mode enables. Referenced to VCCA (row 1OE)"),
     )),
+    # TODO-613. GPIO0-GPIO17 plus the pin-table names of GPIO3 / GPIO4 (HPD1, HPD2),
+    # GPIO14 / GPIO15 (PWM) and GPIO16 / GPIO17 (PP_EXT1, PP_EXT2); pp. 4-5. The same
+    # page 35 says a GPIO may be configured open-drain for a non-3.3-V part, with an
+    # external pull-up: then the net's level is the pull-up's, not LDO_3V3 (accepted
+    # by ruling; the jetson nets it was ruled on have no pull-up to another rail).
+    # I2C SCL / SDA / IRQ are open-drain (p. 36; the pin table names only "I/O
+    # voltage") and SPI_POCI / HRESET are inputs: no rule.
+    Family("tps65988", "named", "TI TPS65988 datasheet SLVSDB5B", (
+        Rule("GPIO", r"gpio(?:[0-9]|1[0-7])|hpd[12]|pwm[12]|pp_ext[12]", "LDO_3V3", "p. 35",
+             "The supply voltage to the output buffer is LDO_3V3 and LDO_1V8 to the input buffer"),
+        Rule("SPI", r"spi_(?:clk|pico|cs)", "LDO_3V3", "p. 14",
+             "SPI_VOH SPI output high voltage IO = –2 mA, LDO_3V3 = 3.3 V"),
+    )),
+    # TODO-613. PF[31:2] are I/O12 (p. 15). As PRT_CTLx a PF pin is mostly an input
+    # with an internal pull-up while its port is powered (pp. 25 and 39); the data
+    # sheet does not name that pull-up's rail (accepted by ruling). RESET_N,
+    # CFG_STRAP and TEST are inputs, SPI_* are typed I/O-U in the pin table: no rule.
+    Family("usb7252", "named", "Microchip USB7252C data sheet DS00003852A", (
+        Rule("PF", r"pf(?:[2-9]|[12][0-9]|3[01])", "VDD33", "p. 48, Table 9-3",
+             "High Output Level VOH VDD33-0.4 V (row O12 Type Output Buffer)"),
+    )),
     # Zynq UltraScale+ PL user I/O. The supply is the bank's VCCO pins; the bank is
     # read from the pin name. Checked pin by pin for the XCZU4CG in SFVC784 against
     # AMD's package file xczu4cgsfvc784pkg.txt rev 1.1 (252 of 252 user I/O pins;
-    # VCCO pins of banks 43-46 and 64-66). PS pins have no rule. A package whose
+    # VCCO pins of banks 43-46 and 64-66). A package whose
     # bank has no VCCO pin of its own number (UG1075: bank 66 runs from VCCO_65 on
     # UBVA494, SBVA484 and UBVA530) gets no voltage from this rule: it is silent.
+    # TODO-585: PS MIO pins (PS_MIO0-77) run from their MIO bank's VCCO_PSIO pins;
+    # the bank is the MIO number's range (ps_bank_of), the same on every Zynq
+    # UltraScale+ device (PG201 v3.5: "Bank0 (MIO 0-25), Bank1 (MIO 26-51), and
+    # Bank2 (MIO 52-77)"); it agreed with the package file on 78 of 78 MIO balls of
+    # the XCZU4CG SFVC784 (recon todo585_r1). PS config pins (bank 503) and PS_DDR
+    # pins (bank 504) have no rule.
     Family("xczu", "bank", "AMD UG1075 v1.13 Zynq UltraScale+ Packaging and Pinouts", (
         Rule("BANK", None, "VCCO_<bank>", "Table 1-4",
              "VCCO_[bank number]: Power-supply pins for the output drivers (per bank)"),
+        Rule("PS500", None, "VCCO_PSIO0_500", "VCCO_PSIO0 PSSYSMON register",
+             "IO Bank 500 for PSIO0 voltage node for MIO[0:25] pins.", _UG1087),
+        Rule("PS501", None, "VCCO_PSIO1_501", "VCCO_PSIO1 PSSYSMON register",
+             "IO Bank 501 for MIO[26:51].", _UG1087),
+        Rule("PS502", None, "VCCO_PSIO2_502", "VCCO_PSIO2 PSSYSMON register",
+             "IO Bank 502 for MIO[52:77].", _UG1087),
     )),
 )
 
@@ -183,6 +224,30 @@ def bank_of(comp, pin_name: "str | None") -> "str | None":
     return b if (len(segs) >= 3 and b.isdigit() and 2 <= len(b) <= 3) else None
 
 
+def ps_bank_of(comp, pin_name: "str | None") -> "str | None":
+    """TODO-585. The MIO bank ("500" / "501" / "502") of a PS MIO pin of a "bank"
+    family part, or None. Forms: PS_MIO<n> and PS_MIO<n>_<bank>, n 0-77; a symbol
+    may append the ball, dropped ONLY when it equals the pin_id of a pin carrying
+    this name (bank_of's rule). The bank is 500 + n // 26 (MIO 0-25, 26-51,
+    52-77); a <bank> segment that disagrees with it, any other PS pin (PS_POR_B,
+    PS_DDR_.., PS_MGTR..) and any other name have no bank."""
+    segs = (pin_name or "").strip().split("_")
+    ids = {(p.pin_id or "").casefold() for p in comp.pins if p.pin_name == pin_name}
+    if len(segs) >= 3 and segs[-1].casefold() in ids:
+        segs = segs[:-1]
+    suffix = None
+    if len(segs) == 3:
+        suffix = segs[2]
+        segs = segs[:2]
+    if len(segs) != 2 or segs[0].casefold() != "ps":
+        return None
+    m = re.fullmatch(r"mio([0-9]{1,2})", segs[1].casefold())
+    if m is None or int(m.group(1)) > 77:
+        return None
+    b = str(500 + int(m.group(1)) // 26)
+    return b if suffix is None or suffix == b else None
+
+
 def rule_for(comp, pin_name: "str | None"):
     """None when no family matches the part or no rule matches the pin; else
     (family, rule, supply pin name, bank). bank is None for a "named" family."""
@@ -191,9 +256,13 @@ def rule_for(comp, pin_name: "str | None"):
         return None
     if fam.kind == "bank":
         b = bank_of(comp, pin_name)
-        if b is None:
+        if b is not None:
+            return fam, fam.rules[0], f"VCCO_{b}", b
+        b = ps_bank_of(comp, pin_name)
+        rule = next((r for r in fam.rules if r.rule_id == f"PS{b}"), None) if b else None
+        if rule is None:
             return None
-        return fam, fam.rules[0], f"VCCO_{b}", b
+        return fam, rule, rule.supply, b
     n = norm(pin_name)
     for rule in fam.rules:
         if re.fullmatch(rule.pattern, n):
@@ -203,12 +272,13 @@ def rule_for(comp, pin_name: "str | None"):
 
 def supply_pins(comp, supply: str, bank: "str | None") -> list:
     """The component's pins that ARE the named supply.
-    named family: loose-equal names. bank family: the pin is named VCCO_<bank>,
-    or VCCO_<bank>_<ball> where <ball> is that pin's own pin_id."""
+    named family: loose-equal names. bank family: the pin is named <supply>
+    (VCCO_<bank>, or VCCO_PSIO<k>_<bank> for a PS MIO rule), or <supply>_<ball>
+    where <ball> is that pin's own pin_id."""
     if bank is None:
         t = loose(supply)
         return [p for p in comp.pins if loose(p.pin_name) == t]
-    base = f"vcco_{bank}"
+    base = supply.strip().casefold()
     out = []
     for p in comp.pins:
         n = (p.pin_name or "").strip().casefold()
@@ -238,7 +308,7 @@ def pin_supply(comp, pin_name: "str | None", confirmed_voltages: dict) -> "PinSu
           if p.net in confirmed_voltages and confirmed_voltages[p.net] is not None]
     distinct = tuple(sorted({v for _, v in vs}))
     rid = f"{fam.prefix}.{rule.rule_id}"
-    citation = f"{fam.document} {rule.page}"
+    citation = f"{rule.document or fam.document} {rule.page}"
     if len(distinct) == 1:
         return PinSupply(fam.prefix, rid, supply, vs[0][0], distinct[0], "MAPPED",
                          distinct, citation, len(pins), len(vs))

@@ -1,0 +1,47 @@
+{
+  "fixture_id": "lt9_m14_b",
+  "bad_file": "mutants/lt9_m14_b.net",
+  "source_file": "seeds/lt9_s2_f407_i2c_baro.net",
+  "error_type": "semantic",
+  "operator_id": "M14_I2C_CAPABILITY_MISROUTE",
+  "operator_name": "I2C SDA/SCL routed to a KB-incapable pin",
+  "severity": "high",
+  "description": "I2C SDA/SCL routed to a KB-incapable pin",
+  "detection_difficulty": "requires_pin_capability_kb",
+  "expect_parser_behavior": "should_parse_but_flag",
+  "expected_checker_outcome": {
+    "catchable_today": true,
+    "precondition": "kb_confirmed_incapable_pin_on_paired_i2c_bus",
+    "expected_finding": "peripheral:CAPABILITY_MISMATCH:FAIL",
+    "gap_category": "CATCHABLE",
+    "blocked_on": null
+  },
+  "mutation_details": {
+    "edit": "reroute",
+    "args": [
+      "I2C1_SDA",
+      [
+        "U1",
+        "93"
+      ],
+      [
+        "U1",
+        "2"
+      ],
+      "unconnected-(U1-PB7-Pad93)"
+    ],
+    "location_hint": "reroute: [\"I2C1_SDA\", [\"U1\", \"93\"], [\"U1\", \"2\"], \"unconnected-(U1-PB7-Pad93)\"]"
+  },
+  "affected_nets": [
+    "I2C1_SDA",
+    "unconnected-(U1-PB7-Pad93)"
+  ],
+  "affected_components": [
+    "U1"
+  ],
+  "ground_truth_rule": "I2C1_SDA rerouted from U1.PB7 (pin 93, KB I2C1 SDA) onto U1.PE3 (pin 2) \u2014 PE3 has no I2C role per KB; PB7 parked. Capability dead bus.",
+  "seed_sha256": "b6d69f5d53a459b07e4d4b15f3c759f8d132b87b3006376ceb1e2326436d6225",
+  "mutant_sha256": "d8518684024f6c0fb2f099fe9a250db8876534b2258d2a5021b56f387b5a38ac",
+  "construction": "own work, hand-authored for LT-9 (seed written from scratch; one named edit)",
+  "generated_by": "lt9_fixtures v1"
+}

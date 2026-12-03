@@ -71,6 +71,17 @@ class MergedRefdes:
 
 
 @dataclass
+class NotFitted:
+    """TODO-606: a part the netlist marks not fitted. parse_netlist leaves it out
+    of the IR (its (comp) record, its (ref, pin) nodes on every net and its
+    pintypes) and keeps this record so the report can disclose it."""
+    refdes: str
+    part_number: str
+    value: str
+    marker: str                        # a NOT_FITTED_MARKERS class
+
+
+@dataclass
 class NetlistIR:
     source_file: str
     components: list[ComponentIR]
@@ -90,6 +101,55 @@ class NetlistIR:
     # TODO-569: refdes -> MergedRefdes for every MERGED refdes, sorted by ref;
     # empty when the netlist has none.
     merged_refdes: dict[str, MergedRefdes] = field(default_factory=dict)
+    # TODO-606: the parts left out as not fitted, sorted by refdes; empty when
+    # the netlist marks none.
+    not_fitted: list[NotFitted] = field(default_factory=list)
+
+
+# ── Not-fitted markers (TODO-606) ─────────────────────────────────────────────
+#
+# A part is not fitted when its value or its part number (the MPN field, else the
+# value) carries one of these markers, tested in this order on both strings, the
+# first class that matches either string winning; else when its (comp) record
+# carries KiCad's dnp flag, a (property (name "dnp")) on any record of the refdes.
+# Not markers, by ruling (TODO-606 Rulings 2026-11-29, decision 2; TODO-637): a
+# bare "NC", a trailing short form such as "22pF_NM" (the same pattern matches
+# "100 NF" capacitances), and user fields such as "Mounted" = "No". A part that
+# carries one of those AND the dnp flag is left out by the flag.
+_NF_WORDS = (r"DNP|DNF|DNI|DNL|DNM|DNS|NOFIT|NO[ _-]FIT|NOT[ _-]FITTED"
+             r"|NOT[ _-]POP(?:ULATED)?|DO[ _-]NOT[ _-](?:POPULATE|FIT|PLACE|MOUNT)"
+             r"|UNPOP(?:ULATED)?|NOPOP")
+NOT_FITTED_MARKERS: tuple[tuple[str, re.Pattern], ...] = (
+    # Olimex: NA(10k/R0402), NA(NCP303LSN27T1G(SOT-23-5))
+    ("NA_PAREN", re.compile(r"^\s*NA\s*\(", re.I)),
+    # "NA" alone, or "NA" then "/", "_" or a space: NA/R0603
+    ("NA_SEP", re.compile(r"^\s*NA(?:\s*$|[/_ ])", re.I)),
+    # the whole string is one of the words: DNP, NOT FITTED, DO NOT POPULATE
+    ("EXACT_STRONG", re.compile(r"^\s*(?:%s)\s*$" % _NF_WORDS, re.I)),
+    # the whole string is a short form
+    ("EXACT_SHORT", re.compile(r"^\s*(?:NF|NM|NP|N/F|N/P|N\.F\.)\s*$", re.I)),
+    # one of the words as a token inside a longer string: 10k DNP, DNP_100n
+    ("AFFIX_STRONG", re.compile(r"(?:^|[^A-Z0-9])(?:%s)(?:[^A-Z0-9]|$)" % _NF_WORDS, re.I)),
+)
+KICAD_DNP = "KICAD_DNP"
+NOT_FITTED = "NOT_FITTED"
+
+
+def not_fitted_marker(value: str, part_number: str, dnp_flag: bool = False) -> str | None:
+    """The marker class that makes a part not fitted, or None (TODO-606)."""
+    for name, rx in NOT_FITTED_MARKERS:
+        if rx.search(value or "") or rx.search(part_number or ""):
+            return name
+    return KICAD_DNP if dnp_flag else None
+
+
+def not_fitted_disclosures(ir) -> list[dict]:
+    """One not_checked_parts entry per part left out as not fitted, sorted by
+    refdes (TODO-606 decision 4). Appended by the checker registry after the
+    MERGED_REFDES entries; no verdict reads it."""
+    return [{"refdes": n.refdes, "part_number": n.part_number, "checker": "all",
+             "reason": NOT_FITTED, "marker": n.marker, "value": n.value}
+            for n in sorted(getattr(ir, "not_fitted", None) or [], key=lambda n: n.refdes)]
 
 
 # ── S-expression tokenizer ────────────────────────────────────────────────────
@@ -191,12 +251,21 @@ def _read_libpart_descriptions(tree: list) -> dict[tuple[str, str], str]:
     return out
 
 
+def _has_dnp_flag(comp: list) -> bool:
+    """TODO-606: the (comp) record carries KiCad's dnp flag, a
+    (property (name "dnp")) child (any value; the name is case-insensitive)."""
+    return any((_atom(node, 'name') or '').lower() == 'dnp'
+               for node in _find_all(comp, 'property'))
+
+
 def _extract_components(
     tree: list, sheet_paths_out: list[str] | None = None,
+    dnp_refs_out: set[str] | None = None,
 ) -> list[ComponentIR]:
     """sheet_paths_out, when given, is extended with each record's
     (sheetpath (names "..")) in record order ("" when absent) — read only by
-    the TODO-569 merged-refdes detector."""
+    the TODO-569 merged-refdes detector. dnp_refs_out, when given, gains the
+    refdes of every record that carries KiCad's dnp flag (TODO-606)."""
     components_node = _find(tree, 'components')
     if not components_node:
         raise ValueError("No (components ...) section found")
@@ -239,6 +308,8 @@ def _extract_components(
             sheetpath_node = _find(comp, 'sheetpath')
             sheet_paths_out.append(
                 (_atom(sheetpath_node, 'names') or '') if sheetpath_node else '')
+        if dnp_refs_out is not None and _has_dnp_flag(comp):
+            dnp_refs_out.add(refdes)
 
         components.append(ComponentIR(
             refdes=refdes,
@@ -328,6 +399,39 @@ def _detect_merged_refdes(
     if not drop:
         return components, merged
     return [c for i, c in enumerate(components) if i not in drop], merged
+
+
+def _drop_not_fitted(
+    components: list[ComponentIR],
+    nets: list[NetIR],
+    merged: dict[str, MergedRefdes],
+    dnp_refs: set[str],
+) -> tuple[list[ComponentIR], list[NetIR], dict[str, MergedRefdes], list[NotFitted]]:
+    """TODO-606 (decisions 1-3). A part whose markers say not fitted leaves the
+    IR: its component, its (ref, pin) nodes on every net, and its merged-refdes
+    entry; a net whose every node was such a part's is removed (a net that had
+    no node to begin with is kept, as before). Runs after the merged-refdes
+    detector, on the record it keeps. Returns the inputs themselves when no
+    part is marked."""
+    out: list[NotFitted] = []
+    for c in components:
+        marker = not_fitted_marker(c.value, c.part_number, c.refdes in dnp_refs)
+        if marker:
+            out.append(NotFitted(refdes=c.refdes, part_number=c.part_number,
+                                 value=c.value, marker=marker))
+    if not out:
+        return components, nets, merged, out
+    drop = {n.refdes for n in out}
+    components = [c for c in components if c.refdes not in drop]
+    kept_nets: list[NetIR] = []
+    for net in nets:
+        pins = [(r, p) for r, p in net.pins if r not in drop]
+        if len(pins) == len(net.pins):
+            kept_nets.append(net)
+        elif pins:
+            kept_nets.append(NetIR(name=net.name, pins=pins))
+    merged = {k: v for k, v in merged.items() if k not in drop}
+    return components, kept_nets, merged, sorted(out, key=lambda n: n.refdes)
 
 
 def _extract_pinfunctions(tree: list) -> dict[tuple[str, str], str]:
@@ -453,7 +557,9 @@ def _fill_symbol_names(tree: list, components: list[ComponentIR]) -> int:
 # ── Main entry point ──────────────────────────────────────────────────────────
 
 def parse_netlist(netlist_path: str | Path) -> NetlistIR:
-    """Parses a KiCad .net export in either hand-crafted or real export format."""
+    """Parses a KiCad .net export in either hand-crafted or real export format.
+    Parts marked not fitted are left out of the IR and listed in
+    NetlistIR.not_fitted (TODO-606)."""
     path   = Path(netlist_path)
     suffix = path.suffix.lower()
 
@@ -485,8 +591,9 @@ def parse_netlist(netlist_path: str | Path) -> NetlistIR:
         )
 
     sheet_paths: list[str] = []
+    dnp_refs: set[str] = set()
     try:
-        components = _extract_components(tree, sheet_paths)
+        components = _extract_components(tree, sheet_paths, dnp_refs)
     except ValueError as e:
         raise ValueError(f"Component extraction failed in {netlist_path}: {e}") from e
 
@@ -500,11 +607,17 @@ def parse_netlist(netlist_path: str | Path) -> NetlistIR:
 
     # TODO-569: detect MERGED refdes and keep one record each, before backfill.
     components, merged_refdes = _detect_merged_refdes(components, sheet_paths, nets)
+    # TODO-606: leave the parts marked not fitted out, before backfill.
+    components, nets, merged_refdes, not_fitted = _drop_not_fitted(
+        components, nets, merged_refdes, dnp_refs)
+    dropped = {n.refdes for n in not_fitted}
 
     pinfunctions = _extract_pinfunctions(tree)
     _backfill_pin_nets(components, nets, pinfunctions)
     libparts_unmatched = _fill_symbol_names(tree, components)
     pintypes = _extract_pintypes(tree)
+    if dropped:
+        pintypes = {k: v for k, v in pintypes.items() if k[0] not in dropped}
 
     return NetlistIR(
         source_file=str(netlist_path),
@@ -515,6 +628,7 @@ def parse_netlist(netlist_path: str | Path) -> NetlistIR:
         pintypes=pintypes,
         libparts_unmatched=libparts_unmatched,
         merged_refdes=merged_refdes,
+        not_fitted=not_fitted,
     )
 
 

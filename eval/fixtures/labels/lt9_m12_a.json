@@ -1,0 +1,41 @@
+{
+  "fixture_id": "lt9_m12_a",
+  "bad_file": "mutants/lt9_m12_a.net",
+  "source_file": "seeds/lt9_s4_esp32_i2c_spi.net",
+  "error_type": "semantic",
+  "operator_id": "M12_SPI_MOSI_MISO_SWAP",
+  "operator_name": "SPI MOSI and MISO swapped",
+  "severity": "high",
+  "description": "SPI MOSI and MISO swapped",
+  "detection_difficulty": "requires_pin_role_map",
+  "expect_parser_behavior": "should_parse_but_flag",
+  "expected_checker_outcome": {
+    "catchable_today": true,
+    "precondition": null,
+    "expected_finding": "peripheral:ROLE_MISMATCH:FAIL",
+    "gap_category": "CATCHABLE",
+    "blocked_on": null
+  },
+  "mutation_details": {
+    "edit": "swap",
+    "args": [
+      "U3",
+      "3",
+      "U3",
+      "5"
+    ],
+    "location_hint": "swap: [\"U3\", \"3\", \"U3\", \"5\"]"
+  },
+  "affected_nets": [
+    "SPI_MOSI",
+    "SPI_MISO"
+  ],
+  "affected_components": [
+    "U3"
+  ],
+  "ground_truth_rule": "MOSI/MISO swapped on U3 (BMP280 in SPI mode: SDI <-> SDO, pin-function roles)",
+  "seed_sha256": "65140bdc6046bbbd98eb4cdc8ba8d989164e6cb02b05e524379e2cc9d3ab1cd4",
+  "mutant_sha256": "5c215e7fcc8c9f0afc0e8c0964f2f9b444dda9ef4f8e0aff49256a097dd8c64c",
+  "construction": "own work, hand-authored for LT-9 (seed written from scratch; one named edit)",
+  "generated_by": "lt9_fixtures v1"
+}

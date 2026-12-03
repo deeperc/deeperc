@@ -45,6 +45,21 @@ Matching stages, in order (name first, number last):
                  is a prefix or a suffix of the other;
               d. UNIQUE: no entry of E names, by the S1/S2/S3 keys, a pin of
                  part_pins whose pin_id differs from this pin's.
+  RULES     (TODO-596 decision 5) only when S1-S3 and the number stage found
+            no group ("none", "num_conflict" or "num_ambiguous"). Three name
+            rules, compared over names(pin) and every entry name:
+              (a) active-low forms are equal: "~{X}", "~X" and "Xb" (a
+                  lower-case b after an upper-case letter or a digit) all key
+                  as X-active-low, per "/"-split part ("A0/~{CS}" = "A0/CSb");
+              (b) a leading V is optional before IN / OUT / BAT, with an
+                  optional digit run or a trailing "+" / "-" (VIN = IN,
+                  VOut = OUT, VBAT = BAT), per "/"-split part;
+              (c) a legacy entry "NAME (n, m)" (a name followed by a
+                  parenthesised list of pin numbers) reads as NAME, against
+                  the board name's S2 and S3 keys.
+            A pin binds ("rule") only when the rules together hit exactly one
+            distinct group; more than one is no hit (rules never pick). A rule
+            bind is a positive match (pin_type_exact True).
   Fallback  P2 default_group (non-power), P3 first signal group, P4 any
             non-power group, as before; num_conflict / num_ambiguous fall
             through here exactly like "none". A pin resolved here has
@@ -244,13 +259,85 @@ def _number_name_bind(pin_id, pin_name, symbol_name, groups: list, part_pins) ->
     return True
 
 
+_RULE_LOWB = re.compile(r"^(.*[A-Z0-9])b$")
+_RULE_OVB = re.compile(r"^~\{(.+)\}$")
+_RULE_VOPT = re.compile(r"^V?(IN|OUT|BAT)(\d*|[+-]?)$")
+_RULE_LEGACY = re.compile(r"^(.+?)\s*\(\s*\d+(?:\s*,\s*\d+)*\s*\)$")
+
+
+def _rule_keys_a(name) -> set:
+    """Rule (a) keys of one name: each "/"-split part keyed by norm(), an active-low
+    part ("~{X}", "~X", "Xb") as norm(X) + "#AL"; the keys are every active-low part
+    and the whole joined form. A name with no active-low part has no keys."""
+    out, al_keys = [], set()
+    for p in (q.strip() for q in str(name).split("/")):
+        m = _RULE_OVB.match(p)
+        if m:
+            base, al = m.group(1), True
+        elif p.startswith("~") and len(p) > 1:
+            base, al = p[1:], True
+        else:
+            m = _RULE_LOWB.match(p)
+            base, al = (m.group(1), True) if m else (p, False)
+        k = norm(base) + ("#AL" if al else "")
+        out.append(k)
+        if al and norm(base):
+            al_keys.add(k)
+    return (al_keys | {"/".join(out)}) if al_keys else set()
+
+
+def _rule_keys_b(name) -> set:
+    """Rule (b) keys of one name: each "/"-split part whose norm() is [V](IN|OUT|BAT)
+    plus an optional digit run or "+" / "-", keyed without the V."""
+    out = set()
+    for p in str(name).split("/"):
+        m = _RULE_VOPT.match(norm(p))
+        if m:
+            out.add("VOPT:%s%s" % (m.group(1), m.group(2)))
+    return out
+
+
+def _rule_keys_c_entry(name) -> set:
+    """Rule (c) key of one ENTRY name: a legacy "NAME (n, m)" entry reads as norm(NAME)."""
+    m = _RULE_LEGACY.match(str(name).strip())
+    return {norm(m.group(1))} if m else set()
+
+
+def _rule_hits(pin_id, pin_name, symbol_name, groups: list) -> list:
+    """The distinct groups (file order) that rules (a)-(c) hit for this pin (module
+    docstring, RULES). Rule (c) compares a legacy entry's NAME with the S2 / S3 keys
+    of names(pin)."""
+    names = pin_names(pin_id, pin_name, symbol_name or "")
+    if not names:
+        return []
+    ka = set().union(*[_rule_keys_a(n) for n in names])
+    kb = set().union(*[_rule_keys_b(n) for n in names])
+    kc = set()
+    for n in names:
+        kc.add(norm(n))
+        kc |= alternates(n)
+    kc = {k for k in kc if k}
+    out = []
+    for g in groups or []:
+        if not isinstance(g, dict) or any(h is g for h in out):
+            continue
+        for _kind, _num, ename in _parsed(g):
+            if ((ka and ka & _rule_keys_a(ename)) or (kb and kb & _rule_keys_b(ename))
+                    or (kc and kc & _rule_keys_c_entry(ename))):
+                out.append(g)
+                break
+    return out
+
+
 def match_groups(pin_id: str, pin_name: str, groups: list, *,
                  symbol_name: str = "", part_pins=None,
                  package: str | None = None) -> tuple[str, list]:
     """("exact", every S1 group in file order) | ("norm", [group]) |
     ("slash", [group]) (S3) | ("number", [group]) (nameless pin) |
     ("number_name", [group]) (named pin, NAME-RELATED number bind; only with
-    part_pins) | ("num_conflict", []) | ("num_ambiguous", []) | ("none", []).
+    part_pins) | ("rule", [group]) (TODO-596 rules (a)-(c), a unique hit only,
+    when every stage before found nothing) | ("num_conflict", []) |
+    ("num_ambiguous", []) | ("none", []).
     part_pins: iterable of (pin_id, pin_name, symbol_name) for every pin of the
     part; None (the default) keeps TODO-488 J2: a named pin never binds by number.
     package: the per-package view's key (TODO-550); hits are the original groups."""
@@ -261,6 +348,17 @@ def match_groups(pin_id: str, pin_name: str, groups: list, *,
 
 
 def _match_groups(pin_id, pin_name, groups: list, symbol_name, part_pins) -> tuple[str, list]:
+    kind, hits = _match_stages(pin_id, pin_name, groups, symbol_name, part_pins)
+    if hits:
+        return kind, hits
+    rule = _rule_hits(pin_id, pin_name, symbol_name, groups)
+    if len(rule) == 1:
+        return "rule", rule
+    return kind, hits
+
+
+def _match_stages(pin_id, pin_name, groups: list, symbol_name, part_pins) -> tuple[str, list]:
+    """S1-S3 and the number stage (module docstring), without the TODO-596 rules."""
     exact = _hits_exact(pin_id, pin_name, groups, symbol_name)
     if exact:
         return "exact", exact
@@ -390,8 +488,10 @@ def listing_supply_groups(pin_id, pin_name, groups_result, *,
     or, when S1-S3 hit nothing, the number stage: a nameless pin's "number" hit or,
     with part_pins, a named pin's "number_name" hit) admits only
     when EVERY group it hits is a power group with a ceiling; step_08b's
-    _pick_by_voltage then chooses among them. Otherwise []. Under `package`, on the
-    per-package view (TODO-550), returning the original groups.
+    _pick_by_voltage then chooses among them. TODO-596: when S1-S3 and the number
+    stage hit no group at all, the RULES (a)-(c) admit only when they hit exactly one
+    group and it is a power group with a ceiling. Otherwise []. Under `package`, on
+    the per-package view (TODO-550), returning the original groups.
     """
     groups = (groups_result or {}).get("pin_groups", []) or []
     view = _package_view(groups, package)
@@ -403,13 +503,19 @@ def _listing(pin_id, pin_name, groups: list, symbol_name, part_pins) -> list[dic
     s1 = [g for g in exact if g.get("pin_type") == "power" and _has_ceiling(g)]
     if s1:
         return s1
-    hits = (_hits_s2(pin_id, pin_name, groups, symbol_name)
-            or _hits_s3(pin_id, pin_name, groups, symbol_name))
+    s23 = (_hits_s2(pin_id, pin_name, groups, symbol_name)
+           or _hits_s3(pin_id, pin_name, groups, symbol_name))
+    hits, stage = s23, []
     if not hits and not exact:
-        kind, hits = _match_groups(pin_id, pin_name, groups, symbol_name, part_pins)
-        hits = hits if kind in ("number", "number_name") else []
+        kind, stage = _match_stages(pin_id, pin_name, groups, symbol_name, part_pins)
+        hits = stage if kind in ("number", "number_name") else []
     if hits and all(g.get("pin_type") == "power" and _has_ceiling(g) for g in hits):
         return hits
+    if not exact and not s23 and not stage:
+        # TODO-596 decision 5: a rule admits only a single power group with a ceiling.
+        rule = _rule_hits(pin_id, pin_name, symbol_name, groups)
+        if len(rule) == 1 and rule[0].get("pin_type") == "power" and _has_ceiling(rule[0]):
+            return rule
     return []
 
 

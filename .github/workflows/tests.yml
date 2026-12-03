@@ -1,7 +1,9 @@
 # DeepERC public test gate (LT-12 phase A).
 #
 # Runs the same `make test` a contributor runs locally: pytest minus the
-# integration and gemma_smoke markers, then examples-smoke.
+# integration and gemma_smoke markers, then examples-smoke, then eval-check
+# (eval/run_eval.py --check: the constructed-fixture scores must match
+# eval/expected_results.json; the run is cache-only and refuses network access).
 # Key-free by construction: no secret is referenced anywhere in this file, and
 # pull_request runs from forks get a read-only token and no secrets.
 

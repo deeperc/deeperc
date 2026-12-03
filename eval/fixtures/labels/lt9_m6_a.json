@@ -1,0 +1,41 @@
+{
+  "fixture_id": "lt9_m6_a",
+  "bad_file": "mutants/lt9_m6_a.net",
+  "source_file": "seeds/lt9_s1_f103_i2c_eeprom.net",
+  "error_type": "semantic",
+  "operator_id": "M6_I2C_SDA_SCL_SWAP",
+  "operator_name": "I2C SDA and SCL swapped",
+  "severity": "high",
+  "description": "I2C SDA and SCL swapped",
+  "detection_difficulty": "requires_pin_role_map",
+  "expect_parser_behavior": "should_parse_but_flag",
+  "expected_checker_outcome": {
+    "catchable_today": true,
+    "precondition": null,
+    "expected_finding": "peripheral:ROLE_MISMATCH:FAIL",
+    "gap_category": "CATCHABLE",
+    "blocked_on": null
+  },
+  "mutation_details": {
+    "edit": "swap",
+    "args": [
+      "U2",
+      "5",
+      "U2",
+      "6"
+    ],
+    "location_hint": "swap: [\"U2\", \"5\", \"U2\", \"6\"]"
+  },
+  "affected_nets": [
+    "I2C1_SDA",
+    "I2C1_SCL"
+  ],
+  "affected_components": [
+    "U2"
+  ],
+  "ground_truth_rule": "SDA/SCL swapped on U2 (AT24CM02 SDA <-> SCL, pin-function roles)",
+  "seed_sha256": "41495ddb47fca50f676424cabeeb667a305867cf43f2d755fb04e18c574bbfec",
+  "mutant_sha256": "1c14cdf5e2cd77bfec8b9dd307f22933e19a3616531fe19df1a64f8bf78e2e1b",
+  "construction": "own work, hand-authored for LT-9 (seed written from scratch; one named edit)",
+  "generated_by": "lt9_fixtures v1"
+}

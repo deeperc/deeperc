@@ -67,9 +67,11 @@ def is_pseudo_part_by_provenance(comp) -> bool:
 # ── Non-IC part recognizer (step_08 signal endpoints, TODO-554) ────────────────
 # The measured rule set (investigation/experiments/part_class_exec_recon/classify.py,
 # rules A..K) plus the two later-measured rules L and M, appended after K so no
-# earlier rule's result changes. Each rule is an ordered list of
-# (evidence_field, condition); the rule fires on the first true condition and that
-# condition's field is the class_evidence. Rule A is pseudo_part_provenance itself.
+# earlier rule's result changes, and rules N and O (TODO-615, measured in
+# investigation/experiments/todo615_recon/rec615.py), appended after M for the
+# same reason. Each rule is an ordered list of (evidence_field, condition); the
+# rule fires on the first true condition and that condition's field is the
+# class_evidence. Rule A is pseudo_part_provenance itself.
 NON_IC_CLASSES = frozenset({
     "connector", "testpoint", "crystal", "buzzer", "mounting", "switch", "jumper",
     "resistor_network", "led", "relay", "varistor_pot", "protection_diode",
@@ -77,10 +79,16 @@ NON_IC_CLASSES = frozenset({
 })
 
 _TVS_RE = re.compile(r"\btvs\b")
+# TODO-615 rule N: ESD / TVS part-number families, only those that occur on the 67-board gate or
+# in recall (TPD2E007, TPD3E001, PRTR5V0U2X, PESD3V3S1UB, SM712, SMBJ24A).
+_ESD_PART_RE = re.compile(r"(?:tpd\d|prtr\d|pesd\d|sm712|smbj)")
+# TODO-615 rule O: interconnect vendor names that occur (HARWIN M22 sockets, a SAMTEC MTLW
+# header, a Molex SFP+ cage).
+_CONN_VENDORS = ("harwin", "samtec", "molex")
 
 
 def _non_ic_rules(L: str, P: str, FL: str, FN: str, D: str):
-    """Rules B..M, in order: (part_class, [(evidence, thunk), ...])."""
+    """Rules B..O, in order: (part_class, [(evidence, thunk), ...])."""
     return (
         ("connector", [  # B
             ("library", lambda: L.startswith("connector")),
@@ -146,6 +154,14 @@ def _non_ic_rules(L: str, P: str, FL: str, FN: str, D: str):
         ]),
         ("protection_diode", [  # M
             ("footprint", lambda: "diode" in FL),
+        ]),
+        ("protection_diode", [  # N (TODO-615)
+            ("part", lambda: _ESD_PART_RE.match(P) is not None),
+        ]),
+        ("connector", [  # O (TODO-615)
+            ("part", lambda: P.startswith(_CONN_VENDORS)),
+            ("library", lambda: L.startswith(_CONN_VENDORS)),
+            ("footprint", lambda: FL.startswith(_CONN_VENDORS)),
         ]),
     )
 

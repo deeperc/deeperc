@@ -165,7 +165,9 @@ LEGACY_CASES = [
     ('3', 'RESET', 'norm', ['SIG'], 'SIG', [True, False], []),
     ('4', '~{OE}', 'exact', ['VBAT'], 'VBAT', [True, False], []),
     ('30', 'PA9/TX', 'slash', ['SIG2'], 'SIG2', [True, False], []),
-    ('31', 'OE/~{OE}', 'none', [], 'SIG2', [False, False], []),
+    # TODO-596 decision 5: S2 ties SIG2 ('OE') and VBAT ('~{OE}'), so S1-S3 bind nothing;
+    # rule (a) then hits only VBAT ('~{OE}' is the active-low form of the name's second part)
+    ('31', 'OE/~{OE}', 'rule', ['VBAT'], 'VBAT', [True, False], []),
     ('40', 'UNKNOWN', 'none', [], 'SIG2', [False, False], []),
     ('41', '', 'none', [], 'SIG2', [False, False], []),
     ('12', '12', 'exact', ['VDD'], 'VDD', [True, False], ['VDD']),

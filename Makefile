@@ -15,7 +15,7 @@ PY    := venv/bin/python3
 
 .DEFAULT_GOAL := help
 
-.PHONY: help test examples-smoke
+.PHONY: help test examples-smoke eval-check
 
 help:  ## Show this target list
 	@echo "DeepERC runbook targets  (python env: $(PY))"
@@ -40,9 +40,16 @@ test:  ## Test gate — pytest minus the external-dependency tests
 	cd schematic_checker_poc && set -o pipefail && \
 	  ../$(PY) -m pytest -q -m "not integration and not gemma_smoke"
 	@$(MAKE) examples-smoke
+	@$(MAKE) eval-check
 
 examples-smoke:  ## Verify every examples/*/ fixture still matches its documented expected_verdict
 	@test -x $(PY) || { \
 	  echo "ERROR: $(PY) not found. Create the venv first (see README's Install section)."; \
 	  exit 1; }
 	$(PY) examples_smoke.py
+
+eval-check:  ## Score the checker on eval/fixtures/ and compare with eval/expected_results.json
+	@test -x $(PY) || { \
+	  echo "ERROR: $(PY) not found. Create the venv first (see README's Install section)."; \
+	  exit 1; }
+	$(PY) eval/run_eval.py --check

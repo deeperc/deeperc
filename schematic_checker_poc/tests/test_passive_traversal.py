@@ -52,36 +52,39 @@ class Netlist:
     nets: list
 
 
-# ── Test 1: ESP32-PoE2 SD card — real corpus fixture ─────────────────────────
+# ── Test 1: own-work fragment — ferrite bead from a rail to an IC supply pin ──
 
-def test_esp32_poe2_sd_card():
-    """Net-(MICRO_SD1-VDD) is derived from +3.3V via ferrite bead L2."""
-    fixture = Path(__file__).parent / "fixtures" / "esp32_poe2_sd_fragment.net"
+def test_ferrite_bead_supply_fragment():
+    """Net-(U1-VDD) is derived from +3V3 via ferrite bead FB1, with C1 as its bypass cap.
+
+    The fixture is a hand-written synthetic netlist (TODO-643), parsed end to end.
+    """
+    fixture = Path(__file__).parent / "fixtures" / "ferrite_supply_fragment.net"
     assert fixture.exists(), f"Fixture not found: {fixture}"
 
     from steps.step_02_parser import parse_netlist
     ir = parse_netlist(str(fixture))
 
-    confirmed_voltages = {"+3.3V": 3.3}
+    confirmed_voltages = {"+3V3": 3.3}
     ground_nets = ["GND"]
 
     derived, records = traverse_passive_bridges(ir, confirmed_voltages, ground_nets)
 
-    assert "Net-(MICRO_SD1-VDD)" in derived, (
-        f"Expected Net-(MICRO_SD1-VDD) in derived_by_net; got keys: {list(derived.keys())}"
+    assert "Net-(U1-VDD)" in derived, (
+        f"Expected Net-(U1-VDD) in derived_by_net; got keys: {list(derived.keys())}"
     )
-    sources = derived["Net-(MICRO_SD1-VDD)"]
+    sources = derived["Net-(U1-VDD)"]
     assert len(sources) == 1
     src = sources[0]
-    assert src.rail == "+3.3V"
+    assert src.rail == "+3V3"
     assert src.confidence == Confidence.HIGH
     assert src.bridge.bridge_type == BridgeType.INDUCTOR
-    assert src.bridge.refdes == "L2"
+    assert src.bridge.refdes == "FB1"
 
-    rec = records["Net-(MICRO_SD1-VDD)"]
+    rec = records["Net-(U1-VDD)"]
     assert not rec.was_downgraded
     bypass_roles = {sb.role for sb in rec.side_branches}
-    assert SideBranchRole.BYPASS_CAP in bypass_roles  # C7 bypass cap
+    assert SideBranchRole.BYPASS_CAP in bypass_roles  # C1 bypass cap
 
 
 # ── Test 2: Empty netlist — vacuous pass ──────────────────────────────────────

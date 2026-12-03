@@ -3,11 +3,13 @@ import re
 from dataclasses import dataclass
 from enum import Enum
 from typing import NamedTuple
-from steps.step_02_parser import NetlistIR
+from steps.step_02_parser import NetIR, NetlistIR
 from steps.step_05_validator import ValidatedPinSpec
 from steps.step_06_power import POWER_NET_RE, GROUND_NET_RE
 from steps.part_class import classify_part
 from steps import pin_supply_map
+from steps import pin_match
+from steps import package_key
 from trace.writer import write_trace
 
 logger = logging.getLogger(__name__)
@@ -157,6 +159,7 @@ class SignalUnresolvableReason(Enum):
     RECEIVER_SPECS_UNRESOLVED = "RECEIVER_SPECS_UNRESOLVED"
     NO_DRIVER_ON_NET = "NO_DRIVER_ON_NET"
     MERGED_REFDES = "MERGED_REFDES"  # TODO-569: driver or receiver refdes is merged
+    RECEIVER_IS_OUTPUT = "RECEIVER_IS_OUTPUT"  # TODO-596: the receiver pin is an output
 
 
 @dataclass
@@ -429,6 +432,45 @@ _NO_DRIVER_DETAIL = ("No driver on this net in the netlist: every endpoint is an
                      "pin, an open-drain pin or a non-IC part")
 
 
+# TODO-596 decision 4: a receiver pin that POSITIVELY matches a group of one of these
+# types (open-drain or not) is an output, and its row is UNRESOLVABLE RECEIVER_IS_OUTPUT.
+_RECEIVER_OUTPUT_TYPES = ("output", "digital_output", "power_output")
+
+
+def _not_endpoint_pins(ir: NetlistIR, pin_groups: dict) -> dict[tuple[str, str], str]:
+    """TODO-596 decision 3: (refdes, pin_id) -> why, for every pin that is a power pin
+    and so not a signal endpoint. A pin is one when its first positive match
+    (pin_match.match_groups, with the part's pins and the package view, as the spec
+    lookup uses) is a power group ("POWER_GROUP"), or when its symbol name passes
+    step_08b's supply-name test, also with KiCad subscript braces deleted
+    ("SUPPLY_NAME_SYM"). pin_groups: part_number -> the served pin-groups cache (the
+    pipeline's seen_parts); a part with no cache is judged by its symbol names only.
+    Its supply row, if any, stays with step_08b."""
+    # local import: step_08b_supply_checker imports this module
+    from steps import step_08b_supply_checker as s8b
+    out: dict[tuple[str, str], str] = {}
+    for comp in ir.components:
+        cache = pin_groups.get(comp.part_number)
+        part_pins = [(p.pin_id, p.pin_name, getattr(p, "symbol_name", "")) for p in comp.pins]
+        package = (package_key.component_package(comp, package_key.cache_packages(cache))
+                   if cache else None)
+        for pin in comp.pins:
+            sym = getattr(pin, "symbol_name", "") or ""
+            why = None
+            if cache:
+                _kind, hits = pin_match.match_groups(
+                    pin.pin_id, pin.pin_name, cache.get("pin_groups") or [],
+                    symbol_name=sym, part_pins=part_pins, package=package)
+                if hits and hits[0].get("pin_type") == "power":
+                    why = "POWER_GROUP"
+            if why is None and sym and (s8b._is_supply_pin(sym)
+                                        or s8b._is_supply_pin(s8b._unbraced(sym))):
+                why = "SUPPLY_NAME_SYM"
+            if why:
+                out[(comp.refdes, pin.pin_id)] = why
+    return out
+
+
 _REGEX_ONLY_SKIP_LOGGED = False
 
 
@@ -452,6 +494,7 @@ def run(
     rail_provenance: "dict[str, RailProvenance] | None" = None,
     *,
     not_checked_out: list | None = None,
+    pin_groups: dict | None = None,
 ) -> list[CheckResult]:
     """rail_provenance: optional net name → RailProvenance (source+confidence)
     from step_06. When provided, drv_conf is provenance-calibrated; when omitted,
@@ -467,7 +510,15 @@ def run(
     never a signal endpoint, with or without limits; it is disclosed as NON_IC_PART.
     TODO-556 decision 16 (TODO-567): a receiver that is the same part instance as the
     net's driver gets no row; each such part is disclosed once, after the NON_IC_PART
-    entries, as a SAME_INSTANCE dict (nets, pins, pins_with_rows)."""
+    entries, as a SAME_INSTANCE dict (nets, pins, pins_with_rows).
+
+    TODO-596 decision 3: when pin_groups (part_number -> served pin-groups cache) is
+    given, a power pin (_not_endpoint_pins) is taken off every net before endpoints
+    are chosen, so it is neither a driver nor a receiver. Without pin_groups nothing
+    is taken off. TODO-596 decision 4: a row whose receiver pin positively matches an
+    output-typed group becomes UNRESOLVABLE RECEIVER_IS_OUTPUT, whatever its status
+    and reason were; merged_refdes.relabel_signal runs after this and MERGED_REFDES
+    still wins."""
     results: list[CheckResult] = []
 
     # Index components by refdes
@@ -500,7 +551,14 @@ def run(
     norm_power  = {_normalize_net_name(n) for n in confirmed_voltages}
     norm_ground = {_normalize_net_name(n) for n in ir.ground_nets}
 
+    # TODO-596 decision 3: power pins are not signal endpoints.
+    not_endpoint = _not_endpoint_pins(ir, pin_groups) if pin_groups is not None else {}
+
     for net in ir.nets:
+        if not_endpoint:
+            kept = [(r, p) for r, p in net.pins if (r, p) not in not_endpoint]
+            if len(kept) != len(net.pins):
+                net = NetIR(name=net.name, pins=kept)
         # Skip power rail and ground nets — voltage already known, no driver/receiver to check.
         net_norm = _normalize_net_name(net.name)
         if net_norm in norm_power or net_norm in norm_ground:
@@ -955,6 +1013,33 @@ def run(
 
     for r in results:
         _attach_expr_notes(r, pin_specs.get((r.receiver_refdes, r.receiver_pin_name)))
+
+    # TODO-596 decision 4: an output pin taken as a receiver. No role swap and no
+    # invented driver: the row stays, UNRESOLVABLE with its own reason.
+    for r in results:
+        _spec = pin_specs.get((r.receiver_refdes, r.receiver_pin_name))
+        if (_spec is None or not _spec.pin_type_exact
+                or _spec.pin_type not in _RECEIVER_OUTPUT_TYPES):
+            continue
+        r.status = "UNRESOLVABLE"
+        r.unresolvable_reason = SignalUnresolvableReason.RECEIVER_IS_OUTPUT
+        r.combined_confidence = "low"
+        r.evidence_label = (
+            f"Unresolvable — receiver {r.receiver_refdes} pin {r.receiver_pin_name} "
+            f"positively matches an output pin group ({_spec.pin_type}); an output "
+            f"is not checked as a receiver")
+        r.unresolvable_detail = (
+            f"Receiver {r.receiver_refdes} pin {r.receiver_pin_name} is an output: it "
+            f"matches a {_spec.pin_type} group of the part's extracted pin groups, so no "
+            f"input limit applies to it and no driver role is inferred")
+        write_trace(
+            net_name=r.net_name, step_id="step_08_checker",
+            step_display_name="Net compatibility checker", step_type="deterministic",
+            decision_path="unresolvable_receiver_is_output",
+            inputs={"driver_refdes": r.driver_refdes, "receiver_refdes": r.receiver_refdes,
+                    "receiver_pin": r.receiver_pin_name, "pin_type": _spec.pin_type},
+            outputs={"status": "UNRESOLVABLE", "reason": "RECEIVER_IS_OUTPUT"},
+        )
 
     if not_checked_out is not None:
         receiver_of_row = {(r.net_name, r.receiver_refdes, r.receiver_pin_name)

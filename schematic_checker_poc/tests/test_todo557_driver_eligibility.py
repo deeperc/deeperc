@@ -144,7 +144,10 @@ def test_no_driver_row_receiver_without_spec():
              ("U2", "IO"): _spec("IO", "output", open_drain=True)}
     rows = _sig_rows(ir, specs)
     assert len(rows) == 2
-    assert all(r.unresolvable_reason is R.NO_DRIVER_ON_NET for r in rows)
+    by = {r.receiver_refdes: r for r in rows}
+    assert by["U1"].unresolvable_reason is R.NO_DRIVER_ON_NET
+    # TODO-596 decision 4: U2's pin positively matches an output group
+    assert by["U2"].unresolvable_reason is R.RECEIVER_IS_OUTPUT
 
 
 def test_open_drain_never_driver():
@@ -269,13 +272,13 @@ def test_code_expr_notes_no_driver_voltage():
         "receiver specs unresolved: N1")
 
 
-def test_enum_has_exactly_ten_members_value_equals_name():
+def test_enum_has_exactly_eleven_members_value_equals_name():
     assert [m.name for m in R] == [
         "NO_DRIVER_VOLTAGE_NO_RECEIVER_SPECS", "DRIVER_NO_DATASHEET",
         "DRIVER_NO_CONFIRMED_RAIL", "DRIVER_DOMAIN_AMBIGUOUS",
         "RECEIVER_SPECS_NOT_EXTRACTED", "DRIVER_NOT_PUSH_PULL",
         "RECEIVER_DEFAULT_GROUP", "RECEIVER_SPECS_UNRESOLVED", "NO_DRIVER_ON_NET",
-        "MERGED_REFDES"]
+        "MERGED_REFDES", "RECEIVER_IS_OUTPUT"]
     assert all(m.value == m.name for m in R)
 
 

@@ -1,0 +1,250 @@
+{
+ "fixtures_manifest_sha256": "42b9703f9d8e1d515ee4d2b18239e9c0e929b48b6c1d7b623e5d00efa8bb6e73",
+ "n_clean_seeds": 8,
+ "n_pairs": 22,
+ "pairs": {
+  "hc125_esp32_signal_m16": {
+   "bucket": "HIT",
+   "checker": "signal",
+   "operator_id": "M16_SIGNAL_DRIVER_DOMAIN_LIFT"
+  },
+  "lt9_m12_a": {
+   "bucket": "HIT",
+   "checker": "peripheral",
+   "operator_id": "M12_SPI_MOSI_MISO_SWAP"
+  },
+  "lt9_m14_a": {
+   "bucket": "HIT",
+   "checker": "peripheral",
+   "operator_id": "M14_I2C_CAPABILITY_MISROUTE"
+  },
+  "lt9_m14_b": {
+   "bucket": "HIT",
+   "checker": "peripheral",
+   "operator_id": "M14_I2C_CAPABILITY_MISROUTE"
+  },
+  "lt9_m15_a": {
+   "bucket": "HIT",
+   "checker": "peripheral",
+   "operator_id": "M15_UART_WRONG_DESTINATION"
+  },
+  "lt9_m15_b": {
+   "bucket": "HIT",
+   "checker": "peripheral",
+   "operator_id": "M15_UART_WRONG_DESTINATION"
+  },
+  "lt9_m16_a": {
+   "bucket": "HIT",
+   "checker": "signal",
+   "operator_id": "M16_SIGNAL_DRIVER_DOMAIN_LIFT"
+  },
+  "lt9_m1_a": {
+   "bucket": "HIT",
+   "checker": "supply",
+   "operator_id": "M1_VOLTAGE_CROSSOVER"
+  },
+  "lt9_m1_b": {
+   "bucket": "HIT",
+   "checker": "supply",
+   "operator_id": "M1_VOLTAGE_CROSSOVER"
+  },
+  "lt9_m2_a": {
+   "bucket": "HIT",
+   "checker": "output_conflict",
+   "operator_id": "M2_OUTPUT_SHORT"
+  },
+  "lt9_m2_b": {
+   "bucket": "HIT",
+   "checker": "output_conflict",
+   "operator_id": "M2_OUTPUT_SHORT"
+  },
+  "lt9_m3_a": {
+   "bucket": "HIT",
+   "checker": "peripheral",
+   "operator_id": "M3_MISSING_I2C_PULLUP"
+  },
+  "lt9_m3_b": {
+   "bucket": "HIT",
+   "checker": "peripheral",
+   "operator_id": "M3_MISSING_I2C_PULLUP"
+  },
+  "lt9_m4_a": {
+   "bucket": "HIT",
+   "checker": "pullup_value",
+   "operator_id": "M4_PULLUP_VALUE_WRONG"
+  },
+  "lt9_m4_b": {
+   "bucket": "HIT",
+   "checker": "pullup_value",
+   "operator_id": "M4_PULLUP_VALUE_WRONG"
+  },
+  "lt9_m6_a": {
+   "bucket": "HIT",
+   "checker": "peripheral",
+   "operator_id": "M6_I2C_SDA_SCL_SWAP"
+  },
+  "lt9_m7_a": {
+   "bucket": "HIT",
+   "checker": "structural",
+   "operator_id": "M7_VDD_FLOATING"
+  },
+  "lt9_m7_b": {
+   "bucket": "HIT",
+   "checker": "structural",
+   "operator_id": "M7_VDD_FLOATING"
+  },
+  "lt9_m99_a": {
+   "bucket": "HIT",
+   "checker": "peripheral",
+   "operator_id": "M99_SPI_SCK_SWAP"
+  },
+  "lt9_m99_b": {
+   "bucket": "HIT",
+   "checker": "peripheral",
+   "operator_id": "M99_SPI_SCK_SWAP"
+  },
+  "m12_wild_shaped_swap": {
+   "bucket": "HIT",
+   "checker": "peripheral",
+   "operator_id": "M12_SPI_MOSI_MISO_SWAP"
+  },
+  "m6_wild_shaped_swap": {
+   "bucket": "HIT",
+   "checker": "peripheral",
+   "operator_id": "M6_I2C_SDA_SCL_SWAP"
+  }
+ },
+ "per_checker": {
+  "output_conflict": {
+   "M2_OUTPUT_SHORT": {
+    "HIT": 2,
+    "MISS": 0,
+    "UNRESOLVABLE": 0,
+    "excluded": 0,
+    "n": 2,
+    "other": 0
+   }
+  },
+  "peripheral": {
+   "M12_SPI_MOSI_MISO_SWAP": {
+    "HIT": 2,
+    "MISS": 0,
+    "UNRESOLVABLE": 0,
+    "excluded": 0,
+    "n": 2,
+    "other": 0
+   },
+   "M14_I2C_CAPABILITY_MISROUTE": {
+    "HIT": 2,
+    "MISS": 0,
+    "UNRESOLVABLE": 0,
+    "excluded": 0,
+    "n": 2,
+    "other": 0
+   },
+   "M15_UART_WRONG_DESTINATION": {
+    "HIT": 2,
+    "MISS": 0,
+    "UNRESOLVABLE": 0,
+    "excluded": 0,
+    "n": 2,
+    "other": 0
+   },
+   "M3_MISSING_I2C_PULLUP": {
+    "HIT": 2,
+    "MISS": 0,
+    "UNRESOLVABLE": 0,
+    "excluded": 0,
+    "n": 2,
+    "other": 0
+   },
+   "M6_I2C_SDA_SCL_SWAP": {
+    "HIT": 2,
+    "MISS": 0,
+    "UNRESOLVABLE": 0,
+    "excluded": 0,
+    "n": 2,
+    "other": 0
+   },
+   "M99_SPI_SCK_SWAP": {
+    "HIT": 2,
+    "MISS": 0,
+    "UNRESOLVABLE": 0,
+    "excluded": 0,
+    "n": 2,
+    "other": 0
+   }
+  },
+  "pullup_value": {
+   "M4_PULLUP_VALUE_WRONG": {
+    "HIT": 2,
+    "MISS": 0,
+    "UNRESOLVABLE": 0,
+    "excluded": 0,
+    "n": 2,
+    "other": 0
+   }
+  },
+  "signal": {
+   "M16_SIGNAL_DRIVER_DOMAIN_LIFT": {
+    "HIT": 2,
+    "MISS": 0,
+    "UNRESOLVABLE": 0,
+    "excluded": 0,
+    "n": 2,
+    "other": 0
+   }
+  },
+  "structural": {
+   "M7_VDD_FLOATING": {
+    "HIT": 2,
+    "MISS": 0,
+    "UNRESOLVABLE": 0,
+    "excluded": 0,
+    "n": 2,
+    "other": 0
+   }
+  },
+  "supply": {
+   "M1_VOLTAGE_CROSSOVER": {
+    "HIT": 2,
+    "MISS": 0,
+    "UNRESOLVABLE": 0,
+    "excluded": 0,
+    "n": 2,
+    "other": 0
+   }
+  }
+ },
+ "precision_on_clean_seeds": {
+  "output_conflict": {
+   "FAIL": 0,
+   "WARN": 0
+  },
+  "peripheral": {
+   "FAIL": 0,
+   "WARN": 0
+  },
+  "pullup_presence": {
+   "FAIL": 0,
+   "WARN": 0
+  },
+  "pullup_value": {
+   "FAIL": 0,
+   "WARN": 0
+  },
+  "signal": {
+   "FAIL": 0,
+   "WARN": 0
+  },
+  "structural": {
+   "FAIL": 0,
+   "WARN": 0
+  },
+  "supply": {
+   "FAIL": 0,
+   "WARN": 0
+  }
+ },
+ "schema": "deeperc-eval/1"
+}
