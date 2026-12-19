@@ -420,4 +420,7 @@ def test_not_checked_pins_reasons_match_the_producer(tmp_path, monkeypatch):
     for c in node["x-known-codes"]:
         assert c in node["description"]
     produced = {e["reason"] for e in _report(tmp_path, monkeypatch)["not_checked_pins"]}
-    assert produced == set(node["x-known-codes"]) == {"OWN_SUPPLY_PIN"}
+    assert set(node["x-known-codes"]) == {
+        "OWN_SUPPLY_PIN", "RAIL_PIN_UNCONFIRMED_RAIL", "RAIL_PIN_NO_ABS_MAX",
+        "RAIL_PIN_IMPLAUSIBLE_ABS_MAX"}
+    assert produced and produced <= set(node["x-known-codes"])

@@ -53,7 +53,10 @@ def test_must_refuse_ambiguous_family_stem(store):
     collision (design pass Step 3), transposed into STM32 namespace. Silently
     picking one file would be wrong for whichever half of the time the store
     happens to iterate the other one first — refuse instead of guess."""
-    store("STM32F999.pdf", "STM32F999 STM32F998.pdf")
+    # TODO-675 (E1): was "STM32F999.pdf" + "STM32F999 STM32F998.pdf"; the
+    # shorter exact-prefix name now binds, so the refusal fixture is two files
+    # whose normalised names tie at the deciding (longest-prefix) tier.
+    store("STM32F999.pdf", "stm32f999.pdf")
     result = pipeline._find_pdf_recursive("STM32F999ABCx")
     assert result is None
 

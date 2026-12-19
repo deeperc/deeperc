@@ -193,7 +193,8 @@ def classify_netlist_uart(netlist, kb, peripheral_routing, board: str | None = N
     for net in netlist.nets:
         non_passive = [
             (rd, pid) for rd, pid in net.pins
-            if comps_by_refdes.get(rd) is not None and not _is_passive_refdes(rd)
+            if comps_by_refdes.get(rd) is not None
+            and not _is_passive_refdes(rd, comps_by_refdes.get(rd))
         ]
         if len(non_passive) < 2:
             continue

@@ -1,0 +1,98 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Gate (Digital Input)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "1"
+      ],
+      "applies_to": "Gate terminal of N-channel MOSFET",
+      "VIH_min": 1.0,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 20.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "ELECTRICAL CHARACTERISTICS - ON CHARACTERISTICS (VGS(TH) minimum)",
+      "abs_max_source": "MAXIMUM RATINGS (Gate-to-Source Voltage VGS \u00b120 V)"
+    },
+    {
+      "group_name": "Drain (Power/Signal)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "3"
+      ],
+      "applies_to": "Drain terminal of N-channel MOSFET",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 60.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "MAXIMUM RATINGS (Drain-to-Source Voltage VDSS 60 V)"
+    },
+    {
+      "group_name": "Source (Power/Signal)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "2"
+      ],
+      "applies_to": "Source terminal of N-channel MOSFET",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "Source (Power/Signal)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-02T04:16:23+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "47273095477757a6b4dbe3f63c7b01dbd3cad454a635bf70227470c5490790eb",
+    "source_pdf_sha256": "482f6466f2e472cdee4a6797cd442070deabe9a8a091f70f130aa6913f06975a",
+    "pdf_size": 347276,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-02T04:16:23+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

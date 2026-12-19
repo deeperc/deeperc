@@ -109,40 +109,18 @@ def _write_legacy_cache(tmp_pdf, pin_groups, extraction_meta=None):
     return cp
 
 
-def test_backfill_persists_and_pin_groups_identical(tmp_pdf, tmp_parsed):
+def test_load_cached_never_writes_and_reads_legacy_unverified(tmp_pdf, tmp_parsed):
+    # TODO-723 (D5): loading never writes. A cache with no source_hash is served
+    # as it is, with its provenance block untouched, and reads legacy_unverified.
     groups = [{"pin_type": "power", "supply_rail_name": "VCC", "supply_min": 3.0, "supply_max": 3.6}]
-    meta = {"extractor": "gemma", "model": "x", "source": "FOO123.md"}
-    cp = _write_legacy_cache(tmp_pdf, groups, meta)
-    out = r3.persist_provenance_if_missing(tmp_pdf, json.loads(cp.read_text()))
-    assert out == "stamped"
-    after = json.loads(cp.read_text())
-    assert after["provenance"]["source_hash"]                 # provenance persisted
-    assert after["pin_groups"] == groups                      # content byte-identical
-    assert after["extraction_meta"]["extractor"] == "gemma"   # real extractor preserved
-    assert cp.with_name(cp.name + ".prebackfill").exists()    # copy-before-write
-
-
-def test_backfill_noop_when_already_stamped(tmp_pdf, tmp_parsed):
-    r3.save_pin_groups_cache(tmp_pdf, {"pin_groups": []}, extractor="gemma")  # has provenance
-    cp = r3.get_pin_groups_cache_path(tmp_pdf)
-    before = cp.read_text()
-    assert r3.persist_provenance_if_missing(tmp_pdf, json.loads(before)) == "already"
-    assert cp.read_text() == before                           # untouched, not rewritten
-    assert not cp.with_name(cp.name + ".prebackfill").exists()
-
-
-def test_backfill_no_pdf_stays_legacy(tmp_parsed, tmp_path):
-    missing = str(tmp_path / "GONE.pdf")                       # no file → _pdf_sha256 None
-    assert r3.persist_provenance_if_missing(missing, {"pin_groups": [{"pin_type": "power"}]}) == "no_pdf"
-
-
-def test_load_cached_self_heals(tmp_pdf, tmp_parsed):
-    groups = [{"pin_type": "power", "supply_rail_name": "VCC", "supply_min": 3.0, "supply_max": 3.6}]
-    _write_legacy_cache(tmp_pdf, groups, {"extractor": "manual"})
+    cp = _write_legacy_cache(tmp_pdf, groups, {"extractor": "manual"})
+    before = cp.read_bytes()
     loaded = r3.load_cached_pin_groups(tmp_pdf)
-    assert loaded["provenance"]["source_hash"]                # self-healed on load
+    assert cp.read_bytes() == before                           # no write
+    assert not cp.with_name(cp.name + ".prebackfill").exists()
+    assert not (loaded.get("provenance") or {}).get("source_hash")
     assert loaded["extraction_meta"]["extractor"] == "manual"  # extractor preserved
-    assert r3.check_cache_provenance(tmp_pdf, loaded) == "current"
+    assert loaded["cache_currency"] == "legacy_unverified"
 
 
 # ── doc-identity sibling key (TODO-337 Phase 2b) — must be migration-free ────

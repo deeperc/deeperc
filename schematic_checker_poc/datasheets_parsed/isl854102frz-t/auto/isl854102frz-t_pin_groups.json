@@ -1,0 +1,216 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VIN Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "4"
+      ],
+      "applies_to": "Input supply voltage pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 43.0,
+      "supply_min": 3.0,
+      "supply_max": 40.0,
+      "supply_abs_max": 43.0,
+      "supply_rail_name": "VIN",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "VCC Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "9"
+      ],
+      "applies_to": "Internal 5V bias regulator output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.9,
+      "supply_min": 4.5,
+      "supply_max": 5.7,
+      "supply_abs_max": 5.9,
+      "supply_rail_name": "VCC",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "6",
+        "EPAD"
+      ],
+      "applies_to": "Power ground and signal ground connections",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "EN/SYNC Logic Inputs",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "7",
+        "2"
+      ],
+      "applies_to": "Enable and Synchronization control inputs",
+      "VIH_min": 1.2,
+      "VIL_max": 1.0,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 43.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Electrical Specifications - EN/SYNC",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "FB Feedback Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "10"
+      ],
+      "applies_to": "Feedback pin for output voltage regulation",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.95,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "BOOT Bootstrap Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "3"
+      ],
+      "applies_to": "Bootstrap capacitor supply for high-side gate driver",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": 5.5,
+      "supply_rail_name": "BOOT",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "PHASE Switch Node",
+      "pin_type": "analog",
+      "example_pins": [
+        "5"
+      ],
+      "applies_to": "Switch node connecting high-side and low-side FETs to inductor",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 44.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "PG Power-Good Output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "8"
+      ],
+      "applies_to": "Open-drain power-good output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.3,
+      "absolute_max_voltage": 5.9,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "SS/FS/COMP Control Inputs",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "1",
+        "12",
+        "11"
+      ],
+      "applies_to": "Soft-start, frequency selection, and compensation pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.9,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    }
+  ],
+  "default_group": "SS/FS/COMP Control Inputs",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-03T17:48:02+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "d8d628bdcfb9d28a6c746cae26e16d54fa6feda34251a87e5bcc6bb85c0f9a62",
+    "source_pdf_sha256": "15ecf1e04ec95950a5b3bb8fdfdad7a49ee6b390217ba92387b96c792620b136",
+    "pdf_size": 1610909,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-03T17:48:02+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

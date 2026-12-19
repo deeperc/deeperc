@@ -38,7 +38,7 @@ from .peripheral_coherence import check_i2c_coherence, check_spi_coherence
 from .net_name_utils import normalize_net_name
 from .component_values import resistance_ohms
 from .peripheral_roles import is_i3c_net_name
-from .part_class import classify_part
+from .part_class import classify_part, is_passive_class, refdes_class
 
 
 # ── Output types ─────────────────────────────────────────────────────────────
@@ -84,6 +84,10 @@ class FindingReason(Enum):
     # the net is a WARN, not a FAIL. The only WARN-producing coherence guard.
     SPI_DIRECTION_UNCORROBORATED = "SPI_DIRECTION_UNCORROBORATED"   # M12/M99 WARN branch
     MERGED_REFDES                = "MERGED_REFDES"                  # TODO-569 relabel
+    # TODO-748 D5: the net's only candidate pull-up is a resistor whose value cannot
+    # be read, so "no pull-up" is not a claim the netlist supports. UNRESOLVABLE.
+    PULL_VALUE_UNREADABLE        = "PULL_VALUE_UNREADABLE"          # Step 8
+    PULL_PATH_INDETERMINATE      = "PULL_PATH_INDETERMINATE"        # Step 8 (TODO-750 D2)
 
 
 @dataclass
@@ -181,10 +185,24 @@ def canonicalize_mpn_for_kb(mpn: str) -> str:
 
 # ── Passive component filter ─────────────────────────────────────────────────
 
-def _is_passive_refdes(refdes: str) -> bool:
-    """True for passives (R*, C*, L*, FB*) that should not be KB-looked-up."""
-    r = refdes.upper()
-    return r.startswith(("R", "C", "L")) or r.startswith("FB")
+def _is_passive_refdes(refdes: str, comp=None) -> bool:
+    """True for passives that should not be KB-looked-up: the refdes letters name a
+    resistor (R, RN, RP, RA, RM, RR), a variable resistor (RV), a capacitor (C), an
+    inductor (L) or a ferrite bead (FB). TODO-748 D1: the letters must equal a listed
+    name (LED1, CPU1, RF1 are not passives).
+
+    R1/R2: given the component, a part whose R-letters are not a listed name but which
+    has exactly two pins and a value that reads as a resistance (RB1 "4k7") is a
+    resistor, so a passive here as everywhere else."""
+    return is_passive_class(refdes_class(refdes, *_class_args(comp)))
+
+
+def _class_args(comp) -> tuple:
+    """(pin count, value) of a component for part_class.refdes_class; (None, None) when
+    no component is given."""
+    if comp is None:
+        return (None, None)
+    return (len(getattr(comp, "pins", ()) or ()), getattr(comp, "value", None))
 
 
 def _is_kb_coverage_exempt(comp) -> bool:
@@ -246,6 +264,60 @@ def _net_signal_hint(net_name: str):
     return None
 
 
+def _i2c_net_direction(net_name: str, results):
+    """SDA/SCL direction of a classified I2C net: the name hint, else the signal of
+    the first resolved fixed-function I2C anchor (Step 9's rule, shared with the
+    TODO-674 presence record). ``results`` is Step 2's [(refdes, pin_id, mpn,
+    status, entry)]."""
+    direction = _net_signal_hint(net_name)
+    if direction is None:
+        for _rd, _pi, _mpn, status, entry in results:
+            if status == _LookupStatus.OK and entry and _is_fixed_function_i2c(entry):
+                signals = {r.signal for r in entry.roles if r.peripheral == Peripheral.I2C}
+                if signals == {Signal.I2C_SDA}:
+                    direction = Signal.I2C_SDA
+                elif signals == {Signal.I2C_SCL}:
+                    direction = Signal.I2C_SCL
+                break
+    return direction
+
+
+def _i2c_present_directions(net_name: str, results) -> set:
+    """TODO-674 v2 F3: every SDA/SCL direction a net gives for the absence
+    predicate: its name hint plus the signal of EVERY resolved fixed-function I2C
+    anchor on it (not only the first), so pin order never changes presence.
+    Step 9 direction TRACKING still uses ``_i2c_net_direction``."""
+    dirs = set()
+    hint = _net_signal_hint(net_name)
+    if hint is not None:
+        dirs.add(hint)
+    for _rd, _pi, _mpn, status, entry in results:
+        if status == _LookupStatus.OK and entry and _is_fixed_function_i2c(entry):
+            for r in entry.roles:
+                if r.peripheral == Peripheral.I2C and r.signal in (Signal.I2C_SDA,
+                                                                   Signal.I2C_SCL):
+                    dirs.add(r.signal)
+    return dirs
+
+
+def _natural_key(s: str) -> tuple:
+    """Natural sort key (SCL_2 < SCL_10); the raw name breaks ties."""
+    return (tuple((0, int(t), "") if t.isdigit() else (1, 0, t)
+                  for t in re.findall(r"\d+|\D+", s)), s)
+
+
+def _i2c_orphans(tracked, other_present) -> list:
+    """TODO-674 v2 P1/F2/F4: the tracked nets whose counterpart signal is absent.
+
+    Any counterpart-direction net present anywhere in the netlist -> [] (an
+    uncertain bus assignment never proves absence). Otherwise every tracked net,
+    in natural-sort order of net name, so net order never changes the FAIL net,
+    its evidence or anything keyed on it."""
+    if other_present:
+        return []
+    return sorted(set(tracked), key=_natural_key)
+
+
 def _classify_i2c_net(net, comps_by_refdes, pinname_by_ref_id, kb,
                       peripheral_routing) -> bool:
     """True if ``net`` is an I2C net, per the check_peripheral_buses Step-1 rule.
@@ -270,7 +342,7 @@ def _classify_i2c_net(net, comps_by_refdes, pinname_by_ref_id, kb,
     any_i2c_capable = False
     for refdes, pin_id in net.pins:
         comp = comps_by_refdes.get(refdes)
-        if comp is None or _is_passive_refdes(comp.refdes):
+        if comp is None or _is_passive_refdes(comp.refdes, comp):
             continue
         _status, entry = _resolve_pin(comp.effective_mpn, pin_id, kb, peripheral_routing,
                                       pinname_by_ref_id.get((refdes, pin_id)))
@@ -365,23 +437,27 @@ def _is_power_rail_net(net_name: str) -> bool:
     )
 
 
-def _has_pullup(net, netlist) -> bool:
-    """Return True if a resistor on ``net`` connects to a positive power rail.
+def _pullup_scan(net, netlist) -> tuple[bool, list[tuple[str, str]]]:
+    """(found, unreadable) for the 2-pin parts on ``net`` that could be a pull-up.
 
-    A component is a pull-up candidate if:
-    - refdes starts with 'R' or 'FB', and
-    - it has exactly 2 pins.
-    The other pin's net must match a power-rail pattern.
+    A candidate is a 2-pin resistor (refdes class "resistor") or ferrite bead whose
+    other pin is on a positive power rail. ``found`` is True when one of them counts
+    as a pull-up: a bead as today, a resistor whose value reads at or above the
+    jumper floor. ``unreadable`` lists (refdes, value text) of each resistor that
+    would count but for a value that cannot be read (TODO-748 D5): such a resistor is
+    never counted as a pull-up. A variable resistor (RV), a network (more than 2
+    pins) and any other part are not candidates.
     """
     comps_by_refdes = {c.refdes: c for c in netlist.components}
     net_pins_set = {(refdes, pin_id) for refdes, pin_id in net.pins}
+    unreadable: list[tuple[str, str]] = []
 
     for refdes, _pin_id in net.pins:
         comp = comps_by_refdes.get(refdes)
         if comp is None:
             continue
-        r = comp.refdes.upper()
-        if not (r.startswith("R") or r.startswith("FB")):
+        cls = refdes_class(comp.refdes, *_class_args(comp))
+        if cls not in ("resistor", "bead"):
             continue
         if len(comp.pins) != 2:
             continue
@@ -392,14 +468,42 @@ def _has_pullup(net, netlist) -> bool:
         other_net_name = other_pins[0].net
         if not _is_power_rail_net(other_net_name):
             continue
+        if cls == "bead":
+            # A ferrite bead counts as a pull-up where it does today: any value passes
+            # the jumper floor unless it parses below it.
+            ohms = resistance_ohms(getattr(comp, "value", None))
+            if ohms is not None and ohms < PULLUP_MIN_OHMS:
+                continue
+            return True, unreadable
         # Jumper-class floor: a 0Ω link / shunt to the rail is not a pull-up.
-        # Unparseable / value-less components pass (kept as a candidate — never
-        # silently dropped; getattr guards component shapes without a value).
-        ohms = resistance_ohms(getattr(comp, "value", None))
-        if ohms is not None and ohms < PULLUP_MIN_OHMS:
+        if not hasattr(comp, "value"):
+            # A component shape with no value field at all (hand-built fixtures; a
+            # real ComponentIR always has one) counts, as it always has.
+            return True, unreadable
+        value = comp.value
+        # R3: a blank value (None, "", spaces) is an unreadable value, as in step_08e.
+        ohms = resistance_ohms(value)
+        if ohms is None:
+            unreadable.append((comp.refdes, str(value if value is not None else "")))
             continue
-        return True
-    return False
+        if ohms < PULLUP_MIN_OHMS:
+            continue
+        return True, unreadable
+    return False, unreadable
+
+
+def _has_pullup(net, netlist) -> bool:
+    """Return True if a resistor on ``net`` connects to a positive power rail.
+
+    A component is a pull-up candidate if:
+    - its refdes letters name a resistor (R, RN, RP, RA, RM, RR) or a ferrite bead
+      (FB), TODO-748 D1, and
+    - it has exactly 2 pins.
+    The other pin's net must match a power-rail pattern, and a resistor's value must
+    be readable and at or above the jumper floor (an unreadable value is not counted;
+    see _pullup_scan, which also reports it).
+    """
+    return _pullup_scan(net, netlist)[0]
 
 
 # ── KB lookup ─────────────────────────────────────────────────────────────────
@@ -530,6 +634,25 @@ def check_peripheral_buses(
 
     sda_nets: list[str] = []
     scl_nets: list[str] = []
+    # TODO-674 P1: every I2C SDA/SCL net that EXISTS in the netlist, including the
+    # nets Step 9 leaves out of direction tracking (own FAIL / UNRESOLVABLE, the
+    # Step-3 matrix early exit, unclassified nets). Uncertainty about a net never
+    # proves its signal absent. v2 F1: any net whose name matches the SDA/SCL name
+    # hint is present, whatever its classification, findings, KB status or matrix
+    # pin (no finding is emitted for it here).
+    sda_present: set[str] = set()
+    scl_present: set[str] = set()
+
+    def _record_present(name, dirs):
+        if Signal.I2C_SDA in dirs:
+            sda_present.add(name)
+        if Signal.I2C_SCL in dirs:
+            scl_present.add(name)
+
+    for net in netlist.nets:
+        _hint = _net_signal_hint(net.name)
+        if _hint is not None:
+            _record_present(net.name, {_hint})
 
     for net in netlist.nets:
         # ── Step 1: classify this net (passives excluded) ─────────────────────
@@ -556,7 +679,7 @@ def check_peripheral_buses(
                 _unconstrained = []
                 for refdes, pin_id in net.pins:
                     comp = comps_by_refdes.get(refdes)
-                    if comp is None or _is_passive_refdes(comp.refdes):
+                    if comp is None or _is_passive_refdes(comp.refdes, comp):
                         continue
                     status, _entry = _resolve_pin(
                         comp.effective_mpn, pin_id, kb, peripheral_routing,
@@ -571,7 +694,7 @@ def check_peripheral_buses(
         Results = []  # [(refdes, pin_id, mpn, status, entry)]
         for refdes, pin_id in net.pins:
             comp = comps_by_refdes.get(refdes)
-            if comp is None or _is_passive_refdes(comp.refdes):
+            if comp is None or _is_passive_refdes(comp.refdes, comp):
                 continue
             if _is_kb_coverage_exempt(comp):   # TODO-268: a TestPoint is not a KB-coverage candidate
                 continue
@@ -590,6 +713,7 @@ def check_peripheral_buses(
         ]
         if _unconstrained3:
             findings.append(_peripheral_unconstrained_finding(net.name, _unconstrained3))
+            _record_present(net.name, _i2c_present_directions(net.name, Results))
             continue  # this net is done; downstream nets/post-loop blocks still run
 
         # ── Step 4: PROTOCOL_MISMATCH ─────────────────────────────────────────
@@ -745,7 +869,48 @@ def check_peripheral_buses(
         # the WARN — no new false positive on a correctly-wired board, connector or
         # not.
         net_has_fail = any(f.severity == Severity.FAIL for f in net_findings)
-        if not net_has_fail and not _has_pullup(net, netlist):
+        _pu_found, _pu_unreadable = (False, []) if net_has_fail else _pullup_scan(net, netlist)
+        # TODO-750 D2: no pull-up counts and a resistor network is on the net: the
+        # netlist does not say which element of the package pulls which pin, so this is
+        # not a missing pull-up (step_08g's PULL_PATH_INDETERMINATE, worded the same).
+        # Before the unreadable-value branch, as in step_08g.
+        _comps_here = {c.refdes: c for c in netlist.components}
+        _rns = sorted(
+            rd for rd in {rd for rd, _ in net.pins}
+            if rd in _comps_here
+            and refdes_class(rd, len(_comps_here[rd].pins)) == "network"
+        ) if (not net_has_fail and not _pu_found) else []
+        if _rns:
+            net_findings.append(PeripheralFinding(
+                violation=PeripheralViolation.NO_PULLUP_DETECTED,
+                severity=Severity.UNRESOLVABLE,
+                net=net.name,
+                pins=[],
+                evidence=(
+                    f"pull path indeterminate: resistor network {', '.join(_rns)} "
+                    f"on net; element pairing not in netlist"
+                ),
+                kb_provenance=[],
+                reason=FindingReason.PULL_PATH_INDETERMINATE,
+            ))
+        elif not net_has_fail and not _pu_found and _pu_unreadable:
+            # TODO-748 D5: a resistor would be the pull-up but for a value that cannot
+            # be read. Not a PASS (it is not counted) and not a WARN (a missing
+            # pull-up is not what the netlist shows): UNRESOLVABLE, naming each one.
+            _named = ", ".join(f"{rd} (value {val!r})" for rd, val in _pu_unreadable)
+            net_findings.append(PeripheralFinding(
+                violation=PeripheralViolation.NO_PULLUP_DETECTED,
+                severity=Severity.UNRESOLVABLE,
+                net=net.name,
+                pins=[],
+                evidence=(
+                    f"Cannot tell whether I2C net {net.name!r} has a pull-up: "
+                    f"{_named} would be one, but its value cannot be read."
+                ),
+                kb_provenance=[],
+                reason=FindingReason.PULL_VALUE_UNREADABLE,
+            ))
+        elif not net_has_fail and not _pu_found:
             net_findings.append(PeripheralFinding(
                 violation=PeripheralViolation.NO_PULLUP_DETECTED,
                 severity=Severity.WARN,
@@ -763,61 +928,68 @@ def check_peripheral_buses(
         # ── Step 9: track net direction for MISSING_PERIPHERAL ───────────────
         # Skip nets that already have a FAIL/UNRESOLVABLE — they are broken on
         # their own and should not drive the cross-net check.
+        # TODO-748 D5: the pull-up-value UNRESOLVABLE says nothing about the bus's
+        # direction, and the WARN it replaces never counted here, so it does not either.
         net_has_hard = any(
             f.severity in (Severity.FAIL, Severity.UNRESOLVABLE)
+            and f.reason not in (FindingReason.PULL_VALUE_UNREADABLE,
+                                 FindingReason.PULL_PATH_INDETERMINATE)
             for f in net_findings
         )
+        _record_present(net.name, _i2c_present_directions(net.name, Results))
+        direction = _i2c_net_direction(net.name, Results)
         if not net_has_hard:
-            direction = _net_signal_hint(net.name)
-            if direction is None:
-                for _rd, _pi, _mpn, status, entry in Results:
-                    if status == _LookupStatus.OK and entry and _is_fixed_function_i2c(entry):
-                        i2c_roles = [r for r in entry.roles if r.peripheral == Peripheral.I2C]
-                        signals = {r.signal for r in i2c_roles}
-                        if signals == {Signal.I2C_SDA}:
-                            direction = Signal.I2C_SDA
-                        elif signals == {Signal.I2C_SCL}:
-                            direction = Signal.I2C_SCL
-                        break
             if direction == Signal.I2C_SDA:
                 sda_nets.append(net.name)
             elif direction == Signal.I2C_SCL:
                 scl_nets.append(net.name)
 
     # ── MISSING_PERIPHERAL (cross-net) ────────────────────────────────────────
+    # TODO-674 P1 (v2 F2): fires only when NO counterpart-direction net is present
+    # anywhere in the netlist; then every tracked net is an orphan, listed in
+    # natural-sort order (F4) with the FAIL on the first, so net order never
+    # changes the FAIL net, evidence or the M6 suppression keyed on it.
+    # P2: NO_PULLUP_DETECTED is removed only from the orphan nets the finding names.
     if sda_nets and not scl_nets:
-        findings.append(PeripheralFinding(
-            violation=PeripheralViolation.MISSING_PERIPHERAL,
-            severity=Severity.FAIL,
-            net=sda_nets[0],
-            pins=[],
-            evidence=(
-                f"I2C SDA net(s) {sda_nets} found but no I2C SCL net present in "
-                "the netlist. A complete I2C bus requires both SDA and SCL."
-            ),
-            kb_provenance=[],
-        ))
-        # NO_PULLUP WARNs are secondary to the missing-SCL structural failure.
-        findings[:] = [
-            f for f in findings
-            if f.violation != PeripheralViolation.NO_PULLUP_DETECTED
-        ]
+        _orphan = _i2c_orphans(sda_nets, scl_present)
+        if _orphan:
+            findings.append(PeripheralFinding(
+                violation=PeripheralViolation.MISSING_PERIPHERAL,
+                severity=Severity.FAIL,
+                net=_orphan[0],
+                pins=[],
+                evidence=(
+                    f"I2C SDA net(s) {_orphan} found but no I2C SCL net present in "
+                    "the netlist. A complete I2C bus requires both SDA and SCL."
+                ),
+                kb_provenance=[],
+            ))
+            # NO_PULLUP WARNs on the orphan nets are secondary to the missing-SCL
+            # structural failure; other nets' WARNs are unrelated and survive.
+            findings[:] = [
+                f for f in findings
+                if not (f.violation == PeripheralViolation.NO_PULLUP_DETECTED
+                        and f.net in _orphan)
+            ]
     elif scl_nets and not sda_nets:
-        findings.append(PeripheralFinding(
-            violation=PeripheralViolation.MISSING_PERIPHERAL,
-            severity=Severity.FAIL,
-            net=scl_nets[0],
-            pins=[],
-            evidence=(
-                f"I2C SCL net(s) {scl_nets} found but no I2C SDA net present in "
-                "the netlist. A complete I2C bus requires both SDA and SCL."
-            ),
-            kb_provenance=[],
-        ))
-        findings[:] = [
-            f for f in findings
-            if f.violation != PeripheralViolation.NO_PULLUP_DETECTED
-        ]
+        _orphan = _i2c_orphans(scl_nets, sda_present)
+        if _orphan:
+            findings.append(PeripheralFinding(
+                violation=PeripheralViolation.MISSING_PERIPHERAL,
+                severity=Severity.FAIL,
+                net=_orphan[0],
+                pins=[],
+                evidence=(
+                    f"I2C SCL net(s) {_orphan} found but no I2C SDA net present in "
+                    "the netlist. A complete I2C bus requires both SDA and SCL."
+                ),
+                kb_provenance=[],
+            ))
+            findings[:] = [
+                f for f in findings
+                if not (f.violation == PeripheralViolation.NO_PULLUP_DETECTED
+                        and f.net in _orphan)
+            ]
 
     # ── M6: SDA/SCL coherence (cross-net swap) ────────────────────────────────
     # The per-net ROLE_MISMATCH above needs ≥2 KB-I2C pins on one net; a name-based

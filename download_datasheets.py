@@ -10,15 +10,18 @@ Run after download_netlist_corpus.py has populated ./netlist_corpus/.
 """
 
 import argparse
+import ipaddress
 import json
 import os
 import re
+import shutil
+import socket
 import sys
 import time
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import requests
 
@@ -36,6 +39,29 @@ import requests
 # cache marks the MPN failed.
 DOWNLOAD_CONNECT_TIMEOUT_SEC = 10
 DOWNLOAD_READ_TIMEOUT_SEC = 30
+
+# ---------------------------------------------------------------------------
+# Fetch limits (TODO-678). Every body fetch and every HEAD goes through
+# rate_limited_request / download_with_backoff, so the limits live there:
+# - a body larger than MAX_DOWNLOAD_BYTES is refused (Content-Length) or
+#   aborted mid-stream (no length, or a length that lies);
+# - only http and https URLs are fetched;
+# - the host must not resolve to a loopback, private (RFC 1918 / unique-local),
+#   link-local (169.254.169.254 included) or unspecified address, and the same
+#   scheme and host checks run on every redirect hop (redirects are followed
+#   here, one hop at a time, never by the session).
+# The resolve-then-connect gap (DNS rebinding) is not closed: requests resolves
+# the name again when it connects.
+# ---------------------------------------------------------------------------
+MAX_DOWNLOAD_BYTES = 50 * 1024 * 1024
+MAX_REDIRECT_HOPS = 5
+ALLOWED_SCHEMES = ("http", "https")
+_REDIRECT_STATUSES = (301, 302, 303, 307, 308)
+_BLOCKED_NETWORKS = tuple(ipaddress.ip_network(n) for n in (
+    "0.0.0.0/8", "10.0.0.0/8", "127.0.0.0/8", "169.254.0.0/16",
+    "172.16.0.0/12", "192.168.0.0/16",
+    "::/128", "::1/128", "fc00::/7", "fe80::/10",
+))
 
 # ---------------------------------------------------------------------------
 # Manufacturer patterns — prefix matching (longest match wins)
@@ -439,22 +465,96 @@ REFERENCE_RE = re.compile(r'\(property\s+"Reference"\s+"([^"]+)"')
 _last_request_time: dict[str, float] = {}
 
 
+class UrlRefused(Exception):
+    """A URL failed the scheme / host policy (or redirected too often).
+
+    Raised before any request is sent for that URL. Deliberately not a
+    requests.RequestException: a refusal is final, never retried."""
+
+
+def _resolve_host(host: str, port: int | None = None) -> list[str]:
+    """Addresses a hostname resolves to (a seam: tests replace it)."""
+    try:
+        infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    except (socket.gaierror, UnicodeError) as exc:
+        raise UrlRefused(f"cannot resolve host {host!r}: {exc}") from exc
+    return sorted({info[4][0] for info in infos})
+
+
+def check_url_allowed(url: str, allow_loopback: bool = False) -> None:
+    """Raise UrlRefused unless url is http(s) to a host that resolves only to
+    addresses outside the blocked ranges.
+
+    allow_loopback=True permits loopback addresses (127.0.0.0/8, ::1) only and
+    nothing else; it exists for the downloader's own tests, which serve from
+    127.0.0.1. There is no environment switch.
+    """
+    parts = urlparse(url)
+    if parts.scheme.lower() not in ALLOWED_SCHEMES:
+        raise UrlRefused(f"scheme {parts.scheme!r} is not http or https")
+    host = parts.hostname
+    if not host:
+        raise UrlRefused("URL has no host")
+    try:
+        port = parts.port
+        try:
+            addresses = [ipaddress.ip_address(host.split("%", 1)[0])]
+        except ValueError:
+            addresses = [
+                ipaddress.ip_address(a.split("%", 1)[0])
+                for a in _resolve_host(host, port)
+            ]
+    except ValueError as exc:
+        raise UrlRefused(f"unusable host or port in URL: {exc}") from exc
+    if not addresses:
+        raise UrlRefused(f"host {host!r} did not resolve")
+    for addr in addresses:
+        if isinstance(addr, ipaddress.IPv6Address) and addr.ipv4_mapped:
+            addr = addr.ipv4_mapped
+        if any(addr in net for net in _BLOCKED_NETWORKS):
+            if allow_loopback and addr.is_loopback:
+                continue
+            raise UrlRefused(f"host {host!r} resolves to blocked address {addr}")
+
+
+def _close(response: object) -> None:
+    close = getattr(response, "close", None)
+    if callable(close):
+        close()
+
+
 def rate_limited_request(
     method: str,
     url: str,
     delay: float,
     session: requests.Session,
+    *,
+    allow_loopback: bool = False,
     **kwargs,
 ) -> requests.Response:
-    domain = urlparse(url).netloc
-    now = time.monotonic()
-    wait = delay - (now - _last_request_time.get(domain, 0.0))
-    if wait > 0:
-        time.sleep(wait)
-    _last_request_time[domain] = time.monotonic()  # mark before request so timeouts count
-    response = getattr(session, method)(url, **kwargs)
-    _last_request_time[domain] = time.monotonic()  # update again on success for precise spacing
-    return response
+    """One rate-limited request. Redirects are followed here, one hop at a
+    time, with the scheme and host checks applied to every hop (the session is
+    always asked not to follow them). Raises UrlRefused on a refused hop."""
+    kwargs.pop("allow_redirects", None)
+    for _ in range(MAX_REDIRECT_HOPS + 1):
+        check_url_allowed(url, allow_loopback)
+        domain = urlparse(url).netloc
+        now = time.monotonic()
+        wait = delay - (now - _last_request_time.get(domain, 0.0))
+        if wait > 0:
+            time.sleep(wait)
+        _last_request_time[domain] = time.monotonic()  # mark before request so timeouts count
+        response = getattr(session, method)(url, allow_redirects=False, **kwargs)
+        _last_request_time[domain] = time.monotonic()  # update again on success for precise spacing
+        location = (getattr(response, "headers", None) or {}).get("Location")
+        if response.status_code in _REDIRECT_STATUSES and location:
+            _close(response)
+            url = urljoin(url, location)
+            if response.status_code == 303 and method != "head":
+                method = "get"
+            continue
+        return response
+    raise UrlRefused(f"more than {MAX_REDIRECT_HOPS} redirects")
 
 
 # ---------------------------------------------------------------------------
@@ -876,9 +976,13 @@ def validate_url(
     delay: float,
     session: requests.Session,
     timeout: int = 15,
+    allow_loopback: bool = False,
 ) -> bool:
     """
     Return True if the URL is worth attempting a full download.
+
+    A URL that fails the scheme / host policy (also on any redirect hop) is
+    never requested past the refused hop and returns False.
 
     HEAD responses are interpreted as follows:
     - 200 + PDF content-type → definitely valid
@@ -891,7 +995,7 @@ def validate_url(
         resp = rate_limited_request(
             "head", url, delay, session,
             timeout=timeout,
-            allow_redirects=True,
+            allow_loopback=allow_loopback,
         )
         if resp.status_code in (404, 410, 400, 414):
             return False
@@ -904,6 +1008,8 @@ def validate_url(
         # HEAD timed out — some CDNs (analog.com, st.com) stall HEAD but serve GET fine.
         # Return True and let download_with_backoff's %PDF check catch non-PDF responses.
         return True
+    except UrlRefused:
+        return False
     except requests.RequestException:
         # Connection error etc. → skip
         return False
@@ -913,9 +1019,13 @@ def validate_url(
 # Nexar API
 # ---------------------------------------------------------------------------
 
+# Results requested per search (TODO-678; was 1, so a wrong first hit could
+# never be corrected by a later exact one).
+NEXAR_RESULT_LIMIT = 5
+
 NEXAR_DATASHEET_QUERY = """
 query GetDatasheet($mpn: String!) {
-  supSearch(q: $mpn, limit: 1) {
+  supSearch(q: $mpn, limit: __LIMIT__) {
     results {
       part {
         mpn
@@ -931,7 +1041,31 @@ query GetDatasheet($mpn: String!) {
     }
   }
 }
-"""
+""".replace("__LIMIT__", str(NEXAR_RESULT_LIMIT))
+
+# Document names that mark a file as not the datasheet (one list, matched
+# case-insensitively against the document name).
+NON_DATASHEET_NAME_PATTERNS = (
+    r"app(?:lication)?[\s_-]*notes?",
+    r"reference[\s_-]*designs?",
+    r"errata",
+    r"user[\s_-]*guides?",
+    r"\bpcn\b",
+    r"packag(?:e|ing)[\s_-]*drawings?",
+)
+_NON_DATASHEET_RE = re.compile("|".join(NON_DATASHEET_NAME_PATTERNS), re.IGNORECASE)
+
+
+def mpn_key(mpn: str) -> str:
+    """Comparison key for an MPN: upper-case with every non-alphanumeric
+    character removed (case, spaces and separators ignored). The L2 resolver's
+    normaliser also strips a family suffix; that regex is private-tier code and
+    is deliberately not used here, so the match is exact after this key."""
+    return re.sub(r"[^0-9A-Z]", "", str(mpn or "").upper())
+
+
+def is_datasheet_document_name(name: str | None) -> bool:
+    return not _NON_DATASHEET_RE.search(name or "")
 
 _nexar_token: str | None = None
 
@@ -980,15 +1114,19 @@ def get_nexar_datasheet_url(
                 .get("supSearch", {})
                 .get("results", [])
             )
-            if not results:
-                return None
-            collections = results[0]["part"].get("documentCollections", [])
-            for collection in collections:
-                for doc in collection.get("documents", []):
-                    url = doc.get("url", "")
-                    mime = doc.get("mimeType", "")
-                    if mime == "application/pdf" or url.lower().endswith(".pdf"):
-                        return url
+            wanted = mpn_key(mpn)
+            for result in results or []:
+                part = (result or {}).get("part") or {}
+                if not wanted or mpn_key(part.get("mpn")) != wanted:
+                    continue  # another part: never take its documents
+                for collection in part.get("documentCollections") or []:
+                    for doc in (collection or {}).get("documents") or []:
+                        url = doc.get("url") or ""
+                        mime = doc.get("mimeType") or ""
+                        if not is_datasheet_document_name(doc.get("name")):
+                            continue
+                        if mime == "application/pdf" or url.lower().endswith(".pdf"):
+                            return url
             return None
         except requests.RequestException:
             if attempt == 0:
@@ -1008,43 +1146,89 @@ def download_with_backoff(
     delay: float,
     session: requests.Session,
     max_retries: int = 3,
+    *,
+    allow_loopback: bool = False,
+    overwrite: bool = False,
+    reasons: list[str] | None = None,
 ) -> bool:
-    """Stream URL to dest_path. Return True on success."""
+    """Stream URL to dest_path. Return True on success.
+
+    Limits (TODO-678): http(s) only, host policy on every hop, a body over
+    MAX_DOWNLOAD_BYTES refused or aborted, the .part file removed on every
+    failed or aborted download. An existing dest_path is never replaced unless
+    overwrite=True (the previous copy is then kept beside it as <name>.prev).
+    When reasons is a list, the reason for each failure is appended to it.
+    """
+    def note(reason: str) -> None:
+        if reasons is not None:
+            reasons.append(reason)
+
+    dest_path = Path(dest_path)
+    if dest_path.exists() and not overwrite:
+        note(f"{dest_path.name} already exists; not overwritten")
+        return False
+
     for attempt in range(max_retries):
+        resp = None
         try:
             resp = rate_limited_request(
                 "get", url, delay, session,
+                allow_loopback=allow_loopback,
                 timeout=(DOWNLOAD_CONNECT_TIMEOUT_SEC, DOWNLOAD_READ_TIMEOUT_SEC),
                 stream=True,
             )
 
             if resp.status_code == 200:
+                declared = (getattr(resp, "headers", None) or {}).get("Content-Length")
+                if declared is not None and str(declared).strip().isdigit():
+                    if int(declared) > MAX_DOWNLOAD_BYTES:
+                        note(f"Content-Length {int(declared)} exceeds the "
+                             f"{MAX_DOWNLOAD_BYTES}-byte cap")
+                        return False
                 dest_path.parent.mkdir(parents=True, exist_ok=True)
                 tmp_path = dest_path.with_suffix(".part")
-                with open(tmp_path, "wb") as f:
-                    for chunk in resp.iter_content(chunk_size=8192):
-                        f.write(chunk)
-                # Verify PDF magic bytes
-                with open(tmp_path, "rb") as f:
-                    magic = f.read(4)
-                if magic != b"%PDF":
-                    tmp_path.unlink(missing_ok=True)
-                    return False
-                tmp_path.rename(dest_path)
-                return True
+                saved = False
+                try:
+                    written = 0
+                    with open(tmp_path, "wb") as f:
+                        for chunk in resp.iter_content(chunk_size=8192):
+                            written += len(chunk)
+                            if written > MAX_DOWNLOAD_BYTES:
+                                note(f"body exceeded the {MAX_DOWNLOAD_BYTES}-byte "
+                                     "cap; download aborted")
+                                return False
+                            f.write(chunk)
+                    # Verify PDF magic bytes
+                    with open(tmp_path, "rb") as f:
+                        magic = f.read(4)
+                    if magic != b"%PDF":
+                        note("body is not a PDF (no %PDF magic)")
+                        return False
+                    if dest_path.exists():
+                        shutil.copy2(dest_path, dest_path.with_name(dest_path.name + ".prev"))
+                    os.replace(tmp_path, dest_path)
+                    saved = True
+                    return True
+                finally:
+                    if not saved:
+                        tmp_path.unlink(missing_ok=True)
 
             elif resp.status_code in (429, 503):
+                note(f"HTTP {resp.status_code} (rate limited)")
                 wait = (2 ** attempt) * 30
                 print(f"  Rate limited ({resp.status_code}), waiting {wait}s…")
                 time.sleep(wait)
 
-            elif resp.status_code == 404:
+            else:
+                note(f"HTTP {resp.status_code}")
                 return False
 
-            else:
-                return False
+        except UrlRefused as exc:
+            note(f"refused: {exc}")
+            return False
 
         except requests.Timeout:
+            note("timeout")
             # Akamai-class GET tarpit (connect or read timeout). These hosts
             # hang consistently rather than transiently, so an in-call retry
             # just doubles the cost; fail fast and let the per-board negative
@@ -1053,11 +1237,16 @@ def download_with_backoff(
             # requests.Timeout covers ConnectTimeout and ReadTimeout.
             return False
 
-        except requests.RequestException:
+        except requests.RequestException as exc:
+            note(f"request error: {type(exc).__name__}")
             if attempt < max_retries - 1:
                 time.sleep(10 * (attempt + 1))
             else:
                 return False
+
+        finally:
+            if resp is not None:
+                _close(resp)
 
     return False
 
@@ -1378,45 +1567,28 @@ def dest_pdf_path(mpn: str, manufacturer: str | None, datasheets_dir: Path) -> P
 
 
 # ---------------------------------------------------------------------------
-# LCSC search API fallback
+# LCSC search API: removed (TODO-678). The response carries no MPN field the
+# code reads, so a returned PDF URL could not be tied to the requested part.
+# get_lcsc_datasheet_url and its only caller in main() are gone.
 # ---------------------------------------------------------------------------
 
-def _find_pdf_url_in_obj(obj: object, depth: int = 0) -> str | None:
-    """Recursively search a JSON object for a pdfUrl string."""
-    if depth > 6:
-        return None
-    if isinstance(obj, dict):
-        val = obj.get("pdfUrl") or obj.get("pdf_url") or obj.get("dataManualUrl")
-        if isinstance(val, str) and val.lower().endswith(".pdf"):
-            return val
-        for v in obj.values():
-            r = _find_pdf_url_in_obj(v, depth + 1)
-            if r:
-                return r
-    elif isinstance(obj, list):
-        for item in obj:
-            r = _find_pdf_url_in_obj(item, depth + 1)
-            if r:
-                return r
-    return None
 
-
-def get_lcsc_datasheet_url(mpn: str, session: requests.Session) -> str | None:
-    """Query LCSC search API for a PDF datasheet URL. Returns None if not found."""
-    try:
-        resp = rate_limited_request(
-            "get",
-            f"https://wmsc.lcsc.com/ftps/wme/search/global?keyword={mpn}&currentPage=1&pageSize=1",
-            1.0,
-            session,
-            timeout=15,
-        )
-        if resp.status_code != 200:
-            return None
-        data = resp.json()
-        return _find_pdf_url_in_obj(data)
-    except Exception:
-        return None
+def attempt_download(
+    url: str,
+    dest: Path,
+    delay: float,
+    session: requests.Session,
+    attempts: list[str],
+    overwrite: bool = False,
+) -> bool:
+    """download_with_backoff for one candidate; on failure append
+    '<url>: <reason>' to attempts (it ends up in the download log)."""
+    reasons: list[str] = []
+    ok = download_with_backoff(url, dest, delay, session,
+                               overwrite=overwrite, reasons=reasons)
+    if not ok:
+        attempts.append(f"{url}: {reasons[-1] if reasons else 'download failed'}")
+    return ok
 
 
 # ---------------------------------------------------------------------------
@@ -1454,6 +1626,13 @@ def parse_args() -> argparse.Namespace:
         type=float,
         default=1.0,
         help="Multiply all per-domain delays by this factor.",
+    )
+    p.add_argument(
+        "--force",
+        action="store_true",
+        help="Replace a PDF that already exists at the destination (and re-fetch "
+             "parts the download log lists as done). Without it an existing PDF "
+             "is never overwritten. The old copy is kept as <name>.pdf.prev.",
     )
     return p.parse_args()
 
@@ -1531,19 +1710,31 @@ def main() -> int:
     session = requests.Session()
     session.headers["User-Agent"] = (
         "Mozilla/5.0 (compatible; schecker-datasheet-bot/1.0; "
-        "+https://github.com/user/schecker)"
+        "+https://github.com/deeperc/deeperc)"
     )
 
-    stats = {"downloaded": 0, "failed": 0, "skipped": 0, "nexar": 0, "lcsc": 0, "direct": 0}
+    stats = {"downloaded": 0, "failed": 0, "skipped": 0, "nexar": 0, "direct": 0}
     failures: list[tuple[str, str]] = []  # (mpn, reason)
 
     total = len(all_mpns)
 
+    # TODO-728: a part bound to another part's datasheet (steps/part_bindings.py) is
+    # never fetched under its own name: the pipeline reads only the bound PDF.
+    # Imported here so that importing this module (the Digi-Key L2 module does) loads nothing new.
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "schematic_checker_poc"))
+    from steps import part_bindings
+
     for idx, mpn in enumerate(all_mpns, start=1):
         prefix = f"[{idx}/{total}] {mpn}"
 
-        # Resume: skip already-successful parts
-        if download_log.get(mpn, {}).get("status") == "success":
+        bound = part_bindings.bound_stem(mpn)
+        if bound is not None:
+            print(f"{prefix} → bound to the datasheet {bound}, not fetched under its own name, skipping")
+            stats["skipped"] += 1
+            continue
+
+        # Resume: skip already-successful parts (--force re-fetches them)
+        if not args.force and download_log.get(mpn, {}).get("status") == "success":
             print(f"{prefix} → already downloaded, skipping")
             stats["skipped"] += 1
             continue
@@ -1552,55 +1743,50 @@ def main() -> int:
         delay = get_delay(mfr) * args.delay_multiplier
         dest = dest_pdf_path(mpn, mfr, datasheets_dir)
 
-        # Try direct manufacturer URLs (skip for bot-blocked parts; go straight to Nexar)
+        # Never overwrite an existing PDF unless --force was given.
+        if dest.exists() and not args.force:
+            print(f"{prefix} → {dest.name} already exists, kept (--force replaces it)")
+            stats["skipped"] += 1
+            continue
+
+        # Sources in order: direct candidate URLs (skipped for bot-blocked
+        # parts), then Nexar. A source that fails (HEAD refused, non-200, not a
+        # PDF, a limit hit) moves on to the next; the part is recorded failed
+        # only when every source failed, with each attempt's reason.
+        attempts: list[str] = []
         chosen_url: str | None = None
         resolution_method = "direct_url"
+        print(f"{prefix} → ", end="", flush=True)
 
         if mpn.upper() not in FORCE_NEXAR:
             for url in candidate_urls(mpn, mfr):
-                if validate_url(url, delay, session):
+                if not validate_url(url, delay, session):
+                    attempts.append(f"{url}: HEAD rejected the URL")
+                    continue
+                print(f"{urlparse(url).netloc}… ", end="", flush=True)
+                if attempt_download(url, dest, delay, session, attempts, args.force):
                     chosen_url = url
                     break
 
-        # Nexar fallback
         if chosen_url is None and use_nexar:
-            print(f"{prefix} → trying Nexar…", end=" ", flush=True)
+            print("trying Nexar… ", end="", flush=True)
+            nexar_url: str | None = None
             try:
-                chosen_url = get_nexar_datasheet_url(
+                nexar_url = get_nexar_datasheet_url(
                     mpn, nexar_client_id, nexar_client_secret
                 )
             except Exception as exc:
-                print(f"Nexar error: {exc}")
-                chosen_url = None
-            if chosen_url:
-                resolution_method = "nexar"
-                mfr = mfr or "other"
-                dest = dest_pdf_path(mpn, mfr, datasheets_dir)
+                print(f"Nexar error: {exc} ", end="", flush=True)
+                attempts.append(f"nexar: error {type(exc).__name__}")
+            if nexar_url:
+                print(f"{urlparse(nexar_url).netloc}… ", end="", flush=True)
+                if attempt_download(nexar_url, dest, delay, session, attempts, args.force):
+                    chosen_url = nexar_url
+                    resolution_method = "nexar"
+            elif not any(a.startswith("nexar:") for a in attempts):
+                attempts.append("nexar: no result with the requested MPN and a datasheet document")
 
-        # LCSC search API fallback
-        if chosen_url is None:
-            lcsc_url = get_lcsc_datasheet_url(mpn, session)
-            if lcsc_url:
-                chosen_url = lcsc_url
-                resolution_method = "lcsc"
-                mfr = mfr or "other"
-                dest = dest_pdf_path(mpn, mfr, datasheets_dir)
-
-        if chosen_url is None:
-            reason = "no URL pattern + no Nexar result" if use_nexar else "no direct URL pattern"
-            print(f"{prefix} → FAILED ({reason})")
-            download_log[mpn] = {"status": "failed", "reason": reason}
-            save_download_log(log_path, download_log)
-            stats["failed"] += 1
-            failures.append((mpn, reason))
-            continue
-
-        # Download
-        domain = urlparse(chosen_url).netloc
-        print(f"{prefix} → {domain}… ", end="", flush=True)
-        ok = download_with_backoff(chosen_url, dest, delay, session)
-
-        if ok:
+        if chosen_url is not None:
             size_mb = dest.stat().st_size / 1_048_576
             print(f"✓ saved ({size_mb:.1f} MB)")
             download_log[mpn] = {
@@ -1613,14 +1799,15 @@ def main() -> int:
             stats["downloaded"] += 1
             if resolution_method == "nexar":
                 stats["nexar"] += 1
-            elif resolution_method == "lcsc":
-                stats["lcsc"] += 1
             else:
                 stats["direct"] += 1
         else:
-            reason = f"download failed from {chosen_url}"
-            print(f"✗ failed")
-            download_log[mpn] = {"status": "failed", "reason": reason, "url": chosen_url}
+            if attempts:
+                reason = "all sources failed: " + "; ".join(attempts)
+            else:
+                reason = "no URL pattern + no Nexar result" if use_nexar else "no direct URL pattern"
+            print(f"✗ FAILED ({reason})")
+            download_log[mpn] = {"status": "failed", "reason": reason}
             stats["failed"] += 1
             failures.append((mpn, reason))
 
@@ -1691,7 +1878,7 @@ def main() -> int:
     print("\n" + "=" * 60)
     print(f"MPNs found:        {len(all_mpns)}")
     print(f"Downloaded (new):  {stats['downloaded']}  "
-          f"(direct: {stats['direct']}, nexar: {stats['nexar']}, lcsc: {stats['lcsc']})")
+          f"(direct: {stats['direct']}, nexar: {stats['nexar']})")
     print(f"Already cached:    {stats['skipped']}")
     print(f"Failed:            {stats['failed']}")
     if failures:

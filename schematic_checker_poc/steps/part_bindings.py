@@ -34,7 +34,12 @@ This module is a CORE_PIPELINE_FILES member (provenance.py), so any change to
 BINDINGS or to the V1 rule moves ``checker_code_hash`` and stales old reports,
 by design.
 """
+import hashlib
+import logging
+import os
 import re
+
+logger = logging.getLogger(__name__)
 
 # The "(...)" package/grade tail of an MPN(PACKAGE) value. Defined here (moved
 # from run_checks.py, TODO-225); run_checks re-exports the same object.
@@ -49,14 +54,74 @@ _NON_ALNUM_RE = re.compile(r"[^a-z0-9]")
 # the 4 MB flash variant of the module whose cache esp32-wroom-32d was extracted from
 # the ESP32-WROOM-32D / 32U datasheet v2.6 (espressif/esp32-wroom-32d.pdf); no rule
 # places it (the "-4MB" suffix is not a paren tail).
+# TODO-724: since TODO-675 (1102e5c) the finder binds the exact-named stems rp2040,
+# rp2040-b2 and esp32-wroom-32, which hold only a .md and no _pin_groups.json, so every
+# supply and signal row of those parts went UNRESOLVABLE. Each stem's PDF is the same
+# document (sha256) as the bound cache's source PDF:
+#   RP2040, RP2040-B2 -> sc0914_13_   (be56fbb7...6ea8c; rp2040_stamp is identical)
+#   ESP32-WROOM-32    -> esp-wroom-32 (d43134d0...efa4e; the only same-document cache)
 BINDINGS: dict[str, str] = {
     "ESP32-WROOM-32D-4MB": "esp32-wroom-32d",
+    "RP2040": "sc0914_13_",
+    "RP2040-B2": "sc0914_13_",
+    "ESP32-WROOM-32": "esp-wroom-32",
 }
 
 
 def bound_stem(part_number: str) -> str | None:
     """Cache directory stem bound to this exact part string, else None."""
     return BINDINGS.get(part_number.strip())
+
+
+# TODO-723: bound stem -> sha256 of the PDF the binding expects. BINDINGS itself is
+# unchanged; the keys here are exactly the set of BINDINGS values. A file that has
+# the bound stem but other bytes is not the datasheet the part is bound to.
+BOUND_PDF_SHA256: dict[str, str] = {
+    "esp32-wroom-32d": "3a052236a509064c552409ace89fb02db17104acaddb269dd34dfa6d93abad7b",
+    "sc0914_13_": "be56fbb75ba0ae9e26558a73c93ac3e75c2ad4e6878d3b6703de2a76d886ea8c",
+    "esp-wroom-32": "d43134d0cd6ffcebe538149009db0875b81d90bc2b9d57d74858c500dbfefa4e",
+}
+
+_WARNED_WRONG_BYTES: set[str] = set()
+
+
+def _file_sha256(path: str) -> str | None:
+    try:
+        h = hashlib.sha256()
+        with open(path, "rb") as f:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                h.update(chunk)
+        return h.hexdigest()
+    except OSError:
+        return None
+
+
+def bound_pdf(part_number: str, paths) -> tuple[bool, str | None]:
+    """PDF side of a binding (TODO-724, TODO-723). Returns (bound, path). A part
+    with no binding returns (False, None) and the caller keeps its ordinary
+    finder. A bound part returns the first path (sorted order) whose lower-cased
+    filename stem equals the bound stem (the same key as canonical_pdf_stem) AND
+    whose bytes hash to BOUND_PDF_SHA256[stem]. When files have the stem but none
+    has the expected bytes (or the stem has no expected sha256), or when there is
+    no such file, it returns (True, None): a bound part never falls through to
+    the substring finder, as on the cache side. Each wrong-bytes file is warned
+    about once per process."""
+    stem = bound_stem(part_number)
+    if stem is None:
+        return False, None
+    hits = sorted(p for p in paths
+                  if os.path.splitext(os.path.basename(p))[0].lower() == stem)
+    expected = BOUND_PDF_SHA256.get(stem)
+    for p in hits:
+        if expected is not None and _file_sha256(p) == expected:
+            return True, p
+        if p not in _WARNED_WRONG_BYTES:
+            _WARNED_WRONG_BYTES.add(p)
+            logger.warning(
+                "[STEP 03] %s has the name of the datasheet bound to %s but its "
+                "contents are not that datasheet (sha256 differs from the one "
+                "the binding expects); ignoring it.", p, part_number.strip())
+    return True, None
 
 
 def normalise(s: str) -> str:

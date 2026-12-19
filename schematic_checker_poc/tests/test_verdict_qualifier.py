@@ -15,6 +15,7 @@ Contract under test:
     "[VERDICT]".
 """
 
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -29,6 +30,8 @@ import main as main_mod  # noqa: E402
 import pipeline  # noqa: E402
 from steps import checker_registry as reg  # noqa: E402
 
+NOT_CHECKED_RE = re.compile(
+    r"^\[NOT CHECKED\] \d+ pin\(s\) not checked \((?:[a-z_]+ \d+)(?:, [a-z_]+ \d+)*\); see not_checked_pins in .+$")
 QUALIFIER = "[UNRESOLVABLE] {n} finding(s) not evaluated; see LIMITATIONS.md (board verdicts)"
 
 I2C_SWAP_BOARD = REPO / "examples" / "my_stm32_board_i2c_swap" / "my_stm32_board_i2c_swap.net"
@@ -159,11 +162,13 @@ def _run_fixture(tmp_path, board):
 def test_fixture_i2c_swap_prints_qualifier(tmp_path):
     r = _run_fixture(tmp_path, I2C_SWAP_BOARD)
     assert r.returncode == 1
-    assert r.stdout.splitlines()[-2:] == ["[VERDICT] has_fail", QUALIFIER.format(n=2)]
+    assert r.stdout.splitlines()[-3:-1] == ["[VERDICT] has_fail", QUALIFIER.format(n=2)]
+    assert NOT_CHECKED_RE.match(r.stdout.splitlines()[-1])
 
 
 @pytest.mark.skipif(not I2C_FIXED_BOARD.exists(), reason="i2c-fixed fixture not on disk")
 def test_fixture_i2c_fixed_prints_qualifier(tmp_path):
     r = _run_fixture(tmp_path, I2C_FIXED_BOARD)
     assert r.returncode == 0
-    assert r.stdout.splitlines()[-2:] == ["[VERDICT] pass_with_unresolvable", QUALIFIER.format(n=2)]
+    assert r.stdout.splitlines()[-3:-1] == ["[VERDICT] pass_with_unresolvable", QUALIFIER.format(n=2)]
+    assert NOT_CHECKED_RE.match(r.stdout.splitlines()[-1])

@@ -1,0 +1,167 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Input Supply (IN)",
+      "pin_type": "power",
+      "example_pins": [
+        "7",
+        "8",
+        "10",
+        "11"
+      ],
+      "applies_to": "Power supply input pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 1.8,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VIN",
+      "VIH_source": null,
+      "abs_max_source": "Table 2. Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Output (OUT)",
+      "pin_type": "analog",
+      "example_pins": [
+        "1",
+        "2"
+      ],
+      "applies_to": "LDO output pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Table 2. Absolute Maximum Ratings (OUT: -0.3 to VIN + 0.3 V)"
+    },
+    {
+      "group_name": "Enable Input (EN)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "6",
+        "9"
+      ],
+      "applies_to": "Chip enable input pin (active HIGH)",
+      "VIH_min": 1.0,
+      "VIL_max": 0.4,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 4. Electrical Characteristics (Enable Threshold Voltage)",
+      "abs_max_source": "Table 2. Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Feedback/Adjustable (FB/ADJ)",
+      "pin_type": "analog",
+      "example_pins": [
+        "4",
+        "5"
+      ],
+      "applies_to": "Feedback/adjustable input pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Ground (GND)",
+      "pin_type": "power",
+      "example_pins": [
+        "5",
+        "8"
+      ],
+      "applies_to": "Ground pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": "GND",
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "No Connect (N/C)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "3",
+        "1",
+        "4",
+        "6",
+        "7",
+        "12"
+      ],
+      "applies_to": "Not internally connected pins (can be tied to ground plane)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "No Connect (N/C)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-19T05:06:25+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "a4a8af9d83087702671317ab290f50b102736b2089ea5e4701ff3b86a0130e8c",
+    "source_pdf_sha256": "27b40f0bc4b5b23c5d4feb7ed56f4819ac1d9e431014accadd14ced673dcc430",
+    "pdf_size": 744754,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-19T05:06:25+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

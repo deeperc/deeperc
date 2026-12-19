@@ -1,0 +1,795 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VCC Power Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VCC"
+      ],
+      "applies_to": "VCC pin in 6 SOT23 and A1 in 6 WLP",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 1.3,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VCC",
+      "citations": {
+        "supply_min": {
+          "quote": "Operating Voltage Range VCC 1.3 5.5 V",
+          "page": 6,
+          "section": "6 SOT23",
+          "match": "verbatim"
+        },
+        "supply_max": {
+          "quote": "Operating Voltage Range VCC 1.3 5.5 V",
+          "page": 6,
+          "section": "6 SOT23",
+          "match": "verbatim"
+        },
+        "supply_abs_max": {
+          "quote": "VCC to GND..............................................................-0.3V to +6V",
+          "page": 6,
+          "section": "Table 1. MAX16150 Input Timing Characteristics. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12",
+          "match": "partial"
+        },
+        "absolute_max_voltage": {
+          "quote": "VCC to GND..............................................................-0.3V to +6V",
+          "page": 6,
+          "section": "Table 1. MAX16150 Input Timing Characteristics. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12",
+          "match": "partial"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "Table 1. MAX16150 Input Timing Characteristics. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12"
+    },
+    {
+      "group_name": "GND Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "?|GND"
+      ],
+      "applies_to": "GND pin in 6 SOT23 and A2 in 6 WLP",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "PB_IN Pushbutton Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "?|PB_IN"
+      ],
+      "applies_to": "PB_IN pin in 6 SOT23 and A3 in 6 WLP",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 60.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "absolute_max_voltage": {
+          "quote": "PB_IN to GND.........................................................-60V to +60V",
+          "page": 6,
+          "section": "Table 1. MAX16150 Input Timing Characteristics. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12",
+          "match": "partial"
+        },
+        "VIH_min_alts[0]": {
+          "quote": "Input High Voltage VIH CLR and PB_IN VCC= 2.7V to 5.5V 70 %VCC",
+          "page": null,
+          "section": null,
+          "match": "foreign"
+        },
+        "VIH_min_alts[1]": {
+          "quote": "Input High Voltage VIH CLR and PB_IN VCC= 1.3V to 2.7V 80 %VCC",
+          "page": null,
+          "section": null,
+          "match": "foreign"
+        },
+        "VIL_max_expr": {
+          "quote": "Input Low Voltage VIL CLR and PB_IN 30 %VCC",
+          "page": 6,
+          "section": "Table 1. MAX16150 Input Timing Characteristics. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12",
+          "match": "foreign"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "Table 1. MAX16150 Input Timing Characteristics. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12",
+      "VIH_min_alts": [
+        {
+          "condition": "VCC = 2.7V to 5.5V",
+          "value": null,
+          "expr": "0.7*VCC"
+        },
+        {
+          "condition": "VCC = 1.3V to 2.7V",
+          "value": null,
+          "expr": "0.8*VCC"
+        }
+      ],
+      "VIL_max_expr": "0.3*VCC"
+    },
+    {
+      "group_name": "OUT Latched Output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "?|OUT"
+      ],
+      "applies_to": "OUT pin in 6 SOT23 and B1 in 6 WLP",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "absolute_max_voltage": {
+          "quote": "OUT to GND............................................-0.3V to +6V",
+          "page": 6,
+          "section": "Table 1. MAX16150 Input Timing Characteristics. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12",
+          "match": "verbatim"
+        },
+        "VOH_min_alts[0]": {
+          "quote": "VCC= 3.3V, ISOURCE= 20mA V 0.1 - OUT Output Voltage",
+          "page": 10,
+          "section": "6 SOT23 6 WLP",
+          "match": "foreign"
+        },
+        "VOH_min_alts[1]": {
+          "quote": "VCC= 2.0V, IOUT= 2mA V 0.02 -",
+          "page": null,
+          "section": null,
+          "match": "foreign"
+        },
+        "VOH_min_alts[2]": {
+          "quote": "VCC= 1.3V, ISOURCE= 500uA V 0.02 -",
+          "page": null,
+          "section": null,
+          "match": "foreign"
+        },
+        "VOL_max_alts[0]": {
+          "quote": "VCC= 3.3V, ISINK= 1.6mA 0.4",
+          "page": 7,
+          "section": null,
+          "match": "verbatim"
+        },
+        "VOL_max_alts[1]": {
+          "quote": "VCC= 1.3V, ISINK= 200\u03bcA 0.2",
+          "page": 7,
+          "section": null,
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "Table 1. MAX16150 Input Timing Characteristics. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12",
+      "VOH_min_alts": [
+        {
+          "condition": "VCC = 3.3V, ISOURCE = 20mA",
+          "value": null,
+          "expr": "VCC-0.1"
+        },
+        {
+          "condition": "VCC = 2.0V, IOUT = 2mA",
+          "value": null,
+          "expr": "VCC-0.02"
+        },
+        {
+          "condition": "VCC = 1.3V, ISOURCE = 500uA",
+          "value": null,
+          "expr": "VCC-0.02"
+        }
+      ],
+      "VOL_max_alts": [
+        {
+          "condition": "VCC = 3.3V, ISINK = 1.6mA",
+          "value": 0.4,
+          "expr": null
+        },
+        {
+          "condition": "VCC = 1.3V, ISINK = 200\u03bcA",
+          "value": 0.2,
+          "expr": null
+        }
+      ]
+    },
+    {
+      "group_name": "INT Interrupt Output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "?|INT"
+      ],
+      "applies_to": "INT pin in 6 SOT23 and B2 in 6 WLP",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "absolute_max_voltage": {
+          "quote": "INT to GND............................................-0.3V to +6V",
+          "page": 6,
+          "section": "Table 1. MAX16150 Input Timing Characteristics. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12",
+          "match": "partial"
+        },
+        "VOL_max_alts[0]": {
+          "quote": "VCC= 3.3V, ISINK= 1mA 0.2",
+          "page": 7,
+          "section": null,
+          "match": "verbatim"
+        },
+        "VOL_max_alts[1]": {
+          "quote": "VCC= 1.3V, ISINK= 200\u03bcA 0.2",
+          "page": 7,
+          "section": null,
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "Table 1. MAX16150 Input Timing Characteristics. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12",
+      "VOL_max_alts": [
+        {
+          "condition": "VCC = 3.3V, ISINK = 1mA",
+          "value": 0.2,
+          "expr": null
+        },
+        {
+          "condition": "VCC = 1.3V, ISINK = 200\u03bcA",
+          "value": 0.2,
+          "expr": null
+        }
+      ]
+    },
+    {
+      "group_name": "CLR Clear Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "?|CLR"
+      ],
+      "applies_to": "CLR pin in 6 SOT23 and B3 in 6 WLP",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "absolute_max_voltage": {
+          "quote": "CLR,INT, OUT to GND............................................-0.3V to +6V",
+          "page": 6,
+          "section": "Table 1. MAX16150 Input Timing Characteristics. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12",
+          "match": "verbatim"
+        },
+        "VIH_min_alts[0]": {
+          "quote": "Input High Voltage VIH CLR and PB_IN VCC= 2.7V to 5.5V 70 %VCC",
+          "page": null,
+          "section": null,
+          "match": "foreign"
+        },
+        "VIH_min_alts[1]": {
+          "quote": "Input High Voltage VIH CLR and PB_IN VCC= 1.3V to 2.7V 80 %VCC",
+          "page": null,
+          "section": null,
+          "match": "foreign"
+        },
+        "VIL_max_expr": {
+          "quote": "Input Low Voltage VIL CLR and PB_IN 30 %VCC",
+          "page": 6,
+          "section": "Table 1. MAX16150 Input Timing Characteristics. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12",
+          "match": "foreign"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "Table 1. MAX16150 Input Timing Characteristics. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12",
+      "VIH_min_alts": [
+        {
+          "condition": "VCC = 2.7V to 5.5V",
+          "value": null,
+          "expr": "0.7*VCC"
+        },
+        {
+          "condition": "VCC = 1.3V to 2.7V",
+          "value": null,
+          "expr": "0.8*VCC"
+        }
+      ],
+      "VIL_max_expr": "0.3*VCC"
+    }
+  ],
+  "default_group": "OUT Latched Output",
+  "extraction_meta": {
+    "extractor": "haiku_pdfplumber",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-11-28T01:59:16+00:00",
+    "schema_version": 1,
+    "pin_numbers_removed": {
+      "date": "2026-11-27",
+      "pairs_rewritten": 6,
+      "entries_dropped_as_duplicates": 0,
+      "reason": "NUMBER|NAME pin numbers from a fresh extraction are uncited and unvalidated; rewritten to ?|NAME before the document check (TODO-225)"
+    },
+    "pin_numbers_checked": {
+      "date": "2026-11-27",
+      "checker": [
+        {
+          "module": "steps/pin_number_check.py",
+          "sha256": "30f0344efafbb9bf2a40bc3d84edd7e1bc580b1cb746326c675a7c5783a1f790"
+        },
+        {
+          "module": "steps/package_key.py",
+          "sha256": "b6c2ef0b447f7e421615741905fcf0c17b53f1c4989ebbd162fe88cedc2c3e1c"
+        }
+      ],
+      "pdf": {
+        "path": "netlist_corpus/datasheets/misc/max16150aut_t.pdf",
+        "sha256": "83687adcab214bdd50fe8ad32bad861b22b074a185be4cba258ad44f9c76dd50"
+      },
+      "packages": [
+        "SOT-23-6"
+      ],
+      "restored": [],
+      "counts": {
+        "confirmed": 0,
+        "contradicted": 0,
+        "not_shown": 6,
+        "no_table": 0
+      }
+    }
+  },
+  "provenance": {
+    "source_hash": "f4bf94610503c23216206ca6facbeb565237919b8b2901a003b79a7dd79b9dc9",
+    "source_pdf_sha256": "83687adcab214bdd50fe8ad32bad861b22b074a185be4cba258ad44f9c76dd50",
+    "pdf_size": 724476,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-11-28T01:59:16+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 3,
+      "depth": 1,
+      "ratio": 0.846
+    },
+    "extractor_fingerprint": {
+      "fields": {
+        "model": "claude-haiku-4-5-20251001",
+        "temperature_sent": 0,
+        "thinking": "NONE",
+        "max_tokens": 16384,
+        "template_sha256": "7aea41e93251d1a541160ba64e2960c9cdcf84e4ce0dfbc13d6c38282dc5e94d",
+        "slice": {
+          "SLICE_THRESHOLD_CHARS": 390000,
+          "_FRONT_CHARS": 8000,
+          "_WINDOW_CHARS": 5000,
+          "_DENSITY_PROBE": 3500,
+          "_SUPPLY_WINDOW_CHARS": 3000,
+          "_ABS_MAX_RE": {
+            "pattern": "absolute\\s+maximum\\s+ratings?",
+            "flags": 34
+          },
+          "_DC_CHAR_RE": {
+            "pattern": "(dc\\s+characteristics|dc\\s+electrical\\s+characteristics|electrical\\s+characteristics)",
+            "flags": 34
+          },
+          "_SUPPLY_NAME_RE": {
+            "pattern": "\\b(IOVDD|DVDD|AVDD|VDDA|VDD|AVCC|VCCA|VCC|USB_?VDD)\\b",
+            "flags": 32
+          },
+          "_VRANGE_RE": {
+            "pattern": "\\d\\.\\d+\\s*(?:V\\b|to\\b|[\u2013\\-/]\\s*)\\s*\\d\\.?\\d*|nominal\\s+voltage",
+            "flags": 34
+          }
+        },
+        "input_path": "pdfplumber_full",
+        "glue_version": 1,
+        "draws": 3,
+        "aggregate": "majority_2of3_null_on_disagree; citation=base_replicate; one_entry_alts=plain",
+        "validator_version": "3",
+        "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539"
+      },
+      "sha256": "3a28471514ccd32e802c9542702f1f15db5e80897a1436c47850e7e254f17570"
+    },
+    "pdfplumber_version": "0.11.9",
+    "service_tier": "batch",
+    "request_sha256": "f05d931c4ab7ae29358648f9c5a54af5e5be24ad13511e0eb6385d72b4f12642",
+    "input_regime": "whole",
+    "validation": {
+      "validator_version": "3",
+      "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539",
+      "stem": "max16150aut_t",
+      "counts": {
+        "groups": 6,
+        "malformed_groups": 0,
+        "citations": 21,
+        "sibling_fallback": 0,
+        "nulled_a": 0,
+        "nulled_f": 0,
+        "expr_bare_coerced": 0,
+        "expr_bare_moved": 0,
+        "expr_bare_dropped": 0,
+        "expr_railless_nulled": 0,
+        "retyped": 0,
+        "na_nulled": 0,
+        "rating_nulled": 0,
+        "default_group_nulled": 0,
+        "example_pins_blanket_dropped": 0,
+        "example_pins_null_to_empty": 0,
+        "example_pins_malformed": 0
+      },
+      "match": {
+        "verbatim": 8,
+        "layout": 0,
+        "partial": 4,
+        "foreign": 9,
+        "no-quote": 0
+      },
+      "groups_touched": {
+        "a": [],
+        "f": [],
+        "f4": [],
+        "retype": [],
+        "na": [],
+        "rating": [],
+        "504": []
+      },
+      "nulled": [],
+      "coerced": [],
+      "retyped": [],
+      "b_flags": [],
+      "f_outcomes": [
+        {
+          "group": "VCC Power Supply",
+          "index": 0,
+          "field": "absolute_max_voltage",
+          "value": 6.0,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "VCC Power Supply",
+          "index": 0,
+          "field": "supply_min",
+          "value": 1.3,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VCC Power Supply",
+          "index": 0,
+          "field": "supply_max",
+          "value": 5.5,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VCC Power Supply",
+          "index": 0,
+          "field": "supply_abs_max",
+          "value": 6.0,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "PB_IN Pushbutton Input",
+          "index": 2,
+          "field": "absolute_max_voltage",
+          "value": 60.0,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "OUT Latched Output",
+          "index": 3,
+          "field": "absolute_max_voltage",
+          "value": 6.0,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "INT Interrupt Output",
+          "index": 4,
+          "field": "absolute_max_voltage",
+          "value": 6.0,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "CLR Clear Input",
+          "index": 5,
+          "field": "absolute_max_voltage",
+          "value": 6.0,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        }
+      ],
+      "majority": {
+        "valid_draws": [
+          1,
+          2,
+          3
+        ],
+        "n_draws": 3,
+        "base_replicate": 1,
+        "base_without_probe": 1,
+        "probe": {
+          "pin": "mj-probe-0|MJ_FALLBACK_PROBE",
+          "dropped": false,
+          "group_per_draw": {
+            "1": "OUT Latched Output",
+            "2": "OUT Latched Output",
+            "3": "OUT Latched Output"
+          },
+          "agreement": {
+            "1": 8,
+            "2": 8,
+            "3": 8
+          },
+          "base_changed": false
+        },
+        "supply_set": {
+          "kept": [],
+          "nulled": []
+        },
+        "pin_list": {
+          "size": 6,
+          "source": "union_example_pins",
+          "entries_per_replicate": {
+            "1": 6,
+            "2": 6,
+            "3": 6
+          }
+        },
+        "counts": {
+          "DISAGREE": 0,
+          "GROUP-SPLIT": 0,
+          "GROUP-SPLIT_valued": 0,
+          "GROUP-NOVOTE": 0,
+          "GROUP-NOVOTE_valued": 0,
+          "SUPPLY-SET-KEPT": 0,
+          "SUPPLY-SET-NULL": 0,
+          "SUPPLY-SET-NULL_valued": 0,
+          "nulled_disagree": 0,
+          "nulled_majority": 0,
+          "vote_raw_string": 0,
+          "citation_from_other_replicate": 0,
+          "base_unresolved_pin_fields": 0,
+          "written_plain_from_alts": 0
+        },
+        "per_field": {
+          "supply_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "supply_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "supply_abs_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "absolute_max_voltage": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VIH_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VIL_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VOH_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VOL_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          }
+        },
+        "disagree": [],
+        "source_labels": "re-derived with extraction_validator._source_label",
+        "request_sha256s": {
+          "1": "f05d931c4ab7ae29358648f9c5a54af5e5be24ad13511e0eb6385d72b4f12642",
+          "2": "f05d931c4ab7ae29358648f9c5a54af5e5be24ad13511e0eb6385d72b4f12642",
+          "3": "f05d931c4ab7ae29358648f9c5a54af5e5be24ad13511e0eb6385d72b4f12642"
+        },
+        "draw_counts": {
+          "1": {
+            "groups": 6,
+            "malformed_groups": 0,
+            "citations": 21,
+            "sibling_fallback": 0,
+            "nulled_a": 0,
+            "nulled_f": 0,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 0,
+            "rating_nulled": 0,
+            "default_group_nulled": 0,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          },
+          "2": {
+            "groups": 6,
+            "malformed_groups": 0,
+            "citations": 21,
+            "sibling_fallback": 0,
+            "nulled_a": 0,
+            "nulled_f": 0,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 0,
+            "rating_nulled": 0,
+            "default_group_nulled": 0,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          },
+          "3": {
+            "groups": 6,
+            "malformed_groups": 0,
+            "citations": 21,
+            "sibling_fallback": 0,
+            "nulled_a": 0,
+            "nulled_f": 0,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 0,
+            "rating_nulled": 0,
+            "default_group_nulled": 0,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          }
+        }
+      }
+    }
+  }
+}

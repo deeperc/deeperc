@@ -160,7 +160,8 @@ def test_read_timeout_is_bounded(tmp_path):
         dest = tmp_path / "out.pdf"
         start = time.monotonic()
         ok = dl.download_with_backoff(
-            server.url, dest, delay=0.0, session=_session(), max_retries=1
+            server.url, dest, delay=0.0, session=_session(), max_retries=1,
+            allow_loopback=True,  # TODO-678: the server is on 127.0.0.1
         )
         elapsed = time.monotonic() - start
         assert ok is False
@@ -178,7 +179,10 @@ def test_fast_valid_pdf_succeeds(tmp_path):
     try:
         dest = tmp_path / "out.pdf"
         start = time.monotonic()
-        ok = dl.download_with_backoff(url, dest, delay=0.0, session=_session())
+        ok = dl.download_with_backoff(
+            url, dest, delay=0.0, session=_session(),
+            allow_loopback=True,  # TODO-678: the server is on 127.0.0.1
+        )
         elapsed = time.monotonic() - start
         assert ok is True
         assert dest.exists()
@@ -197,7 +201,10 @@ def test_slow_valid_pdf_succeeds(tmp_path):
     try:
         dest = tmp_path / "out.pdf"
         start = time.monotonic()
-        ok = dl.download_with_backoff(url, dest, delay=0.0, session=_session())
+        ok = dl.download_with_backoff(
+            url, dest, delay=0.0, session=_session(),
+            allow_loopback=True,  # TODO-678: the server is on 127.0.0.1
+        )
         elapsed = time.monotonic() - start
         assert ok is True
         assert dest.exists()

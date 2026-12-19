@@ -82,7 +82,9 @@ def _record_unclaimed_power_pin(refdes: str, pin_name: str, net_name: str,
 # referenced by _power_pin_recognition below and by out-of-tree scan scripts.
 # The 'exact'/'prefix' two-tier recognition semantics are UNCHANGED; only the
 # exact-tier membership list is now shared (it gains VDDH/VDDL from the base).
-from steps.passive_traversal import SUPPLY_PIN_NAMES
+from steps.passive_traversal import SUPPLY_PIN_NAMES, BridgeType, classify_component
+from steps.part_class import refdes_class
+from steps.step_06_power import GROUND_NET_RE
 
 POWER_PIN_NAMES = SUPPLY_PIN_NAMES
 
@@ -222,7 +224,111 @@ def _is_ground_pin_name(pin_name: str) -> bool:
     return pin_name.upper().strip() in GROUND_PIN_NAMES
 
 
+# ── power_out-driven rails (TODO-654, ruled D1-D3; step_08c-LOCAL) ─────────────
+# A net on which a qualifying power_out pin sits, or that is one fuse / ferrite /
+# 0-ohm part away from such a net, is a rail for the branch-6 power-pin WARN only.
+# Nothing is added to step_06's power_nets or confirmed_voltages.
+#
+# D2 exclusions — a power_out pin whose NAME is a switch / compensation node or a
+# negative / return pin does not make a rail.
+_POWER_OUT_NODE_NAME_RE = re.compile(
+    r"^(?:SW|LX|BST|BOOT|VCAP|CAP|FB|COMP)(?:_?[0-9]+)?$")
+
+
+def _is_power_out_pintype(pintype: str) -> bool:
+    toks = (pintype or "").split("+")
+    return "power_out" in toks and "no_connect" not in toks
+
+
+def _power_out_pin_qualifies(pin_name: str) -> bool:
+    """True when a power_out pin's NAME may make its net a rail (D2)."""
+    name = (pin_name or "").upper().strip()
+    if not name:
+        return False
+    if _POWER_OUT_NODE_NAME_RE.match(name):
+        return False
+    if name.endswith("-"):
+        return False
+    if GROUND_NET_RE.match(name):
+        return False
+    return True
+
+
+_FUSE_REFDES_RE = re.compile(r"^F\d", re.IGNORECASE)
+
+
+def _is_fuse_ferrite_or_zero_ohm(comp) -> bool:
+    """D3: a fuse, ferrite bead or 0-ohm resistor.
+
+    0-ohm = passive_traversal.classify_component bridge_type JUMPER (refdes R*,
+    parsed value == 0). Ferrite = classify_component INDUCTOR with refdes FB*, or
+    a libsource/footprint naming a ferrite/bead. Fuse = refdes F<digit>, or a
+    libsource/footprint naming a fuse (no existing classifier identifies fuses).
+    A plain inductor / diode / non-zero resistor never qualifies."""
+    ref = classify_component(comp)
+    if ref is not None:
+        if ref.bridge_type == BridgeType.JUMPER:
+            return True
+        if ref.bridge_type == BridgeType.INDUCTOR and refdes_class(comp.refdes) == "bead":
+            return True
+    text = " ".join(
+        (getattr(comp, a, "") or "") for a in
+        ("libsource_lib", "libsource_part", "footprint")).casefold()
+    if "ferrite" in text or "bead" in text:
+        return True
+    if _FUSE_REFDES_RE.match(comp.refdes) or "fuse" in text:
+        return True
+    return False
+
+
+def _power_out_rail_nets(components, pintypes: dict) -> dict:
+    """{net name: ('a', refdes, pin_name) | ('b', bridge refdes, source net)} for every
+    net that counts as a rail via a qualifying power_out pin (a) or via one fuse /
+    ferrite / 0-ohm part from such a net (b). Pure; reads only its arguments."""
+    direct: dict = {}
+    for comp in components:
+        if comp.refdes.startswith("#"):
+            continue
+        for pin in comp.pins:
+            if not pin.net:
+                continue
+            if (_is_power_out_pintype(pintypes.get((comp.refdes, pin.pin_id), ""))
+                    and _power_out_pin_qualifies(pin.pin_name)):
+                direct.setdefault(pin.net, ("a", comp.refdes, pin.pin_name))
+    rails = dict(direct)
+    for comp in components:
+        if comp.refdes.startswith("#") or len(comp.pins) != 2:
+            continue
+        n1, n2 = comp.pins[0].net, comp.pins[1].net
+        if not n1 or not n2 or n1 == n2:
+            continue
+        if not _is_fuse_ferrite_or_zero_ohm(comp):
+            continue
+        for src, dst in ((n1, n2), (n2, n1)):
+            if src in direct and dst not in rails:
+                rails[dst] = ("b", comp.refdes, src)
+    return rails
+
+
 _POWER_FLAG_NET_RE = re.compile(r"#FLG\d*|#PWR\d*|PWR_FLAG", re.IGNORECASE)
+
+
+# TODO-655 (ruled, TODO-651 batch 2 decision 4): battery-negative net names. A
+# ground pin on one is not flagged "not classified as a ground net". Local to
+# 08c: GROUND_NET_RE (step_06) is unchanged, nothing is added to ground nets.
+# Whole-name match, case-insensitive; SEP = start of name, "/", "_" or space.
+_BATT_NEG_NET_RE = re.compile(
+    r"(?:^|[/_ ])(?:"
+    r"(?:B|BAT|BATT|VBAT|BATTERY|CELL|PACK)[0-9]*-"
+    r"|(?:BAT|BATT|VBAT|BATTERY|CELL|PACK)[0-9]*_(?:N|NEG|MINUS)"
+    r"|B_(?:NEG|MINUS)"
+    r")$",
+    re.IGNORECASE,
+)
+
+
+def _is_battery_negative_net(net_name: str) -> bool:
+    return bool(_BATT_NEG_NET_RE.search(net_name or ""))
 
 
 def _is_synthetic_unconnected_net(net_name: str) -> bool:
@@ -270,6 +376,7 @@ def check_structural_integrity(
 
     normalized_power = {normalize_net_name(n) for n in confirmed_voltages.keys()}
     normalized_ground = {normalize_net_name(n) for n in ground_nets}
+    po_rails = _power_out_rail_nets(components, pintypes)
 
     results = []
 
@@ -412,6 +519,29 @@ def check_structural_integrity(
                 _record_unclaimed_power_pin(comp.refdes, pin.pin_name, net_name,
                                             pin_count_on_net)
                 continue
+
+            # 6.5 (TODO-654) A net driven by a qualifying power_out pin, or one
+            #     fuse / ferrite / 0-ohm part away from one, is a rail. Ends exactly
+            #     as branch 2.5 (PASS, same evidence text). Exact-set power pins only
+            #     (prefix-only pins above emit nothing, unchanged); ground pins fall
+            #     through to the WARN below, unchanged.
+            elif is_power and net_name in po_rails:
+                status = "PASS"
+                evidence = (
+                    f"Power pin {pin.pin_name} on {comp.refdes} connected to "
+                    f"power rail {net_name} (recognized rail name, voltage "
+                    f"unconfirmed)"
+                )
+
+            # 6.6 (TODO-655) A ground pin on a battery-negative net ends exactly as
+            #     a ground pin on a recognised ground net (branch 3, same evidence).
+            elif (not is_power and is_ground
+                  and _is_battery_negative_net(net_name)):
+                status = "PASS"
+                evidence = (
+                    f"Ground pin {pin.pin_name} on {comp.refdes} connected to "
+                    f"ground net {net_name}"
+                )
 
             else:
                 status = "WARN"

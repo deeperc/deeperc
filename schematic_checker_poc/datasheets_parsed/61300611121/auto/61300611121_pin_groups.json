@@ -1,0 +1,65 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Pin Header Connector Pins",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "applies_to": "All 6 pins of the WR-PHD connector",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 250.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Not specified - passive connector",
+      "abs_max_source": "Electrical Properties - Working Voltage"
+    }
+  ],
+  "default_group": "Pin Header Connector Pins",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T14:56:08+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "7bcb810339228ce999f68d9b5e27eec3e4ab6093d250996a2cf8a838de19cc35",
+    "source_pdf_sha256": "c54a02fba6e8df8b12cd81d7b7c85da8466ee474df28b3020870f0b7787cbb9c",
+    "pdf_size": 439329,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T14:56:08+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

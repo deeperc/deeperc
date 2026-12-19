@@ -1,0 +1,119 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VCC Power Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "1"
+      ],
+      "applies_to": "VCC input supply pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 2.7,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VCC",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1"
+    },
+    {
+      "group_name": "Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "2"
+      ],
+      "applies_to": "GND ground pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Enable Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "3"
+      ],
+      "applies_to": "EN precision enable pin",
+      "VIH_min": 1.0,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Electrical Characteristics, Section 6.5 (EN pin threshold)",
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1"
+    },
+    {
+      "group_name": "Open-Drain Flag Outputs",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "4",
+        "5",
+        "6"
+      ],
+      "applies_to": "FLAG1, FLAG2, FLAG3 open-drain output pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1"
+    }
+  ],
+  "default_group": "Open-Drain Flag Outputs",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-22T04:31:18+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "50855dd21e72ca6a38bd007020651e14dff01fda4c52174409eca0b7b25d9ea1",
+    "source_pdf_sha256": "31b99b605b27a17cbf50459827252954c6bd56c391a036738f3c05c9d4693219",
+    "pdf_size": 1835255,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-22T04:31:18+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 3,
+      "depth": 1,
+      "ratio": 0.722
+    }
+  }
+}

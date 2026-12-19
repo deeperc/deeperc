@@ -270,8 +270,8 @@ def test_export_repo_real_kicad_cli_clear_project(tmp_path):
     from pathlib import Path
     fixture_src = None
     for candidate in (
-        str(Path.home() / (
-            "schecker/netlist_corpus/rp2040/raspberrypipress-pico-kicad"
+        str(Path(__file__).resolve().parents[2] / (
+            "netlist_corpus/rp2040/raspberrypipress-pico-kicad"
             "/eg/ch11/rp2040_game_con/con_button1.kicad_sch"
         )),
     ):

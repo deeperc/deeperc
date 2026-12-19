@@ -1,0 +1,123 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Supply Voltage (VCC)",
+      "pin_type": "power",
+      "example_pins": [
+        "9"
+      ],
+      "applies_to": "VCC supply pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.5,
+      "supply_min": 3.0,
+      "supply_max": 4.3,
+      "supply_abs_max": 5.5,
+      "supply_rail_name": "VCC",
+      "VIH_source": null,
+      "abs_max_source": "Table 5. Limiting values"
+    },
+    {
+      "group_name": "Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "3"
+      ],
+      "applies_to": "GND pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Digital Control Inputs (S, OE)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "10",
+        "8"
+      ],
+      "applies_to": "Select input (S) and Output Enable input (OE)",
+      "VIH_min": 1.3,
+      "VIL_max": 0.5,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 7. Static characteristics (VIH at VCC=3.0V to 3.6V)",
+      "abs_max_source": "Table 5. Limiting values"
+    },
+    {
+      "group_name": "Analog Switch Pins (HSD1+, HSD1-, HSD2+, HSD2-, D+, D-)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "5",
+        "4",
+        "7",
+        "6",
+        "1",
+        "2"
+      ],
+      "applies_to": "High-speed differential signal pins and common I/O pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Table 5. Limiting values (switch voltage range 0.5V to +5.5V)"
+    }
+  ],
+  "default_group": "Analog Switch Pins (HSD1+, HSD1-, HSD2+, HSD2-, D+, D-)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-22T05:16:35+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "a16140a17a2ae4110d9d53244e23a44090e3815fe638ba1b555526f88fe0b426",
+    "source_pdf_sha256": "de4de5ddaf3e1f8d2f87df3a2113e23d762651fd1d3e5a2025990c03110a8cf4",
+    "pdf_size": 804748,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-22T05:16:35+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 3,
+      "depth": 1,
+      "ratio": 0.692
+    }
+  }
+}

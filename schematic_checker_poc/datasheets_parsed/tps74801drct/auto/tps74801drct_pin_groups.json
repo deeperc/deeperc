@@ -1,0 +1,133 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VCC",
+      "pin_type": "power",
+      "example_pins": [
+        "VCC"
+      ],
+      "applies_to": "Main power supply",
+      "VIH_min": 2.7,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 5.5,
+      "absolute_max_voltage": 6,
+      "supply_min": 2.7,
+      "supply_max": 5.5,
+      "supply_abs_max": 6,
+      "supply_rail_name": "VCC",
+      "VIH_source": "Recommended Operating Conditions",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "VOUT",
+      "pin_type": "power",
+      "example_pins": [
+        "VOUT"
+      ],
+      "applies_to": "Output voltage",
+      "VIH_min": 0.8,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 3.3,
+      "absolute_max_voltage": 3.3,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": "VOUT",
+      "VIH_source": "Recommended Operating Conditions",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "VIN",
+      "pin_type": "power",
+      "example_pins": [
+        "VIN"
+      ],
+      "applies_to": "Input voltage",
+      "VIH_min": 2.7,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 5.5,
+      "absolute_max_voltage": 6,
+      "supply_min": 2.7,
+      "supply_max": 5.5,
+      "supply_abs_max": 6,
+      "supply_rail_name": "VIN",
+      "VIH_source": "Recommended Operating Conditions",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "BIAS",
+      "pin_type": "power",
+      "example_pins": [
+        "BIAS"
+      ],
+      "applies_to": "Bias supply",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": "BIAS",
+      "VIH_source": "Recommended Operating Conditions",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "FB",
+      "pin_type": "power",
+      "example_pins": [
+        "FB"
+      ],
+      "applies_to": "Feedback",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": "FB",
+      "VIH_source": "Recommended Operating Conditions",
+      "abs_max_source": "Absolute Maximum Ratings"
+    }
+  ],
+  "extraction_meta": {
+    "extractor": "unknown",
+    "model": null,
+    "extracted_at": null,
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "5b54790c4a4d235d9afd759fa072fb92978d20c588f5c1c11123d1735d1b5dd0",
+    "source_pdf_sha256": "2ad5ccba6a39858e26655d2977f7e83e481c5bfc0afb65d7f510baebc04b2dd4",
+    "pdf_size": 3336908,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "full_precap",
+    "stamped_at": "2026-06-30T16:56:58+00:00",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

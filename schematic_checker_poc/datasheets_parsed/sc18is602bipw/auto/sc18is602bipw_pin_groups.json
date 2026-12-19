@@ -1,0 +1,219 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Supply Voltage VDD",
+      "pin_type": "power",
+      "example_pins": [
+        "12"
+      ],
+      "applies_to": "VDD supply pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 2.4,
+      "supply_max": 3.6,
+      "supply_abs_max": 5.5,
+      "supply_rail_name": "VDD",
+      "VIH_source": null,
+      "abs_max_source": "Table 12 - Limiting values"
+    },
+    {
+      "group_name": "Ground VSS",
+      "pin_type": "power",
+      "example_pins": [
+        "4"
+      ],
+      "applies_to": "VSS ground pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 0.0,
+      "supply_max": 0.0,
+      "supply_abs_max": null,
+      "supply_rail_name": "VSS",
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "I2C Bus - SDA/SCL",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "7",
+        "8"
+      ],
+      "applies_to": "SDA (pin 7) and SCL (pin 8) - I2C-bus interface pins",
+      "VIH_min": 0.6,
+      "VIL_max": 0.4,
+      "VOH_min": null,
+      "VOL_max": 0.6,
+      "absolute_max_voltage": 5.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 13 - Static characteristics (Vth(LH))",
+      "abs_max_source": "Table 12 - Limiting values"
+    },
+    {
+      "group_name": "SPI Master Outputs - SPICLK, MOSI",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "11",
+        "6"
+      ],
+      "applies_to": "SPICLK (pin 11) and MOSI (pin 6) - SPI master output pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 2.6,
+      "VOL_max": 0.6,
+      "absolute_max_voltage": 5.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Table 12 - Limiting values"
+    },
+    {
+      "group_name": "SPI Master Input - MISO",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "5"
+      ],
+      "applies_to": "MISO (pin 5) - SPI master input pin",
+      "VIH_min": 0.6,
+      "VIL_max": 0.4,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 13 - Static characteristics (Vth(LH))",
+      "abs_max_source": "Table 12 - Limiting values"
+    },
+    {
+      "group_name": "Slave Select / GPIO - SS0/GPIO0, SS1/GPIO1, SS2/GPIO2, SS3/GPIO3",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "1",
+        "2",
+        "10",
+        "13"
+      ],
+      "applies_to": "SS0/GPIO0 (pin 1), SS1/GPIO1 (pin 2), SS2/GPIO2 (pin 10), SS3/GPIO3 (pin 13) - configurable as SPI slave select or GPIO",
+      "VIH_min": 0.6,
+      "VIL_max": 0.4,
+      "VOH_min": 2.6,
+      "VOL_max": 0.6,
+      "absolute_max_voltage": 5.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 13 - Static characteristics (Vth(LH))",
+      "abs_max_source": "Table 12 - Limiting values"
+    },
+    {
+      "group_name": "Reset Input - RESET",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "3"
+      ],
+      "applies_to": "RESET (pin 3) - active LOW reset input",
+      "VIH_min": 0.6,
+      "VIL_max": 0.4,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 13 - Static characteristics (Vth(LH))",
+      "abs_max_source": "Table 12 - Limiting values"
+    },
+    {
+      "group_name": "Interrupt Output - INT",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "9"
+      ],
+      "applies_to": "INT (pin 9) - active LOW open-drain interrupt output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.6,
+      "absolute_max_voltage": 5.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Table 12 - Limiting values"
+    },
+    {
+      "group_name": "Address Inputs - A0, A1, A2",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "14",
+        "15",
+        "16"
+      ],
+      "applies_to": "A0 (pin 14), A1 (pin 15), A2 (pin 16) - I2C slave address configuration inputs",
+      "VIH_min": 0.6,
+      "VIL_max": 0.4,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 13 - Static characteristics (Vth(LH))",
+      "abs_max_source": "Table 12 - Limiting values"
+    }
+  ],
+  "default_group": "I2C Bus - SDA/SCL",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-21T04:51:04+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "4c3b0bd9f5ceedbd69cfac972a776de4d3f3bc02513c3589bd853d88b23d01c6",
+    "source_pdf_sha256": "f4b7691d3f7fa6eee10d9ecc5d3a840198635f5b1d8724f4d1a5a6a8e935ef85",
+    "pdf_size": 250285,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-21T04:51:04+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

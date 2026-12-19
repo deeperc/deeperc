@@ -42,6 +42,14 @@ class ComponentIR:
     # resolve -- effective_mpn's fallback then makes this field a no-op by
     # construction (kb_identity_gap/REPORT.md Step 3).
     resolved_mpn: str | None = None
+    # TODO-259: part-number field values the resolver may try, cache-only, when
+    # part_number is not served: (source, field name, value) with source
+    # "component" or "libpart", in fallback_fields' D2 order. Empty by default.
+    fallback_fields: list[tuple[str, str, str]] = field(default_factory=list)
+    # TODO-666: the key this part's extraction_metadata / seen_parts entry is
+    # stored under (the pipeline's part_keys[refdes]). None when the pipeline
+    # did not key it; metadata_key() then falls back to part_number.
+    part_key: str | None = None
 
     @property
     def mpn(self) -> str:
@@ -50,6 +58,10 @@ class ComponentIR:
     @property
     def effective_mpn(self) -> str:
         return self.resolved_mpn or self.part_number
+
+    def metadata_key(self) -> str:
+        """TODO-666: the extraction_metadata / seen_parts lookup key."""
+        return self.part_key if self.part_key is not None else self.part_number
 
 
 @dataclass
@@ -251,11 +263,100 @@ def _read_libpart_descriptions(tree: list) -> dict[tuple[str, str], str]:
     return out
 
 
+def _read_libpart_fields(tree: list) -> dict[tuple[str, str], list[tuple[str, str]]]:
+    """(libparts (libpart (lib L) (part P) (fields (field (name N) V) ...))) ->
+    {(L, P): [(N, V), ...]} in file order; the first libpart per (L, P) wins
+    (TODO-259)."""
+    out: dict[tuple[str, str], list[tuple[str, str]]] = {}
+    libparts_node = _find(tree, 'libparts')
+    if not libparts_node:
+        return out
+    for lp in _find_all(libparts_node, 'libpart'):
+        key = (_atom(lp, 'lib') or '', _atom(lp, 'part') or '')
+        if key in out:
+            continue
+        out[key] = _field_pairs(lp)
+    return out
+
+
+def _field_pairs(node: list) -> list[tuple[str, str]]:
+    """(fields (field (name N) V) ...) under node -> [(N, V), ...]; a field with
+    no value element is left out."""
+    fields_node = _find(node, 'fields')
+    if not fields_node:
+        return []
+    return [(_atom(f, 'name') or '', str(f[2]))
+            for f in _find_all(fields_node, 'field') if len(f) >= 3]
+
+
+# ── Part-number fallback fields (TODO-259, Rulings decision 2 / D2) ────────────
+# The names the parser already reads (compared as the parser compares them,
+# name.upper() exactly), then the further names, compared after case-folding
+# with space, underscore and hyphen treated alike. A field's rank is the first
+# entry it matches. Distributor fields and the symbol name are never read.
+_PARSER_PN_NAMES = ('MPN', 'PART_NUMBER', 'PARTNUMBER')
+_FALLBACK_PN_NAMES = ('Manufacturer Part Number', 'Manufacturer Part', 'Mfr Part',
+                      'MFR PN', 'Part Number', 'Part')
+_DISTRIBUTOR_TOKENS = ('digi' 'key', 'digi key', 'mouser', 'lcsc', 'jlcpcb', 'jlc')
+
+
+def _norm_field_name(name: str) -> str:
+    return re.sub(r'[ _-]+', ' ', (name or '').strip().casefold())
+
+
+_FALLBACK_PN_NORM = tuple(_norm_field_name(n) for n in _FALLBACK_PN_NAMES)
+
+
+def _fallback_rank(name: str) -> int | None:
+    """D2 position of a field name, or None when it is not a part-number field."""
+    upper = (name or '').upper()
+    if upper in _PARSER_PN_NAMES:
+        return _PARSER_PN_NAMES.index(upper)
+    norm = _norm_field_name(name)
+    if any(tok in norm for tok in _DISTRIBUTOR_TOKENS):
+        return None
+    if norm in _FALLBACK_PN_NORM:
+        return len(_PARSER_PN_NAMES) + _FALLBACK_PN_NORM.index(norm)
+    return None
+
+
+def fallback_fields(shipped: str, comp_fields: list[tuple[str, str]],
+                    libpart_fields: list[tuple[str, str]]) -> list[tuple[str, str, str]]:
+    """(source, name, value) candidates in D2 order: component fields before
+    libpart fields, each by name rank then file order. Leaves out empty values,
+    a "DNP" value, and a value equal to the shipped string (after strip)."""
+    out: list[tuple[str, str, str]] = []
+    shipped_s = (shipped or '').strip()
+    for source, pairs in (('component', comp_fields), ('libpart', libpart_fields)):
+        ranked = []
+        for pos, (name, value) in enumerate(pairs):
+            rank = _fallback_rank(name)
+            v = (value or '').strip()
+            if rank is None or not v or v.casefold() == 'dnp' or v == shipped_s:
+                continue
+            ranked.append((rank, pos, name, v))
+        out.extend((source, name, v) for _, _, name, v in sorted(ranked))
+    return out
+
+
+_DNP_TRUE_VALUES = frozenset({'1', 'yes', 'y', 'true', 'x', 'dnp'})
+
+
 def _has_dnp_flag(comp: list) -> bool:
-    """TODO-606: the (comp) record carries KiCad's dnp flag, a
-    (property (name "dnp")) child (any value; the name is case-insensitive)."""
-    return any((_atom(node, 'name') or '').lower() == 'dnp'
-               for node in _find_all(comp, 'property'))
+    """TODO-606 / TODO-653: the (comp) record carries KiCad's dnp flag, a
+    (property (name "dnp")) child (the name is case-insensitive). The flag
+    marks the part not fitted only when the property has no value element
+    (KiCad's own Do-not-populate export) or its value, trimmed and
+    case-folded, is one of 1, yes, y, true, x, dnp. Any other value (0, no,
+    false, "", maybe) leaves the part fitted."""
+    for node in _find_all(comp, 'property'):
+        if (_atom(node, 'name') or '').lower() != 'dnp':
+            continue
+        if _find(node, 'value') is None:
+            return True
+        if (_atom(node, 'value') or '').strip().casefold() in _DNP_TRUE_VALUES:
+            return True
+    return False
 
 
 def _extract_components(
@@ -271,6 +372,7 @@ def _extract_components(
         raise ValueError("No (components ...) section found")
 
     descriptions = _read_libpart_descriptions(tree)
+    libpart_fields = _read_libpart_fields(tree)
     components: list[ComponentIR] = []
     for comp in _find_all(components_node, 'comp'):
         refdes = _atom(comp, 'ref') or ''
@@ -283,9 +385,11 @@ def _extract_components(
             for f in _find_all(fields_node, 'field'):
                 fname = _atom(f, 'name') or ''
                 if fname.upper() in ('MPN', 'PART_NUMBER', 'PARTNUMBER'):
-                    if len(f) >= 3:
+                    # TODO-693: a field with no value element, an empty value or
+                    # only spaces counts as absent; try the next such field.
+                    if len(f) >= 3 and str(f[2]).strip():
                         part_number = str(f[2])
-                    break
+                        break
 
         # Pins from (pins (pin (num "1") (name "PA0") ...))
         pins: list[PinIR] = []
@@ -320,6 +424,9 @@ def _extract_components(
             libsource_part=libsource_part,
             libsource_lib=libsource_lib,
             libsource_description=descriptions.get((libsource_lib, libsource_part), ''),
+            fallback_fields=fallback_fields(
+                part_number, _field_pairs(comp),
+                libpart_fields.get((libsource_lib, libsource_part), [])),
         ))
 
     return components

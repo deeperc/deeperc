@@ -1,0 +1,155 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Red LED Anode",
+      "pin_type": "analog",
+      "example_pins": [
+        "1"
+      ],
+      "applies_to": "Red Anode (Pin 1)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 1.8,
+      "supply_max": 2.4,
+      "supply_abs_max": null,
+      "supply_rail_name": "Red Forward Voltage (VF)",
+      "VIH_source": null,
+      "abs_max_source": "Electrical Characteristics"
+    },
+    {
+      "group_name": "Red LED Cathode",
+      "pin_type": "analog",
+      "example_pins": [
+        "2"
+      ],
+      "applies_to": "Red Cathode (Pin 2)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Electrical Characteristics - Reverse Voltage"
+    },
+    {
+      "group_name": "Green LED Anode",
+      "pin_type": "analog",
+      "example_pins": [
+        "3"
+      ],
+      "applies_to": "Green Anode (Pin 3)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 2.7,
+      "supply_max": 3.6,
+      "supply_abs_max": null,
+      "supply_rail_name": "Green Forward Voltage (VF)",
+      "VIH_source": null,
+      "abs_max_source": "Electrical Characteristics"
+    },
+    {
+      "group_name": "Green LED Cathode",
+      "pin_type": "analog",
+      "example_pins": [
+        "4"
+      ],
+      "applies_to": "Green Cathode (Pin 4)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Electrical Characteristics - Reverse Voltage"
+    },
+    {
+      "group_name": "Blue LED Anode",
+      "pin_type": "analog",
+      "example_pins": [
+        "5"
+      ],
+      "applies_to": "Blue Anode (Pin 5)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 2.7,
+      "supply_max": 3.6,
+      "supply_abs_max": null,
+      "supply_rail_name": "Blue Forward Voltage (VF)",
+      "VIH_source": null,
+      "abs_max_source": "Electrical Characteristics"
+    },
+    {
+      "group_name": "Blue LED Cathode",
+      "pin_type": "analog",
+      "example_pins": [
+        "6"
+      ],
+      "applies_to": "Blue Cathode (Pin 6)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Electrical Characteristics - Reverse Voltage"
+    }
+  ],
+  "default_group": "Red LED Anode",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-22T05:18:23+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "8af77715a4f4094cfb6bd21d52060b094d75f4b6f6dd27625fce59b8238e1b7e",
+    "source_pdf_sha256": "983d2c825f2acc2a852cb7b89baf0df816557b2382e29b99b01c9bbf0ec10f7e",
+    "pdf_size": 886136,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-22T05:18:23+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

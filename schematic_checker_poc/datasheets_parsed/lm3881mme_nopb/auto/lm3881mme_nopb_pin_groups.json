@@ -1,0 +1,157 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VCC Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "VCC"
+      ],
+      "applies_to": "Pin 1 - Input Supply voltage",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 2.7,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VCC",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "GND",
+      "pin_type": "power",
+      "example_pins": [
+        "GND"
+      ],
+      "applies_to": "Pin 3 - Ground reference",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Enable Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "EN"
+      ],
+      "applies_to": "Pin 2 - Precision Enable input",
+      "VIH_min": 1.0,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Electrical Characteristics - Enable Pin",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Invert Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "INV"
+      ],
+      "applies_to": "Pin 4 - Output Logic Invert input",
+      "VIH_min": 0.9,
+      "VIL_max": 0.1,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Electrical Characteristics - Invert Pin (90% VCC)",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Timer Adjust Output",
+      "pin_type": "analog",
+      "example_pins": [
+        "TADJ"
+      ],
+      "applies_to": "Pin 5 - Timer Adjust pin for external capacitor",
+      "VIH_min": 1.0,
+      "VIL_max": 0.3,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Electrical Characteristics - High Threshold Level",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Open-Drain Flag Outputs",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "FLAG1",
+        "FLAG2",
+        "FLAG3"
+      ],
+      "applies_to": "Pins 6, 7, 8 - Open-drain output flags",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    }
+  ],
+  "default_group": "Open-Drain Flag Outputs",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T15:03:29+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "eada9760ddc54ac4d4e46ecef9e3c486073375fd383a2d4f81e17364b3786dca",
+    "source_pdf_sha256": "5a16f08fc251070f28d6f2e70eae986a1b57b2cbf13dac2a2325ead2197bd753",
+    "pdf_size": 1087805,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T15:03:29+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 3,
+      "depth": 1,
+      "ratio": 0.643
+    }
+  }
+}

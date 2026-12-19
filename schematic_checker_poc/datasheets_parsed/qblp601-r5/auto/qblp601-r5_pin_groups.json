@@ -1,0 +1,79 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "LED Anode (Pin 1)",
+      "pin_type": "power",
+      "example_pins": [
+        "1"
+      ],
+      "applies_to": "Anode connection for forward biasing",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.0,
+      "supply_min": 1.7,
+      "supply_max": 2.3,
+      "supply_abs_max": 5.0,
+      "supply_rail_name": "VF (Forward Voltage)",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Rating"
+    },
+    {
+      "group_name": "LED Cathode (Pin 2)",
+      "pin_type": "power",
+      "example_pins": [
+        "2"
+      ],
+      "applies_to": "Cathode connection (ground reference)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "LED Cathode (Pin 2)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-02T04:16:23+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "1f54e4c815222d54b3c1b0d3f6b0cad1c317751233e268276557d05eda22edec",
+    "source_pdf_sha256": "20611c8a6a910f4844d8bfe41e052bf47faae1d494eff6160b5d2369dd31a82d",
+    "pdf_size": 387186,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-02T04:16:23+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

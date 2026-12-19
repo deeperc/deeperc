@@ -1,0 +1,61 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "ESDA25P35-1U1M Protection Diode (Pin 1 to Pin 2)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "1",
+        "2"
+      ],
+      "applies_to": "Unidirectional TVS diode pins for transient voltage suppression",
+      "VIH_min": 22.0,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 30.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 10 - VRM (Reverse Stand-Off voltage)",
+      "abs_max_source": "Table 1 - VPP Peak pulse voltage (\u00b130 kV air discharge)"
+    }
+  ],
+  "default_group": "ESDA25P35-1U1M Protection Diode (Pin 1 to Pin 2)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-02T04:16:23+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "b04a88672f1b240b8106aa6813ca455597f6d056f1be8ceb6a6cf2020a483520",
+    "source_pdf_sha256": "ea57a4d81bb8cf98a3eb3d0f08a345d23e0b749bc6281d482509daad4111016a",
+    "pdf_size": 1680862,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-02T04:16:23+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

@@ -17,13 +17,13 @@ from steps.m2_output_conflict import (
 )
 
 
-def _spec(part_number, pin_name, pin_id, pin_type="output", open_drain=False):
+def _spec(part_number, pin_name, pin_id, pin_type="output", open_drain=False, exact=True):
     return ValidatedPinSpec(
         part_number=part_number, pin_name=pin_name, pin_id=pin_id,
         VIH_max=None, VIH_min=None, absolute_max_voltage=None,
         pin_type=pin_type, source_snippet=None, signal_score=0,
         confidence="high", is_verified=True,
-        pin_type_exact=True, open_drain=open_drain,
+        pin_type_exact=exact, open_drain=open_drain,
     )
 
 
@@ -74,9 +74,9 @@ def test_open_drain_veto_clears_to_clean():
     assert len(r.vetoed_pins) == 2
 
 
-def test_bidirectional_pin_skips_net():
-    """Any bidirectional/tri_state/open_collector/open_emitter pin on the net
-    -> whole net skipped, no WOULD_FAIL finding regardless of driver count."""
+def test_tristate_pin_does_not_hide_two_outputs():
+    """TODO-688 (R1): a tri_state pin is set aside and no longer silences the net:
+    two CONFIRMED push-pull outputs (exact, non-open-drain specs) plus it -> WOULD_FAIL."""
     net = NetIR(name="SHARED_BUS", pins=[("U1", "1"), ("U2", "1"), ("U3", "1")])
     comp1 = _comp("U1", "IC1", [("1", "D0", "SHARED_BUS")])
     comp2 = _comp("U2", "IC2", [("1", "D0", "SHARED_BUS")])
@@ -86,10 +86,12 @@ def test_bidirectional_pin_skips_net():
         power_nets=[], ground_nets=[],
         pintypes={("U1", "1"): "output", ("U2", "1"): "output", ("U3", "1"): "tri_state"},
     )
-    results = classify_netlist(ir, pin_specs={})
+    specs = {("U1", "D0"): _spec("IC1", "D0", "1"), ("U2", "D0"): _spec("IC2", "D0", "1")}
+    results = classify_netlist(ir, pin_specs=specs)
     r = next(x for x in results if x.net_name == "SHARED_BUS")
-    assert r.classification == CLASSIFICATION_SKIPPED_BIDIR_TRISTATE
-    assert r.reason == REASON_BIDIR_TRISTATE_PRESENT
+    assert r.classification == CLASSIFICATION_WOULD_FAIL
+    assert r.reason == REASON_GENUINE_MULTIDRIVER
+    assert {d.refdes for d in r.drivers} == {"U1", "U2"}
 
 
 def test_same_refdes_multipin_dedupes_to_one_driver():
@@ -197,7 +199,9 @@ def test_emit_is_fail_only_excluded_nets_emit_nothing():
     }
     assert check_output_conflicts(ir_od, pin_specs) == []
 
-    # bidir present -> whole net skipped
+    # tri_state present with two outputs -> TODO-688: now a finding (see
+    # test_emit_tristate_pin_does_not_hide_two_outputs); skipped here is the
+    # one-output case
     net_b = NetIR(name="SHARED_BUS", pins=[("U1", "1"), ("U2", "1"), ("U3", "1")])
     ir_b = NetlistIR(
         source_file="t",
@@ -205,7 +209,7 @@ def test_emit_is_fail_only_excluded_nets_emit_nothing():
                     _comp("U2", "IC2", [("1", "D0", "SHARED_BUS")]),
                     _comp("U3", "IC3", [("1", "D0", "SHARED_BUS")])],
         nets=[net_b], power_nets=[], ground_nets=[],
-        pintypes={("U1", "1"): "output", ("U2", "1"): "output", ("U3", "1"): "tri_state"},
+        pintypes={("U1", "1"): "output", ("U2", "1"): "input", ("U3", "1"): "tri_state"},
     )
     assert check_output_conflicts(ir_b, pin_specs={}) == []
 
@@ -229,3 +233,270 @@ def test_emit_is_fail_only_excluded_nets_emit_nothing():
         pintypes={("U1", "1"): "output", ("U2", "1"): "output"},
     )
     assert check_output_conflicts(ir_p, pin_specs={}) == []
+
+
+# ── TODO-688: excluded-type pins are set aside, not net-silencing ──────────────
+
+def _net_ir(pins, pintypes):
+    """pins: list of (refdes, pin_name); one pin per call-site refdes, pin_id '1'
+    (a second pin on the same refdes gets the next id). Returns (ir, net_name)."""
+    comps, net_pins, ids = {}, [], {}
+    for refdes, pname in pins:
+        ids[refdes] = ids.get(refdes, 0) + 1
+        pid = str(ids[refdes])
+        comps.setdefault(refdes, []).append((pid, pname, "N1"))
+        net_pins.append((refdes, pid))
+    ir = NetlistIR(
+        source_file="t",
+        components=[_comp(r, "IC_" + r, ps) for r, ps in comps.items()],
+        nets=[NetIR(name="N1", pins=net_pins)],
+        power_nets=[], ground_nets=[],
+        pintypes=pintypes,
+    )
+    return ir
+
+
+def _confirmed(*refs_pins):
+    """pin_specs marking each (refdes, pin_name) pair a confirmed push-pull output."""
+    it = iter(refs_pins)
+    return {(r, n): _spec("IC_" + r, n, "1") for r, n in zip(it, it)}
+
+
+def _classify_n1(ir, pin_specs=None):
+    return next(x for x in classify_netlist(ir, pin_specs=pin_specs or {}) if x.net_name == "N1")
+
+
+def test_two_outputs_plus_each_excluded_type_would_fail():
+    for ex in ("bidirectional", "tri_state", "open_collector", "open_emitter"):
+        ir = _net_ir(
+            [("U1", "A"), ("U2", "B"), ("U3", "C")],
+            {("U1", "1"): "output", ("U2", "1"): "output", ("U3", "1"): ex},
+        )
+        r = _classify_n1(ir, _confirmed("U1", "A", "U2", "B"))
+        assert r.classification == CLASSIFICATION_WOULD_FAIL, ex
+        assert {d.refdes for d in r.drivers} == {"U1", "U2"}, ex
+
+
+def test_emit_tristate_pin_does_not_hide_two_outputs():
+    ir = _net_ir(
+        [("U1", "A"), ("U2", "B"), ("U3", "C")],
+        {("U1", "1"): "output", ("U2", "1"): "output", ("U3", "1"): "tri_state"},
+    )
+    findings = check_output_conflicts(ir, pin_specs=_confirmed("U1", "A", "U2", "B"))
+    assert len(findings) == 1
+    assert findings[0].net == "N1"
+    assert {d["refdes"] for d in findings[0].drivers} == {"U1", "U2"}
+
+
+def test_one_output_plus_excluded_pin_is_skipped():
+    for ex in ("bidirectional", "tri_state", "open_collector", "open_emitter"):
+        ir = _net_ir([("U1", "A"), ("U3", "C")],
+                     {("U1", "1"): "output", ("U3", "1"): ex})
+        r = _classify_n1(ir)
+        assert r.classification == CLASSIFICATION_SKIPPED_BIDIR_TRISTATE, ex
+        assert r.reason == REASON_BIDIR_TRISTATE_PRESENT, ex
+
+
+def test_open_drain_output_plus_excluded_pin_is_skipped():
+    ir = _net_ir(
+        [("U1", "A"), ("U2", "B"), ("U3", "C")],
+        {("U1", "1"): "output", ("U2", "1"): "output", ("U3", "1"): "bidirectional"},
+    )
+    r = _classify_n1(ir, {("U2", "B"): _spec("IC_U2", "B", "1", open_drain=True)})
+    assert r.classification == CLASSIFICATION_SKIPPED_BIDIR_TRISTATE
+    assert r.reason == REASON_BIDIR_TRISTATE_PRESENT
+    assert check_output_conflicts(ir, {("U2", "B"): _spec("IC_U2", "B", "1", open_drain=True)}) == []
+
+
+def test_two_outputs_one_refdes_plus_open_collector_is_skipped():
+    ir = _net_ir(
+        [("U1", "A"), ("U1", "B"), ("U3", "C")],
+        {("U1", "1"): "output", ("U1", "2"): "output", ("U3", "1"): "open_collector"},
+    )
+    r = _classify_n1(ir)
+    assert r.classification == CLASSIFICATION_SKIPPED_BIDIR_TRISTATE
+    assert r.reason == REASON_BIDIR_TRISTATE_PRESENT
+
+
+def test_unarbitrated_ambiguous_pin_plus_excluded_pin_is_skipped():
+    """One output, one unspecified pin with no pin spec, one bidirectional pin: the
+    ambiguous pin could have been a second driver, but the net stays SKIPPED."""
+    ir = _net_ir(
+        [("U1", "A"), ("U2", "B"), ("U3", "C")],
+        {("U1", "1"): "output", ("U2", "1"): "unspecified", ("U3", "1"): "bidirectional"},
+    )
+    r = _classify_n1(ir)
+    assert r.classification == CLASSIFICATION_SKIPPED_BIDIR_TRISTATE
+    assert r.reason == REASON_BIDIR_TRISTATE_PRESENT
+
+
+def test_two_kicad_outputs_no_spec_plus_bidirectional_is_skipped():
+    """The vme-wren shape (IRPS5401 I2C CLK/DATA typed output, bidirectional SoC
+    and connector pins, no confirming pin spec): KiCad output alone does not count
+    on a net with an excluded-type pin -> SKIPPED, no finding."""
+    ir = _net_ir(
+        [("U1", "A"), ("U2", "B"), ("U3", "C"), ("U4", "D")],
+        {("U1", "1"): "output", ("U2", "1"): "output",
+         ("U3", "1"): "bidirectional", ("U4", "1"): "bidirectional"},
+    )
+    r = _classify_n1(ir)
+    assert r.classification == CLASSIFICATION_SKIPPED_BIDIR_TRISTATE
+    assert r.reason == REASON_BIDIR_TRISTATE_PRESENT
+    assert check_output_conflicts(ir, pin_specs={}) == []
+
+
+def test_one_confirmed_one_inexact_output_plus_tristate_is_skipped():
+    ir = _net_ir(
+        [("U1", "A"), ("U2", "B"), ("U3", "C")],
+        {("U1", "1"): "output", ("U2", "1"): "output", ("U3", "1"): "tri_state"},
+    )
+    specs = {("U1", "A"): _spec("IC_U1", "A", "1"),
+             ("U2", "B"): _spec("IC_U2", "B", "1", exact=False)}
+    r = _classify_n1(ir, specs)
+    assert r.classification == CLASSIFICATION_SKIPPED_BIDIR_TRISTATE
+    assert check_output_conflicts(ir, specs) == []
+
+
+def test_two_kicad_outputs_no_spec_no_excluded_pin_would_fail_as_at_base():
+    ir = _net_ir([("U1", "A"), ("U2", "B")],
+                 {("U1", "1"): "output", ("U2", "1"): "output"})
+    r = _classify_n1(ir)
+    assert r.classification == CLASSIFICATION_WOULD_FAIL
+    assert {d.refdes for d in r.drivers} == {"U1", "U2"}
+
+
+# ── TODO-688 Codex review follow-up (F1-F4): excluded-pin path test gaps ───────
+
+def test_open_drain_vetoed_output_does_not_count_with_one_confirmed_driver():
+    """F1: one confirmed output, one exact output spec marked open_drain, one
+    bidirectional pin -> the veto matters (one confirmed driver left) -> SKIPPED."""
+    ir = _net_ir(
+        [("U1", "A"), ("U2", "B"), ("U3", "C")],
+        {("U1", "1"): "output", ("U2", "1"): "output", ("U3", "1"): "bidirectional"},
+    )
+    specs = {("U1", "A"): _spec("IC_U1", "A", "1"),
+             ("U2", "B"): _spec("IC_U2", "B", "1", open_drain=True)}
+    r = _classify_n1(ir, specs)
+    assert r.classification == CLASSIFICATION_SKIPPED_BIDIR_TRISTATE
+    assert r.reason == REASON_BIDIR_TRISTATE_PRESENT
+    assert check_output_conflicts(ir, specs) == []
+
+
+def test_two_confirmed_outputs_on_one_refdes_plus_open_collector_is_skipped():
+    """F2: two confirmed output pins on ONE refdes count as one driver -> SKIPPED."""
+    ir = _net_ir(
+        [("U1", "A"), ("U1", "B"), ("U3", "C")],
+        {("U1", "1"): "output", ("U1", "2"): "output", ("U3", "1"): "open_collector"},
+    )
+    specs = _confirmed("U1", "A", "U1", "B")
+    r = _classify_n1(ir, specs)
+    assert r.classification == CLASSIFICATION_SKIPPED_BIDIR_TRISTATE
+    assert r.reason == REASON_BIDIR_TRISTATE_PRESENT
+    assert check_output_conflicts(ir, specs) == []
+
+
+def test_excluded_pin_never_counts_even_with_a_confirming_spec():
+    """F3: the tri_state pin has an exact output spec; it is still set aside. One
+    confirmed output plus one output with no spec -> SKIPPED."""
+    ir = _net_ir(
+        [("U1", "A"), ("U2", "B"), ("U3", "C")],
+        {("U1", "1"): "output", ("U2", "1"): "output", ("U3", "1"): "tri_state"},
+    )
+    specs = _confirmed("U1", "A", "U3", "C")
+    r = _classify_n1(ir, specs)
+    assert r.classification == CLASSIFICATION_SKIPPED_BIDIR_TRISTATE
+    assert r.reason == REASON_BIDIR_TRISTATE_PRESENT
+    assert check_output_conflicts(ir, specs) == []
+
+
+def test_kicad_unspecified_pin_with_confirmed_spec_counts_as_driver():
+    """F4/M4: a KiCad-unspecified pin whose spec confirms push-pull is a driver."""
+    ir = _net_ir(
+        [("U1", "A"), ("U2", "B"), ("U3", "C")],
+        {("U1", "1"): "output", ("U2", "1"): "unspecified", ("U3", "1"): "tri_state"},
+    )
+    r = _classify_n1(ir, _confirmed("U1", "A", "U2", "B"))
+    assert r.classification == CLASSIFICATION_WOULD_FAIL
+    assert r.reason == REASON_GENUINE_MULTIDRIVER
+    assert {d.refdes for d in r.drivers} == {"U1", "U2"}
+
+
+def test_digital_output_and_power_output_specs_count_as_confirmed_drivers():
+    """F4/M5: exact output + exact digital_output (and, separately, power_output)
+    on distinct refdes, plus a tri_state pin -> WOULD_FAIL."""
+    for spec_type in ("digital_output", "power_output"):
+        ir = _net_ir(
+            [("U1", "A"), ("U2", "B"), ("U3", "C")],
+            {("U1", "1"): "output", ("U2", "1"): "output", ("U3", "1"): "tri_state"},
+        )
+        specs = {("U1", "A"): _spec("IC_U1", "A", "1", pin_type="output"),
+                 ("U2", "B"): _spec("IC_U2", "B", "1", pin_type=spec_type)}
+        r = _classify_n1(ir, specs)
+        assert r.classification == CLASSIFICATION_WOULD_FAIL, spec_type
+        assert {d.refdes for d in r.drivers} == {"U1", "U2"}, spec_type
+
+
+def test_classify_net_ignores_pins_of_refdes_outside_component_set():
+    """F4/M6: classify_net called directly; U2 is not in comp_refdes_set, so its
+    confirmed spec never counts -> one confirmed driver -> SKIPPED."""
+    net = NetIR(name="N1", pins=[("U1", "1"), ("U2", "1"), ("U3", "1")])
+    pintypes = {("U1", "1"): "output", ("U2", "1"): "output", ("U3", "1"): "tri_state"}
+    names = {("U1", "1"): "A", ("U2", "1"): "B", ("U3", "1"): "C"}
+    specs = _confirmed("U1", "A", "U2", "B")
+    from steps.m2_output_conflict import classify_net
+    r = classify_net(net, {"U1", "U3"}, names, pintypes, specs, [], [])
+    assert r.classification == CLASSIFICATION_SKIPPED_BIDIR_TRISTATE
+    assert r.reason == REASON_BIDIR_TRISTATE_PRESENT
+
+
+def test_emit_with_tristate_pin_names_real_pin_ids():
+    """F4/M7: the finding carries the drivers' real pin ids, not only refdes."""
+    ir = _net_ir(
+        [("U1", "A"), ("U2", "B"), ("U3", "C")],
+        {("U1", "1"): "output", ("U2", "1"): "output", ("U3", "1"): "tri_state"},
+    )
+    findings = check_output_conflicts(ir, pin_specs=_confirmed("U1", "A", "U2", "B"))
+    assert len(findings) == 1
+    f = findings[0]
+    assert {(d["refdes"], d["pin_id"]) for d in f.drivers} == {("U1", "1"), ("U2", "1")}
+    assert "U1.1" in f.evidence_label and "U2.1" in f.evidence_label
+
+
+def test_would_fail_on_excluded_net_keeps_vetoed_and_ambiguous_evidence():
+    """F4/M9: two confirmed drivers, one excluded pin, one open-drain-vetoed output
+    and one unresolved unspecified pin -> WOULD_FAIL; vetoed_pins and ambiguous_pins
+    carry the vetoed and the unspecified pins."""
+    ir = _net_ir(
+        [("U1", "A"), ("U2", "B"), ("U3", "C"), ("U4", "D"), ("U5", "E")],
+        {("U1", "1"): "output", ("U2", "1"): "output", ("U3", "1"): "bidirectional",
+         ("U4", "1"): "output", ("U5", "1"): "unspecified"},
+    )
+    specs = _confirmed("U1", "A", "U2", "B")
+    specs[("U4", "D")] = _spec("IC_U4", "D", "1", open_drain=True)
+    r = _classify_n1(ir, specs)
+    assert r.classification == CLASSIFICATION_WOULD_FAIL
+    assert r.reason == REASON_GENUINE_MULTIDRIVER
+    assert {d.refdes for d in r.drivers} == {"U1", "U2"}
+    assert [(p.refdes, p.pin_id) for p in r.vetoed_pins] == [("U4", "1")]
+    assert [(p.refdes, p.pin_id) for p in r.ambiguous_pins] == [("U5", "1")]
+
+
+def test_emit_with_tristate_pin_names_distinct_nonconstant_pin_ids():
+    """Codex F1 (TODO-691 review): drivers on pins 7 and 8, tri_state on pin 9. The
+    finding carries those pin ids (a constant "1" would not pass) and the label names
+    U1.7 and U2.8."""
+    net = NetIR(name="N1", pins=[("U1", "7"), ("U2", "8"), ("U3", "9")])
+    ir = NetlistIR(
+        source_file="t",
+        components=[_comp("U1", "IC_U1", [("7", "A", "N1")]),
+                    _comp("U2", "IC_U2", [("8", "B", "N1")]),
+                    _comp("U3", "IC_U3", [("9", "C", "N1")])],
+        nets=[net], power_nets=[], ground_nets=[],
+        pintypes={("U1", "7"): "output", ("U2", "8"): "output", ("U3", "9"): "tri_state"},
+    )
+    specs = {("U1", "A"): _spec("IC_U1", "A", "7"), ("U2", "B"): _spec("IC_U2", "B", "8")}
+    findings = check_output_conflicts(ir, pin_specs=specs)
+    assert len(findings) == 1
+    f = findings[0]
+    assert {(d["refdes"], d["pin_id"]) for d in f.drivers} == {("U1", "7"), ("U2", "8")}
+    assert "U1.7" in f.evidence_label and "U2.8" in f.evidence_label

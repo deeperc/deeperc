@@ -9,6 +9,7 @@ voltage range extracted from the datasheet.
   Step 8b — checks SUPPLY voltage on each IC's power pins
 """
 import logging
+import math
 import re
 from dataclasses import dataclass
 from enum import Enum
@@ -42,12 +43,17 @@ class SupplyUnresolvableReason(Enum):
     NO_RATED_CEILING           = "NO_RATED_CEILING"
     # TODO-569: the row's refdes is merged in the netlist (steps/merged_refdes.py).
     MERGED_REFDES              = "MERGED_REFDES"
+    # TODO-718: the cache gate refused a field of the bound group (only while cache_gate.ENFORCE).
+    CACHE_GATE_REJECTED        = "CACHE_GATE_REJECTED"
 
-from steps.step_05_validator import validate_supply_group
-from steps.part_class import classify_part, is_ground_or_pad_pin, is_pseudo_part_by_provenance
+from steps.step_05_validator import validate_supply_group, citation_for
+from steps.part_class import (
+    classify_part, is_ground_or_pad_pin, is_pseudo_part_by_provenance,
+    refdes_class, refdes_letters,
+)
 from steps import pin_match
 from steps import package_key
-from steps.step_08_checker import is_passive_component
+from steps.step_08_checker import is_passive_component, _metadata_key
 from steps.step_06_power import (
     _converter_family,
     _VIN_PIN_RE,
@@ -83,6 +89,7 @@ class SupplyCheckResult:
     evidence_label: str
     explanation: str | None
     unresolvable_reason: SupplyUnresolvableReason | None = None
+    citation: dict | None = None   # TODO-659: datasheet {page, section, quote} of the deciding bound
 
 
 # Trailing voltage written with a 'V' (optionally separator-led): _3V3, 1V8, 5V0.
@@ -165,10 +172,15 @@ def _pin_name_nominal_voltage(pin_name: str) -> float | None:
     if not pin_name:
         return None
     name = pin_name.upper().strip()
-    # 1. explicit V-form anywhere (3V3, 5V0, 1V8, _3V3, bare 5V): reuse step_06.
+    # 1. explicit V-form token (3V3, 5V0, 1V8, _3V3, bare 5V): reuse step_06 (TODO-672 D2).
     v = infer_voltage_from_name(name)
     if v is not None:
         return v
+    # TODO-672 D5: the trailing-digit readings below apply only to a name with no
+    # "_", "-" or whitespace (VDD5, VCC33, VDD18). A ball / bank / index suffix such as
+    # VDD_L9 or VDDQ_A1 encodes no rail voltage.
+    if re.search(r'[_\-\s]', name):
+        return None
     # 2. trailing two-digit decimal-coded magnitude: VCC33->3.3, VDD18->1.8.
     m = re.search(r'(\d{2})$', name)
     if m:
@@ -402,9 +414,12 @@ def _squash_name(s) -> str:
 # a voltage worked out here, inside step_08b only (decision 2: 07b and every other
 # checker are unchanged). Bridges (decisions 1, 3, 9): a 2-pin diode (drop up to
 # DIODE_DROP_MAX_V, a disclosed constant, not part data), inductor / ferrite, solder
-# jumper (JP / SJ) or resistor below 100 ohm, at most two hops; never a transistor.
+# jumper (JP / SJ, unless open: TODO-689) or resistor below 100 ohm, at most two hops;
+# never a transistor.
 # The voltage is used only when nothing else on the nets walked can source them
 # (decision 4); connector pins neither block nor source, and are disclosed (decision 5).
+# TODO-689: a JP / SJ part that is open (D1) and has no bridge evidence (D2) passes no
+# voltage: it neither sources nor blocks, and is disclosed in open_jumpers (D3).
 # The result is an interval [low, high]: the high end is the rail, the low end takes
 # every diode drop on the path; several sources widen it (decision 6). A net whose name
 # carries a voltage gets nothing (decision 11). No schema change (decision 7).
@@ -418,6 +433,32 @@ _PP_REF_PREFIX_RE = re.compile(r"^([A-Za-z_]+)")
 _PP_NAME_VOLTAGE_RE = re.compile(
     r"(?<![A-Za-z0-9.])\d+(\.\d+)?V\d*(?![A-Za-z])|(?<![A-Za-z0-9])\d+V\d+(?![A-Za-z])",
     re.IGNORECASE)
+_PP_WORD_SPLIT_RE = re.compile(r"[^A-Za-z0-9]+")
+_PP_OPEN_WORDS = frozenset({"OPEN", "OPENED"})
+_PP_BRIDGE_WORDS = frozenset({"BRIDGED", "CLOSED"})
+
+
+def _pp_words(text) -> list:
+    """Upper-case words: the pieces left after splitting on every non-letter/digit."""
+    return [w.upper() for w in _PP_WORD_SPLIT_RE.split(str(text or "")) if w]
+
+
+def _pp_jumper_state(comp) -> str:
+    """TODO-689 D1/D2 for a 2-pin JP / SJ part: "open", "open+bridge" (open, but the
+    words BRIDGED / CLOSED or a 0 ohm value say it is bridged) or "not open"."""
+    lib = _pp_words(getattr(comp, "libsource_part", ""))
+    all_words = set(lib) | set(_pp_words(comp.value)) | set(_pp_words(comp.footprint))
+    normally_open = any(a == "JUMPER" and b == "NO" for a, b in zip(lib, lib[1:]))
+    if not (all_words & _PP_OPEN_WORDS or normally_open):
+        return "not open"
+    if all_words & _PP_BRIDGE_WORDS or parse_resistor_value(str(comp.value or "")) == 0:
+        return "open+bridge"
+    return "open"
+
+
+_DIODE_ANODE_NAMES = frozenset({"A", "ANODE"})      # TODO-750 D1
+_DIODE_CATHODE_NAMES = frozenset({"K", "C", "CATHODE"})
+
 _PP_KIND_TEXT = {"D": "a diode", "L": "an inductor / ferrite", "JP": "a jumper", "R": "a resistor"}
 
 
@@ -425,13 +466,16 @@ _PP_KIND_TEXT = {"D": "a diode", "L": "an inductor / ferrite", "JP": "a jumper",
 class PowerPathResult:
     """outcome: DERIVED | BLOCKED | NAME_GUARD | NO_SOURCE. low / high are set for
     DERIVED. paths: one text per source (rail first). blockers: why nothing was derived
-    (BLOCKED). connectors: "J4 pin 39" for every connector pin on a walked net."""
+    (BLOCKED). connectors: "J4 pin 39" for every connector pin on a walked net.
+    open_jumpers: "JP1, an open jumper to /VSYS, passes no voltage" for every open
+    jumper met (TODO-689)."""
     outcome: str
     low: float | None = None
     high: float | None = None
     paths: tuple = ()
     blockers: tuple = ()
     connectors: tuple = ()
+    open_jumpers: tuple = ()
     has_diode: bool = False
 
 
@@ -457,6 +501,7 @@ class PowerPathWalker:
         self._ground = {normalize_net_name(n) for n in ground_nets}
         self._voltage_for = voltage_for
         self._memo: dict = {}
+        self._open: set = set()
 
     def is_ground(self, net) -> bool:
         return self._norm(net) in self._ground
@@ -471,7 +516,9 @@ class PowerPathWalker:
         last = str(net or "").strip("/").split("/")[-1]
         if _PP_NAME_VOLTAGE_RE.search(last):
             return PowerPathResult("NAME_GUARD", blockers=(f"the net name carries a voltage ({last})",))
+        self._open = set()
         srcs, blk, cons = self._walk(net, set(own_refs), 0, [])
+        opened = tuple(sorted(self._open))
         for ref, pin_id in self._net_nodes.get(net, []):
             if ref in own_refs and self._pintypes.get((ref, pin_id)) in _PP_OUT_PINTYPES:
                 blk.append(f"{ref} pin {pin_id} on the net is its own "
@@ -479,12 +526,14 @@ class PowerPathWalker:
         cons = tuple(sorted(set(cons)))
         if blk:
             return PowerPathResult("BLOCKED", blockers=tuple(blk), connectors=cons,
+                                   open_jumpers=opened,
                                    paths=tuple(self._path_text(s) for s in srcs))
         if not srcs:
-            return PowerPathResult("NO_SOURCE", connectors=cons)
+            return PowerPathResult("NO_SOURCE", connectors=cons, open_jumpers=opened)
         return PowerPathResult(
             "DERIVED", low=round(min(s[0] for s in srcs), 3), high=round(max(s[1] for s in srcs), 3),
             paths=tuple(sorted({self._path_text(s) for s in srcs})), connectors=cons,
+            open_jumpers=opened,
             has_diode=any(k == "D" for s in srcs for _, k in s[3]))
 
     @staticmethod
@@ -512,7 +561,11 @@ class PowerPathWalker:
             here = [p for p in pins if p.net == net]
             other = [p for p in pins if p.net != net]
             pre = _pp_prefix(ref)
+            # TODO-748 D1/D3: the class of a capacitor, diode, inductor, bead or
+            # resistor comes from the refdes letters, not the first letter. The
+            # connector, test-point, transistor and jumper tests stay on `pre`.
             value = str(comp.value or "")
+            cls = refdes_class(ref, len(pins), value)
             fp = str(comp.footprint or "").lower()
             if pre in _PP_TESTPOINT_PREFIXES or "testpoint" in fp:
                 continue
@@ -521,7 +574,7 @@ class PowerPathWalker:
                 continue
             if len(pins) == 2 and other and self.is_ground(other[0].net):
                 continue                      # to ground: decoupling, TVS, pull-down
-            if pre.startswith("C") and not pre.startswith(("CON", "CN")):
+            if cls == "capacitor":
                 o = other[0].net if other else None
                 if o is None or self._voltage_for(o) is not None:
                     continue
@@ -537,16 +590,33 @@ class PowerPathWalker:
                 continue
             if len(pins) == 2 and other:
                 o = other[0].net
-                if pre.startswith("D") and "LED" not in value.upper():
-                    if (here[0].pin_name or "").strip().upper() in ("A", "ANODE"):
+                # TODO-750 D1: a D part and a 2-pin CR part are crossed, skipped or
+                # blocked by the names of their pins (the test on "LED" in the value
+                # stays; LED, LD and DL are not ruled bridges and block).
+                if cls == "diode" and "LED" not in value.upper():
+                    near = (here[0].pin_name or "").strip().upper()
+                    far = (other[0].pin_name or "").strip().upper()
+                    near_a, near_c = near in _DIODE_ANODE_NAMES, near in _DIODE_CATHODE_NAMES
+                    far_a, far_c = far in _DIODE_ANODE_NAMES, far in _DIODE_CATHODE_NAMES
+                    if (near_c or far_a) and not (near_a or far_c):
+                        drop, kind = DIODE_DROP_MAX_V, "D"
+                    elif (near_a or far_c) and not (near_c or far_a):
                         continue              # the anode is on this net: a clamp, not a source
-                    drop, kind = DIODE_DROP_MAX_V, "D"
-                elif ((pre.startswith("FB") or pre.startswith("L")) and not pre.startswith("LED")
-                      and "LED" not in value.upper()):
+                    else:
+                        blk.append(f"{ref}, a diode to {o} whose direction is unknown "
+                                   f"(its pins {here[0].pin_name!r} on this net and "
+                                   f"{other[0].pin_name!r} are not named as anode and cathode)")
+                        continue
+                elif cls in ("bead", "inductor") and "LED" not in value.upper():
                     drop, kind = 0.0, "L"
                 elif pre in ("JP", "SJ"):
+                    if _pp_jumper_state(comp) == "open":
+                        # TODO-689: an open jumper passes no voltage: not a source, not a
+                        # blocker, nothing behind it walked; disclosed in open_jumpers
+                        self._open.add(f"{ref}, an open jumper to {o}, passes no voltage")
+                        continue
                     drop, kind = 0.0, "JP"
-                elif pre.startswith("R"):
+                elif cls == "resistor":
                     rv = parse_resistor_value(value)
                     if rv is None:
                         blk.append(f"{ref}, a resistor whose value {value!r} is not read")
@@ -629,27 +699,29 @@ def evaluate_supply(
     when the caller actually has one; omitted entirely (no "(None)")
     otherwise.
     """
-    if actual_voltage is None:
+    if actual_voltage is None or not math.isfinite(actual_voltage):
         return "UNRESOLVABLE", "Net voltage not confirmed"
 
     abs_max_cite = f" ({abs_max_source})" if abs_max_source else ""
 
-    if rated_abs_max is not None:
-        if actual_voltage > rated_abs_max:
-            return "FAIL", (
-                f"Confirmed — actual {actual_voltage}V exceeds supply absolute max "
-                f"{rated_abs_max}V — device damage{abs_max_cite}"
-            )
-        if actual_voltage > 0.95 * rated_abs_max:
-            return "WARN", (
-                f"Confirmed — actual {actual_voltage}V is within 5% of supply abs "
-                f"max {rated_abs_max}V — transient overshoot risk{abs_max_cite}"
-            )
+    # TODO-671 D2: above the rated max is FAIL before the near-abs-max WARN is considered,
+    # so severity never falls as the voltage rises. Above abs max stays FAIL (its own label).
+    if rated_abs_max is not None and actual_voltage > rated_abs_max:
+        return "FAIL", (
+            f"Confirmed — actual {actual_voltage}V exceeds supply absolute max "
+            f"{rated_abs_max}V — device damage{abs_max_cite}"
+        )
 
     if rated_max is not None and actual_voltage > rated_max:
         return "FAIL", (
             f"Confirmed — actual {actual_voltage}V exceeds rated supply max "
             f"{rated_max}V — out of spec, likely damage"
+        )
+
+    if rated_abs_max is not None and actual_voltage > 0.95 * rated_abs_max:
+        return "WARN", (
+            f"Confirmed — actual {actual_voltage}V is within 5% of supply abs "
+            f"max {rated_abs_max}V — transient overshoot risk{abs_max_cite}"
         )
 
     if rated_min is not None and actual_voltage < rated_min:
@@ -679,6 +751,30 @@ def evaluate_supply(
     )
 
 
+def _supply_citation_key(status, lo, hi, rated_min, rated_max, rated_abs_max):
+    """TODO-659 R1: the group field that decided an evaluate_supply / interval verdict
+    (status is the evaluator's own, before any later relabel). lo == hi == the actual
+    voltage for a point evaluation. None when no bound decided it."""
+    if status == "FAIL":
+        if rated_abs_max is not None and lo > rated_abs_max:
+            return "supply_abs_max"
+        if rated_max is not None and lo > rated_max:
+            return "supply_max"
+        return None
+    if status == "WARN":
+        if rated_abs_max is not None and hi > 0.95 * rated_abs_max:
+            return "supply_abs_max"
+        if rated_min is not None and lo < rated_min:
+            return "supply_min"
+        if rated_max is not None and hi > rated_max:
+            return "supply_max"
+        return None
+    if status == "PASS":
+        return "supply_max" if rated_max is not None else (
+            "supply_abs_max" if rated_abs_max is not None else None)
+    return None
+
+
 def evaluate_supply_interval(
     pp: "PowerPathResult",
     rated_min: float | None,
@@ -702,6 +798,8 @@ def evaluate_supply_interval(
         where += f" (diode drop up to {DIODE_DROP_MAX_V}V assumed)"
     if pp.connectors:
         where += (f"; also on {', '.join(pp.connectors)}: a supply fed there is not checked")
+    if pp.open_jumpers:
+        where += f"; {'; '.join(pp.open_jumpers)}"
     abs_cite = f" ({abs_max_source})" if abs_max_source else ""
     if rated_max is None and rated_abs_max is None:
         return "UNRESOLVABLE", (
@@ -854,14 +952,14 @@ def check_component_supplies(
             cls = classify_part(c)
             if cls is not None and cls[0] == "connector":
                 continue
-            gr = pin_groups.get(c.part_number)
+            gr = pin_groups.get(_metadata_key(c))  # TODO-666
             for p in c.pins:
                 if p.net and _admit_supply_pin(c, p, gr):
                     supply_refs_by_net.setdefault(p.net, set()).add(c.refdes)
 
     for comp in components:
         pn = comp.part_number
-        groups_result = pin_groups.get(pn)
+        groups_result = pin_groups.get(_metadata_key(comp))  # TODO-666
 
         part_cls = classify_part(comp)
         if part_cls is not None and part_cls[0] == "connector":
@@ -915,11 +1013,24 @@ def check_component_supplies(
                         not_checked_pins_out.append(entry)
                     continue
 
+            # TODO-671 D1: a pin that groups LIST (example_pins) is compared only against the
+            # groups that list it, any-of (the one holding the rail, else the nearest). The
+            # listing precedes the rail-name pass; a pin no group lists keeps the old pick.
+            if admit is True:
+                if (not groups_result or is_passive_component(comp.refdes)
+                        or is_pseudo_part_by_provenance(comp)
+                        or is_ground_or_pad_pin(pin.pin_name)):
+                    listed_groups = []
+                else:
+                    listed_groups = _listing_supply_groups(pin, groups_result, comp)
+            else:
+                listed_groups = admit
+
             def _bind(v):
-                if admit is True:
+                if not listed_groups:
                     return _find_matching_supply_group(pin.pin_name, groups_result, v)
-                g = _pick_by_voltage(admit, v)
-                _log_latent_flip(admit, g, pin.pin_name, v)
+                g = _pick_by_voltage(listed_groups, v)
+                _log_latent_flip(listed_groups, g, pin.pin_name, v)
                 return g
 
             # TODO-612: a net with no voltage on a part that has a usable supply group
@@ -956,7 +1067,9 @@ def check_component_supplies(
                         confidence="low",
                         evidence_label=f"[validator:{supply_val.reason}] {supply_val.evidence}",
                         explanation=None,
-                        unresolvable_reason=SupplyUnresolvableReason.VALIDATOR_REJECTED,
+                        unresolvable_reason=(SupplyUnresolvableReason.CACHE_GATE_REJECTED
+                                             if supply_val.reason == "cache_gate_rejected"
+                                             else SupplyUnresolvableReason.VALIDATOR_REJECTED),
                     ))
                     continue
 
@@ -1029,16 +1142,20 @@ def check_component_supplies(
                     rated_abs_max=rated_abs_max,
                     abs_max_source=abs_max_source,
                 )
+            eval_status = status          # TODO-659: the evaluator's verdict, pre-relabel
             if status != "UNRESOLVABLE":
                 unresolvable_reason = None
             elif actual_voltage is None:
                 unresolvable_reason = SupplyUnresolvableReason.NET_VOLTAGE_NOT_CONFIRMED
-                if power_path is not None and power_path.outcome in ("BLOCKED", "NAME_GUARD"):
+                if power_path is not None and (
+                        power_path.outcome in ("BLOCKED", "NAME_GUARD")
+                        or power_path.open_jumpers):
                     # TODO-612 decision 7: say why no voltage was derived
+                    # (TODO-689: an open jumper is named after any blockers)
                     sources = (f"; a path was found ({'; '.join(power_path.paths)})"
                                if power_path.paths else "")
-                    evidence = (f"{evidence} — not derived: "
-                                f"{'; '.join(power_path.blockers)}{sources}")
+                    why = list(power_path.blockers) + list(power_path.open_jumpers)
+                    evidence = f"{evidence} — not derived: {'; '.join(why)}{sources}"
             else:
                 unresolvable_reason = SupplyUnresolvableReason.NO_RATED_CEILING
 
@@ -1143,6 +1260,14 @@ def check_component_supplies(
                                     f"to assert damage] {evidence}")
                         unresolvable_reason = SupplyUnresolvableReason.WEAK_BRIDGE_PROPAGATION
 
+            citation = None
+            if status in ("PASS", "WARN", "FAIL") and actual_voltage is not None:
+                _lo = derived.low if derived is not None else actual_voltage
+                _ck = _supply_citation_key(eval_status, _lo, actual_voltage,
+                                           rated_min, rated_max, rated_abs_max)
+                if _ck is not None:
+                    citation = citation_for(group.get("citations"), _ck)
+
             results.append(SupplyCheckResult(
                 refdes=comp.refdes,
                 part_number=pn,
@@ -1158,6 +1283,7 @@ def check_component_supplies(
                 evidence_label=evidence,
                 explanation=None,
                 unresolvable_reason=unresolvable_reason,
+                citation=citation,
             ))
 
     return results

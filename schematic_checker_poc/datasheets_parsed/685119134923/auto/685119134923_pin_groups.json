@@ -1,0 +1,168 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "HDMI Power Pin",
+      "pin_type": "power",
+      "example_pins": [
+        "18"
+      ],
+      "applies_to": "Power supply pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 40.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": 40.0,
+      "supply_rail_name": "Power",
+      "VIH_source": null,
+      "abs_max_source": "Electrical Properties - Working Voltage"
+    },
+    {
+      "group_name": "HDMI Ground Pins",
+      "pin_type": "power",
+      "example_pins": [
+        "2",
+        "5",
+        "8",
+        "11",
+        "17"
+      ],
+      "applies_to": "Ground/Shield pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "HDMI TMDS Data Pins",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "1",
+        "3",
+        "4",
+        "6",
+        "7",
+        "9",
+        "10",
+        "12"
+      ],
+      "applies_to": "TMDS differential pair pins (TMDS 0+/-, 1+/-, 2+/-, Clock+/-)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 40.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": 40.0,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Electrical Properties - Working Voltage"
+    },
+    {
+      "group_name": "HDMI Control/CEC Pins",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "13",
+        "19"
+      ],
+      "applies_to": "CEC and HEC control pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 40.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": 40.0,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Electrical Properties - Working Voltage"
+    },
+    {
+      "group_name": "HDMI I2C Pins",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "15",
+        "16"
+      ],
+      "applies_to": "SCL and SDA I2C interface pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 40.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": 40.0,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Electrical Properties - Working Voltage"
+    },
+    {
+      "group_name": "HDMI Shell Shield",
+      "pin_type": "power",
+      "example_pins": [
+        "10"
+      ],
+      "applies_to": "Shell shield pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "HDMI TMDS Data Pins",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T16:04:15+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "becd1833eeaf86ca23dd72c0f6ba3dc2fbfbf29d946fb1f2b40102ea49e7445a",
+    "source_pdf_sha256": "39b3b65d5310d8304ae9e05b82d6055200f010990def6e8c24047fa78ef1cbd7",
+    "pdf_size": 758216,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T16:04:15+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

@@ -71,7 +71,7 @@ in [docs/PIPELINE.md](docs/PIPELINE.md).
 
 1. **The shipped example parts — full checks, no keys, no PDFs, no GPU, no
    LLM in any verdict (explanation text uses a local model only if one is
-   running).** The repo ships pin-group caches for 112 parts, listed with hashes
+   running).** The repo ships pin-group caches for 624 parts, listed with hashes
    in `schematic_checker_poc/datasheets_parsed/CACHE_MANIFEST.json`, including the demo board's two resolved parts
    (AMS1117-3.3, STM32F103C8T6). Every check runs on a fresh clone.
    The console's `Supply evidence` block labels each datasheet-backed
@@ -86,11 +86,12 @@ in [docs/PIPELINE.md](docs/PIPELINE.md).
    honest "couldn't verify," never a silent `PASS` and never a fabricated
    `FAIL`.
 
-3. **Your own parts — full checks after one extraction run.** Run the shipped
+3. **Your own parts — full checks after an extraction run.** Run the shipped
    extractor against your parts' datasheets with an extraction backend (an
    Anthropic API key, or an experimental fully-local backend — see
    [Extracting your own parts](#extracting-your-own-parts)). Extraction is
-   one-time per part and cached; no verdict ever comes from an LLM; the only
+   written to the staging tier (`datasheets_staged/`), used in that run, and read
+   by later runs only with `--staging`; no verdict ever comes from an LLM; the only
    model call at run time is the optional explanation step, which uses a
    local model if one is listening and canned text if not.
 
@@ -153,8 +154,8 @@ RED, 1K5, 10K) — resolved as generic passives, skipped.
 
 [STEP 08b] Supply evidence:
   PASS          U1 AMS1117-3.3 VI (pin 3) <- VBUS  —  Cache-sourced —
-  supply 5.0V within rated range 2.0V - 12.0V (not locally verified);
-  source-text MPN match: none
+  supply 5.0V within rated max 12.0V (datasheet states no rated minimum)
+  (not locally verified); source-text MPN match: none
   PASS          U2 STM32F103C8T6 VBAT (pin 1) <- +3.3V  —  Cache-sourced —
   supply 3.3V within rated range 1.8V - 3.6V (not locally verified)
   PASS          U2 STM32F103C8T6 VDD (pin 24) <- +3.3V  —  Cache-sourced —
@@ -175,6 +176,8 @@ Status: has_fail
   output_conflict  0 FAIL
   pullup_presence  0 WARN  0 UNRESOLVABLE
   (0.0s)
+[NOT CHECKED] 1 pin(s) not checked (signal 1); see not_checked_pins in
+<repo>/corpus_results/reports/my_stm32_board_i2c_swap.json
 
 FINDINGS
 
@@ -283,11 +286,6 @@ credentials):
 
 ```
 ...
-[STEP 03] L2 vendor lookup: off (optional — the vendor-lookup extension
-isn't installed, or no credentials are configured). Using local
-datasheets only.
-[STEP 03] WARNING: No datasheet found for 'ADS8319IBDRCR'.
-...
 
 ─────────────────────────────────────
   RESULT: has_fail
@@ -315,10 +313,15 @@ datasheets only.
   PASS          U1 STM32F103C8Tx VDDA (pin 9) <- VDDA_3V3  —
   Cache-sourced — supply 3.3V within rated range 2.4V - 3.6V (not
   locally verified)
+  PASS          U2 ADS8319IBDRCR +VBD (pin 10) <- 3V3  —
+  Cache-sourced — supply 3.3V within rated range 2.375V - 5.5V (not
+  locally verified)
+  PASS          U2 ADS8319IBDRCR +VA (pin 2) <- 5V  —  Cache-sourced
+  — supply 5.0V within rated range 4.5V - 5.5V (not locally verified)
 
 Status: has_fail
   signal           0 PASS  0 WARN  0 FAIL  4 UNRESOLVABLE
-  supply           4 PASS  0 WARN  0 FAIL  1 UNRESOLVABLE
+  supply           6 PASS  0 WARN  0 FAIL  1 UNRESOLVABLE
   structural       10 PASS  0 WARN  0 FAIL
   peripheral       0 PASS  0 WARN  2 FAIL  0 UNRESOLVABLE
   pullup_value     0 WARN  0 FAIL  0 UNRESOLVABLE
@@ -340,50 +343,58 @@ FINDINGS
 
 UNRESOLVABLE
 
-  signal /CSb — Driver voltage unknown — U2 power domain ambiguous (2
-  rail pin(s), 2 distinct voltage(s): [3.3, 5.0]) [Cache-sourced —
-  Table 36: I/O static characteristics (formula: 0.41*(VDD-2V)+1.3V)
-  (not locally verified)]
-    driver=U2  receiver=U1 pin=PA4
-    evidence: Cache-sourced — Table 36: I/O static characteristics
-    (formula: 0.41*(VDD-2V)+1.3V) (not locally verified)
+  signal /CSb — Receiver ceiling unknown — U2 pin CONVST: minimum
+  threshold 0.7V met by driver 3.3V, but no applicable ceiling
+  (VIH_max or absolute max) was extracted [driver 3.3V: minimum
+  threshold 0.7V met=True; applicable ceiling unknown (no VIH_max or
+  absolute max) (not locally verified)]
+    driver=U1  receiver=U2 pin=CONVST (pin 6)
+    evidence: driver 3.3V: minimum threshold 0.7V met=True;
+    applicable ceiling unknown (no VIH_max or absolute max) (not
+    locally verified)
     confidence: low
 
   signal /MISO — Driver voltage unknown — U2 power domain ambiguous
   (2 rail pin(s), 2 distinct voltage(s): [3.3, 5.0]) [Cache-sourced —
   Table 36: I/O static characteristics (formula: 0.41*(VDD-2V)+1.3V)
-  (not locally verified)]
-    driver=U2  receiver=U1 pin=PA7
+  [VIH_min = 0.41*(VDD-2)+1.3 @ VDD=3.3 V → 1.833 V] (not locally
+  verified)]
+    driver=U2  receiver=U1 pin=PA7 (pin 17)
     evidence: Cache-sourced — Table 36: I/O static characteristics
-    (formula: 0.41*(VDD-2V)+1.3V) (not locally verified)
+    (formula: 0.41*(VDD-2V)+1.3V) [VIH_min = 0.41*(VDD-2)+1.3 @
+    VDD=3.3 V → 1.833 V] (not locally verified)
     confidence: low
 
-  signal /MOSI — Driver voltage unknown — U2 power domain ambiguous
-  (2 rail pin(s), 2 distinct voltage(s): [3.3, 5.0]) [Cache-sourced —
-  Table 36: I/O static characteristics (formula: 0.41*(VDD-2V)+1.3V)
-  (not locally verified)]
-    driver=U2  receiver=U1 pin=PA6
-    evidence: Cache-sourced — Table 36: I/O static characteristics
-    (formula: 0.41*(VDD-2V)+1.3V) (not locally verified)
+  signal /MOSI — Receiver ceiling unknown — U2 pin SDI: minimum
+  threshold 0.7V met by driver 3.3V, but no applicable ceiling
+  (VIH_max or absolute max) was extracted [driver 3.3V: minimum
+  threshold 0.7V met=True; applicable ceiling unknown (no VIH_max or
+  absolute max) (not locally verified)]
+    driver=U1  receiver=U2 pin=SDI (pin 9)
+    evidence: driver 3.3V: minimum threshold 0.7V met=True;
+    applicable ceiling unknown (no VIH_max or absolute max) (not
+    locally verified)
     confidence: low
 
-  signal /SCLK — Driver voltage unknown — U2 power domain ambiguous
-  (2 rail pin(s), 2 distinct voltage(s): [3.3, 5.0]) [Cache-sourced —
-  Table 36: I/O static characteristics (formula: 0.41*(VDD-2V)+1.3V)
-  (not locally verified)]
-    driver=U2  receiver=U1 pin=PA5
-    evidence: Cache-sourced — Table 36: I/O static characteristics
-    (formula: 0.41*(VDD-2V)+1.3V) (not locally verified)
+  signal /SCLK — Receiver ceiling unknown — U2 pin SCLK: minimum
+  threshold 0.7V met by driver 3.3V, but no applicable ceiling
+  (VIH_max or absolute max) was extracted [driver 3.3V: minimum
+  threshold 0.7V met=True; applicable ceiling unknown (no VIH_max or
+  absolute max) (not locally verified)]
+    driver=U1  receiver=U2 pin=SCLK (pin 8)
+    evidence: driver 3.3V: minimum threshold 0.7V met=True;
+    applicable ceiling unknown (no VIH_max or absolute max) (not
+    locally verified)
     confidence: low
 
   supply U1 VBAT (pin 1) <- VBAT — NET_VOLTAGE_NOT_CONFIRMED [Net
   voltage not confirmed (not locally verified)]
     U1 (STM32F103C8Tx)  pin=VBAT (pin 1)  net=VBAT
-    NoneV vs rated 1.8V-3.6V (abs max 3.6V)
+    NoneV vs rated 1.8V-3.6V (abs max NoneV)
     evidence: Net voltage not confirmed (not locally verified)
     confidence: low
 
-  (14 PASS finding(s) not shown — full detail in the JSON report)
+  (16 PASS finding(s) not shown — full detail in the JSON report)
 ```
 
 The names `3V3` and `5V` are already read as rails, so the three VDD
@@ -400,6 +411,8 @@ and `5V` entries only restate what the names already give):
 }
 ```
 
+A sheet-qualified key applies only to that exact net; a plain basename can match across sheets. An unknown field, or two keys that contradict each other for one net, stops the run with an error.
+
 ```bash
 python3 run_checks.py --board examples/stm32_spi_swap/spi_swap_stm32.net --skip-confirm \
     --output-dir corpus_results/spi_with_rails
@@ -408,11 +421,6 @@ python3 run_checks.py --board examples/stm32_spi_swap/spi_swap_stm32.net --skip-
 Console output for this state:
 
 ```
-...
-[STEP 03] L2 vendor lookup: off (optional — the vendor-lookup extension
-isn't installed, or no credentials are configured). Using local
-datasheets only.
-[STEP 03] WARNING: No datasheet found for 'ADS8319IBDRCR'.
 ...
 
 ─────────────────────────────────────
@@ -442,10 +450,15 @@ datasheets only.
   PASS          U1 STM32F103C8Tx VDDA (pin 9) <- VDDA_3V3  —
   Cache-sourced — supply 3.3V within rated range 2.4V - 3.6V (not
   locally verified)
+  PASS          U2 ADS8319IBDRCR +VBD (pin 10) <- 3V3  —
+  Cache-sourced — supply 3.3V within rated range 2.375V - 5.5V (not
+  locally verified)
+  PASS          U2 ADS8319IBDRCR +VA (pin 2) <- 5V  —  Cache-sourced
+  — supply 5.0V within rated range 4.5V - 5.5V (not locally verified)
 
 Status: has_fail
   signal           0 PASS  0 WARN  0 FAIL  4 UNRESOLVABLE
-  supply           5 PASS  0 WARN  0 FAIL  0 UNRESOLVABLE
+  supply           7 PASS  0 WARN  0 FAIL  0 UNRESOLVABLE
   structural       10 PASS  0 WARN  0 FAIL
   peripheral       0 PASS  0 WARN  2 FAIL  0 UNRESOLVABLE
   pullup_value     0 WARN  0 FAIL  0 UNRESOLVABLE
@@ -467,43 +480,45 @@ FINDINGS
 
 UNRESOLVABLE
 
-  signal /CSb — Driver voltage unknown — U2 power domain ambiguous (2
-  rail pin(s), 2 distinct voltage(s): [3.3, 5.0]) [Cache-sourced —
-  Table 36: I/O static characteristics (formula: 0.41*(VDD-2V)+1.3V)
-  (not locally verified)]
-    driver=U2  receiver=U1 pin=PA4
-    evidence: Cache-sourced — Table 36: I/O static characteristics
-    (formula: 0.41*(VDD-2V)+1.3V) (not locally verified)
+  signal /CSb — Driver voltage unknown — U1 power domain ambiguous (5
+  rail pin(s), 2 distinct voltage(s): [3.0, 3.3]) [Cache-sourced —
+  Electrical Characteristics - LOGIC FAMILY CMOS (not locally
+  verified)]
+    driver=U1  receiver=U2 pin=CONVST (pin 6)
+    evidence: Cache-sourced — Electrical Characteristics - LOGIC
+    FAMILY CMOS (not locally verified)
     confidence: low
 
   signal /MISO — Driver voltage unknown — U2 power domain ambiguous
   (2 rail pin(s), 2 distinct voltage(s): [3.3, 5.0]) [Cache-sourced —
   Table 36: I/O static characteristics (formula: 0.41*(VDD-2V)+1.3V)
-  (not locally verified)]
-    driver=U2  receiver=U1 pin=PA7
+  [VIH_min = 0.41*(VDD-2)+1.3 @ VDD=3.3 V → 1.833 V] (not locally
+  verified)]
+    driver=U2  receiver=U1 pin=PA7 (pin 17)
     evidence: Cache-sourced — Table 36: I/O static characteristics
-    (formula: 0.41*(VDD-2V)+1.3V) (not locally verified)
+    (formula: 0.41*(VDD-2V)+1.3V) [VIH_min = 0.41*(VDD-2)+1.3 @
+    VDD=3.3 V → 1.833 V] (not locally verified)
     confidence: low
 
-  signal /MOSI — Driver voltage unknown — U2 power domain ambiguous
-  (2 rail pin(s), 2 distinct voltage(s): [3.3, 5.0]) [Cache-sourced —
-  Table 36: I/O static characteristics (formula: 0.41*(VDD-2V)+1.3V)
-  (not locally verified)]
-    driver=U2  receiver=U1 pin=PA6
-    evidence: Cache-sourced — Table 36: I/O static characteristics
-    (formula: 0.41*(VDD-2V)+1.3V) (not locally verified)
+  signal /MOSI — Driver voltage unknown — U1 power domain ambiguous
+  (5 rail pin(s), 2 distinct voltage(s): [3.0, 3.3]) [Cache-sourced —
+  Electrical Characteristics - LOGIC FAMILY CMOS (not locally
+  verified)]
+    driver=U1  receiver=U2 pin=SDI (pin 9)
+    evidence: Cache-sourced — Electrical Characteristics - LOGIC
+    FAMILY CMOS (not locally verified)
     confidence: low
 
-  signal /SCLK — Driver voltage unknown — U2 power domain ambiguous
-  (2 rail pin(s), 2 distinct voltage(s): [3.3, 5.0]) [Cache-sourced —
-  Table 36: I/O static characteristics (formula: 0.41*(VDD-2V)+1.3V)
-  (not locally verified)]
-    driver=U2  receiver=U1 pin=PA5
-    evidence: Cache-sourced — Table 36: I/O static characteristics
-    (formula: 0.41*(VDD-2V)+1.3V) (not locally verified)
+  signal /SCLK — Driver voltage unknown — U1 power domain ambiguous
+  (5 rail pin(s), 2 distinct voltage(s): [3.0, 3.3]) [Cache-sourced —
+  Electrical Characteristics - LOGIC FAMILY CMOS (not locally
+  verified)]
+    driver=U1  receiver=U2 pin=SCLK (pin 8)
+    evidence: Cache-sourced — Electrical Characteristics - LOGIC
+    FAMILY CMOS (not locally verified)
     confidence: low
 
-  (15 PASS finding(s) not shown — full detail in the JSON report)
+  (17 PASS finding(s) not shown — full detail in the JSON report)
 ```
 
 Declare `VBAT` at 3.7 instead of 3.0 in the rails sidecar and re-run:
@@ -516,11 +531,6 @@ python3 run_checks.py --board examples/stm32_spi_swap/spi_swap_stm32.net --skip-
 Console output for this state:
 
 ```
-...
-[STEP 03] L2 vendor lookup: off (optional — the vendor-lookup extension
-isn't installed, or no credentials are configured). Using local
-datasheets only.
-[STEP 03] WARNING: No datasheet found for 'ADS8319IBDRCR'.
 ...
 
 ─────────────────────────────────────
@@ -536,9 +546,8 @@ datasheets only.
 
 [STEP 08b] Supply evidence:
   FAIL          U1 STM32F103C8Tx VBAT (pin 1) <- VBAT  —
-  Cache-sourced — actual 3.7V exceeds supply absolute max 3.6V —
-  device damage (Table 6: Voltage characteristics) (not locally
-  verified)
+  Cache-sourced — actual 3.7V exceeds rated supply max 3.6V — out of
+  spec, likely damage (not locally verified)
   PASS          U1 STM32F103C8Tx VDD (pin 24) <- 3V3  —
   Cache-sourced — supply 3.3V within rated range 2.0V - 3.6V (not
   locally verified)
@@ -551,25 +560,29 @@ datasheets only.
   PASS          U1 STM32F103C8Tx VDDA (pin 9) <- VDDA_3V3  —
   Cache-sourced — supply 3.3V within rated range 2.4V - 3.6V (not
   locally verified)
+  PASS          U2 ADS8319IBDRCR +VBD (pin 10) <- 3V3  —
+  Cache-sourced — supply 3.3V within rated range 2.375V - 5.5V (not
+  locally verified)
+  PASS          U2 ADS8319IBDRCR +VA (pin 2) <- 5V  —  Cache-sourced
+  — supply 5.0V within rated range 4.5V - 5.5V (not locally verified)
 
 Status: has_fail
   signal           0 PASS  0 WARN  0 FAIL  4 UNRESOLVABLE
-  supply           4 PASS  0 WARN  1 FAIL  0 UNRESOLVABLE
+  supply           6 PASS  0 WARN  1 FAIL  0 UNRESOLVABLE
   structural       10 PASS  0 WARN  0 FAIL
   peripheral       0 PASS  0 WARN  2 FAIL  0 UNRESOLVABLE
   pullup_value     0 WARN  0 FAIL  0 UNRESOLVABLE
   output_conflict  0 FAIL
   pullup_presence  0 WARN  0 UNRESOLVABLE
-  (0.1s)
+  (0.0s)
 
 FINDINGS
 
   [FAIL] supply — U1 VBAT (pin 1) <- VBAT
     U1 (STM32F103C8Tx)  pin=VBAT (pin 1)  net=VBAT
-    3.7V vs rated 1.8V-3.6V (abs max 3.6V)
-    evidence: Cache-sourced — actual 3.7V exceeds supply absolute max
-    3.6V — device damage (Table 6: Voltage characteristics) (not
-    locally verified)
+    3.7V vs rated 1.8V-3.6V (abs max NoneV)
+    evidence: Cache-sourced — actual 3.7V exceeds rated supply max
+    3.6V — out of spec, likely damage (not locally verified)
     confidence: high
 
   [FAIL] peripheral — /MOSI
@@ -584,43 +597,45 @@ FINDINGS
 
 UNRESOLVABLE
 
-  signal /CSb — Driver voltage unknown — U2 power domain ambiguous (2
-  rail pin(s), 2 distinct voltage(s): [3.3, 5.0]) [Cache-sourced —
-  Table 36: I/O static characteristics (formula: 0.41*(VDD-2V)+1.3V)
-  (not locally verified)]
-    driver=U2  receiver=U1 pin=PA4
-    evidence: Cache-sourced — Table 36: I/O static characteristics
-    (formula: 0.41*(VDD-2V)+1.3V) (not locally verified)
+  signal /CSb — Driver voltage unknown — U1 power domain ambiguous (5
+  rail pin(s), 2 distinct voltage(s): [3.3, 3.7]) [Cache-sourced —
+  Electrical Characteristics - LOGIC FAMILY CMOS (not locally
+  verified)]
+    driver=U1  receiver=U2 pin=CONVST (pin 6)
+    evidence: Cache-sourced — Electrical Characteristics - LOGIC
+    FAMILY CMOS (not locally verified)
     confidence: low
 
   signal /MISO — Driver voltage unknown — U2 power domain ambiguous
   (2 rail pin(s), 2 distinct voltage(s): [3.3, 5.0]) [Cache-sourced —
   Table 36: I/O static characteristics (formula: 0.41*(VDD-2V)+1.3V)
-  (not locally verified)]
-    driver=U2  receiver=U1 pin=PA7
+  [VIH_min = 0.41*(VDD-2)+1.3 @ VDD=3.3 V → 1.833 V] (not locally
+  verified)]
+    driver=U2  receiver=U1 pin=PA7 (pin 17)
     evidence: Cache-sourced — Table 36: I/O static characteristics
-    (formula: 0.41*(VDD-2V)+1.3V) (not locally verified)
+    (formula: 0.41*(VDD-2V)+1.3V) [VIH_min = 0.41*(VDD-2)+1.3 @
+    VDD=3.3 V → 1.833 V] (not locally verified)
     confidence: low
 
-  signal /MOSI — Driver voltage unknown — U2 power domain ambiguous
-  (2 rail pin(s), 2 distinct voltage(s): [3.3, 5.0]) [Cache-sourced —
-  Table 36: I/O static characteristics (formula: 0.41*(VDD-2V)+1.3V)
-  (not locally verified)]
-    driver=U2  receiver=U1 pin=PA6
-    evidence: Cache-sourced — Table 36: I/O static characteristics
-    (formula: 0.41*(VDD-2V)+1.3V) (not locally verified)
+  signal /MOSI — Driver voltage unknown — U1 power domain ambiguous
+  (5 rail pin(s), 2 distinct voltage(s): [3.3, 3.7]) [Cache-sourced —
+  Electrical Characteristics - LOGIC FAMILY CMOS (not locally
+  verified)]
+    driver=U1  receiver=U2 pin=SDI (pin 9)
+    evidence: Cache-sourced — Electrical Characteristics - LOGIC
+    FAMILY CMOS (not locally verified)
     confidence: low
 
-  signal /SCLK — Driver voltage unknown — U2 power domain ambiguous
-  (2 rail pin(s), 2 distinct voltage(s): [3.3, 5.0]) [Cache-sourced —
-  Table 36: I/O static characteristics (formula: 0.41*(VDD-2V)+1.3V)
-  (not locally verified)]
-    driver=U2  receiver=U1 pin=PA5
-    evidence: Cache-sourced — Table 36: I/O static characteristics
-    (formula: 0.41*(VDD-2V)+1.3V) (not locally verified)
+  signal /SCLK — Driver voltage unknown — U1 power domain ambiguous
+  (5 rail pin(s), 2 distinct voltage(s): [3.3, 3.7]) [Cache-sourced —
+  Electrical Characteristics - LOGIC FAMILY CMOS (not locally
+  verified)]
+    driver=U1  receiver=U2 pin=SCLK (pin 8)
+    evidence: Cache-sourced — Electrical Characteristics - LOGIC
+    FAMILY CMOS (not locally verified)
     confidence: low
 
-  (14 PASS finding(s) not shown — full detail in the JSON report)
+  (16 PASS finding(s) not shown — full detail in the JSON report)
 ```
 
 That is the point.
@@ -707,7 +722,8 @@ Re-run the demo. Verdicts are unchanged — `FAIL 2 / WARN 0 / UNRESOLVABLE 2`
 
 [STEP 08b] Supply evidence:
   PASS          U1 AMS1117-3.3 VI (pin 3) <- VBUS  —  Confirmed —
-  supply 5.0V within rated range 2.0V - 12.0V; source-text MPN match: none
+  supply 5.0V within rated max 12.0V (datasheet states no rated minimum);
+  source-text MPN match: none
   PASS          U2 STM32F103C8T6 VBAT (pin 1) <- +3.3V  —  Confirmed —
   supply 3.3V within rated range 1.8V - 3.6V
   PASS          U2 STM32F103C8T6 VDD (pin 24) <- +3.3V  —  Confirmed —
@@ -731,9 +747,14 @@ box / `summary` in the JSON report carries the verdict, not the process
 exit code. It exits nonzero only on a pipeline error (parse failure,
 crash) that prevented a report from being produced at all.
 
-`main.py` exits `1` when the verdict is `has_fail`, `0` otherwise — this
-is the CI-usable gate; check the `[VERDICT]` line or the JSON `summary`
-for the full picture in either case.
+`main.py` exits `1` when the verdict is `has_fail` or the run hit a pipeline
+error (no report is written then), `0` otherwise — this is the CI-usable
+gate; check the `[VERDICT]` line or the JSON `summary` for the full picture
+in either case. All seven verdicts are listed under "Board verdicts" in
+LIMITATIONS.md.
+
+Both `main.py` and `run_checks.py --board` remove an old report before the run,
+so a failed run leaves none.
 
 `main.py` writes its JSON report to `./report.json` in the current working
 directory (unlike `run_checks.py --board`, which writes to
@@ -750,6 +771,7 @@ python3 main.py --netlist ../examples/my_stm32_board_i2c_swap/my_stm32_board_i2c
 ...
 [VERDICT] has_fail
 [UNRESOLVABLE] 2 finding(s) not evaluated; see LIMITATIONS.md (board verdicts)
+[NOT CHECKED] 1 pin(s) not checked (signal 1); see not_checked_pins in report.json
 ```
 
 Exits `1` — this is the swap board (the same defect as the 30-second demo
@@ -768,7 +790,8 @@ later `1.x` may add, is specified in `docs/report_schema.json`.
 ## Extracting your own parts
 
 For boards beyond the shipped examples, uncached parts report `UNRESOLVABLE`
-until you extract them once. The extractor reads a part's datasheet PDF and
+until you extract them. Without `--staging` they stay uncached afterwards, so a
+default run extracts them again (when the PDF and a key are present). The extractor reads a part's datasheet PDF and
 produces the cached pin-group extraction the checkers consume.
 
 **Default backend (Anthropic API).** Put a key in `.env` at the repo root
@@ -790,16 +813,19 @@ subdirectory) before running. `main.py` resolves every component on the
 board and, for any part without a cached extraction, calls the default
 `haiku_pdfplumber` backend to build one — no separate "extract this one
 part" command exists; pointing `--netlist` at a board that references the
-new part is how a single part gets extracted. The resulting cache lands at
-`schematic_checker_poc/datasheets_parsed/<pdf-filename-stem>/`, read by
-every subsequent run.
+new part is how a single part gets extracted. The resulting cache lands in the staging tier,
+`schematic_checker_poc/datasheets_staged/<pdf-filename-stem>/`, and is read
+only with `--staging` (or `SCHECKER_STAGING`), and only when no canonical
+`datasheets_parsed/` entry exists for the part.
 
 With no key configured, a run touching an uncached part degrades cleanly: the
 part reports `UNRESOLVABLE` with the cause spelled out ("no .env found and
 ANTHROPIC_API_KEY not set") — never a traceback, never a silent pass.
 
-**Re-extraction.** Extraction is one-time and cached against the source PDF's
-hash. If a vendor revises a datasheet, re-run with `--refresh`:
+**Re-extraction.** Extraction is cached to staging against the source PDF's
+hash. `--refresh` affects that run only: the canonical entry is never modified
+and wins on later runs, with or without `--staging`. To force a fresh extraction
+after a vendor revises a datasheet, re-run with `--refresh`:
 
 ```bash
 python3 main.py --netlist ../netlist_corpus/your_board.net \
@@ -809,8 +835,10 @@ python3 main.py --netlist ../netlist_corpus/your_board.net \
 
 `--refresh` takes the datasheet PDF's filename stem (case-insensitive) and
 is repeatable — pass it once per part you want to force re-extracted; the
-prior cache is never deleted, just renamed to a
-`<stem>_pin_groups.json.pre_reextract` sidecar next to the new one.
+canonical cache is never modified. A `<stem>_pin_groups.json.pre_reextract`
+sidecar is a copy of an earlier staged file, made only if one existed. Without
+an API key, `--refresh` leaves the part with no pin groups for that run, even
+when a canonical cache exists.
 
 **Experimental local backend (`gemma_mineru`).** A fully local, zero-key
 extraction backend exists for environments where no API use is possible. It is
@@ -823,7 +851,10 @@ equal alternative. It shells out to [MinerU](https://github.com/opendatalab/Mine
 `requirements.txt` and not bundled with this repo, so opting into this backend
 means separately `pip install`ing it yourself; MinerU is licensed AGPL-3.0,
 which is a materially different license than the rest of this project's
-dependencies, so check that fits your use case before installing it.
+dependencies, so check that fits your use case before installing it. It is
+selected only by `SCHECKER_EXTRACTOR=gemma_mineru` (the default is
+`haiku_pdfplumber`) and runs only on a cache miss with a PDF present. Its
+model calls go to the local Ollama client (`gemma3:4b` at `localhost:11434`).
 
 ## Running the tests
 
@@ -841,7 +872,7 @@ KB authoring is only about the peripheral role/topology tables.
 
 ## Limitations
 
-- Coverage is bounded by what's in `kb/` plus your cached extractions. Anything
+- Coverage is bounded by what's in `kb/` plus your cached extractions (needs `--staging` until promoted). Anything
   outside both is reported `UNRESOLVABLE`, by design — absence of evidence is
   never converted into a verdict.
 - Board verdicts rank `FAIL > WARN > PASS > UNRESOLVABLE`. A board with at
@@ -851,6 +882,18 @@ KB authoring is only about the peripheral role/topology tables.
   check ran. `has_warn` and `has_fail` boards can carry `UNRESOLVABLE` findings
   too. `main.py` prints the count on an `[UNRESOLVABLE]` line under its
   `[VERDICT]` line, and the JSON report lists each unevaluated finding.
+  The seven verdicts, with the exit code each gives for `main.py` and for
+  `run_checks.py --board`:
+  - `all_pass` — at least one PASS, nothing else (exit 0; 0).
+  - `pass_with_unresolvable` — PASS plus some `UNRESOLVABLE`, no WARN or FAIL
+    (exit 0; 0).
+  - `has_warn` — at least one WARN, no FAIL (exit 0; 0).
+  - `has_fail` — at least one FAIL (`main.py` exit 1; `run_checks.py --board`
+    exit 0).
+  - `has_unresolvable_only` — every check was `UNRESOLVABLE` (exit 0; 0).
+  - `no_checkable_nets` — no check produced a result (exit 0; 0).
+  - `pipeline_error` — the run failed before a verdict (`main.py` exit 1 and
+    writes no report; `run_checks.py --board` exit 1).
 - This tool complements KiCad's ERC; it does not replace it. It targets defect
   classes ERC cannot express (role/net-name coherence, per-part voltage limits,
   pull-up presence) and assumes you still run ERC for structural rule checking.

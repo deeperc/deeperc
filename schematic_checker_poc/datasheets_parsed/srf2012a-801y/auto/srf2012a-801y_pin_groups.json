@@ -1,0 +1,63 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Common Mode Inductor Pins (1, 2, 3, 4)",
+      "pin_type": "analog",
+      "example_pins": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "applies_to": "All inductor pins - common mode chip inductor terminals",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 250.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "N/A - analog component",
+      "abs_max_source": "General Specifications - Max. Withstanding Voltage"
+    }
+  ],
+  "default_group": "Common Mode Inductor Pins (1, 2, 3, 4)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-19T05:07:28+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "fc78bfa2b051f74477a916f82c125492c63d098d1dd92e4cd593e82d2c63d57f",
+    "source_pdf_sha256": "ce1bd2fc78cb70ebea6f716b1ddb096446ac40c8f892be2ce380ac2bf93cf44d",
+    "pdf_size": 184062,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-19T05:07:28+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

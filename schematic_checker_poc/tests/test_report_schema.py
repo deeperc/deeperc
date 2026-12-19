@@ -355,7 +355,8 @@ def test_peripheral_codes_match_the_enum():
 def test_pullup_presence_codes_match_the_constants():
     assert _known("pullup_presence_results", "reason") == {
         step_08g_pullup_presence.REASON_PULL_PATH_INDETERMINATE,
-        step_08g_pullup_presence.REASON_MERGED_REFDES}
+        step_08g_pullup_presence.REASON_MERGED_REFDES,
+        step_08g_pullup_presence.REASON_PULL_VALUE_UNREADABLE}
 
 
 def test_pullup_value_codes_match_the_constant():
@@ -451,3 +452,41 @@ def test_unpadded_not_checked_entry_is_written_unchanged(tmp_path, monkeypatch):
                        extraction_metadata={}, output_path=str(tmp_path / "r.json"),
                        not_checked_parts=[entry])
     assert rep["not_checked_parts"] == [entry]
+
+
+# ── TODO-771: rail-pin rows validate against the schema ───────────────────────
+
+def _rail_report(tmp_path, monkeypatch, abs_max):
+    """Real step_08 rail-pin path (U1 NRST on a 5 V rail) through the real build_report."""
+    _no_llm(monkeypatch)
+    u1 = ComponentIR(refdes="U1", part_number="MCU1", value="MCU1", pins=[
+        PinIR(pin_id="1", pin_name="VCC", net="P3V3"),
+        PinIR(pin_id="2", pin_name="NRST", net="P5V"),
+        PinIR(pin_id="3", pin_name="GND", net="GND")])
+    ir = NetlistIR(source_file="t", components=[u1], nets=[
+        NetIR(name="P3V3", pins=[("U1", "1")]), NetIR(name="P5V", pins=[("U1", "2")]),
+        NetIR(name="GND", pins=[("U1", "3")])],
+        power_nets=["P3V3", "P5V"], ground_nets=["GND"])
+    rps = {("U1", "NRST"): _spec("MCU1", "NRST", abs_max=abs_max)}
+    rows = run(ir, {}, {"P3V3": 3.3, "P5V": 5.0}, rail_pin_specs=rps,
+               not_checked_pins_out=[], pin_groups={})
+    assert len(rows) == 1
+    rep = build_report(source_netlist="t.net", results=rows, confirmed_voltages={},
+                       extraction_metadata={}, output_path=str(tmp_path / "r.json"),
+                       components=ir.components)
+    return rows, rep
+
+
+def test_rail_pin_pass_row_validates(tmp_path, monkeypatch):
+    rows, rep = _rail_report(tmp_path, monkeypatch, 6.0)
+    assert rows[0].status == "PASS"
+    assert rep["results"][0]["driver"]["selection"] == "rail_net"
+    assert _errors(rep) == []
+
+
+def test_rail_pin_fail_row_validates(tmp_path, monkeypatch):
+    rows, rep = _rail_report(tmp_path, monkeypatch, 4.0)
+    assert rows[0].status == "FAIL"
+    assert rows[0].evidence_label.startswith("RAIL_PIN_OVER_ABS_MAX")
+    assert rep["results"][0]["driver"]["selection"] == "rail_net"
+    assert _errors(rep) == []

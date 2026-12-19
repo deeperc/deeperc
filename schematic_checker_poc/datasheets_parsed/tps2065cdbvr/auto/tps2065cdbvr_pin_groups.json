@@ -1,0 +1,138 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Supply Voltage (VIN)",
+      "pin_type": "power",
+      "example_pins": [
+        "IN"
+      ],
+      "applies_to": "Input voltage supply pins (IN on all packages)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 4.5,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VIN",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "GND",
+        "PowerPAD"
+      ],
+      "applies_to": "Ground connection pins (GND on all packages, PowerPAD on DGN)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Enable Input (EN/EN\u0305)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "EN",
+        "EN\u0305"
+      ],
+      "applies_to": "Enable control input pins (pin 4 on 8-pin packages, pin 4 on 5-pin SOT-23)",
+      "VIH_min": 2.0,
+      "VIL_max": 0.7,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Recommended Operating Conditions",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Fault Output (FLT)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "FLT"
+      ],
+      "applies_to": "Fault reporting open-drain output (pin 5 on 8-pin packages, pin 3 on 5-pin SOT-23)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.2,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Power Switch Output (OUT)",
+      "pin_type": "power",
+      "example_pins": [
+        "OUT"
+      ],
+      "applies_to": "Power switch output pins (pins 6, 7, 8 on 8-pin packages, pin 1 on 5-pin SOT-23)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    }
+  ],
+  "default_group": "Power Switch Output (OUT)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-19T05:23:14+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "6e4305c98e4853d1065bb23b18c92a3e3f975fa1ae451e1c571a78b0baae49ba",
+    "source_pdf_sha256": "0296305acb6b80ef3482501987d4902cd0ff190362226221cef04e2d9cef93a8",
+    "pdf_size": 2726998,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-19T05:23:14+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

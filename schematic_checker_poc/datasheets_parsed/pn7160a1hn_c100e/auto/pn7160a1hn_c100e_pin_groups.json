@@ -1,0 +1,472 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Battery Supply (VBAT)",
+      "pin_type": "power",
+      "example_pins": [
+        "28",
+        "12"
+      ],
+      "applies_to": "VBAT, VBAT2 pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 2.5,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VBAT",
+      "VIH_source": null,
+      "abs_max_source": "Table 29 - Limiting values"
+    },
+    {
+      "group_name": "Pad Supply (VDD(PAD))",
+      "pin_type": "power",
+      "example_pins": [
+        "6"
+      ],
+      "applies_to": "VDD(PAD) pin for host interface",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.2,
+      "supply_min": 1.65,
+      "supply_max": 3.6,
+      "supply_abs_max": 4.2,
+      "supply_rail_name": "VDD(PAD)",
+      "VIH_source": null,
+      "abs_max_source": "Table 29 - Limiting values"
+    },
+    {
+      "group_name": "Upstream Supply (VDD(UP))",
+      "pin_type": "power",
+      "example_pins": [
+        "13"
+      ],
+      "applies_to": "VDD(UP) pin for TXLDO input",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 7.0,
+      "supply_min": 2.5,
+      "supply_max": 5.8,
+      "supply_abs_max": 7.0,
+      "supply_rail_name": "VDD(UP)",
+      "VIH_source": null,
+      "abs_max_source": "Table 29 - Limiting values"
+    },
+    {
+      "group_name": "Transmitter Supply (VDD(TX))",
+      "pin_type": "power",
+      "example_pins": [
+        "14"
+      ],
+      "applies_to": "VDD(TX) transmitter supply voltage",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 2.7,
+      "supply_max": 5.25,
+      "supply_abs_max": null,
+      "supply_rail_name": "VDD(TX)",
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Digital Supply (VDD(D))",
+      "pin_type": "power",
+      "example_pins": [
+        "27",
+        "31"
+      ],
+      "applies_to": "VDD(D) digital supply voltage",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 1.7,
+      "supply_max": 1.95,
+      "supply_abs_max": null,
+      "supply_rail_name": "VDD(D)",
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Analog Supply (VDD(A))",
+      "pin_type": "power",
+      "example_pins": [
+        "26"
+      ],
+      "applies_to": "VDD(A) analog supply voltage",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 1.7,
+      "supply_max": 1.95,
+      "supply_abs_max": null,
+      "supply_rail_name": "VDD(A)",
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "High Frequency Rectifier Supply (VDD(HF))",
+      "pin_type": "power",
+      "example_pins": [
+        "25"
+      ],
+      "applies_to": "VDD(HF) monitor rectifier output voltage",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 2.7,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": "VDD(HF)",
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Ground (VSS)",
+      "pin_type": "power",
+      "example_pins": [
+        "4",
+        "9",
+        "20",
+        "Center Pad"
+      ],
+      "applies_to": "VSS(PAD), VSS(A), VSS(TX), VSS(D) ground pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 0.0,
+      "supply_max": 0.0,
+      "supply_abs_max": null,
+      "supply_rail_name": "VSS",
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Host Interface Pins (I2C/SPI)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "1",
+        "3",
+        "5",
+        "7"
+      ],
+      "applies_to": "HIF1, HIF2, HIF3, HIF4 (I2C_ADR0/SPI_NSS, I2C_ADR1/SPI_MOSI, I2C_SDA/SPI_MISO, I2C_SCL/SPI_SCK)",
+      "VIH_min": 0.65,
+      "VIL_max": 0.35,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 4.2,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 58, Table 59 - Pin characteristics",
+      "abs_max_source": "Table 29 - Limiting values (VDD(PAD) max)"
+    },
+    {
+      "group_name": "Interrupt Request Output (IRQ)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "8"
+      ],
+      "applies_to": "IRQ interrupt request output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 4.2,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Table 29 - Limiting values (VDD(PAD) max)"
+    },
+    {
+      "group_name": "Reset Pin (VEN)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "10"
+      ],
+      "applies_to": "VEN reset pin",
+      "VIH_min": 1.1,
+      "VIL_max": 0.4,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 48 - VEN input pin characteristics",
+      "abs_max_source": "Table 29 - Limiting values (VBAT max)"
+    },
+    {
+      "group_name": "Download Request Pin (DWL_REQ)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "2"
+      ],
+      "applies_to": "DWL_REQ firmware download control pin",
+      "VIH_min": 0.65,
+      "VIL_max": 0.35,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.2,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 52 - Input pin characteristics for DWL_REQ",
+      "abs_max_source": "Table 29 - Limiting values (VDD(PAD) max)"
+    },
+    {
+      "group_name": "Wake-up Request Pin (WKUP_REQ)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "39"
+      ],
+      "applies_to": "WKUP_REQ wake-up request pin",
+      "VIH_min": 0.65,
+      "VIL_max": 0.35,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.2,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 52 - Input pin characteristics for WKUP_REQ",
+      "abs_max_source": "Table 29 - Limiting values (VDD(PAD) max)"
+    },
+    {
+      "group_name": "Clock Request Output (CLK_REQ)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "40"
+      ],
+      "applies_to": "CLK_REQ clock request pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 4.2,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Table 29 - Limiting values (VDD(PAD) max)"
+    },
+    {
+      "group_name": "DC-DC Enable Output (DCDC_EN)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "37"
+      ],
+      "applies_to": "DCDC_EN external DC-DC enable request",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 4.2,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Table 29 - Limiting values (VDD(PAD) max)"
+    },
+    {
+      "group_name": "TX Power Request Output (TX_PWR_REQ)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "F8"
+      ],
+      "applies_to": "TX_PWR_REQ external TX power supply request",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Receiver Input Pins (RXN, RXP)",
+      "pin_type": "analog",
+      "example_pins": [
+        "15",
+        "16"
+      ],
+      "applies_to": "RXN, RXP negative and positive receiver inputs",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Table 29 - Limiting values"
+    },
+    {
+      "group_name": "Receiver Reference Supply (VDD(VMID))",
+      "pin_type": "power",
+      "example_pins": [
+        "17"
+      ],
+      "applies_to": "VDD(VMID) receiver reference input supply voltage",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": "VDD(VMID)",
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Transmitter Output Pins (TX1, TX2)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "21",
+        "19"
+      ],
+      "applies_to": "TX1, TX2 antenna driver outputs",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.2,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Antenna Wake-up Pins (ANT1, ANT2)",
+      "pin_type": "analog",
+      "example_pins": [
+        "23",
+        "24"
+      ],
+      "applies_to": "ANT1, ANT2 antenna connections for wake-up",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Crystal Oscillator Pins (NFC_CLK_XTAL1, XTAL2)",
+      "pin_type": "analog",
+      "example_pins": [
+        "30",
+        "29"
+      ],
+      "applies_to": "NFC_CLK_XTAL1 PLL input, XTAL2 oscillator output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Transmitter Input Supply (TVDD_IN, TVDD_IN2)",
+      "pin_type": "power",
+      "example_pins": [
+        "18",
+        "22"
+      ],
+      "applies_to": "TVDD_IN, TVDD_IN2 transmitter input supply",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": "VDD(TX)",
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "Host Interface Pins (I2C/SPI)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T16:05:43+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "46c1b0fb2893b38973b3cf7bb983cde9184521dce842d9721ebc0b142d71601c",
+    "source_pdf_sha256": "818871f5cf1b746ef58ffce0d28755c7621c63a63cea567a14d42493bfe6d689",
+    "pdf_size": 806294,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T16:05:43+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 3,
+      "depth": 1,
+      "ratio": 0.625
+    }
+  }
+}

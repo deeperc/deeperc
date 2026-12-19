@@ -64,6 +64,7 @@ from enum import Enum
 from steps.step_02_parser import NetlistIR
 from steps.step_06_power import POWER_NET_RE, GROUND_NET_RE
 from steps.component_values import resistance_ohms
+from steps.part_class import classify_part, refdes_class
 # Reuse step_08d primitives (import, do not fork): positive-rail recognition, the
 # jumper floor, the passive filter, and the shared I2C-classification gate.
 from steps.step_08d_peripheral_checker import (
@@ -93,21 +94,19 @@ def _base_pintype(pt: str | None) -> str:
 
 
 # ── Diode / resistor topology ─────────────────────────────────────────────────
-_RESISTOR_PREFIXES = ("R", "FB")
-_DIODE_PREFIXES = ("D", "CR", "LED")
 _CATHODE_NAMES = {"K"}     # KiCad diode/LED cathode pin-function logical name
 _ANODE_NAMES = {"A"}       # anode
 
 
-def _is_resistor(refdes: str) -> bool:
-    # Match _has_pullup's exact prefix logic (R* / FB*) — same series-link class.
-    r = refdes.upper()
-    return r.startswith("R") or r.startswith("FB")
+def _is_resistor(comp) -> bool:
+    """A 2-pin series-link resistor or ferrite bead: the refdes letters name a resistor
+    (R, RN, RP, RA, RM, RR) or a bead (FB), TODO-748 D1. A variable resistor (RV) is not."""
+    return refdes_class(comp.refdes, len(comp.pins), getattr(comp, "value", None)) in ("resistor", "bead")
 
 
-def _is_diode(refdes: str) -> bool:
-    r = refdes.upper()
-    return r.startswith(_DIODE_PREFIXES)
+def _is_diode(comp) -> bool:
+    """A diode (D, or CR with exactly 2 pins) or an LED (LED, LD, DL)."""
+    return refdes_class(comp.refdes, len(comp.pins), getattr(comp, "value", None)) in ("diode", "led")
 
 
 class Direction(Enum):
@@ -146,6 +145,9 @@ ACTIVATION_I2C_NET_NAME = "i2c_net_name"
 REASON_PULL_PATH_INDETERMINATE = "PULL_PATH_INDETERMINATE"
 # TODO-569: a finding resting on a merged refdes (relabelled by steps/merged_refdes.py).
 REASON_MERGED_REFDES = "MERGED_REFDES"
+# TODO-748 D5: the only candidate pull element on the net is a resistor whose value
+# cannot be read, so "no pull-up" is not a claim the netlist supports.
+REASON_PULL_VALUE_UNREADABLE = "PULL_VALUE_UNREADABLE"
 
 # I2C role set classify_net_name may resolve (peripheral_roles.Role); used only
 # to gate the name-based alternate entry, never to broaden it to other buses.
@@ -305,33 +307,47 @@ def _is_ground_rail(net_name: str, netlist) -> bool:
     return bool(GROUND_NET_RE.match(net_name))
 
 
-def _floor_ok(comp) -> bool:
-    """Jumper-class floor (shared semantics with _has_pullup): a resistor whose
-    value parses < PULLUP_MIN_OHMS is a 0Ω link / shunt, not a pull element. An
-    unparseable value passes (never silently dropped)."""
-    ohms = resistance_ohms(getattr(comp, "value", None))
-    return ohms is None or ohms >= PULLUP_MIN_OHMS
+def _floor_ok(comp, unreadable: list | None = None) -> bool:
+    """Jumper-class floor (shared semantics with _has_pullup): a resistor whose value
+    parses < PULLUP_MIN_OHMS is a 0Ω link / shunt, not a pull element.
+
+    TODO-748 D5: a resistor whose value cannot be read is not counted either. When a
+    list is passed, (refdes, value text) is appended to it, so a caller that finds no
+    path can report UNRESOLVABLE instead of a missing pull-up. A ferrite bead keeps
+    today's behaviour: an unreadable value passes."""
+    if not hasattr(comp, "value"):
+        return True     # a component shape with no value field at all counts, as always
+    value = comp.value
+    ohms = resistance_ohms(value)      # R3: a blank value is unreadable too
+    if ohms is None:
+        if refdes_class(comp.refdes, len(comp.pins), value) == "bead":
+            return True
+        if unreadable is not None:
+            unreadable.append((comp.refdes, str(value if value is not None else "")))
+        return False
+    return ohms >= PULLUP_MIN_OHMS
 
 
-def _r_to_rail(far_net: str, comps_on_net: dict, rail_pred) -> bool:
+def _r_to_rail(far_net: str, comps_on_net: dict, rail_pred, unreadable: list | None = None) -> bool:
     """True if a 2-pin R/FB on ``far_net`` has its OTHER pin on a rail (≥floor).
     The single series-R step of the diode+R chain (no second R — depth-1 only)."""
     if not far_net:
         return False
     for comp in comps_on_net.get(far_net, ()):
-        if not _is_resistor(comp.refdes) or len(comp.pins) != 2:
+        if not _is_resistor(comp) or len(comp.pins) != 2:
             continue
         others = [p for p in comp.pins if p.net != far_net]
         if not others:
             continue
-        if rail_pred(others[0].net) and _floor_ok(comp):
+        if rail_pred(others[0].net) and _floor_ok(comp, unreadable):
             return True
     return False
 
 
 def has_pull_path(net, netlist, direction: Direction = Direction.UP,
                   comps_by_refdes: dict | None = None,
-                  comps_on_net: dict | None = None) -> bool:
+                  comps_on_net: dict | None = None,
+                  unreadable: list | None = None) -> bool:
     """Polarity-aware, one-series-element-tolerant pull-path walk from ``net``
     toward a rail in ``direction``.
 
@@ -344,6 +360,9 @@ def has_pull_path(net, netlist, direction: Direction = Direction.UP,
 
     direction=DOWN mirrors it (toward ground; diode ANODE-on-net) for the
     open-emitter symmetric case.
+
+    TODO-748 D5: a resistor on the path whose value cannot be read is not counted;
+    ``unreadable``, when given, collects (refdes, value text) of each one met.
     """
     if comps_by_refdes is None:
         comps_by_refdes = {c.refdes: c for c in netlist.components}
@@ -367,14 +386,14 @@ def has_pull_path(net, netlist, direction: Direction = Direction.UP,
             continue
 
         # (1) direct R/FB to rail
-        if _is_resistor(comp.refdes):
+        if _is_resistor(comp):
             others = [p for p in comp.pins if p.net != net.name]
-            if others and rail_pred(others[0].net) and _floor_ok(comp):
+            if others and rail_pred(others[0].net) and _floor_ok(comp, unreadable):
                 return True
             continue
 
         # (2) cathode-on-net diode (up) / anode-on-net diode (down), + optional R
-        if _is_diode(comp.refdes):
+        if _is_diode(comp):
             on_net = [p for p in comp.pins if p.net == net.name]
             others = [p for p in comp.pins if p.net != net.name]
             if not on_net or not others:
@@ -385,7 +404,7 @@ def has_pull_path(net, netlist, direction: Direction = Direction.UP,
             far_net = others[0].net
             if rail_pred(far_net):
                 return True
-            if _r_to_rail(far_net, comps_on_net, rail_pred):
+            if _r_to_rail(far_net, comps_on_net, rail_pred, unreadable):
                 return True
             # else: diode reaches neither a rail nor a rail-via-one-R → reject leg
     return False
@@ -447,13 +466,21 @@ def _net_i2c_pinfunction_tokens(net, comps_by_refdes) -> list[str]:
     just what its evidence text says."""
     tokens = []
     for refdes, pin_id in net.pins:
-        if _is_passive_refdes(refdes):
-            continue
         comp = comps_by_refdes.get(refdes)
+        if _is_passive_refdes(refdes, comp):
+            continue
         pname = _pin_name_of(comp, pin_id)
         if pname and _I2C_TOKEN_RE.search(pname):
             tokens.append(f"{refdes}.{pname}")
     return tokens
+
+
+def _is_connector_class(comp) -> bool:
+    """True iff part_class.classify_part classes the part as a connector (TODO-297)."""
+    if comp is None:
+        return False
+    pc = classify_part(comp)
+    return pc is not None and pc[0] == "connector"
 
 
 def _family_generic_od(ir, pin_specs, kb, peripheral_routing,
@@ -471,6 +498,15 @@ def _family_generic_od(ir, pin_specs, kb, peripheral_routing,
                 oc_pins.append((refdes, pin_id))
             elif base == "open_emitter":
                 oe_pins.append((refdes, pin_id))
+
+        # TODO-297 (D1): a connector-class pin is not an on-board OD driver. If every
+        # OD/OE pin on the net is on a connector-class part, the net is treated as
+        # having no OD driver (falls to the name-path entry exactly as such a net
+        # does). A net with any non-connector OD driver keeps its full pin lists.
+        if (oc_pins or oe_pins) and all(
+                _is_connector_class(comps_by_refdes.get(rd))
+                for rd, _ in oc_pins + oe_pins):
+            oc_pins, oe_pins = [], []
 
         # TODO-272 Phase 2a — Option A: name-based alternate ENTRY. A net with no
         # OD/OE pin can still qualify if classify_net_name resolves an I2C role
@@ -502,7 +538,7 @@ def _family_generic_od(ir, pin_specs, kb, peripheral_routing,
         # (2) Actively-used gate: ≥2 DISTINCT non-passive refdes on the net.
         # Shared by both paths, unchanged.
         non_passive = {rd for rd, _ in net.pins
-                       if rd in comps_by_refdes and not _is_passive_refdes(rd)}
+                       if rd in comps_by_refdes and not _is_passive_refdes(rd, comps_by_refdes[rd])}
         if len(non_passive) < 2:
             continue
 
@@ -515,13 +551,20 @@ def _family_generic_od(ir, pin_specs, kb, peripheral_routing,
         if name_path:
             # (4) has_pull_path walk, unchanged — I2C is open-drain-in-intent, so
             # only the UP (pull-up) direction applies here.
-            if not has_pull_path(net, ir, Direction.UP, comps_by_refdes, comps_on_net):
+            _unr: list = []
+            if not has_pull_path(net, ir, Direction.UP, comps_by_refdes, comps_on_net, _unr):
                 _rns = _rn_on_net(net, comps_by_refdes)
                 if _rns:
                     findings.append(_indeterminate_finding(
                         net.name, FAMILY_GENERIC_OD, VIOLATION_I2C_NAME_NO_PULLUP,
                         [f"{rd}.{pid}" for rd, pid in net.pins], name_path_tokens,
                         _rns, activation=ACTIVATION_I2C_NET_NAME))
+                    continue
+                if _unr:
+                    findings.append(_unreadable_finding(
+                        net.name, FAMILY_GENERIC_OD, VIOLATION_I2C_NAME_NO_PULLUP,
+                        [f"{rd}.{pid}" for rd, pid in net.pins], name_path_tokens,
+                        _unr, activation=ACTIVATION_I2C_NET_NAME))
                     continue
                 evidence = (
                     f"Net {net.name!r} is classified as an I2C data/clock line by "
@@ -553,13 +596,19 @@ def _family_generic_od(ir, pin_specs, kb, peripheral_routing,
                 corr.append(f"{refdes}.{pname}")
 
         if oc_pins:
-            if not has_pull_path(net, ir, Direction.UP, comps_by_refdes, comps_on_net):
+            _unr = []
+            if not has_pull_path(net, ir, Direction.UP, comps_by_refdes, comps_on_net, _unr):
                 _rns = _rn_on_net(net, comps_by_refdes)
                 if _rns:
                     findings.append(_indeterminate_finding(
                         net.name, FAMILY_GENERIC_OD, VIOLATION_OD_NO_PULLUP,
                         [f"{rd}.{pid}" for rd, pid in oc_pins], corr,
                         _rns, activation=ACTIVATION_OD_PINTYPE))
+                elif _unr:
+                    findings.append(_unreadable_finding(
+                        net.name, FAMILY_GENERIC_OD, VIOLATION_OD_NO_PULLUP,
+                        [f"{rd}.{pid}" for rd, pid in oc_pins], corr,
+                        _unr, activation=ACTIVATION_OD_PINTYPE))
                 else:
                     drv = ", ".join(f"{rd}.{_pin_name_of(comps_by_refdes.get(rd), pid)}"
                                     for rd, pid in oc_pins)
@@ -579,13 +628,19 @@ def _family_generic_od(ir, pin_specs, kb, peripheral_routing,
                         activation=ACTIVATION_OD_PINTYPE,
                     ))
         if oe_pins:
-            if not has_pull_path(net, ir, Direction.DOWN, comps_by_refdes, comps_on_net):
+            _unr = []
+            if not has_pull_path(net, ir, Direction.DOWN, comps_by_refdes, comps_on_net, _unr):
                 _rns = _rn_on_net(net, comps_by_refdes)
                 if _rns:
                     findings.append(_indeterminate_finding(
                         net.name, FAMILY_GENERIC_OD, VIOLATION_OD_NO_PULLDOWN,
                         [f"{rd}.{pid}" for rd, pid in oe_pins], corr,
                         _rns, activation=ACTIVATION_OD_PINTYPE))
+                elif _unr:
+                    findings.append(_unreadable_finding(
+                        net.name, FAMILY_GENERIC_OD, VIOLATION_OD_NO_PULLDOWN,
+                        [f"{rd}.{pid}" for rd, pid in oe_pins], corr,
+                        _unr, activation=ACTIVATION_OD_PINTYPE))
                 else:
                     drv = ", ".join(f"{rd}.{_pin_name_of(comps_by_refdes.get(rd), pid)}"
                                     for rd, pid in oe_pins)
@@ -607,6 +662,52 @@ def _family_generic_od(ir, pin_specs, kb, peripheral_routing,
 
 # ── Family 2: SPI/QSPI flash chip-select presence ─────────────────────────────
 
+RP2040_QSPI_SS_EVIDENCE = (
+    "RP2040 datasheet Table 348 (GPIO_QSPI_SS PUE reset 1) and Fig. 15 "
+    "(boot CSn sampling)"
+)
+
+# Mitayi-style netlists spell the pin QSPI-SS-N; accept hyphen and -N variants.
+_QSPI_SS_PIN_RE = re.compile(r"^QSPI[-_]SS(?:[-_]?N)?$", re.IGNORECASE)
+
+
+RP2350_QSPI_SS_EVIDENCE = (
+    "RP2350 datasheet Table 942 (GPIO_QSPI_SS PUE reset 1, p.733) and "
+    "Table 1675 (QSPI_SS reset state Pull-Up, p.1333); Hardware design with "
+    "RP2350 section 3.1 (some flash parts may need an external CS pull-up "
+    "for the power-on window)"
+)
+
+# TODO-717: RP2350 family (RP2350A/B, RP2354A/B), matched here because
+# pin_supply_map has no RP2350 family. Case-insensitive prefix on MPN/value.
+_RP2350_FAMILY_RE = re.compile(r"^\s*RP235", re.IGNORECASE)
+
+
+def _rp2040_qspi_ss_exemption(p, comp, ir) -> str | None:
+    """TODO-650 / TODO-717: evidence text when flash CS pin `p` of `comp` sits
+    on the SAME net as a pin named QSPI_SS of an RP2040 part (prefix 'rp2040'
+    via pin_supply_map.family_for) or an RP2350-family part (MPN/value starts
+    RP235, matched locally), else None. Both have the QSPI_SS pull-up enabled
+    at reset. Direct same-net only: a series part puts the QSPI_SS pad on a
+    different net. (Name kept: TODO-650 tests call it.)"""
+    from steps.pin_supply_map import family_for
+    for other in ir.components:
+        if other is comp:
+            continue
+        fam = family_for(other.mpn)
+        if fam is not None and fam.prefix == "rp2040":
+            evidence = RP2040_QSPI_SS_EVIDENCE
+        elif (_RP2350_FAMILY_RE.match(other.mpn or "")
+              or _RP2350_FAMILY_RE.match(getattr(other, "value", "") or "")):
+            evidence = RP2350_QSPI_SS_EVIDENCE
+        else:
+            continue
+        for q in other.pins:
+            if q.net == p.net and _QSPI_SS_PIN_RE.match((q.pin_name or "").strip()):
+                return evidence
+    return None
+
+
 def _family_flash_cs(ir, comps_by_refdes, comps_on_net) -> list[PullupPresenceFinding]:
     findings: list[PullupPresenceFinding] = []
     seen_nets: set[str] = set()
@@ -621,12 +722,20 @@ def _family_flash_cs(ir, comps_by_refdes, comps_on_net) -> list[PullupPresenceFi
                 continue
             seen_nets.add(p.net)
             corr = [f"net-name {p.net!r}"] if _CS_NET_RE.search(p.net) else []
-            if not has_pull_path(net, ir, Direction.UP, comps_by_refdes, comps_on_net):
+            _unr: list = []
+            if not has_pull_path(net, ir, Direction.UP, comps_by_refdes, comps_on_net, _unr):
                 _rns = _rn_on_net(net, comps_by_refdes)
+                if not _rns and _rp2040_qspi_ss_exemption(p, comp, ir):
+                    continue
                 if _rns:
                     findings.append(_indeterminate_finding(
                         p.net, FAMILY_FLASH_CS, VIOLATION_FLASH_CS_NO_PULLUP,
                         [f"{comp.refdes}.{p.pin_id}"], corr, _rns))
+                    continue
+                if _unr:
+                    findings.append(_unreadable_finding(
+                        p.net, FAMILY_FLASH_CS, VIOLATION_FLASH_CS_NO_PULLUP,
+                        [f"{comp.refdes}.{p.pin_id}"], corr, _unr))
                     continue
                 findings.append(PullupPresenceFinding(
                     net=p.net, family=FAMILY_FLASH_CS,
@@ -651,7 +760,7 @@ def _family_sd(ir, comps_by_refdes, comps_on_net) -> list[PullupPresenceFinding]
     findings: list[PullupPresenceFinding] = []
     seen_nets: set[str] = set()
     for comp in ir.components:
-        if _is_passive_refdes(comp.refdes):
+        if _is_passive_refdes(comp.refdes, comp):
             continue
         has_cmd = any(_pin_is_sd_cmd(p.pin_name) for p in comp.pins)
         has_dat = any(_pin_is_sd_dat(p.pin_name) for p in comp.pins)
@@ -669,13 +778,20 @@ def _family_sd(ir, comps_by_refdes, comps_on_net) -> list[PullupPresenceFinding]
                 continue
             seen_nets.add(p.net)
             role = "CMD" if is_cmd else "DAT"
-            if not has_pull_path(net, ir, Direction.UP, comps_by_refdes, comps_on_net):
+            _unr: list = []
+            if not has_pull_path(net, ir, Direction.UP, comps_by_refdes, comps_on_net, _unr):
                 _rns = _rn_on_net(net, comps_by_refdes)
                 if _rns:
                     findings.append(_indeterminate_finding(
                         p.net, FAMILY_SD, VIOLATION_SD_NO_PULLUP,
                         [f"{comp.refdes}.{p.pin_id}"],
                         [f"pin-function {p.pin_name!r}"], _rns))
+                    continue
+                if _unr:
+                    findings.append(_unreadable_finding(
+                        p.net, FAMILY_SD, VIOLATION_SD_NO_PULLUP,
+                        [f"{comp.refdes}.{p.pin_id}"],
+                        [f"pin-function {p.pin_name!r}"], _unr))
                     continue
                 findings.append(PullupPresenceFinding(
                     net=p.net, family=FAMILY_SD,
@@ -704,21 +820,40 @@ def _net_by_name(ir, name):
 def _rn_on_net(net, comps_by_refdes) -> list[str]:
     """Refdes of every multi-pin resistor package attached to ``net`` (TODO-318).
 
-    "Resistor package" reuses the checker's OWN `_is_resistor` refdes convention
-    (R*/FB*, the same prefix logic `_has_pullup` uses) plus a >2-pin cardinality
-    test — a discrete resistor has exactly 2 pins, so >2 is the network/array
-    shape. No value parsing and no new regex: this only has to answer "is there a
-    package on this net whose internal element pairing the netlist cannot tell us
-    about", not "what is it".
+    "Resistor package" is a refdes whose letters name a resistor (R, RN, RP, RA, RM,
+    RR; TODO-748 D1) with more than 2 pins: a discrete resistor has exactly 2 pins, so
+    >2 is the network/array shape (`refdes_class` "network"). No value parsing and no
+    new regex: this only has to answer "is there a package on this net whose internal
+    element pairing the netlist cannot tell us about", not "what is it".
     """
     out: list[str] = []
     for refdes in {rd for rd, _ in net.pins}:
         comp = comps_by_refdes.get(refdes)
-        if comp is None or not _is_resistor(refdes):
+        if comp is None:
             continue
-        if len(comp.pins) > 2:
+        if refdes_class(refdes, len(comp.pins)) == "network":
             out.append(refdes)
     return sorted(out)
+
+
+def _unreadable_finding(net_name, family, violation, pins, corroboration,
+                        unreadable, activation=None) -> "PullupPresenceFinding":
+    """The TODO-748 D5 UNRESOLVABLE twin of a presence WARN: the walk found no pull path,
+    and a resistor on it would count as the pull element but for a value that cannot be
+    read. Same net, family and violation code; the evidence names each resistor and its
+    value text."""
+    named = ", ".join(f"{rd} (value {val!r})" for rd, val in unreadable)
+    return PullupPresenceFinding(
+        net=net_name, family=family, violation=violation,
+        pins=pins, corroboration=corroboration,
+        evidence=(
+            f"pull value unreadable: {named} would be the pull element on this net, "
+            f"but its value cannot be read"
+        ),
+        severity="UNRESOLVABLE",
+        activation=activation,
+        reason=REASON_PULL_VALUE_UNREADABLE,
+    )
 
 
 def _indeterminate_finding(net_name, family, violation, pins, corroboration,

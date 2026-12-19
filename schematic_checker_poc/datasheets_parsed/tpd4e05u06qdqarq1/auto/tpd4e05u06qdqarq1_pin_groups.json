@@ -1,0 +1,120 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "I/O Signal Pins (TPD4E05U06-Q1)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "D1+",
+        "D1-",
+        "D2+",
+        "D2-"
+      ],
+      "applies_to": "All signal protection channels on TPD4E05U06-Q1",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1 - Input pin voltage"
+    },
+    {
+      "group_name": "I/O Signal Pin (TPD1E05U06-Q1)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "I/O"
+      ],
+      "applies_to": "Single signal protection channel on TPD1E05U06-Q1",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1 - Input pin voltage"
+    },
+    {
+      "group_name": "Ground Pins",
+      "pin_type": "power",
+      "example_pins": [
+        "GND"
+      ],
+      "applies_to": "Ground reference pins (pins 3, 8 on TPD4E05U06-Q1; pin 2 on TPD1E05U06-Q1)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 0.0,
+      "supply_max": 0.0,
+      "supply_abs_max": null,
+      "supply_rail_name": "GND",
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "No Connect Pins",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "NC"
+      ],
+      "applies_to": "Pins 6, 7, 9, 10 on TPD4E05U06-Q1 DQA package",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "I/O Signal Pins (TPD4E05U06-Q1)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-03T18:29:35+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "1210889c77ca90516f7c05def13dc6e487d7b1690a858fa1e80a74bdf1ad0e8f",
+    "source_pdf_sha256": "85f2060494eed59e5047c36d86abd713e8f0b8968a7785586db028ce9667239c",
+    "pdf_size": 1948504,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-03T18:29:35+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

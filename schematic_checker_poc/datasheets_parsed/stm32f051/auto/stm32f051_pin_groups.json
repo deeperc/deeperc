@@ -1,0 +1,1394 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VDD Power Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VDD"
+      ],
+      "applies_to": "Main digital power supply pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.0,
+      "supply_min": 2.0,
+      "supply_max": 3.6,
+      "supply_abs_max": 4.0,
+      "supply_rail_name": "VDD",
+      "citations": {
+        "supply_min": {
+          "quote": "VDD Standard operating voltage - 2.0 3.6 V",
+          "page": 47,
+          "section": "Table 20. General operating conditions",
+          "match": "hand_correction"
+        },
+        "supply_max": {
+          "quote": "VDD Standard operating voltage - 2.0 3.6 V",
+          "page": 47,
+          "section": "Table 20. General operating conditions",
+          "match": "hand_correction"
+        },
+        "supply_abs_max": {
+          "quote": "VDD \u2013VSS External main supply voltage - 0.3 4.0 V",
+          "page": 45,
+          "section": "Table 17. Voltage characteristics",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage": {
+          "quote": "VDD \u2013VSS External main supply voltage - 0.3 4.0 V",
+          "page": 45,
+          "section": "Table 17. Voltage characteristics",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "Table 17. Voltage characteristics(1)"
+    },
+    {
+      "group_name": "VSS Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VSSA",
+        "?|VSS"
+      ],
+      "applies_to": "Ground pins (analog and digital)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "VDDA Analog Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VDDA"
+      ],
+      "applies_to": "Analog power supply for ADC, DAC, and analog blocks",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.0,
+      "supply_min": 2.4,
+      "supply_max": 3.6,
+      "supply_abs_max": 4.0,
+      "supply_rail_name": "VDDA",
+      "citations": {
+        "supply_min": {
+          "quote": "to or higher than VDD 2.4 3.6 (ADC and DAC used)",
+          "page": 47,
+          "section": "Table 20. General operating conditions",
+          "match": "hand_correction"
+        },
+        "supply_max": {
+          "quote": "to or higher than VDD 2.4 3.6 (ADC and DAC used)",
+          "page": 47,
+          "section": "Table 20. General operating conditions",
+          "match": "hand_correction"
+        },
+        "supply_abs_max": {
+          "quote": "VDDA \u2013VSS External analog supply voltage - 0.3 4.0 V",
+          "page": 45,
+          "section": "Table 17. Voltage characteristics",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage": {
+          "quote": "VDDA \u2013VSS External analog supply voltage - 0.3 4.0 V",
+          "page": 45,
+          "section": "Table 17. Voltage characteristics",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "Table 17. Voltage characteristics(1)"
+    },
+    {
+      "group_name": "VBAT Backup Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VBAT"
+      ],
+      "applies_to": "Backup power supply for RTC and backup registers",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.0,
+      "supply_min": 1.65,
+      "supply_max": 3.6,
+      "supply_abs_max": 4.0,
+      "supply_rail_name": "VBAT",
+      "citations": {
+        "supply_min": {
+          "quote": "VBAT Backup operating voltage - 1.65 3.6 V",
+          "page": 47,
+          "section": "Table 20. General operating conditions",
+          "match": "hand_correction"
+        },
+        "supply_max": {
+          "quote": "VBAT Backup operating voltage - 1.65 3.6 V",
+          "page": 47,
+          "section": "Table 20. General operating conditions",
+          "match": "hand_correction"
+        },
+        "supply_abs_max": {
+          "quote": "VBAT \u2013VSS External backup supply voltage - 0.3 4.0 V",
+          "page": 45,
+          "section": "Table 17. Voltage characteristics",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage": {
+          "quote": "VBAT \u2013VSS External backup supply voltage - 0.3 4.0 V",
+          "page": 45,
+          "section": "Table 17. Voltage characteristics",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "Table 17. Voltage characteristics(1)"
+    },
+    {
+      "group_name": "Standard 3.3V I/O (TC)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "?|PC13",
+        "?|PC14",
+        "?|PC15"
+      ],
+      "applies_to": "Standard 3.3V CMOS I/O pins (TC type)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 4.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min_expr": {
+          "quote": "All I/Os except 0.7 V - - BOOT0 pin DDIOx",
+          "page": 70,
+          "section": "Table 48. I/O static characteristics",
+          "match": "hand_correction"
+        },
+        "VIL_max_expr": {
+          "quote": "All I/Os except - - 0.3 V BOOT0 pin DDIOx",
+          "page": 70,
+          "section": "Table 48. I/O static characteristics",
+          "match": "hand_correction"
+        },
+        "VOL_max": {
+          "quote": "VOL Output low level voltage for an I/O pin CMOS port(2) - 0.4",
+          "page": 73,
+          "section": "Table 49. Output voltage characteristics",
+          "match": "hand_correction"
+        },
+        "VOH_min_expr": {
+          "quote": "VOH Output high level voltage for an I/O pin V DDIOx \u2265 2.7 V V DDIOx \u20130.4 -",
+          "page": 73,
+          "section": "Table 49. Output voltage characteristics",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage": {
+          "quote": "Input voltage on any other pin VSS - 0.3 4.0 V",
+          "page": 45,
+          "section": "Table 17. Voltage characteristics",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": "Table 48. I/O static characteristics",
+      "abs_max_source": "Table 17. Voltage characteristics",
+      "absolute_max_voltage_expr": null,
+      "VOH_min_expr": "VDD-0.4",
+      "VIH_min_expr": "0.7*VDD",
+      "VIL_max_expr": "0.3*VDD"
+    },
+    {
+      "group_name": "TTa 3.3V ADC-Connected I/O",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "?|PA0",
+        "?|PA1",
+        "?|PA2",
+        "?|PA3",
+        "?|PA4",
+        "?|PA5",
+        "?|PA6",
+        "?|PA7"
+      ],
+      "applies_to": "3.3V I/O directly connected to ADC (TTa type)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 4.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min_expr": {
+          "quote": "All I/Os except 0.7 V - - BOOT0 pin DDIOx",
+          "page": 70,
+          "section": "Table 48. I/O static characteristics",
+          "match": "hand_correction"
+        },
+        "VIL_max_expr": {
+          "quote": "All I/Os except - - 0.3 V BOOT0 pin DDIOx",
+          "page": 70,
+          "section": "Table 48. I/O static characteristics",
+          "match": "hand_correction"
+        },
+        "VOL_max": {
+          "quote": "VOL Output low level voltage for an I/O pin CMOS port(2) - 0.4",
+          "page": 73,
+          "section": "Table 49. Output voltage characteristics",
+          "match": "hand_correction"
+        },
+        "VOH_min_expr": {
+          "quote": "VOH Output high level voltage for an I/O pin V DDIOx \u2265 2.7 V V DDIOx \u20130.4 -",
+          "page": 73,
+          "section": "Table 49. Output voltage characteristics",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage": {
+          "quote": "Input voltage on TTa pins V - 0.3 4.0 V",
+          "page": 45,
+          "section": "Table 17. Voltage characteristics",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": "Table 48. I/O static characteristics",
+      "abs_max_source": "Table 17. Voltage characteristics",
+      "absolute_max_voltage_expr": null,
+      "VOH_min_expr": "VDD-0.4",
+      "VIH_min_expr": "0.7*VDD",
+      "VIL_max_expr": "0.3*VDD"
+    },
+    {
+      "group_name": "5V Tolerant I/O (FT)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "?|PF0",
+        "?|PF1",
+        "?|PF4",
+        "?|PF5",
+        "?|PB2",
+        "?|PB10",
+        "?|PB11",
+        "?|PB12",
+        "?|PB13",
+        "?|PB14",
+        "?|PB15",
+        "?|PC6",
+        "?|PC7",
+        "?|PC8",
+        "?|PC9",
+        "?|PA8",
+        "?|PA9",
+        "?|PA10",
+        "?|PA11",
+        "?|PA12",
+        "?|PA13",
+        "?|PA14",
+        "?|PA15",
+        "?|PC10",
+        "?|PC11",
+        "?|PC12",
+        "?|PD2",
+        "?|PB3",
+        "?|PB4",
+        "?|PB5"
+      ],
+      "applies_to": "5V tolerant standard I/O pins (FT type)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min_expr": {
+          "quote": "All I/Os except 0.7 V - - BOOT0 pin DDIOx",
+          "page": 70,
+          "section": "Table 48. I/O static characteristics",
+          "match": "hand_correction"
+        },
+        "VIL_max_expr": {
+          "quote": "All I/Os except - - 0.3 V BOOT0 pin DDIOx",
+          "page": 70,
+          "section": "Table 48. I/O static characteristics",
+          "match": "hand_correction"
+        },
+        "VOL_max": {
+          "quote": "VOL Output low level voltage for an I/O pin CMOS port(2) - 0.4",
+          "page": 73,
+          "section": "Table 49. Output voltage characteristics",
+          "match": "hand_correction"
+        },
+        "VOH_min_expr": {
+          "quote": "VOH Output high level voltage for an I/O pin V DDIOx \u2265 2.7 V V DDIOx \u20130.4 -",
+          "page": 73,
+          "section": "Table 49. Output voltage characteristics",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage_expr": {
+          "quote": "Input voltage on FT and FTf pins V - 0.3 V + 4.0(3) V",
+          "page": 45,
+          "section": "Table 17. Voltage characteristics",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": "Table 48. I/O static characteristics",
+      "abs_max_source": "Table 17. Voltage characteristics",
+      "VOH_min_expr": "VDD-0.4",
+      "VIH_min_expr": "0.7*VDD",
+      "VIL_max_expr": "0.3*VDD",
+      "absolute_max_voltage_expr": "VDD+4.0"
+    },
+    {
+      "group_name": "5V Tolerant FM+ I/O (FTf)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "?|PB6",
+        "?|PB7",
+        "?|PB8",
+        "?|PB9",
+        "?|PF6",
+        "?|PF7"
+      ],
+      "applies_to": "5V tolerant Fast Mode Plus I/O pins (FTf type)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min_expr": {
+          "quote": "All I/Os except 0.7 V - - BOOT0 pin DDIOx",
+          "page": 70,
+          "section": "Table 48. I/O static characteristics",
+          "match": "hand_correction"
+        },
+        "VIL_max_expr": {
+          "quote": "All I/Os except - - 0.3 V BOOT0 pin DDIOx",
+          "page": 70,
+          "section": "Table 48. I/O static characteristics",
+          "match": "hand_correction"
+        },
+        "VOL_max": {
+          "quote": "VOL Output low level voltage for an I/O pin CMOS port(2) - 0.4",
+          "page": 73,
+          "section": "Table 49. Output voltage characteristics",
+          "match": "hand_correction"
+        },
+        "VOH_min_expr": {
+          "quote": "VOH Output high level voltage for an I/O pin V DDIOx \u2265 2.7 V V DDIOx \u20130.4 -",
+          "page": 73,
+          "section": "Table 49. Output voltage characteristics",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage_expr": {
+          "quote": "Input voltage on FT and FTf pins V - 0.3 V + 4.0(3) V",
+          "page": 45,
+          "section": "Table 17. Voltage characteristics",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": "Table 48. I/O static characteristics",
+      "abs_max_source": "Table 17. Voltage characteristics",
+      "VOH_min_expr": "VDD-0.4",
+      "VIH_min_expr": "0.7*VDD",
+      "VIL_max_expr": "0.3*VDD",
+      "absolute_max_voltage_expr": "VDD+4.0"
+    },
+    {
+      "group_name": "NRST Reset Pin",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "?|NRST"
+      ],
+      "applies_to": "Device reset input with embedded pull-up",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min_expr": {
+          "quote": "V NRST input high level voltage - 0.445 V +0.398(1) - -",
+          "page": 75,
+          "section": "Table 51. NRST pin characteristics",
+          "match": "hand_correction"
+        },
+        "VIL_max_expr": {
+          "quote": "V NRST input low level voltage - - - 0.3 V +0.07(1)",
+          "page": 75,
+          "section": "Table 51. NRST pin characteristics",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage": {
+          "quote": "Input voltage on any other pin VSS - 0.3 4.0 V",
+          "page": 45,
+          "section": "Table 17. Voltage characteristics",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": "Table 51. NRST pin characteristics",
+      "abs_max_source": "Table 17. Voltage characteristics",
+      "absolute_max_voltage_expr": null,
+      "VIH_min_expr": "0.445*VDD+0.398",
+      "VIL_max_expr": "0.3*VDD+0.07"
+    },
+    {
+      "group_name": "BOOT0 Pin",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "?|BOOT0"
+      ],
+      "applies_to": "Boot memory selection pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 9.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min_expr": {
+          "quote": "BOOT0 0.2 V DDIOx +0.95(1) - - V",
+          "page": 70,
+          "section": "Table 48. I/O static characteristics",
+          "match": "hand_correction"
+        },
+        "VIL_max_expr": {
+          "quote": "BOOT0 - - 0.3 V DDIOx \u20130.3(1) V",
+          "page": 70,
+          "section": "Table 48. I/O static characteristics",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage": {
+          "quote": "BOOT0 0 9.0 V",
+          "page": 45,
+          "section": "Table 17. Voltage characteristics",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": "Table 48. I/O static characteristics",
+      "abs_max_source": "Table 17. Voltage characteristics",
+      "VIH_min_expr": "0.2*VDD+0.95",
+      "VIL_max_expr": "0.3*VDD-0.3"
+    }
+  ],
+  "default_group": "Standard 3.3V I/O (TC)",
+  "extraction_meta": {
+    "extractor": "haiku_pdfplumber",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-11-24T01:37:14+00:00",
+    "schema_version": 1,
+    "pin_numbers_removed": {
+      "date": "2026-11-23",
+      "pairs_rewritten": 56,
+      "entries_dropped_as_duplicates": 2,
+      "reason": "NUMBER|NAME pin numbers from a fresh extraction are uncited and unvalidated; rewritten to ?|NAME before the document check (TODO-225)"
+    },
+    "pin_numbers_checked": {
+      "date": "2026-11-23",
+      "checker": [
+        {
+          "module": "steps/pin_number_check.py",
+          "sha256": "30f0344efafbb9bf2a40bc3d84edd7e1bc580b1cb746326c675a7c5783a1f790"
+        },
+        {
+          "module": "steps/package_key.py",
+          "sha256": "b6c2ef0b447f7e421615741905fcf0c17b53f1c4989ebbd162fe88cedc2c3e1c"
+        }
+      ],
+      "pdf": {
+        "path": "netlist_corpus/datasheets/st/STM32F051.pdf",
+        "sha256": "80848a22804e56d895b2b971b4b28386bd7cc1612d9d3bc3e7268942512b9daa"
+      },
+      "packages": [
+        "BGA-64",
+        "LQFP-32",
+        "LQFP-48",
+        "LQFP-64",
+        "QFN-32",
+        "QFN-48"
+      ],
+      "restored": [],
+      "counts": {
+        "confirmed": 0,
+        "contradicted": 0,
+        "not_shown": 336,
+        "no_table": 0
+      }
+    },
+    "r1_correction": {
+      "date": "2026-11-24",
+      "fields_changed": [
+        "pin_groups[Standard 3.3V I/O (TC)].VIH_min",
+        "pin_groups[Standard 3.3V I/O (TC)].VIL_max",
+        "pin_groups[Standard 3.3V I/O (TC)].VOH_min",
+        "pin_groups[Standard 3.3V I/O (TC)].absolute_max_voltage",
+        "pin_groups[TTa 3.3V ADC-Connected I/O].VIH_min",
+        "pin_groups[TTa 3.3V ADC-Connected I/O].VIL_max",
+        "pin_groups[TTa 3.3V ADC-Connected I/O].VOH_min",
+        "pin_groups[TTa 3.3V ADC-Connected I/O].absolute_max_voltage",
+        "pin_groups[5V Tolerant I/O (FT)].VIH_min",
+        "pin_groups[5V Tolerant I/O (FT)].VIL_max",
+        "pin_groups[5V Tolerant I/O (FT)].VOH_min",
+        "pin_groups[5V Tolerant I/O (FT)].absolute_max_voltage",
+        "pin_groups[5V Tolerant FM+ I/O (FTf)].VIH_min",
+        "pin_groups[5V Tolerant FM+ I/O (FTf)].VIL_max",
+        "pin_groups[5V Tolerant FM+ I/O (FTf)].VOH_min",
+        "pin_groups[5V Tolerant FM+ I/O (FTf)].absolute_max_voltage",
+        "pin_groups[NRST Reset Pin].VIH_min",
+        "pin_groups[NRST Reset Pin].VIL_max",
+        "pin_groups[NRST Reset Pin].absolute_max_voltage",
+        "pin_groups[BOOT0 Pin].VIH_min",
+        "pin_groups[BOOT0 Pin].VIL_max",
+        "pin_groups[BOOT0 Pin].absolute_max_voltage"
+      ],
+      "fields_recited": [
+        "pin_groups[VDD Power Supply].supply_min",
+        "pin_groups[VDD Power Supply].supply_max",
+        "pin_groups[VDD Power Supply].supply_abs_max",
+        "pin_groups[VDD Power Supply].absolute_max_voltage",
+        "pin_groups[VDDA Analog Supply].supply_min",
+        "pin_groups[VDDA Analog Supply].supply_max",
+        "pin_groups[VDDA Analog Supply].supply_abs_max",
+        "pin_groups[VDDA Analog Supply].absolute_max_voltage",
+        "pin_groups[VBAT Backup Supply].supply_min",
+        "pin_groups[VBAT Backup Supply].supply_max",
+        "pin_groups[VBAT Backup Supply].supply_abs_max",
+        "pin_groups[VBAT Backup Supply].absolute_max_voltage",
+        "pin_groups[Standard 3.3V I/O (TC)].VOL_max",
+        "pin_groups[TTa 3.3V ADC-Connected I/O].VOL_max",
+        "pin_groups[5V Tolerant I/O (FT)].VOL_max",
+        "pin_groups[5V Tolerant FM+ I/O (FTf)].VOL_max"
+      ],
+      "previous_values": {
+        "pin_groups[Standard 3.3V I/O (TC)].VIH_min": {
+          "form": null,
+          "value": null
+        },
+        "pin_groups[Standard 3.3V I/O (TC)].VIL_max": {
+          "form": "num",
+          "value": 0.3
+        },
+        "pin_groups[Standard 3.3V I/O (TC)].VOH_min": {
+          "form": "expr",
+          "value": "VDD-0.4"
+        },
+        "pin_groups[Standard 3.3V I/O (TC)].absolute_max_voltage": {
+          "form": "expr",
+          "value": "VDD+0.3"
+        },
+        "pin_groups[TTa 3.3V ADC-Connected I/O].VIH_min": {
+          "form": null,
+          "value": null
+        },
+        "pin_groups[TTa 3.3V ADC-Connected I/O].VIL_max": {
+          "form": "num",
+          "value": 0.3
+        },
+        "pin_groups[TTa 3.3V ADC-Connected I/O].VOH_min": {
+          "form": "expr",
+          "value": "VDD-0.4"
+        },
+        "pin_groups[TTa 3.3V ADC-Connected I/O].absolute_max_voltage": {
+          "form": "expr",
+          "value": "VDDA+0.3"
+        },
+        "pin_groups[5V Tolerant I/O (FT)].VIH_min": {
+          "form": null,
+          "value": null
+        },
+        "pin_groups[5V Tolerant I/O (FT)].VIL_max": {
+          "form": "num",
+          "value": 0.475
+        },
+        "pin_groups[5V Tolerant I/O (FT)].VOH_min": {
+          "form": "expr",
+          "value": "VDD-0.4"
+        },
+        "pin_groups[5V Tolerant I/O (FT)].absolute_max_voltage": {
+          "form": "num",
+          "value": 5.5
+        },
+        "pin_groups[5V Tolerant FM+ I/O (FTf)].VIH_min": {
+          "form": null,
+          "value": null
+        },
+        "pin_groups[5V Tolerant FM+ I/O (FTf)].VIL_max": {
+          "form": "num",
+          "value": 0.475
+        },
+        "pin_groups[5V Tolerant FM+ I/O (FTf)].VOH_min": {
+          "form": "expr",
+          "value": "VDD-0.4"
+        },
+        "pin_groups[5V Tolerant FM+ I/O (FTf)].absolute_max_voltage": {
+          "form": "num",
+          "value": 5.5
+        },
+        "pin_groups[NRST Reset Pin].VIH_min": {
+          "form": null,
+          "value": null
+        },
+        "pin_groups[NRST Reset Pin].VIL_max": {
+          "form": "num",
+          "value": 0.3
+        },
+        "pin_groups[NRST Reset Pin].absolute_max_voltage": {
+          "form": "expr",
+          "value": "VDD+0.3"
+        },
+        "pin_groups[BOOT0 Pin].VIH_min": {
+          "form": null,
+          "value": null
+        },
+        "pin_groups[BOOT0 Pin].VIL_max": {
+          "form": "num",
+          "value": 0.3
+        },
+        "pin_groups[BOOT0 Pin].absolute_max_voltage": {
+          "form": "num",
+          "value": 5.5
+        }
+      },
+      "pdf_table_cites": [
+        "p.47 Table 20. General operating conditions: 'VDD Standard operating voltage - 2.0 3.6 V' -- GOC confirms 2.0; replaces the abs-max-table cite",
+        "p.47 Table 20. General operating conditions: 'VDD Standard operating voltage - 2.0 3.6 V' -- GOC confirms 3.6; replaces the p.82 comparator-table cite",
+        "p.45 Table 17. Voltage characteristics: 'VDD \u2013VSS External main supply voltage - 0.3 4.0 V' -- abs-max table confirms 4.0",
+        "p.45 Table 17. Voltage characteristics: 'VDD \u2013VSS External main supply voltage - 0.3 4.0 V' -- abs-max table confirms 4.0",
+        "p.47 Table 20. General operating conditions: 'to or higher than VDD 2.4 3.6 (ADC and DAC used)' -- GOC VDDA: min VDD (ADC/DAC not used) or 2.4 (ADC/DAC used); 2.4 is the numeric row; replaces the p.14 abs-max-quote cite; REVIEW: per-use row choice",
+        "p.47 Table 20. General operating conditions: 'to or higher than VDD 2.4 3.6 (ADC and DAC used)' -- GOC VDDA max 3.6 in both rows",
+        "p.45 Table 17. Voltage characteristics: 'VDDA \u2013VSS External analog supply voltage - 0.3 4.0 V' -- abs-max table confirms 4.0",
+        "p.45 Table 17. Voltage characteristics: 'VDDA \u2013VSS External analog supply voltage - 0.3 4.0 V' -- abs-max table confirms 4.0",
+        "p.47 Table 20. General operating conditions: 'VBAT Backup operating voltage - 1.65 3.6 V' -- GOC confirms 1.65; replaces the p.14 abs-max-quote cite",
+        "p.47 Table 20. General operating conditions: 'VBAT Backup operating voltage - 1.65 3.6 V' -- GOC confirms 3.6",
+        "p.45 Table 17. Voltage characteristics: 'VBAT \u2013VSS External backup supply voltage - 0.3 4.0 V' -- abs-max table confirms 4.0",
+        "p.45 Table 17. Voltage characteristics: 'VBAT \u2013VSS External backup supply voltage - 0.3 4.0 V' -- abs-max table confirms 4.0",
+        "p.70 Table 48. I/O static characteristics: 'All I/Os except 0.7 V - - BOOT0 pin DDIOx' -- the production-tested 'All I/Os except BOOT0 pin' row 0.7 VDDIOx (the per-type TC/TTa row 0.445 VDDIOx+0.398 is footnote (1), design simulation only); VDDIOx = VDD per p.14 '3.5.1 Power supply schemes': 'VDD = VDDIO1 = 2.0 to 3.6 V: external power supply for I/Os (VDDIO1)'",
+        "p.70 Table 48. I/O static characteristics: 'All I/Os except - - 0.3 V BOOT0 pin DDIOx' -- the production-tested 'All I/Os except BOOT0 pin' row 0.3 VDDIOx (the per-type TC/TTa row 0.3 VDDIOx+0.07 is footnote (1), design simulation only); VDDIOx = VDD per p.14 'VDD = VDDIO1 = 2.0 to 3.6 V: external power supply for I/Os (VDDIO1)'",
+        "p.73 Table 49. Output voltage characteristics: 'VOL Output low level voltage for an I/O pin CMOS port(2) - 0.4' -- CMOS 8 mA row confirms 0.4 (also the 6 mA row)",
+        "p.73 Table 49. Output voltage characteristics: 'VOH Output high level voltage for an I/O pin V DDIOx \u2265 2.7 V V DDIOx \u20130.4 -' -- re-states the existing VOH_min_expr VDD-0.4 (CMOS 8 mA, VDDIOx >= 2.7 V; the 6 mA row has the same arithmetic); VDDIOx = VDD per p.14",
+        "p.45 Table 17. Voltage characteristics: 'Input voltage on any other pin VSS - 0.3 4.0 V' -- abs-max table has rows for FT/FTf, TTa and BOOT0 only; TC falls under 'any other pin' 4.0; the old VDD+0.3 came from the GOC (p.47), not the abs-max table",
+        "p.70 Table 48. I/O static characteristics: 'All I/Os except 0.7 V - - BOOT0 pin DDIOx' -- the production-tested 'All I/Os except BOOT0 pin' row 0.7 VDDIOx (the per-type TC/TTa row is footnote (1), design simulation only); VDDIOx = VDD per p.14 'VDD = VDDIO1 = 2.0 to 3.6 V: external power supply for I/Os (VDDIO1)'",
+        "p.70 Table 48. I/O static characteristics: 'All I/Os except - - 0.3 V BOOT0 pin DDIOx' -- the production-tested 'All I/Os except BOOT0 pin' row 0.3 VDDIOx (the per-type TC/TTa row is footnote (1), design simulation only); VDDIOx = VDD per p.14 'VDD = VDDIO1 = 2.0 to 3.6 V: external power supply for I/Os (VDDIO1)'",
+        "p.73 Table 49. Output voltage characteristics: 'VOL Output low level voltage for an I/O pin CMOS port(2) - 0.4' -- CMOS 8 mA row confirms 0.4",
+        "p.73 Table 49. Output voltage characteristics: 'VOH Output high level voltage for an I/O pin V DDIOx \u2265 2.7 V V DDIOx \u20130.4 -' -- re-states the existing VOH_min_expr; VDDIOx = VDD per p.14",
+        "p.45 Table 17. Voltage characteristics: 'Input voltage on TTa pins V - 0.3 4.0 V' -- abs-max TTa row 4.0; the old VDDA+0.3 came from the GOC (p.47)",
+        "p.70 Table 48. I/O static characteristics: 'All I/Os except 0.7 V - - BOOT0 pin DDIOx' -- the production-tested 'All I/Os except BOOT0 pin' row 0.7 VDDIOx (the per-type FT/FTf row 0.5 VDDIOx+0.2 is footnote (1), design simulation only); VDDIOx = VDD per p.14 'VDD = VDDIO1 = 2.0 to 3.6 V: external power supply for I/Os (VDDIO1)'",
+        "p.70 Table 48. I/O static characteristics: 'All I/Os except - - 0.3 V BOOT0 pin DDIOx' -- the production-tested 'All I/Os except BOOT0 pin' row 0.3 VDDIOx (the per-type FT/FTf row 0.475 VDDIOx-0.2 is footnote (1), design simulation only); VDDIOx = VDD per p.14 'VDD = VDDIO1 = 2.0 to 3.6 V: external power supply for I/Os (VDDIO1)'",
+        "p.73 Table 49. Output voltage characteristics: 'VOL Output low level voltage for an I/O pin CMOS port(2) - 0.4' -- CMOS 8 mA row confirms 0.4",
+        "p.73 Table 49. Output voltage characteristics: 'VOH Output high level voltage for an I/O pin V DDIOx \u2265 2.7 V V DDIOx \u20130.4 -' -- re-states the existing VOH_min_expr; VDDIOx = VDD per p.14",
+        "p.45 Table 17. Voltage characteristics: 'Input voltage on FT and FTf pins V - 0.3 V + 4.0(3) V' -- abs-max FT/FTf row VDDIOx+4.0 (VDDIOx = VDD per p.14); REVIEW: footnote 3 limits it to 4 V when the internal pull-up/pull-down is enabled; the old 5.5 came from the GOC (p.47)",
+        "p.70 Table 48. I/O static characteristics: 'All I/Os except 0.7 V - - BOOT0 pin DDIOx' -- the production-tested 'All I/Os except BOOT0 pin' row 0.7 VDDIOx (the per-type FT/FTf row is footnote (1), design simulation only); VDDIOx = VDD per p.14 'VDD = VDDIO1 = 2.0 to 3.6 V: external power supply for I/Os (VDDIO1)'",
+        "p.70 Table 48. I/O static characteristics: 'All I/Os except - - 0.3 V BOOT0 pin DDIOx' -- the production-tested 'All I/Os except BOOT0 pin' row 0.3 VDDIOx (the per-type FT/FTf row is footnote (1), design simulation only); VDDIOx = VDD per p.14 'VDD = VDDIO1 = 2.0 to 3.6 V: external power supply for I/Os (VDDIO1)'",
+        "p.73 Table 49. Output voltage characteristics: 'VOL Output low level voltage for an I/O pin CMOS port(2) - 0.4' -- CMOS 8 mA row confirms 0.4",
+        "p.73 Table 49. Output voltage characteristics: 'VOH Output high level voltage for an I/O pin V DDIOx \u2265 2.7 V V DDIOx \u20130.4 -' -- re-states the existing VOH_min_expr; VDDIOx = VDD per p.14",
+        "p.45 Table 17. Voltage characteristics: 'Input voltage on FT and FTf pins V - 0.3 V + 4.0(3) V' -- abs-max FT/FTf row VDDIOx+4.0 (VDDIOx = VDD per p.14); REVIEW: footnote 3 limits it to 4 V with pull-up/pull-down enabled; the old 5.5 came from the GOC (p.47)",
+        "p.75 Table 51. NRST pin characteristics: 'V NRST input high level voltage - 0.445 V +0.398(1) - -' -- NRST's own table, written in VDD",
+        "p.75 Table 51. NRST pin characteristics: 'V NRST input low level voltage - - - 0.3 V +0.07(1)' -- NRST's own table, written in VDD, per the ruling",
+        "p.45 Table 17. Voltage characteristics: 'Input voltage on any other pin VSS - 0.3 4.0 V' -- abs-max table has no RST row; NRST falls under 'any other pin' 4.0; the old VDD+0.3 came from the GOC TC/RST row",
+        "p.70 Table 48. I/O static characteristics: 'BOOT0 0.2 V DDIOx +0.95(1) - - V' -- BOOT0 row 0.2 VDDIOx+0.95; VDDIOx = VDD per p.14",
+        "p.70 Table 48. I/O static characteristics: 'BOOT0 - - 0.3 V DDIOx \u20130.3(1) V' -- BOOT0 row 0.3 VDDIOx-0.3 per the ruling; VDDIOx = VDD per p.14",
+        "p.45 Table 17. Voltage characteristics: 'BOOT0 0 9.0 V' -- abs-max BOOT0 row 9.0; the old 5.5 came from the GOC (p.47)"
+      ],
+      "note": "TODO-607 hand correction (TODO-556 Rulings decision 23, 2026-11-23); values from the absolute maximum ratings, general operating conditions, I/O static and output voltage tables, each cited to its page"
+    }
+  },
+  "provenance": {
+    "source_hash": "1c14676b441c61a3c071b8214bdf3a0076388987173c3b4b6687f5fc8a63504b",
+    "source_pdf_sha256": "80848a22804e56d895b2b971b4b28386bd7cc1612d9d3bc3e7268942512b9daa",
+    "pdf_size": 2040880,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-11-24T01:37:14+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    },
+    "extractor_fingerprint": {
+      "fields": {
+        "model": "claude-haiku-4-5-20251001",
+        "temperature_sent": 0,
+        "thinking": "NONE",
+        "max_tokens": 16384,
+        "template_sha256": "7aea41e93251d1a541160ba64e2960c9cdcf84e4ce0dfbc13d6c38282dc5e94d",
+        "slice": {
+          "SLICE_THRESHOLD_CHARS": 390000,
+          "_FRONT_CHARS": 8000,
+          "_WINDOW_CHARS": 5000,
+          "_DENSITY_PROBE": 3500,
+          "_SUPPLY_WINDOW_CHARS": 3000,
+          "_ABS_MAX_RE": {
+            "pattern": "absolute\\s+maximum\\s+ratings?",
+            "flags": 34
+          },
+          "_DC_CHAR_RE": {
+            "pattern": "(dc\\s+characteristics|dc\\s+electrical\\s+characteristics|electrical\\s+characteristics)",
+            "flags": 34
+          },
+          "_SUPPLY_NAME_RE": {
+            "pattern": "\\b(IOVDD|DVDD|AVDD|VDDA|VDD|AVCC|VCCA|VCC|USB_?VDD)\\b",
+            "flags": 32
+          },
+          "_VRANGE_RE": {
+            "pattern": "\\d\\.\\d+\\s*(?:V\\b|to\\b|[\u2013\\-/]\\s*)\\s*\\d\\.?\\d*|nominal\\s+voltage",
+            "flags": 34
+          }
+        },
+        "input_path": "pdfplumber_full",
+        "glue_version": 1,
+        "draws": 3,
+        "aggregate": "majority_2of3_null_on_disagree; citation=base_replicate; one_entry_alts=plain",
+        "validator_version": "3",
+        "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539"
+      },
+      "sha256": "3a28471514ccd32e802c9542702f1f15db5e80897a1436c47850e7e254f17570"
+    },
+    "pdfplumber_version": "0.11.9",
+    "service_tier": "batch",
+    "request_sha256": "c43a6baa1c40079297def20ba180eb310e220c60bae5d9c678c230b3e26a738a",
+    "input_regime": "whole",
+    "validation": {
+      "validator_version": "3",
+      "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539",
+      "stem": "stm32f051",
+      "counts": {
+        "groups": 10,
+        "malformed_groups": 0,
+        "citations": 38,
+        "sibling_fallback": 0,
+        "nulled_a": 0,
+        "nulled_f": 6,
+        "expr_bare_coerced": 0,
+        "expr_bare_moved": 0,
+        "expr_bare_dropped": 0,
+        "expr_railless_nulled": 0,
+        "retyped": 0,
+        "na_nulled": 0,
+        "rating_nulled": 0,
+        "default_group_nulled": 0,
+        "example_pins_blanket_dropped": 0,
+        "example_pins_null_to_empty": 0,
+        "example_pins_malformed": 0
+      },
+      "match": {
+        "verbatim": 33,
+        "layout": 4,
+        "partial": 1,
+        "foreign": 0,
+        "no-quote": 0
+      },
+      "groups_touched": {
+        "a": [],
+        "f": [
+          "Standard 3.3V I/O (TC)",
+          "TTa 3.3V ADC-Connected I/O",
+          "5V Tolerant I/O (FT)",
+          "5V Tolerant FM+ I/O (FTf)",
+          "NRST Reset Pin",
+          "BOOT0 Pin"
+        ],
+        "f4": [],
+        "retype": [],
+        "na": [],
+        "rating": [],
+        "504": []
+      },
+      "nulled": [
+        {
+          "group": "Standard 3.3V I/O (TC)",
+          "index": 4,
+          "field": "VIH_min",
+          "value": 0.445,
+          "rule": "f"
+        },
+        {
+          "group": "TTa 3.3V ADC-Connected I/O",
+          "index": 5,
+          "field": "VIH_min",
+          "value": 0.445,
+          "rule": "f"
+        },
+        {
+          "group": "5V Tolerant I/O (FT)",
+          "index": 6,
+          "field": "VIH_min",
+          "value": 0.5,
+          "rule": "f"
+        },
+        {
+          "group": "5V Tolerant FM+ I/O (FTf)",
+          "index": 7,
+          "field": "VIH_min",
+          "value": 0.5,
+          "rule": "f"
+        },
+        {
+          "group": "NRST Reset Pin",
+          "index": 8,
+          "field": "VIH_min",
+          "value": 0.445,
+          "rule": "f"
+        },
+        {
+          "group": "BOOT0 Pin",
+          "index": 9,
+          "field": "VIH_min",
+          "value": 0.2,
+          "rule": "f"
+        }
+      ],
+      "coerced": [],
+      "retyped": [],
+      "b_flags": [],
+      "f_outcomes": [
+        {
+          "group": "VDD Power Supply",
+          "index": 0,
+          "field": "absolute_max_voltage",
+          "value": 4.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VDD Power Supply",
+          "index": 0,
+          "field": "supply_min",
+          "value": 2.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VDD Power Supply",
+          "index": 0,
+          "field": "supply_max",
+          "value": 3.6,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VDD Power Supply",
+          "index": 0,
+          "field": "supply_abs_max",
+          "value": 4.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VDDA Analog Supply",
+          "index": 2,
+          "field": "absolute_max_voltage",
+          "value": 4.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VDDA Analog Supply",
+          "index": 2,
+          "field": "supply_min",
+          "value": 2.4,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VDDA Analog Supply",
+          "index": 2,
+          "field": "supply_max",
+          "value": 3.6,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VDDA Analog Supply",
+          "index": 2,
+          "field": "supply_abs_max",
+          "value": 4.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VBAT Backup Supply",
+          "index": 3,
+          "field": "absolute_max_voltage",
+          "value": 4.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VBAT Backup Supply",
+          "index": 3,
+          "field": "supply_min",
+          "value": 1.65,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VBAT Backup Supply",
+          "index": 3,
+          "field": "supply_max",
+          "value": 3.6,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VBAT Backup Supply",
+          "index": 3,
+          "field": "supply_abs_max",
+          "value": 4.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Standard 3.3V I/O (TC)",
+          "index": 4,
+          "field": "VIH_min",
+          "value": 0.445,
+          "outcome": "NULLED",
+          "a_fail": false
+        },
+        {
+          "group": "Standard 3.3V I/O (TC)",
+          "index": 4,
+          "field": "VIL_max",
+          "value": 0.3,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "Standard 3.3V I/O (TC)",
+          "index": 4,
+          "field": "VOL_max",
+          "value": 0.4,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "TTa 3.3V ADC-Connected I/O",
+          "index": 5,
+          "field": "VIH_min",
+          "value": 0.445,
+          "outcome": "NULLED",
+          "a_fail": false
+        },
+        {
+          "group": "TTa 3.3V ADC-Connected I/O",
+          "index": 5,
+          "field": "VIL_max",
+          "value": 0.3,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "TTa 3.3V ADC-Connected I/O",
+          "index": 5,
+          "field": "VOL_max",
+          "value": 0.4,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "5V Tolerant I/O (FT)",
+          "index": 6,
+          "field": "VIH_min",
+          "value": 0.5,
+          "outcome": "NULLED",
+          "a_fail": false
+        },
+        {
+          "group": "5V Tolerant I/O (FT)",
+          "index": 6,
+          "field": "VIL_max",
+          "value": 0.475,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "5V Tolerant I/O (FT)",
+          "index": 6,
+          "field": "VOL_max",
+          "value": 0.4,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "5V Tolerant I/O (FT)",
+          "index": 6,
+          "field": "absolute_max_voltage",
+          "value": 5.5,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "5V Tolerant FM+ I/O (FTf)",
+          "index": 7,
+          "field": "VIH_min",
+          "value": 0.5,
+          "outcome": "NULLED",
+          "a_fail": false
+        },
+        {
+          "group": "5V Tolerant FM+ I/O (FTf)",
+          "index": 7,
+          "field": "VIL_max",
+          "value": 0.475,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "5V Tolerant FM+ I/O (FTf)",
+          "index": 7,
+          "field": "VOL_max",
+          "value": 0.4,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "5V Tolerant FM+ I/O (FTf)",
+          "index": 7,
+          "field": "absolute_max_voltage",
+          "value": 5.5,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "NRST Reset Pin",
+          "index": 8,
+          "field": "VIH_min",
+          "value": 0.445,
+          "outcome": "NULLED",
+          "a_fail": false
+        },
+        {
+          "group": "NRST Reset Pin",
+          "index": 8,
+          "field": "VIL_max",
+          "value": 0.3,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "BOOT0 Pin",
+          "index": 9,
+          "field": "VIH_min",
+          "value": 0.2,
+          "outcome": "NULLED",
+          "a_fail": false
+        },
+        {
+          "group": "BOOT0 Pin",
+          "index": 9,
+          "field": "VIL_max",
+          "value": 0.3,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "BOOT0 Pin",
+          "index": 9,
+          "field": "absolute_max_voltage",
+          "value": 5.5,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        }
+      ],
+      "majority": {
+        "valid_draws": [
+          1,
+          2,
+          3
+        ],
+        "n_draws": 3,
+        "base_replicate": 1,
+        "base_without_probe": 1,
+        "probe": {
+          "pin": "mj-probe-0|MJ_FALLBACK_PROBE",
+          "dropped": false,
+          "group_per_draw": {
+            "1": "Standard 3.3V I/O (TC)",
+            "2": "Standard 3.3V I/O (TC)",
+            "3": "Standard 3.3V I/O (TC)"
+          },
+          "agreement": {
+            "1": 8,
+            "2": 8,
+            "3": 8
+          },
+          "base_changed": false
+        },
+        "supply_set": {
+          "kept": [],
+          "nulled": []
+        },
+        "pin_list": {
+          "size": 56,
+          "source": "union_example_pins",
+          "entries_per_replicate": {
+            "1": 56,
+            "2": 56,
+            "3": 56
+          }
+        },
+        "counts": {
+          "DISAGREE": 0,
+          "GROUP-SPLIT": 0,
+          "GROUP-SPLIT_valued": 0,
+          "GROUP-NOVOTE": 0,
+          "GROUP-NOVOTE_valued": 0,
+          "SUPPLY-SET-KEPT": 0,
+          "SUPPLY-SET-NULL": 0,
+          "SUPPLY-SET-NULL_valued": 0,
+          "nulled_disagree": 0,
+          "nulled_majority": 0,
+          "vote_raw_string": 0,
+          "citation_from_other_replicate": 0,
+          "base_unresolved_pin_fields": 0,
+          "written_plain_from_alts": 0
+        },
+        "per_field": {
+          "supply_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "supply_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "supply_abs_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "absolute_max_voltage": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VIH_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VIL_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VOH_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VOL_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          }
+        },
+        "disagree": [],
+        "source_labels": "re-derived with extraction_validator._source_label",
+        "request_sha256s": {
+          "1": "c43a6baa1c40079297def20ba180eb310e220c60bae5d9c678c230b3e26a738a",
+          "2": "c43a6baa1c40079297def20ba180eb310e220c60bae5d9c678c230b3e26a738a",
+          "3": "c43a6baa1c40079297def20ba180eb310e220c60bae5d9c678c230b3e26a738a"
+        },
+        "draw_counts": {
+          "1": {
+            "groups": 10,
+            "malformed_groups": 0,
+            "citations": 38,
+            "sibling_fallback": 0,
+            "nulled_a": 0,
+            "nulled_f": 6,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 0,
+            "rating_nulled": 0,
+            "default_group_nulled": 0,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          },
+          "2": {
+            "groups": 10,
+            "malformed_groups": 0,
+            "citations": 38,
+            "sibling_fallback": 0,
+            "nulled_a": 0,
+            "nulled_f": 6,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 0,
+            "rating_nulled": 0,
+            "default_group_nulled": 0,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          },
+          "3": {
+            "groups": 10,
+            "malformed_groups": 0,
+            "citations": 38,
+            "sibling_fallback": 0,
+            "nulled_a": 0,
+            "nulled_f": 6,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 0,
+            "rating_nulled": 0,
+            "default_group_nulled": 0,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          }
+        }
+      }
+    }
+  }
+}

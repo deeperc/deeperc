@@ -1,0 +1,88 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VCC main supply",
+      "pin_type": "power",
+      "example_pins": [
+        "VCC"
+      ],
+      "applies_to": [
+        "VCC"
+      ],
+      "supply_min": 4.0,
+      "supply_max": 5.25,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VCC",
+      "absolute_max_voltage": 6.0,
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "VIH_source": null,
+      "VIL_source": null,
+      "VOH_source": null,
+      "VOL_source": null,
+      "abs_max_source": "FT232RL DS Table 5.1 Absolute Maximum Ratings (VCC -0.5 to +6.0V)",
+      "supply_source": "FT232RL DS Table 5.2 Operating Voltage and Current; VCC1 row, internal oscillator (4.0-5.25V). External oscillator path 3.3-5.25V also valid; conservative pick of internal-osc range."
+    },
+    {
+      "group_name": "VCCIO I/O supply",
+      "pin_type": "power",
+      "example_pins": [
+        "VCCIO"
+      ],
+      "applies_to": [
+        "VCCIO"
+      ],
+      "supply_min": 1.8,
+      "supply_max": 5.25,
+      "supply_abs_max": 5.75,
+      "supply_rail_name": "VCCIO",
+      "absolute_max_voltage": 5.75,
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "VIH_source": null,
+      "VIL_source": null,
+      "VOH_source": null,
+      "VOL_source": null,
+      "abs_max_source": "Derived: FT232RL DS bounds VCCIO above by VCC; VCC abs_max is 6.0V (Table 5.1). Conservative pick 5.75V below VCC abs_max to leave headroom.",
+      "supply_source": "FT232RL DS Table 5.2 Operating Voltage and Current; VCC2 (VCCIO Operating Supply Voltage) 1.8-5.25V."
+    }
+  ],
+  "default_group": "unknown",
+  "extraction_meta": {
+    "extractor": "manual",
+    "model": null,
+    "notes": "Hand-authored supply groups. Replaces a degenerate auto-extraction (supply_min==supply_max==3.3) that scraped the 3V3OUT LDO output (Table 5.2 '3V3' row) as if it were the VCC supply range. MinerU rendered Tables 5.1 and 5.2 as JPG images so the auto-extractor had no structured rows to read. Signal-level pin groups (UART, USB, CBUS) intentionally NOT re-authored here \u2014 that requires VCCIO-dependent thresholds from Tables 5.3-5.10 which is out of scope. See investigation/ft232rl_survey/ for full diagnosis."
+  },
+  "provenance": {
+    "source_hash": "61ab429a6e44d3802059c8c8d55066c709a5887da9b1a033f7e2e056cf0ca8a1",
+    "source_pdf_sha256": "ab81490c3ddaf5edc26e1e271490a2891683d3ef5fc199c62236aa5b0ec6b087",
+    "pdf_size": 1224474,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-04T15:27:59+00:00",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

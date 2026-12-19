@@ -1,0 +1,86 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Signal Contacts (All Types)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "applies_to": "All signal pins in standard and shielded receptacles and plugs",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 50.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Not specified in datasheet",
+      "abs_max_source": "Product Specifications - Rated Voltage: 50V AC/DC"
+    },
+    {
+      "group_name": "Ground Pins (Shielded Type)",
+      "pin_type": "power",
+      "example_pins": [
+        "GND1",
+        "GND2",
+        "GND3",
+        "GND4"
+      ],
+      "applies_to": "Ground/shield pins in shielded receptacles and plugs (DF40GB series)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 50.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Not applicable",
+      "abs_max_source": "Product Specifications - Rated Voltage: 50V AC/DC"
+    }
+  ],
+  "default_group": "Signal Contacts (All Types)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T15:59:43+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "52a4330d7d533d6d514a4292673b392222ac75b60f8597e969c9317bdc9c597e",
+    "source_pdf_sha256": "65dc2f4828dc5933ed81bdc2d2abdc8cba10ceaa18cf159283022e1dbc8801c4",
+    "pdf_size": 939834,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T15:59:43+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "WEAK",
+      "tier": 3,
+      "depth": 6,
+      "ratio": 0.231
+    }
+  }
+}

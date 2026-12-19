@@ -136,3 +136,72 @@ def test_full_report_path_display_absolute_vs_relative():
     assert display(abs_path) == abs_path
     assert not display(abs_path).startswith(".//")
     assert display(rel_path) == "./report.json"
+
+
+# ── TODO-771 decision 4: [NOT CHECKED] console line ───────────────────────────
+
+_NC_PINS = [{"checker": "supply", "reason": "X"}, {"checker": "signal", "reason": "Y"},
+            {"checker": "signal", "reason": "Z"}]
+_NC_LINE = ("[NOT CHECKED] 3 pin(s) not checked (signal 2, supply 1); "
+            "see not_checked_pins in report.json")
+
+
+def _run_main_with_report(monkeypatch, capsys, tmp_path, not_checked):
+    import json
+    import pytest
+    import main as main_mod
+    import pipeline
+    report = {"not_checked_pins": not_checked}
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(pipeline, "run_board", lambda ctx: report)
+    monkeypatch.setattr(pipeline, "classify_report", lambda r: "pass")
+    monkeypatch.setattr(pipeline, "count_unresolvable", lambda r: 0)
+    monkeypatch.setattr(sys, "argv", ["main.py", "--netlist", "x.net", "--skip-confirm"])
+    with pytest.raises(SystemExit) as exc:
+        main_mod.main()
+    assert exc.value.code == 0
+    return capsys.readouterr().out.splitlines()
+
+
+def test_main_prints_not_checked_line_after_verdict(monkeypatch, capsys, tmp_path):
+    lines = _run_main_with_report(monkeypatch, capsys, tmp_path, _NC_PINS)
+    assert lines[-2:] == ["[VERDICT] pass", _NC_LINE]
+
+
+def test_main_prints_no_not_checked_line_when_empty(monkeypatch, capsys, tmp_path):
+    lines = _run_main_with_report(monkeypatch, capsys, tmp_path, [])
+    assert not any(l.startswith("[NOT CHECKED]") for l in lines)
+
+
+def _run_board_mode(monkeypatch, capsys, tmp_path, not_checked):
+    import json
+    import pytest
+    import run_checks
+    board = tmp_path / "b.net"
+    board.write_text("x")
+    out = tmp_path / "out"
+
+    def fake_run_one(board_path, corpus_dir, datasheets_dir, out_path, *a, **k):
+        Path(out_path).write_text(json.dumps({"not_checked_pins": not_checked}))
+        return {"status": "pass", "wall_time_seconds": 0.0}
+
+    monkeypatch.setattr(run_checks, "run_one", fake_run_one)
+    monkeypatch.setattr(run_checks, "_init_resolver", lambda *a, **k: None)
+    monkeypatch.setattr(sys, "argv", ["run_checks.py", "--board", str(board), "--skip-confirm",
+                                      "--output-dir", str(out)])
+    with pytest.raises(SystemExit) as exc:
+        run_checks.main()
+    assert exc.value.code == 0
+    return capsys.readouterr().out.splitlines(), out / "reports" / "b.json"
+
+
+def test_board_mode_prints_not_checked_line(monkeypatch, capsys, tmp_path):
+    lines, rp = _run_board_mode(monkeypatch, capsys, tmp_path, _NC_PINS)
+    want = _NC_LINE.replace("report.json", str(rp))
+    assert want in lines
+    assert lines.index(want) > max(i for i, l in enumerate(lines) if l.startswith("Status:"))
+
+
+def test_board_mode_prints_no_not_checked_line_when_empty(monkeypatch, capsys, tmp_path):
+    lines, _ = _run_board_mode(monkeypatch, capsys, tmp_path, [])
+    assert not any(l.startswith("[NOT CHECKED]") for l in lines)

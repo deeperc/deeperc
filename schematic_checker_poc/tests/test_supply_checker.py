@@ -479,10 +479,9 @@ def test_fail_abs_max_label_without_source_omits_parenthetical():
 
 def test_warn_abs_max_label_with_source():
     status, label = evaluate_supply(4.0, 3.0, 3.6, 4.1, abs_max_source="Absolute Maximum Ratings")
-    assert status == "WARN"
+    assert status == "FAIL"  # TODO-671 D2: above rated max 3.6 is FAIL, not the near-abs WARN
     assert label == (
-        "Confirmed — actual 4.0V is within 5% of supply abs max 4.1V — "
-        "transient overshoot risk (Absolute Maximum Ratings)"
+        "Confirmed — actual 4.0V exceeds rated supply max 3.6V — out of spec, likely damage"
     )
 
 

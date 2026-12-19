@@ -1,0 +1,139 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VCC Power Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "VCC"
+      ],
+      "applies_to": "VCC pin (pin 8 in PDIP/SOIC)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 7.0,
+      "supply_min": 1.8,
+      "supply_max": 5.5,
+      "supply_abs_max": 7.0,
+      "supply_rail_name": "VCC",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "VSS Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "VSS"
+      ],
+      "applies_to": "VSS pin (pin 5 in PDIP/SOIC)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Digital Input Pins (CS, CLK, DI, ORG)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "CS",
+        "CLK",
+        "DI",
+        "ORG"
+      ],
+      "applies_to": "Chip Select, Serial Clock, Data In, Organization pins",
+      "VIH_min": 2.0,
+      "VIL_max": 0.8,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "TABLE 1-1: DC CHARACTERISTICS (D1 - VIH1 for VCC >= 2.7V)",
+      "abs_max_source": "Absolute Maximum Ratings (All inputs and outputs w.r.t. VSS: -0.6V to VCC +1.0V)"
+    },
+    {
+      "group_name": "Digital Output Pin (DO)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "DO"
+      ],
+      "applies_to": "Data Out pin (pin 4 in PDIP/SOIC)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 2.4,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 6.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings (All inputs and outputs w.r.t. VSS: -0.6V to VCC +1.0V)"
+    },
+    {
+      "group_name": "No Connection Pins (NC)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "NC"
+      ],
+      "applies_to": "No internal connection pins (pins 7 and 6 on A/B devices, pin 7 on C devices)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "Digital Input Pins (CS, CLK, DI, ORG)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T16:07:12+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "ad3b158722ac7d00f59825761011c25c6728a338e21a5a0040a1023216e5bbcf",
+    "source_pdf_sha256": "8d1b0da9c040d3b3ab223d8c4b46356db6c679aa58d5d4a96bd55a021439bb65",
+    "pdf_size": 1091760,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T16:07:12+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 3,
+      "depth": 1,
+      "ratio": 0.75
+    }
+  }
+}

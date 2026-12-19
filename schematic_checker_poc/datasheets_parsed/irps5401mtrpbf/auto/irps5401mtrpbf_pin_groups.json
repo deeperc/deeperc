@@ -1,0 +1,1968 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Supply voltage for Switchers A, B, C, D",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VIN_D",
+        "?|VIN_C",
+        "?|VIN_B",
+        "?|VIN_A"
+      ],
+      "applies_to": "Input supply voltage pins for all four switchers",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 16.0,
+      "supply_min": 1.2,
+      "supply_max": 14.0,
+      "supply_abs_max": 16.0,
+      "supply_rail_name": "VIN",
+      "citations": {
+        "supply_min": {
+          "quote": "VIN [A to D] 1.2V to 14V (with external VCC)",
+          "page": 13,
+          "section": "4 IRPS5401",
+          "match": "verbatim"
+        },
+        "supply_max": {
+          "quote": "VIN [A to D] 1.2V to 14V (with external VCC)",
+          "page": 13,
+          "section": "4 IRPS5401",
+          "match": "verbatim"
+        },
+        "supply_abs_max": {
+          "quote": "Vin [A_B_C_D], VSUPPLY -0.3V to 16V",
+          "page": 12,
+          "section": "4 IRPS5401",
+          "match": "verbatim"
+        },
+        "absolute_max_voltage": {
+          "quote": "Vin [A_B_C_D], VSUPPLY -0.3V to 16V",
+          "page": 12,
+          "section": "4 IRPS5401",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "4 IRPS5401",
+      "example_pins_by_package": {
+        "QFN-57": [
+          "12|VIN_C",
+          "32|VIN_B",
+          "39|VIN_A"
+        ]
+      }
+    },
+    {
+      "group_name": "Internal supply voltage for VCC generation",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VSUPPLY"
+      ],
+      "applies_to": "Input voltage for internal LDO for internally generated VCC",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 16.0,
+      "supply_min": 6.0,
+      "supply_max": 14.0,
+      "supply_abs_max": 16.0,
+      "supply_rail_name": "VSUPPLY",
+      "citations": {
+        "supply_min": {
+          "quote": "VSUPPLY (for Internal VCC) 6V to 14V",
+          "page": 13,
+          "section": "4 IRPS5401",
+          "match": "verbatim"
+        },
+        "supply_max": {
+          "quote": "VSUPPLY (for Internal VCC) 6V to 14V",
+          "page": 13,
+          "section": "4 IRPS5401",
+          "match": "verbatim"
+        },
+        "supply_abs_max": {
+          "quote": "Vin [A_B_C_D], VSUPPLY -0.3V to 16V",
+          "page": 12,
+          "section": "4 IRPS5401",
+          "match": "verbatim"
+        },
+        "absolute_max_voltage": {
+          "quote": "Vin [A_B_C_D], VSUPPLY -0.3V to 16V",
+          "page": 12,
+          "section": "4 IRPS5401",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "4 IRPS5401",
+      "example_pins_by_package": {
+        "QFN-57": [
+          "49|VSUPPLY"
+        ]
+      }
+    },
+    {
+      "group_name": "VCC and VDRV internal supply",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VCC",
+        "?|VDRV"
+      ],
+      "applies_to": "Internal 5V supply rails for analog/digital control and gate drivers",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 4.5,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VCC/VDRV",
+      "citations": {
+        "supply_min": {
+          "quote": "External VCC and VDRIVE Voltage Range 4.5V to 5.5V",
+          "page": 13,
+          "section": "4 IRPS5401",
+          "match": "verbatim"
+        },
+        "supply_max": {
+          "quote": "External VCC and VDRIVE Voltage Range 4.5V to 5.5V",
+          "page": 13,
+          "section": "4 IRPS5401",
+          "match": "verbatim"
+        },
+        "supply_abs_max": {
+          "quote": "VCC, VDRIVE -0.3V to 6V",
+          "page": 12,
+          "section": "4 IRPS5401",
+          "match": "verbatim"
+        },
+        "absolute_max_voltage": {
+          "quote": "VCC, VDRIVE -0.3V to 6V",
+          "page": 12,
+          "section": "4 IRPS5401",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "4 IRPS5401",
+      "example_pins_by_package": {
+        "QFN-57": [
+          "48|VCC",
+          "47|VDRV"
+        ]
+      }
+    },
+    {
+      "group_name": "I2C/PMBus I/O supply voltage",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VDDIO"
+      ],
+      "applies_to": "Pull-up signal voltage for I2C communications",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.5,
+      "supply_min": 1.62,
+      "supply_max": 5.5,
+      "supply_abs_max": 5.5,
+      "supply_rail_name": "VDDIO",
+      "citations": {
+        "supply_min": {
+          "quote": "VDDIO 1.62 - 5.5 V",
+          "page": 14,
+          "section": null,
+          "match": "layout"
+        },
+        "supply_max": {
+          "quote": "VDDIO 1.62 - 5.5 V",
+          "page": 14,
+          "section": null,
+          "match": "layout"
+        },
+        "supply_abs_max": {
+          "quote": "VDDIO -0.3 to 5.5V",
+          "page": 12,
+          "section": "4 IRPS5401",
+          "match": "verbatim"
+        },
+        "absolute_max_voltage": {
+          "quote": "VDDIO -0.3 to 5.5V",
+          "page": 12,
+          "section": "4 IRPS5401",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "4 IRPS5401",
+      "example_pins_by_package": {
+        "QFN-57": [
+          "20|VDDIO"
+        ]
+      }
+    },
+    {
+      "group_name": "Internal 1.8V reference",
+      "pin_type": "power",
+      "example_pins": [
+        "?|1V8"
+      ],
+      "applies_to": "1.8V reference used by device for internal analog and digital control",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": 2.0,
+      "supply_rail_name": null,
+      "citations": {
+        "supply_abs_max": {
+          "quote": "1V8 -0.3V to 2V",
+          "page": 12,
+          "section": "4 IRPS5401",
+          "match": "verbatim",
+          "sibling": "absolute_max_voltage"
+        },
+        "absolute_max_voltage": {
+          "quote": "1V8 -0.3V to 2V",
+          "page": 12,
+          "section": "4 IRPS5401",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "4 IRPS5401",
+      "example_pins_by_package": {
+        "QFN-57": [
+          "21|1V8"
+        ]
+      }
+    },
+    {
+      "group_name": "LDO input supply",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VIN_LDO"
+      ],
+      "applies_to": "Input to the linear regulator",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.5,
+      "supply_min": 1.2,
+      "supply_max": 5.5,
+      "supply_abs_max": 5.5,
+      "supply_rail_name": "VIN_LDO",
+      "citations": {
+        "supply_min": {
+          "quote": "V in_ldo 1.2 - 5.5 V",
+          "page": 19,
+          "section": null,
+          "match": "layout"
+        },
+        "supply_max": {
+          "quote": "V in_ldo 1.2 - 5.5 V",
+          "page": 19,
+          "section": null,
+          "match": "layout"
+        },
+        "supply_abs_max": {
+          "quote": "This voltage can range from 1.2V to 5.5V, with restrictions on overall power dissipation",
+          "page": 8,
+          "section": null,
+          "match": "layout",
+          "sibling": "absolute_max_voltage"
+        },
+        "absolute_max_voltage": {
+          "quote": "This voltage can range from 1.2V to 5.5V, with restrictions on overall power dissipation",
+          "page": 8,
+          "section": null,
+          "match": "layout"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "p. 8",
+      "example_pins_by_package": {
+        "QFN-57": [
+          "22|VIN_LDO"
+        ]
+      }
+    },
+    {
+      "group_name": "Ground pins",
+      "pin_type": "power",
+      "example_pins": [
+        "?|AGND",
+        "?|GND"
+      ],
+      "applies_to": "Ground reference pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null,
+      "example_pins_by_package": {
+        "QFN-57": [
+          "50|AGND",
+          "57|GND"
+        ]
+      }
+    },
+    {
+      "group_name": "Switcher output (switch node)",
+      "pin_type": "analog",
+      "example_pins": [
+        "?|PHASE_D",
+        "?|PHASE_C",
+        "?|PHASE_B",
+        "?|PHASE_A"
+      ],
+      "applies_to": "Switch node of all four switchers",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 18.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "absolute_max_voltage": {
+          "quote": "SW [A_B_C_D] <10ns transient -4V to 18V",
+          "page": 12,
+          "section": "4 IRPS5401",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "4 IRPS5401"
+    },
+    {
+      "group_name": "Bootstrap supply for high-side gate drive",
+      "pin_type": "analog",
+      "example_pins": [
+        "?|BOOT_D",
+        "?|BOOT_C",
+        "?|BOOT_B",
+        "?|BOOT_A"
+      ],
+      "applies_to": "Supply input for high side FET gate drive of all four switchers",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "absolute_max_voltage": {
+          "quote": "BOOT [A_B_C_D] <10ns transient -0.3V to 24V",
+          "page": 12,
+          "section": "4 IRPS5401",
+          "match": "verbatim",
+          "status": "nulled:rating"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "4 IRPS5401",
+      "example_pins_by_package": {
+        "QFN-57": [
+          "4|BOOT_D",
+          "11|BOOT_C",
+          "33|BOOT_B",
+          "38|BOOT_A"
+        ]
+      }
+    },
+    {
+      "group_name": "Feedback input for Switchers B, C, D",
+      "pin_type": "analog",
+      "example_pins": [
+        "?|FB_C",
+        "?|FB_B",
+        "?|FB_D"
+      ],
+      "applies_to": "Feedback input for voltage regulation of switchers B, C, D",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null,
+      "example_pins_by_package": {
+        "QFN-57": [
+          "15|FB_C",
+          "31|FB_B",
+          "56|FB_D"
+        ]
+      }
+    },
+    {
+      "group_name": "Differential feedback for Switcher A",
+      "pin_type": "analog",
+      "example_pins": [
+        "?|RTN_A",
+        "?|FB_A"
+      ],
+      "applies_to": "Differential feedback positive and return signals for switcher A",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null,
+      "example_pins_by_package": {
+        "QFN-57": [
+          "40|RTN_A",
+          "41|FB_A"
+        ]
+      }
+    },
+    {
+      "group_name": "External current sense for Switcher A",
+      "pin_type": "analog",
+      "example_pins": [
+        "?|ISEN_A-",
+        "?|ISEN_A+"
+      ],
+      "applies_to": "Differential current sense inputs for external power stage mode",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null,
+      "example_pins_by_package": {
+        "QFN-57": [
+          "45|ISEN_A-",
+          "46|ISEN_A+"
+        ]
+      }
+    },
+    {
+      "group_name": "LDO feedback input",
+      "pin_type": "analog",
+      "example_pins": [
+        "?|FB_L"
+      ],
+      "applies_to": "LDO feedback input",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null,
+      "example_pins_by_package": {
+        "QFN-57": [
+          "24|FB_L"
+        ]
+      }
+    },
+    {
+      "group_name": "LDO output",
+      "pin_type": "analog",
+      "example_pins": [
+        "?|VO_LDO"
+      ],
+      "applies_to": "LDO output voltage",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null,
+      "example_pins_by_package": {
+        "QFN-57": [
+          "23|VO_LDO"
+        ]
+      }
+    },
+    {
+      "group_name": "I2C/PMBus clock and data lines",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "?|CLK",
+        "?|DATA"
+      ],
+      "applies_to": "I2C/PMBus communication lines",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.3,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min_expr": {
+          "quote": "Input High Voltage % of VDDIO 60 - - %",
+          "page": 38,
+          "section": null,
+          "match": "verbatim"
+        },
+        "VIL_max_expr": {
+          "quote": "Input Low Voltage % of VDDIO - - 30 %",
+          "page": 15,
+          "section": null,
+          "match": "verbatim"
+        },
+        "VOL_max": {
+          "quote": "Output Low Voltage 4mA - - 0.3 V",
+          "page": 15,
+          "section": null,
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": "p. 38",
+      "abs_max_source": null,
+      "VIH_min_expr": "0.6*VDDIO",
+      "VIL_max_expr": "0.3*VDDIO",
+      "example_pins_by_package": {
+        "QFN-57": [
+          "18|CLK",
+          "19|DATA"
+        ]
+      }
+    },
+    {
+      "group_name": "I2C/PMBus alert output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "?|ALERT#"
+      ],
+      "applies_to": "Open drain alert output for I2C/PMBus",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.3,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VOL_max": {
+          "quote": "Output Low Voltage 4mA - - 0.3 V",
+          "page": 15,
+          "section": null,
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": null,
+      "example_pins_by_package": {
+        "QFN-57": [
+          "17|ALERT#"
+        ]
+      }
+    },
+    {
+      "group_name": "Power good outputs",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "?|PG_D",
+        "?|PG_L",
+        "?|PG_A",
+        "?|PG_C",
+        "?|PG_B"
+      ],
+      "applies_to": "Open drain power good outputs for all outputs",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.3,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VOL_max": {
+          "quote": "Output Low Voltage 4mA - - 0.3 V",
+          "page": 15,
+          "section": null,
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": null,
+      "example_pins_by_package": {
+        "QFN-57": [
+          "16|PG_D",
+          "25|PG_L",
+          "26|PG_A",
+          "27|PG_C",
+          "30|PG_B"
+        ]
+      }
+    },
+    {
+      "group_name": "PWM output for external power stage",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "?|PWM_A"
+      ],
+      "applies_to": "PWM signal for Switcher A external power stage",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VOL_max": {
+          "quote": "Output Low Voltage I = -4mA - - 0.4 V",
+          "page": 15,
+          "section": null,
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": null,
+      "example_pins_by_package": {
+        "QFN-57": [
+          "43|PWM_A"
+        ]
+      }
+    },
+    {
+      "group_name": "Enable inputs for Switchers A, B, C, D",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "?|EN_A",
+        "?|EN_B",
+        "?|EN_C",
+        "?|EN_D"
+      ],
+      "applies_to": "Enable control inputs for all four switchers",
+      "VIH_min": 2.1,
+      "VIL_max": 0.8,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min": {
+          "quote": "Input High Voltage 2.1 - - V",
+          "page": 14,
+          "section": null,
+          "match": "verbatim"
+        },
+        "VIL_max": {
+          "quote": "Input Low Voltage - - 0.8 V",
+          "page": 14,
+          "section": null,
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": "p. 14",
+      "abs_max_source": null,
+      "example_pins_by_package": {
+        "QFN-57": [
+          "42|EN_A",
+          "44|EN_B",
+          "51|EN_C",
+          "53|EN_D"
+        ]
+      }
+    },
+    {
+      "group_name": "LDO enable input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "?|EN_L"
+      ],
+      "applies_to": "LDO enable input control",
+      "VIH_min": 2.1,
+      "VIL_max": 0.8,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min": {
+          "quote": "Input High Voltage 2.1 - - V",
+          "page": 14,
+          "section": null,
+          "match": "verbatim"
+        },
+        "VIL_max": {
+          "quote": "Input Low Voltage - - 0.8 V",
+          "page": 14,
+          "section": null,
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": "p. 14",
+      "abs_max_source": null,
+      "example_pins_by_package": {
+        "QFN-57": [
+          "28|EN_L"
+        ]
+      }
+    },
+    {
+      "group_name": "Sleep mode input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "?|SLEEP#"
+      ],
+      "applies_to": "Active low signal to place device in low power mode",
+      "VIH_min": 2.1,
+      "VIL_max": 0.8,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min": {
+          "quote": "Input High Voltage 2.1 - - V",
+          "page": 14,
+          "section": null,
+          "match": "verbatim"
+        },
+        "VIL_max": {
+          "quote": "Input Low Voltage - - 0.8 V",
+          "page": 14,
+          "section": null,
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": "p. 14",
+      "abs_max_source": null,
+      "example_pins_by_package": {
+        "QFN-57": [
+          "29|SLEEP#"
+        ]
+      }
+    },
+    {
+      "group_name": "External synchronization input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "?|SYNC_CLK"
+      ],
+      "applies_to": "External clock synchronization input",
+      "VIH_min": 2.1,
+      "VIL_max": 0.8,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min": {
+          "quote": "Input High voltage 2.1 V",
+          "page": 14,
+          "section": null,
+          "match": "verbatim"
+        },
+        "VIL_max": {
+          "quote": "Input Low Voltage 0.8 V",
+          "page": 14,
+          "section": null,
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": "p. 14",
+      "abs_max_source": null,
+      "example_pins_by_package": {
+        "QFN-57": [
+          "52|SYNC_CLK"
+        ]
+      }
+    },
+    {
+      "group_name": "MTP configuration resistor pin",
+      "pin_type": "analog",
+      "example_pins": [
+        "?|MTP"
+      ],
+      "applies_to": "Resistor to ground selects MTP memory bank",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null,
+      "example_pins_by_package": {
+        "QFN-57": [
+          "54|MTP"
+        ]
+      }
+    },
+    {
+      "group_name": "Address protection pin",
+      "pin_type": "analog",
+      "example_pins": [
+        "?|ADDR_PROT"
+      ],
+      "applies_to": "Resistor to set I2C/PMBus address offset or protection control",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null,
+      "example_pins_by_package": {
+        "QFN-57": [
+          "55|ADDR_PROT"
+        ]
+      }
+    }
+  ],
+  "default_group": "Feedback input for Switchers B, C, D",
+  "extraction_meta": {
+    "extractor": "haiku_pdfplumber",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-11-23T03:33:07+00:00",
+    "schema_version": 1,
+    "pin_numbers_removed": {
+      "date": "2026-11-22",
+      "pairs_rewritten": 57,
+      "entries_dropped_as_duplicates": 10,
+      "reason": "NUMBER|NAME pin numbers from a fresh extraction are uncited and unvalidated; rewritten to ?|NAME before the document check (TODO-225)"
+    },
+    "pin_numbers_checked": {
+      "date": "2026-11-22",
+      "checker": [
+        {
+          "module": "steps/pin_number_check.py",
+          "sha256": "30f0344efafbb9bf2a40bc3d84edd7e1bc580b1cb746326c675a7c5783a1f790"
+        },
+        {
+          "module": "steps/package_key.py",
+          "sha256": "b6c2ef0b447f7e421615741905fcf0c17b53f1c4989ebbd162fe88cedc2c3e1c"
+        }
+      ],
+      "pdf": {
+        "path": "netlist_corpus/datasheets/misc/IRPS5401MTRPBF.pdf",
+        "sha256": "e2eb966829eacab1eee091099e9335723855ce8f2bf5757c5986f66402d32d0c"
+      },
+      "packages": [
+        "QFN-57"
+      ],
+      "restored": [
+        {
+          "group": 0,
+          "name": "VIN_C",
+          "number": "12",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 8,
+          "confirmer": null
+        },
+        {
+          "group": 0,
+          "name": "VIN_B",
+          "number": "32",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 9,
+          "confirmer": null
+        },
+        {
+          "group": 0,
+          "name": "VIN_A",
+          "number": "39",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 9,
+          "confirmer": null
+        },
+        {
+          "group": 1,
+          "name": "VSUPPLY",
+          "number": "49",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 10,
+          "confirmer": null
+        },
+        {
+          "group": 2,
+          "name": "VDRV",
+          "number": "47",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 10,
+          "confirmer": null
+        },
+        {
+          "group": 2,
+          "name": "VCC",
+          "number": "48",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 10,
+          "confirmer": null
+        },
+        {
+          "group": 3,
+          "name": "VDDIO",
+          "number": "20",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 8,
+          "confirmer": null
+        },
+        {
+          "group": 4,
+          "name": "1V8",
+          "number": "21",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 8,
+          "confirmer": null
+        },
+        {
+          "group": 5,
+          "name": "VIN_LDO",
+          "number": "22",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 8,
+          "confirmer": null
+        },
+        {
+          "group": 6,
+          "name": "AGND",
+          "number": "50",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 10,
+          "confirmer": null
+        },
+        {
+          "group": 6,
+          "name": "GND",
+          "number": "57",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 10,
+          "confirmer": null
+        },
+        {
+          "group": 8,
+          "name": "BOOT_C",
+          "number": "11",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 8,
+          "confirmer": null
+        },
+        {
+          "group": 8,
+          "name": "BOOT_B",
+          "number": "33",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 9,
+          "confirmer": null
+        },
+        {
+          "group": 8,
+          "name": "BOOT_A",
+          "number": "38",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 9,
+          "confirmer": null
+        },
+        {
+          "group": 8,
+          "name": "BOOT_D",
+          "number": "4",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 8,
+          "confirmer": null
+        },
+        {
+          "group": 9,
+          "name": "FB_C",
+          "number": "15",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 8,
+          "confirmer": null
+        },
+        {
+          "group": 9,
+          "name": "FB_B",
+          "number": "31",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 9,
+          "confirmer": null
+        },
+        {
+          "group": 9,
+          "name": "FB_D",
+          "number": "56",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 10,
+          "confirmer": null
+        },
+        {
+          "group": 10,
+          "name": "RTN_A",
+          "number": "40",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 9,
+          "confirmer": null
+        },
+        {
+          "group": 10,
+          "name": "FB_A",
+          "number": "41",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 9,
+          "confirmer": null
+        },
+        {
+          "group": 11,
+          "name": "ISEN_A-",
+          "number": "45",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 10,
+          "confirmer": null
+        },
+        {
+          "group": 11,
+          "name": "ISEN_A+",
+          "number": "46",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 10,
+          "confirmer": null
+        },
+        {
+          "group": 12,
+          "name": "FB_L",
+          "number": "24",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 8,
+          "confirmer": null
+        },
+        {
+          "group": 13,
+          "name": "VO_LDO",
+          "number": "23",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 8,
+          "confirmer": null
+        },
+        {
+          "group": 14,
+          "name": "CLK",
+          "number": "18",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 8,
+          "confirmer": null
+        },
+        {
+          "group": 14,
+          "name": "DATA",
+          "number": "19",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 8,
+          "confirmer": null
+        },
+        {
+          "group": 15,
+          "name": "ALERT#",
+          "number": "17",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 8,
+          "confirmer": null
+        },
+        {
+          "group": 16,
+          "name": "PG_D",
+          "number": "16",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 8,
+          "confirmer": null
+        },
+        {
+          "group": 16,
+          "name": "PG_L",
+          "number": "25",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 8,
+          "confirmer": null
+        },
+        {
+          "group": 16,
+          "name": "PG_A",
+          "number": "26",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 8,
+          "confirmer": null
+        },
+        {
+          "group": 16,
+          "name": "PG_C",
+          "number": "27",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 9,
+          "confirmer": null
+        },
+        {
+          "group": 16,
+          "name": "PG_B",
+          "number": "30",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 9,
+          "confirmer": null
+        },
+        {
+          "group": 17,
+          "name": "PWM_A",
+          "number": "43",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 9,
+          "confirmer": null
+        },
+        {
+          "group": 18,
+          "name": "EN_A",
+          "number": "42",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 9,
+          "confirmer": null
+        },
+        {
+          "group": 18,
+          "name": "EN_B",
+          "number": "44",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 9,
+          "confirmer": null
+        },
+        {
+          "group": 18,
+          "name": "EN_C",
+          "number": "51",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 10,
+          "confirmer": null
+        },
+        {
+          "group": 18,
+          "name": "EN_D",
+          "number": "53",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 10,
+          "confirmer": null
+        },
+        {
+          "group": 19,
+          "name": "EN_L",
+          "number": "28",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 9,
+          "confirmer": null
+        },
+        {
+          "group": 20,
+          "name": "SLEEP#",
+          "number": "29",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 9,
+          "confirmer": null
+        },
+        {
+          "group": 21,
+          "name": "SYNC_CLK",
+          "number": "52",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 10,
+          "confirmer": null
+        },
+        {
+          "group": 22,
+          "name": "MTP",
+          "number": "54",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 10,
+          "confirmer": null
+        },
+        {
+          "group": 23,
+          "name": "ADDR_PROT",
+          "number": "55",
+          "package": "QFN-57",
+          "source": "pdf_table",
+          "page": 10,
+          "confirmer": null
+        }
+      ],
+      "counts": {
+        "confirmed": 42,
+        "contradicted": 2,
+        "not_shown": 13,
+        "no_table": 0
+      }
+    }
+  },
+  "provenance": {
+    "source_hash": "d5ed08d7bc4885cf4d581d3c7f1934ee58814a549b5886b8d477dc0040abc161",
+    "source_pdf_sha256": "e2eb966829eacab1eee091099e9335723855ce8f2bf5757c5986f66402d32d0c",
+    "pdf_size": 5339877,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-11-23T03:33:07+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    },
+    "extractor_fingerprint": {
+      "fields": {
+        "model": "claude-haiku-4-5-20251001",
+        "temperature_sent": 0,
+        "thinking": "NONE",
+        "max_tokens": 16384,
+        "template_sha256": "7aea41e93251d1a541160ba64e2960c9cdcf84e4ce0dfbc13d6c38282dc5e94d",
+        "slice": {
+          "SLICE_THRESHOLD_CHARS": 390000,
+          "_FRONT_CHARS": 8000,
+          "_WINDOW_CHARS": 5000,
+          "_DENSITY_PROBE": 3500,
+          "_SUPPLY_WINDOW_CHARS": 3000,
+          "_ABS_MAX_RE": {
+            "pattern": "absolute\\s+maximum\\s+ratings?",
+            "flags": 34
+          },
+          "_DC_CHAR_RE": {
+            "pattern": "(dc\\s+characteristics|dc\\s+electrical\\s+characteristics|electrical\\s+characteristics)",
+            "flags": 34
+          },
+          "_SUPPLY_NAME_RE": {
+            "pattern": "\\b(IOVDD|DVDD|AVDD|VDDA|VDD|AVCC|VCCA|VCC|USB_?VDD)\\b",
+            "flags": 32
+          },
+          "_VRANGE_RE": {
+            "pattern": "\\d\\.\\d+\\s*(?:V\\b|to\\b|[\u2013\\-/]\\s*)\\s*\\d\\.?\\d*|nominal\\s+voltage",
+            "flags": 34
+          }
+        },
+        "input_path": "pdfplumber_full",
+        "glue_version": 1,
+        "draws": 3,
+        "aggregate": "majority_2of3_null_on_disagree; citation=base_replicate; one_entry_alts=plain",
+        "validator_version": "3",
+        "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539"
+      },
+      "sha256": "3a28471514ccd32e802c9542702f1f15db5e80897a1436c47850e7e254f17570"
+    },
+    "pdfplumber_version": "0.11.9",
+    "service_tier": "batch",
+    "request_sha256": "8e83cec504c5c61d25b7e5e869ed13903d5a4ed8385e2e7130e3911283a866d3",
+    "input_regime": "whole",
+    "validation": {
+      "validator_version": "3",
+      "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539",
+      "stem": "irps5401mtrpbf",
+      "counts": {
+        "groups": 24,
+        "malformed_groups": 0,
+        "citations": 38,
+        "sibling_fallback": 2,
+        "nulled_a": 0,
+        "nulled_f": 0,
+        "expr_bare_coerced": 0,
+        "expr_bare_moved": 0,
+        "expr_bare_dropped": 0,
+        "expr_railless_nulled": 0,
+        "retyped": 0,
+        "na_nulled": 0,
+        "rating_nulled": 1,
+        "default_group_nulled": 0,
+        "example_pins_blanket_dropped": 0,
+        "example_pins_null_to_empty": 0,
+        "example_pins_malformed": 0
+      },
+      "match": {
+        "verbatim": 32,
+        "layout": 6,
+        "partial": 0,
+        "foreign": 0,
+        "no-quote": 0
+      },
+      "groups_touched": {
+        "a": [],
+        "f": [],
+        "f4": [],
+        "retype": [],
+        "na": [],
+        "rating": [
+          "Bootstrap supply for high-side gate drive"
+        ],
+        "504": []
+      },
+      "nulled": [],
+      "coerced": [],
+      "retyped": [],
+      "b_flags": [],
+      "f_outcomes": [
+        {
+          "group": "Supply voltage for Switchers A, B, C, D",
+          "index": 0,
+          "field": "absolute_max_voltage",
+          "value": 16.0,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "Supply voltage for Switchers A, B, C, D",
+          "index": 0,
+          "field": "supply_min",
+          "value": 1.2,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "Supply voltage for Switchers A, B, C, D",
+          "index": 0,
+          "field": "supply_max",
+          "value": 14.0,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "Supply voltage for Switchers A, B, C, D",
+          "index": 0,
+          "field": "supply_abs_max",
+          "value": 16.0,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "Internal supply voltage for VCC generation",
+          "index": 1,
+          "field": "absolute_max_voltage",
+          "value": 16.0,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "Internal supply voltage for VCC generation",
+          "index": 1,
+          "field": "supply_min",
+          "value": 6.0,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "Internal supply voltage for VCC generation",
+          "index": 1,
+          "field": "supply_max",
+          "value": 14.0,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "Internal supply voltage for VCC generation",
+          "index": 1,
+          "field": "supply_abs_max",
+          "value": 16.0,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VCC and VDRV internal supply",
+          "index": 2,
+          "field": "absolute_max_voltage",
+          "value": 6.0,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VCC and VDRV internal supply",
+          "index": 2,
+          "field": "supply_min",
+          "value": 4.5,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VCC and VDRV internal supply",
+          "index": 2,
+          "field": "supply_max",
+          "value": 5.5,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VCC and VDRV internal supply",
+          "index": 2,
+          "field": "supply_abs_max",
+          "value": 6.0,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "I2C/PMBus I/O supply voltage",
+          "index": 3,
+          "field": "absolute_max_voltage",
+          "value": 5.5,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "I2C/PMBus I/O supply voltage",
+          "index": 3,
+          "field": "supply_min",
+          "value": 1.62,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "I2C/PMBus I/O supply voltage",
+          "index": 3,
+          "field": "supply_max",
+          "value": 5.5,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "I2C/PMBus I/O supply voltage",
+          "index": 3,
+          "field": "supply_abs_max",
+          "value": 5.5,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "Internal 1.8V reference",
+          "index": 4,
+          "field": "absolute_max_voltage",
+          "value": 2.0,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "Internal 1.8V reference",
+          "index": 4,
+          "field": "supply_abs_max",
+          "value": 2.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "LDO input supply",
+          "index": 5,
+          "field": "absolute_max_voltage",
+          "value": 5.5,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "LDO input supply",
+          "index": 5,
+          "field": "supply_min",
+          "value": 1.2,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "LDO input supply",
+          "index": 5,
+          "field": "supply_max",
+          "value": 5.5,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "LDO input supply",
+          "index": 5,
+          "field": "supply_abs_max",
+          "value": 5.5,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Switcher output (switch node)",
+          "index": 7,
+          "field": "absolute_max_voltage",
+          "value": 18.0,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "Bootstrap supply for high-side gate drive",
+          "index": 8,
+          "field": "absolute_max_voltage",
+          "value": 24.0,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "I2C/PMBus clock and data lines",
+          "index": 14,
+          "field": "VOL_max",
+          "value": 0.3,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "I2C/PMBus alert output",
+          "index": 15,
+          "field": "VOL_max",
+          "value": 0.3,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Power good outputs",
+          "index": 16,
+          "field": "VOL_max",
+          "value": 0.3,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "PWM output for external power stage",
+          "index": 17,
+          "field": "VOL_max",
+          "value": 0.4,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Enable inputs for Switchers A, B, C, D",
+          "index": 18,
+          "field": "VIH_min",
+          "value": 2.1,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Enable inputs for Switchers A, B, C, D",
+          "index": 18,
+          "field": "VIL_max",
+          "value": 0.8,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "LDO enable input",
+          "index": 19,
+          "field": "VIH_min",
+          "value": 2.1,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "LDO enable input",
+          "index": 19,
+          "field": "VIL_max",
+          "value": 0.8,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Sleep mode input",
+          "index": 20,
+          "field": "VIH_min",
+          "value": 2.1,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Sleep mode input",
+          "index": 20,
+          "field": "VIL_max",
+          "value": 0.8,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "External synchronization input",
+          "index": 21,
+          "field": "VIH_min",
+          "value": 2.1,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "External synchronization input",
+          "index": 21,
+          "field": "VIL_max",
+          "value": 0.8,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        }
+      ],
+      "majority": {
+        "valid_draws": [
+          1,
+          2,
+          3
+        ],
+        "n_draws": 3,
+        "base_replicate": 1,
+        "base_without_probe": 1,
+        "probe": {
+          "pin": "mj-probe-0|MJ_FALLBACK_PROBE",
+          "dropped": false,
+          "group_per_draw": {
+            "1": "Feedback input for Switchers B, C, D",
+            "2": "Feedback input for Switchers B, C, D",
+            "3": "Feedback input for Switchers B, C, D"
+          },
+          "agreement": {
+            "1": 8,
+            "2": 8,
+            "3": 8
+          },
+          "base_changed": false
+        },
+        "supply_set": {
+          "kept": [],
+          "nulled": []
+        },
+        "pin_list": {
+          "size": 57,
+          "source": "union_example_pins",
+          "entries_per_replicate": {
+            "1": 57,
+            "2": 57,
+            "3": 57
+          }
+        },
+        "counts": {
+          "DISAGREE": 0,
+          "GROUP-SPLIT": 0,
+          "GROUP-SPLIT_valued": 0,
+          "GROUP-NOVOTE": 0,
+          "GROUP-NOVOTE_valued": 0,
+          "SUPPLY-SET-KEPT": 0,
+          "SUPPLY-SET-NULL": 0,
+          "SUPPLY-SET-NULL_valued": 0,
+          "nulled_disagree": 0,
+          "nulled_majority": 0,
+          "vote_raw_string": 0,
+          "citation_from_other_replicate": 0,
+          "base_unresolved_pin_fields": 0,
+          "written_plain_from_alts": 0
+        },
+        "per_field": {
+          "supply_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "supply_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "supply_abs_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "absolute_max_voltage": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VIH_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VIL_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VOH_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VOL_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          }
+        },
+        "disagree": [],
+        "source_labels": "re-derived with extraction_validator._source_label",
+        "request_sha256s": {
+          "1": "8e83cec504c5c61d25b7e5e869ed13903d5a4ed8385e2e7130e3911283a866d3",
+          "2": "8e83cec504c5c61d25b7e5e869ed13903d5a4ed8385e2e7130e3911283a866d3",
+          "3": "8e83cec504c5c61d25b7e5e869ed13903d5a4ed8385e2e7130e3911283a866d3"
+        },
+        "draw_counts": {
+          "1": {
+            "groups": 24,
+            "malformed_groups": 0,
+            "citations": 38,
+            "sibling_fallback": 2,
+            "nulled_a": 0,
+            "nulled_f": 0,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 0,
+            "rating_nulled": 1,
+            "default_group_nulled": 0,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          },
+          "2": {
+            "groups": 24,
+            "malformed_groups": 0,
+            "citations": 38,
+            "sibling_fallback": 2,
+            "nulled_a": 0,
+            "nulled_f": 0,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 0,
+            "rating_nulled": 1,
+            "default_group_nulled": 0,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          },
+          "3": {
+            "groups": 24,
+            "malformed_groups": 0,
+            "citations": 38,
+            "sibling_fallback": 2,
+            "nulled_a": 0,
+            "nulled_f": 0,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 0,
+            "rating_nulled": 1,
+            "default_group_nulled": 0,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          }
+        }
+      }
+    }
+  }
+}

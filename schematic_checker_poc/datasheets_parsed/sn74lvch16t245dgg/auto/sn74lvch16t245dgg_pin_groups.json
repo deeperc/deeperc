@@ -149,10 +149,10 @@
       "supply_rail_name": null,
       "citations": {
         "absolute_max_voltage": {
-          "quote": "Aport \u20130.5 VCCA +0.5 V",
+          "quote": "VI Input voltage(2) I/O ports (A port) \u20130.5 6.5 V",
           "page": 6,
           "section": "7.1 Absolute Maximum Ratings",
-          "match": "partial"
+          "match": "layout"
         },
         "VIH_min_alts[0]": {
           "quote": "1.65Vto1.95V VCCI \u00d70.65",
@@ -413,7 +413,7 @@
       "supply_rail_name": null,
       "citations": {
         "absolute_max_voltage": {
-          "quote": "Bport \u20130.5 VCCB +0.5 V",
+          "quote": "VI Input voltage(2) I/O ports (B port) \u20130.5 6.5 V",
           "page": 6,
           "section": "7.1 Absolute Maximum Ratings",
           "match": "layout"

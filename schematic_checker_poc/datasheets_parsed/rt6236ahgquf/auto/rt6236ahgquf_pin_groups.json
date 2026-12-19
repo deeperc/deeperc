@@ -1,0 +1,234 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VIN Supply Pins",
+      "pin_type": "power",
+      "example_pins": [
+        "9",
+        "10"
+      ],
+      "applies_to": "Input voltage supply pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 21.0,
+      "supply_min": 4.5,
+      "supply_max": 18.0,
+      "supply_abs_max": 21.0,
+      "supply_rail_name": "VIN",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "GND Ground Pins",
+      "pin_type": "power",
+      "example_pins": [
+        "1",
+        "13"
+      ],
+      "applies_to": "Ground return for power stage",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "EN Enable Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "2"
+      ],
+      "applies_to": "Enable control input",
+      "VIH_min": 1.1,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Electrical Characteristics - Enable Voltage",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "FB Feedback Input",
+      "pin_type": "analog",
+      "example_pins": [
+        "3"
+      ],
+      "applies_to": "Feedback voltage input for output voltage setting",
+      "VIH_min": 0.693,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Electrical Characteristics - Feedback Voltage Threshold",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "SS Soft-Start Pin",
+      "pin_type": "analog",
+      "example_pins": [
+        "5"
+      ],
+      "applies_to": "Soft-start time control pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "PVCC LDO Output",
+      "pin_type": "power",
+      "example_pins": [
+        "6"
+      ],
+      "applies_to": "LDO output for internal analog power",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 5.0,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": "PVCC",
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "PG Power-Good Output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "8"
+      ],
+      "applies_to": "Open-drain power-good indication output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.1,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "BOOT Bootstrap Pin",
+      "pin_type": "power",
+      "example_pins": [
+        "11"
+      ],
+      "applies_to": "Bootstrap supply for high-side gate driver",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 27.3,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": 27.3,
+      "supply_rail_name": "BOOT",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "SW Switch Node",
+      "pin_type": "analog",
+      "example_pins": [
+        "12"
+      ],
+      "applies_to": "Switch node connected to power inductor",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "NC No Connection",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "4",
+        "7"
+      ],
+      "applies_to": "No internal connection pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    }
+  ],
+  "default_group": "NC No Connection",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-21T04:32:17+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "3f4167333b8d0b2fb3bfe8d22def631b763d7e44f7d147fbe4d6f5cbe054d0c2",
+    "source_pdf_sha256": "d405d819b0ed85f9a6288f4cb2b6d9be333da71fcc86dbf6d331624f08cb2c6c",
+    "pdf_size": 1526341,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-21T04:32:17+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

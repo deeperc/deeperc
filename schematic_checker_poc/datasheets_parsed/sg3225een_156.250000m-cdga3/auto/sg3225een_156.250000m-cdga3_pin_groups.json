@@ -1,0 +1,157 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VCC Supply Voltage",
+      "pin_type": "power",
+      "example_pins": [
+        "6"
+      ],
+      "applies_to": "VCC supply pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 2.375,
+      "supply_max": 3.465,
+      "supply_abs_max": null,
+      "supply_rail_name": "VCC",
+      "VIH_source": null,
+      "abs_max_source": "Specifications table - Supply voltage"
+    },
+    {
+      "group_name": "GND",
+      "pin_type": "power",
+      "example_pins": [
+        "3"
+      ],
+      "applies_to": "Ground pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "OE Digital Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "1"
+      ],
+      "applies_to": "Output Enable (OE) control pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Characteristics - Input voltage VIH = 70% VCC Min.",
+      "abs_max_source": null
+    },
+    {
+      "group_name": "LV-PECL Differential Output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "4",
+        "5"
+      ],
+      "applies_to": "OUT and OUT differential output pins (LV-PECL mode)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "LVDS Differential Output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "4",
+        "5"
+      ],
+      "applies_to": "OUT and OUT differential output pins (LVDS mode)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "NC Pin",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "2"
+      ],
+      "applies_to": "No Connect pin (Open or VCC)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "VCC Supply Voltage",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-21T03:20:12+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "84bd8becf8ce4840cc3ff159726830d8fc1ed6e72c2c6647c6835d627f1c5ce6",
+    "source_pdf_sha256": "489f6965031d586808bcb51975b57c33d68ce0e35089e5271aacb9b358547dca",
+    "pdf_size": 893825,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-21T03:20:12+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "WEAK",
+      "tier": 3,
+      "depth": 2,
+      "ratio": 0.333
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "LED Anode (Forward Biased)",
+      "pin_type": "power",
+      "example_pins": [
+        "Anode"
+      ],
+      "applies_to": "LED anode terminal for forward biased operation",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 1.7,
+      "supply_max": 2.4,
+      "supply_abs_max": null,
+      "supply_rail_name": "VF (Forward Voltage)",
+      "VIH_source": "Electro-Optical Characteristics",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "LED Cathode (Reverse Biased)",
+      "pin_type": "power",
+      "example_pins": [
+        "Cathode"
+      ],
+      "applies_to": "LED cathode terminal for reverse biased operation",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": 5.0,
+      "supply_rail_name": "VR (Reverse Voltage)",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    }
+  ],
+  "default_group": "LED Anode (Forward Biased)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-08-01T20:48:24+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "33b0d7de1e9c74269561f030774b2448dc9a19153be9c360d67537d4f41a74c0",
+    "source_pdf_sha256": "60a4386b52284e31550d921b9d48383c9a4cd24cc029718bc49e56b7ff08d863",
+    "pdf_size": 380637,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-08-01T20:48:24+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "WEAK",
+      "tier": 3,
+      "depth": 3,
+      "ratio": 0.429
+    }
+  }
+}

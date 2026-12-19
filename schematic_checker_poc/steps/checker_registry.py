@@ -57,7 +57,10 @@ def _run_signal(ctx) -> list:
         ctx.ir, ctx.pin_specs, ctx.confirmed_voltages,
         rail_provenance=ctx.rail_provenance,
         not_checked_out=ctx.not_checked_parts,
-        pin_groups=getattr(ctx, "seen_parts", None)), ctx.ir)
+        pin_groups=getattr(ctx, "seen_parts", None),
+        # TODO-764 F1: rail-net pin specs and the pin disclosure list.
+        rail_pin_specs=getattr(ctx, "rail_pin_specs", None),
+        not_checked_pins_out=getattr(ctx, "not_checked_pins", None)), ctx.ir)
     ctx.not_checked_parts.extend(merged_refdes.disclosures(ctx.ir))
     ctx.not_checked_parts.extend(step_02_parser.not_fitted_disclosures(ctx.ir))
     return results
@@ -70,7 +73,9 @@ def _run_supply(ctx) -> list:
     netlist's nets, pin types and ground nets feed the TODO-612 power-path walk."""
     return merged_refdes.relabel_supply(
         step_08b_supply_checker.check_component_supplies(
-            components=ctx.ir.components, pin_groups=ctx.seen_parts,
+            components=ctx.ir.components,
+            # TODO-690 D3: power-only parts' cached groups, a kept part's entry wins
+            pin_groups={**getattr(ctx, "power_only_groups", {}), **ctx.seen_parts},
             confirmed_voltages=ctx.confirmed_voltages,
             derived_provenance=ctx.derived_provenance,
             not_checked_pins_out=getattr(ctx, "not_checked_pins", None),

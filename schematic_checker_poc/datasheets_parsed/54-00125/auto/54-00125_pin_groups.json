@@ -1,0 +1,61 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Power Supply Pins",
+      "pin_type": "power",
+      "example_pins": [
+        "Center pin",
+        "Terminal pins"
+      ],
+      "applies_to": "All power/signal pins in the connector",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 48.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": 48.0,
+      "supply_rail_name": "Operating Voltage",
+      "VIH_source": null,
+      "abs_max_source": "Ratings - Maximum operating voltage"
+    }
+  ],
+  "default_group": "Power Supply Pins",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-19T04:19:21+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "22e9addb6ce8d11a5d845238e09cd437d20b91c215e001ea8b8bd5ba6c489f66",
+    "source_pdf_sha256": "d5c5c239a8bc42c2f30e6e8b59d12aefb136d51ac7a341b47a8e4c0936ecedac",
+    "pdf_size": 295080,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-19T04:19:21+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

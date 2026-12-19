@@ -1,0 +1,62 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "DC Power Jack - Center Pin and Terminals",
+      "pin_type": "power",
+      "example_pins": [
+        "1",
+        "2",
+        "3"
+      ],
+      "applies_to": "Center pin (2.0mm) and all terminals (1, 2, 3)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 500.0,
+      "supply_min": null,
+      "supply_max": 24.0,
+      "supply_abs_max": 500.0,
+      "supply_rail_name": "VIN",
+      "VIH_source": "N/A - Power connector",
+      "abs_max_source": "SPECIFICATIONS - voltage withstand"
+    }
+  ],
+  "default_group": "DC Power Jack - Center Pin and Terminals",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-22T04:21:12+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "beb9845c0f845334bd15f516a686602ef572cc512a09fb63a5572e0b9e5a4d43",
+    "source_pdf_sha256": "124129baf899d8c7f19bc3da6245cd73160c58fcb5c9c66379d26f071dad916b",
+    "pdf_size": 292921,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-22T04:21:12+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

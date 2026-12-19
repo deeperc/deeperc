@@ -1,0 +1,61 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "PTC Device Terminals (0ZCK0035FF2G)",
+      "pin_type": "power",
+      "example_pins": [
+        "Terminal 1",
+        "Terminal 2"
+      ],
+      "applies_to": "Both terminals of the 0805 chip PTC device",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "N/A",
+      "abs_max_source": "Electrical Characteristics table - Vmax column for 0ZCK0035FF2G"
+    }
+  ],
+  "default_group": "PTC Device Terminals (0ZCK0035FF2G)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-08-01T20:38:02+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "a7e0080c5ab4f93ec5d2ba25699e0938bb080fdeb69ce2c3a05dada6fbe17edf",
+    "source_pdf_sha256": "8c56da015e182537cd25bab7e92af46cd5146bac7b2451eb441a5e1ebd085598",
+    "pdf_size": 853439,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-08-01T20:38:02+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

@@ -133,7 +133,7 @@ def test_decimal_voltage_regex_anchored(name):
 @pytest.mark.parametrize("name", [
     "/VDDCR", "/VDDA", "/VBAT", "/VOUT", "/VBUS",
     "/Vin", "/Vin_fused", "/Vin_protected", "/VIN",
-    "VSYS", "VSYS_EN",
+    "VSYS",
 ])
 def test_slash_and_vsys_newly_accepted(name):
     assert is_power_net_deterministic(name) is True
@@ -167,7 +167,8 @@ def test_slashed_control_sense_names_ride_the_same_branch(name):
     # branch level, not per-suffix, so they flip alongside the genuine rails
     # on the same VIN/VBUS branches. Not separately scoped out — recorded
     # here so a future finer-scoping change has a locked reference point.
-    assert is_power_net_deterministic(name) is True
+    # TODO-672 D4: the ON / MON tokens now veto the rail class (finer scoping landed).
+    assert is_power_net_deterministic(name) is False
 
 
 @pytest.mark.parametrize("name", [
@@ -192,14 +193,14 @@ def test_ground_net_re_unaffected_by_power_net_re_edit():
 # bare token the original F4 ruling covered.
 
 @pytest.mark.parametrize("name", [
-    "/VSYS", "/VSYS_EN",
+    "/VSYS",
 ])
 def test_vsys_slash_newly_accepted(name):
     assert is_power_net_deterministic(name) is True
 
 
 @pytest.mark.parametrize("name", [
-    "VSYS", "VSYS_EN", "VSYS_5V",
+    "VSYS", "VSYS_5V",
 ])
 def test_vsys_unslashed_forms_unaffected(name):
     # Already classified before this follow-up (VSYS/VSYS_EN via the F4 bare

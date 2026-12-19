@@ -1,0 +1,156 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Power Supply (VIN)",
+      "pin_type": "power",
+      "example_pins": [
+        "IN"
+      ],
+      "applies_to": "Power supply input pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 7.0,
+      "supply_min": 2.5,
+      "supply_max": 5.5,
+      "supply_abs_max": 7.0,
+      "supply_rail_name": "VIN",
+      "VIH_source": null,
+      "abs_max_source": "Table 2. MAXIMUM RATINGS"
+    },
+    {
+      "group_name": "Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "GND",
+        "PAD1"
+      ],
+      "applies_to": "Ground connection and thermal pad",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Power Switch Output (OUT)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "OUT"
+      ],
+      "applies_to": "Power-switch output pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 7.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Table 2. MAXIMUM RATINGS"
+    },
+    {
+      "group_name": "Enable Input (EN/EN)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "EN"
+      ],
+      "applies_to": "Enable input, logic low/high to control power switch",
+      "VIH_min": 1.2,
+      "VIL_max": 0.4,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 7.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 4. ELECTRICAL CHARACTERISTICS - ENABLE INPUT",
+      "abs_max_source": "Table 2. MAXIMUM RATINGS"
+    },
+    {
+      "group_name": "Current Limit Input (ILIM)",
+      "pin_type": "analog",
+      "example_pins": [
+        "ILIM"
+      ],
+      "applies_to": "External resistor pin for adjustable current-limit threshold",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 7.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Table 2. MAXIMUM RATINGS"
+    },
+    {
+      "group_name": "Flag Output (FLAG)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "FLAG"
+      ],
+      "applies_to": "Active-low open-drain output for fault conditions",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 7.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Table 2. MAXIMUM RATINGS"
+    }
+  ],
+  "default_group": "Power Switch Output (OUT)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T17:02:26+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "ed22338218db229ccb13f0e01557bfbf63e5f7be7ad3882dded7f2d298336ef5",
+    "source_pdf_sha256": "88c39942625cb5aecc787e7dbbf72b16dbd021c8fc913e0719f54422f6f41b8b",
+    "pdf_size": 1250202,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T17:02:26+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

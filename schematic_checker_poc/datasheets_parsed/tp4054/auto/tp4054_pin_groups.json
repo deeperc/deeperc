@@ -12,21 +12,21 @@
       "VOH_min": null,
       "VOL_max": null,
       "absolute_max_voltage": 7.0,
-      "supply_min": 4.25,
+      "supply_min": 4.2,
       "supply_max": 6.5,
       "supply_abs_max": 7.0,
       "supply_rail_name": "VCC",
       "citations": {
         "supply_min": {
           "quote": "VCC input voltage 4.2 6.5 V",
-          "page": 3,
-          "section": "5 PROG",
+          "page": 10,
+          "section": "Electrical characteristics",
           "match": "verbatim"
         },
         "supply_max": {
           "quote": "VCC input voltage 4.2 6.5 V",
           "page": 10,
-          "section": null,
+          "section": "Electrical characteristics",
           "match": "verbatim"
         },
         "supply_abs_max": {

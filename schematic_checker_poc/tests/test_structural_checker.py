@@ -248,7 +248,7 @@ def test_normalize_strips_combined_prefixes():
     assert normalize_net_name("+3.3V")    == "3.3V"
     assert normalize_net_name("/GND")     == "GND"
     assert normalize_net_name("VCC_3V3")  == "VCC_3V3"
-    assert normalize_net_name("/-12V")    == "12V"
+    assert normalize_net_name("/-12V")    == "-12V"
     assert normalize_net_name("+/3V3")    == "3V3"
     assert normalize_net_name("")         == ""
     assert normalize_net_name(None)       == ""

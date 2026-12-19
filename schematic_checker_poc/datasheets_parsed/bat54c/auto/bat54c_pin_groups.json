@@ -1,0 +1,80 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Anode (Diode)",
+      "pin_type": "analog",
+      "example_pins": [
+        "1",
+        "2"
+      ],
+      "applies_to": "Anode pins of the dual Schottky diodes",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 30.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "MAXIMUM RATINGS (Reverse Voltage VR)"
+    },
+    {
+      "group_name": "Cathode (Diode)",
+      "pin_type": "analog",
+      "example_pins": [
+        "3"
+      ],
+      "applies_to": "Common cathode pin for both diodes",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 30.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "MAXIMUM RATINGS (Reverse Voltage VR)"
+    }
+  ],
+  "default_group": "Cathode (Diode)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-21T03:16:06+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "cd4babe550f86f32d2302322f6320f3f7b8d96545fecb360dbd4e8a767f00c17",
+    "source_pdf_sha256": "ff49e6c502d78651b4b05280b99f5d0d79b7076f1a1e04ea118b76079ea3d895",
+    "pdf_size": 223214,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-21T03:16:06+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

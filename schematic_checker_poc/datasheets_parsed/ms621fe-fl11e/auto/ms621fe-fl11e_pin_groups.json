@@ -1,0 +1,61 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "MS621FE Battery Supply Pins",
+      "pin_type": "power",
+      "example_pins": [
+        "Positive Terminal",
+        "Negative Terminal"
+      ],
+      "applies_to": "Battery supply pins for MS621FE lithium rechargeable battery",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 2.0,
+      "supply_max": 3.3,
+      "supply_abs_max": 3.3,
+      "supply_rail_name": "VCC",
+      "VIH_source": null,
+      "abs_max_source": "Charging Circuit section, page 7"
+    }
+  ],
+  "default_group": "MS621FE Battery Supply Pins",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-02T04:16:23+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "ba2b6f1b958924f9a1aadf1a3671a0bbc19b4b26d8e9b1f235721bbb60219d13",
+    "source_pdf_sha256": "bebef56d5b616d527ea795cf89a5755749562bcabd315a935a55facaf8215c52",
+    "pdf_size": 3637363,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-02T04:16:23+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "WEAK",
+      "tier": 3,
+      "depth": 1,
+      "ratio": 0.538
+    }
+  }
+}

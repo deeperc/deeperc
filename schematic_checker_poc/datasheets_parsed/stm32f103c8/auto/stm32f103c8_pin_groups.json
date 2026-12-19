@@ -79,13 +79,13 @@
       "VIL_max": null,
       "VOH_min": null,
       "VOL_max": null,
-      "absolute_max_voltage": 3.6,
+      "absolute_max_voltage": null,
       "supply_min": 1.8,
       "supply_max": 3.6,
-      "supply_abs_max": 3.6,
+      "supply_abs_max": null,
       "supply_rail_name": "VBAT",
       "VIH_source": null,
-      "abs_max_source": "Table 6: Voltage characteristics"
+      "abs_max_source": null
     },
     {
       "group_name": "Standard I/O Pins (CMOS)",
@@ -105,17 +105,19 @@
         "PE0"
       ],
       "applies_to": "Standard GPIO pins configured as CMOS inputs/outputs",
-      "VIH_min": 0.41,
-      "VIL_max": 0.28,
+      "VIH_min": null,
+      "VIL_max": null,
       "VOH_min": 2.4,
       "VOL_max": 0.4,
-      "absolute_max_voltage": 3.6,
+      "absolute_max_voltage": 4.0,
       "supply_min": null,
       "supply_max": null,
       "supply_abs_max": null,
       "supply_rail_name": null,
       "VIH_source": "Table 36: I/O static characteristics (formula: 0.41*(VDD-2V)+1.3V)",
-      "abs_max_source": "Table 6: Voltage characteristics"
+      "abs_max_source": "Table 6: Voltage characteristics",
+      "VIH_min_expr": "0.41*(VDD-2)+1.3",
+      "VIL_max_expr": "0.28*(VDD-2)+0.8"
     },
     {
       "group_name": "5V Tolerant I/O Pins (FT)",
@@ -181,17 +183,20 @@
         "PE15"
       ],
       "applies_to": "5V tolerant GPIO pins (marked as FT in pin definitions)",
-      "VIH_min": 0.42,
-      "VIL_max": 0.32,
+      "VIH_min": null,
+      "VIL_max": null,
       "VOH_min": 2.4,
       "VOL_max": 0.4,
-      "absolute_max_voltage": 5.5,
       "supply_min": null,
       "supply_max": null,
       "supply_abs_max": null,
       "supply_rail_name": null,
       "VIH_source": "Table 36: I/O static characteristics (formula: 0.42*(VDD-2V)+1V)",
-      "abs_max_source": "Table 6: Voltage characteristics"
+      "abs_max_source": "Table 6: Voltage characteristics",
+      "absolute_max_voltage": null,
+      "VIH_min_expr": "0.42*(VDD-2)+1",
+      "VIL_max_expr": "0.32*(VDD-2)+0.75",
+      "absolute_max_voltage_expr": "VDD+4.0"
     },
     {
       "group_name": "BOOT0 Pin",
@@ -200,11 +205,11 @@
         "BOOT0"
       ],
       "applies_to": "Boot mode selection pin",
-      "VIH_min": 0.65,
-      "VIL_max": 0.35,
+      "VIH_min": null,
+      "VIL_max": null,
       "VOH_min": null,
       "VOL_max": null,
-      "absolute_max_voltage": 5.5,
+      "absolute_max_voltage": 4.0,
       "supply_min": null,
       "supply_max": null,
       "supply_abs_max": null,

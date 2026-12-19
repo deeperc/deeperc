@@ -1,0 +1,179 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Supply Input (IN)",
+      "pin_type": "power",
+      "example_pins": [
+        "1",
+        "2"
+      ],
+      "applies_to": "Device input supply pins for VBUS and VCONN internal power switch input",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 4.5,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VIN",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "10"
+      ],
+      "applies_to": "Ground reference pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Logic Inputs (EN, CHG)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "3",
+        "4"
+      ],
+      "applies_to": "EN (enable) and CHG (charge mode select) logic input pins",
+      "VIH_min": 1.45,
+      "VIL_max": 1.35,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 0.0,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": null,
+      "VIH_source": "Electrical Characteristics - EN,CHG-LOGICINPUTS",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Power Switch Output (OUT)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "12"
+      ],
+      "applies_to": "VBUS power switch output pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Open-Drain Outputs (FAULT, SINK, POL)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "5",
+        "6",
+        "7"
+      ],
+      "applies_to": "FAULT (overcurrent/overtemp indicator), SINK (sink attached indicator), POL (polarity indicator) open-drain outputs",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.25,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 0.0,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Configuration Channel Pins (CC1, CC2)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "9",
+        "11"
+      ],
+      "applies_to": "CC1 and CC2 analog input/output pins for Type-C configuration channel",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 0.0,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Reference Pin (REF)",
+      "pin_type": "analog_input",
+      "example_pins": [
+        "8"
+      ],
+      "applies_to": "REF analog input pin for current reference setting with external 100k\u03a9 resistor",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 0.0,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    }
+  ],
+  "default_group": "Logic Inputs (EN, CHG)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-22T05:16:26+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "8fe288f4871a656480e5122ec57c9c0e9ecbea86de935ebc404120e8a45b6643",
+    "source_pdf_sha256": "76b5dd11522e9c6dd49b416f9ae28006a545eda2149f1d7cfb3ea1c52c345ae9",
+    "pdf_size": 1068388,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-22T05:16:26+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

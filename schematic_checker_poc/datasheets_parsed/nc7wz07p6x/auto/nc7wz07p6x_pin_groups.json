@@ -1,0 +1,119 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VCC Supply Voltage",
+      "pin_type": "power",
+      "example_pins": [
+        "5"
+      ],
+      "applies_to": "VCC supply pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 1.65,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.5,
+      "supply_rail_name": "VCC",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "GND Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "2"
+      ],
+      "applies_to": "GND ground pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Digital Inputs",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "1",
+        "3"
+      ],
+      "applies_to": "A1, A2 input pins",
+      "VIH_min": 0.65,
+      "VIL_max": 0.35,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Electrical Characteristics (VIH at VCC 2.30 to 5.50V: 0.70 VCC minimum; at VCC 1.65 to 1.95V: 0.65 VCC minimum)",
+      "abs_max_source": "Absolute Maximum Ratings (VIN: -0.5 to 6.5V)"
+    },
+    {
+      "group_name": "Open-Drain Outputs",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "4",
+        "6"
+      ],
+      "applies_to": "Y1, Y2 output pins (open-drain)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.1,
+      "absolute_max_voltage": 6.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings (VOUT: -0.5 to 6.5V)"
+    }
+  ],
+  "default_group": "Digital Inputs",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-21T04:33:39+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "37ff5f89b82e787a3cc5f2a95b26bd3a59b6350b0ed0ed825a38c35e47b4c130",
+    "source_pdf_sha256": "f9bb28deb0cd8fbdd03067b398a37d0b1dabc912495e0c0d8e3a73b940d905bc",
+    "pdf_size": 734093,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-21T04:33:39+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Cathode (Output)",
+      "pin_type": "analog",
+      "example_pins": [
+        "Cathode"
+      ],
+      "applies_to": "Cathode pin - shunt regulator output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 1.202,
+      "VOL_max": null,
+      "absolute_max_voltage": 35.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Reference/Adjust (Input)",
+      "pin_type": "analog",
+      "example_pins": [
+        "REF",
+        "Adjust"
+      ],
+      "applies_to": "Reference input / Adjust pin - feedback control",
+      "VIH_min": 1.202,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 35.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "LMV431I Electrical Characteristics (VREF min at full range)",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Anode (Power)",
+      "pin_type": "power",
+      "example_pins": [
+        "Anode"
+      ],
+      "applies_to": "Anode pin - positive supply connection",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 35.0,
+      "supply_min": 0.0,
+      "supply_max": 30.0,
+      "supply_abs_max": 35.0,
+      "supply_rail_name": "Cathode Voltage (VZ)",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    }
+  ],
+  "default_group": "Cathode (Output)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-22T05:17:57+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "bfd88fbab98598c735d6f98bfeba6ccb1acfc5bfa87739db53776940d3697310",
+    "source_pdf_sha256": "92b4ea5341546e29967916bc28f518aa15a9971da1c98cea493903fd38c216fb",
+    "pdf_size": 1418815,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-22T05:17:57+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

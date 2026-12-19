@@ -1,0 +1,117 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "LED Anode (Forward biased)",
+      "pin_type": "power",
+      "example_pins": [
+        "Anode"
+      ],
+      "applies_to": "LED anode pin for forward current injection",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 2.5,
+      "supply_max": 3.1,
+      "supply_abs_max": null,
+      "supply_rail_name": "VF (Forward Voltage)",
+      "VIH_source": null,
+      "abs_max_source": "OPTICAL AND ELECTRICAL CHARACTERISTICS - VLMTG150., TRUE GREEN"
+    },
+    {
+      "group_name": "LED Cathode (Ground reference)",
+      "pin_type": "power",
+      "example_pins": [
+        "Cathode"
+      ],
+      "applies_to": "LED cathode pin (ground reference)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 0.0,
+      "supply_max": 0.0,
+      "supply_abs_max": null,
+      "supply_rail_name": "GND",
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "LED Forward Current (InGaN - True Green)",
+      "pin_type": "analog",
+      "example_pins": [
+        "Anode"
+      ],
+      "applies_to": "VLMTG1500-GS08 forward current rating",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": 20.0,
+      "supply_rail_name": "IF (DC Forward Current)",
+      "VIH_source": null,
+      "abs_max_source": "ABSOLUTE MAXIMUM RATINGS - VLMB150., VLMTG150. (InGaN technology)"
+    },
+    {
+      "group_name": "LED Reverse Voltage Rating",
+      "pin_type": "analog",
+      "example_pins": [
+        "Cathode"
+      ],
+      "applies_to": "Reverse voltage protection (AlInGaP technology)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": "VR (Reverse Voltage)",
+      "VIH_source": null,
+      "abs_max_source": "ABSOLUTE MAXIMUM RATINGS - VLMS150., VLMO1500, VLMY150., VLMG1500 (AlInGaP technology)"
+    }
+  ],
+  "default_group": "LED Anode (Forward biased)",
+  "extraction_meta": {
+    "extractor": "haiku_pdfplumber",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-08-18T15:07:20+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "5b43fc6b6576225f0bd48ea4af83906cb070f51ad17776a91b517ad1907e7ca4",
+    "source_pdf_sha256": "74cf697af548f28ee4c3366112219a7efdc4cf39b4545cc8924450cbc41b245d",
+    "pdf_size": 235051,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-08-18T15:07:20+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

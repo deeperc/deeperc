@@ -1,0 +1,137 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VBUS Power Supply Pins",
+      "pin_type": "power",
+      "example_pins": [
+        "A4",
+        "A9",
+        "B4",
+        "B9"
+      ],
+      "applies_to": "VBUS pins (A4, A9, B4, B9) - 5.00A collectively",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 48.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": 48.0,
+      "supply_rail_name": "VBUS",
+      "VIH_source": null,
+      "abs_max_source": "Section 4.2 Voltage rating"
+    },
+    {
+      "group_name": "GND Power Return Pins",
+      "pin_type": "power",
+      "example_pins": [
+        "A1",
+        "A12",
+        "B1",
+        "B12"
+      ],
+      "applies_to": "GND pins (A1, A12, B1, B12) - 6.25A collectively",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 0.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": "GND",
+      "VIH_source": null,
+      "abs_max_source": "Section 4.2 Voltage rating"
+    },
+    {
+      "group_name": "VCONN Power Pin",
+      "pin_type": "power",
+      "example_pins": [
+        "A5",
+        "B5"
+      ],
+      "applies_to": "VCONN pin (A5/B5) - 1.25A",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 48.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": 48.0,
+      "supply_rail_name": "VCONN",
+      "VIH_source": null,
+      "abs_max_source": "Section 4.2 Voltage rating"
+    },
+    {
+      "group_name": "Signal and Control Pins",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "A2",
+        "A3",
+        "A6",
+        "A7",
+        "A8",
+        "A10",
+        "A11",
+        "B2",
+        "B3",
+        "B6",
+        "B7",
+        "B8",
+        "B10",
+        "B11"
+      ],
+      "applies_to": "All other pins (0.25A per pin)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 48.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": 48.0,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Section 4.2 Voltage rating"
+    }
+  ],
+  "default_group": "Signal and Control Pins",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T16:06:42+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "ea6b0b96101bf13860777f7a8808d6506183bccdd87a4cc971f2de0e3d3b1365",
+    "source_pdf_sha256": "372fe1bc0e0b1b4ce7e18b61514e967c7c2f883f0c7fe1f4586b567785ee9cd2",
+    "pdf_size": 358821,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T16:06:42+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "WEAK",
+      "tier": 3,
+      "depth": 2,
+      "ratio": 0.583
+    }
+  }
+}

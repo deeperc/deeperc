@@ -1,0 +1,145 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VCC Supply Power",
+      "pin_type": "power",
+      "example_pins": [
+        "14"
+      ],
+      "applies_to": "VCC supply pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.6,
+      "supply_min": 2.7,
+      "supply_max": 3.6,
+      "supply_abs_max": 4.6,
+      "supply_rail_name": "VCC",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "GND Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "7"
+      ],
+      "applies_to": "GND ground pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Data Input (A pins)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "1A",
+        "2A",
+        "3A",
+        "4A"
+      ],
+      "applies_to": "Data input pins 1A, 2A, 3A, 4A",
+      "VIH_min": 2.0,
+      "VIL_max": 0.8,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 7.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Recommended Operating Conditions",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Output Enable Input (OE pins)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "1OE",
+        "2OE",
+        "3OE",
+        "4OE"
+      ],
+      "applies_to": "Output enable control pins 1OE, 2OE, 3OE, 4OE",
+      "VIH_min": 2.0,
+      "VIL_max": 0.8,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 7.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Recommended Operating Conditions",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Data Output (Y pins)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "1Y",
+        "2Y",
+        "3Y",
+        "4Y"
+      ],
+      "applies_to": "Data output pins 1Y, 2Y, 3Y, 4Y",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 2.4,
+      "VOL_max": 0.55,
+      "absolute_max_voltage": 7.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    }
+  ],
+  "default_group": "Data Input (A pins)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-02T04:16:23+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "55a2e1cc40410f27e8fa89f57d2d3969927dc841b60ac87553e3c9df047b1317",
+    "source_pdf_sha256": "1d82b0b13adacea3a32a0078a324d9ff0ad4e45cc30ec1dbcc6df3e514662835",
+    "pdf_size": 1634947,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-02T04:16:23+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Source Supply Pins (S1, S3, S2, S6)",
+      "pin_type": "power",
+      "example_pins": [
+        "S1",
+        "S3",
+        "S2",
+        "S6"
+      ],
+      "applies_to": "Source pins for both FET channels",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 20.0,
+      "supply_min": 0.0,
+      "supply_max": 20.0,
+      "supply_abs_max": 20.0,
+      "supply_rail_name": "VSS",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Gate Pins (G1, G2)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "G1",
+        "G2"
+      ],
+      "applies_to": "Gate control pins for both FET channels",
+      "VIH_min": 0.5,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 12.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Electrical Characteristics - Gate Threshold Voltage (VGS(th))",
+      "abs_max_source": "Absolute Maximum Ratings - Gate to Source Voltage (VGSS)"
+    }
+  ],
+  "default_group": "Gate Pins (G1, G2)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-19T04:32:23+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "90c36d6a2fb59425632840cbd371505d67c3fdd5d550f47eb6436ddfb163b545",
+    "source_pdf_sha256": "7f057822de42bff9645f7cd9a1aef3f1f20cef6fa1b14c62c7d14829e1923de7",
+    "pdf_size": 231704,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-19T04:32:23+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

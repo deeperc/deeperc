@@ -1,0 +1,79 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Cathode (K) - TVS Diode",
+      "pin_type": "power",
+      "example_pins": [
+        "1"
+      ],
+      "applies_to": "Pin 1 (Cathode terminal of unidirectional TVS diode)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 31.9,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Table 8 - Characteristics (PTVS26VS1UR: Reverse standoff voltage V_RWM max = 26V, Breakdown voltage V_BR max = 31.90V)"
+    },
+    {
+      "group_name": "Anode (A) - TVS Diode",
+      "pin_type": "power",
+      "example_pins": [
+        "2"
+      ],
+      "applies_to": "Pin 2 (Anode terminal of unidirectional TVS diode)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 31.9,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Table 8 - Characteristics (PTVS26VS1UR: Reverse standoff voltage V_RWM max = 26V, Breakdown voltage V_BR max = 31.90V)"
+    }
+  ],
+  "default_group": "Anode (A) - TVS Diode",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-02T04:16:23+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "27576e2712ea24697da361888b9faa7448f6fa06dd9675b95a5dbaa225dad416",
+    "source_pdf_sha256": "4448a1569923408a68c9924958251dbb0202c13fdc06cfd623bbbbf22913549c",
+    "pdf_size": 227113,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-02T04:16:23+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 3,
+      "depth": 1,
+      "ratio": 0.733
+    }
+  }
+}

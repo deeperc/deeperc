@@ -1,0 +1,129 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Base Input Pins (1B-7B)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "1B",
+        "2B",
+        "3B",
+        "4B",
+        "5B",
+        "6B",
+        "7B"
+      ],
+      "applies_to": "Darlington base inputs for channels 1-7",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 30.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Not specified in datasheet",
+      "abs_max_source": "Absolute Maximum Ratings - Input voltage"
+    },
+    {
+      "group_name": "Collector Output Pins (1C-7C)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "1C",
+        "2C",
+        "3C",
+        "4C",
+        "5C",
+        "6C",
+        "7C"
+      ],
+      "applies_to": "Darlington collector outputs for channels 1-7",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 1.6,
+      "absolute_max_voltage": 50.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Not applicable for outputs",
+      "abs_max_source": "Absolute Maximum Ratings - Collector-emitter voltage"
+    },
+    {
+      "group_name": "Common Emitter (E)",
+      "pin_type": "power",
+      "example_pins": [
+        "E"
+      ],
+      "applies_to": "Common emitter shared by all channels (typically tied to ground)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 0.0,
+      "supply_max": 0.0,
+      "supply_abs_max": null,
+      "supply_rail_name": "Emitter (reference)",
+      "VIH_source": "Not applicable",
+      "abs_max_source": "Not applicable"
+    },
+    {
+      "group_name": "Common Cathode (COM)",
+      "pin_type": "power",
+      "example_pins": [
+        "COM"
+      ],
+      "applies_to": "Common cathode node for flyback diodes (required for inductive loads)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 50.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": "COM",
+      "VIH_source": "Not applicable",
+      "abs_max_source": "Absolute Maximum Ratings - Clamp diode reverse voltage"
+    }
+  ],
+  "default_group": "Collector Output Pins (1C-7C)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-02T04:16:23+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "a7fbd085c394aea5bba5c5a1f38348f04921885506ba4f89fd5c8fd8936d8d01",
+    "source_pdf_sha256": "992e367d4feaa002b1a402f93a40977d95ebd376fa9d60a10e4a8db1e083f424",
+    "pdf_size": 1846627,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-02T04:16:23+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

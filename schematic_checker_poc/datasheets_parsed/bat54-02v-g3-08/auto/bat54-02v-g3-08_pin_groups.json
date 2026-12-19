@@ -1,0 +1,61 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Schottky Diode Anode and Cathode",
+      "pin_type": "analog",
+      "example_pins": [
+        "1",
+        "2"
+      ],
+      "applies_to": "All pins (SOD-523 package with 2 terminals: Anode and Cathode)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 30.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "N/A - Analog diode device",
+      "abs_max_source": "Absolute Maximum Ratings - Repetitive peak reverse voltage (V_RRM)"
+    }
+  ],
+  "default_group": "Schottky Diode Anode and Cathode",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-22T04:19:37+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "da0c61c44847cd4ed215325019d72d5cbce44cdb38c6c2fe265d6606ffbaea40",
+    "source_pdf_sha256": "426fc78cb64a5d5dcdc9eacb8094285428c70e8a8443e6a08593906d92874560",
+    "pdf_size": 94088,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-22T04:19:37+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

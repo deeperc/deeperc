@@ -1,0 +1,233 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Supply Voltage (VDD)",
+      "pin_type": "power",
+      "example_pins": [
+        "VDD"
+      ],
+      "applies_to": "VDD power supply pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.5,
+      "supply_min": 1.8,
+      "supply_max": 5.5,
+      "supply_abs_max": 5.5,
+      "supply_rail_name": "VDD",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Ground (VSS)",
+      "pin_type": "power",
+      "example_pins": [
+        "VSS"
+      ],
+      "applies_to": "VSS ground pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 0.0,
+      "supply_min": 0.0,
+      "supply_max": 0.0,
+      "supply_abs_max": 0.0,
+      "supply_rail_name": "VSS",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "GPIO Bidirectional I/O Pins",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "GPA0",
+        "GPA1",
+        "GPA2",
+        "GPA3",
+        "GPA4",
+        "GPA5",
+        "GPA6",
+        "GPA7",
+        "GPB0",
+        "GPB1",
+        "GPB2",
+        "GPB3",
+        "GPB4",
+        "GPB5",
+        "GPB6",
+        "GPB7"
+      ],
+      "applies_to": "All GPIO port pins (GPA0-GPA7, GPB0-GPB7)",
+      "VIH_min": 0.8,
+      "VIL_max": 0.2,
+      "VOH_min": null,
+      "VOL_max": 0.6,
+      "absolute_max_voltage": 5.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Characteristics (D041) - Schmitt Trigger",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Interrupt Output Pins (INTA, INTB)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "INTA",
+        "INTB"
+      ],
+      "applies_to": "Interrupt output pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.6,
+      "absolute_max_voltage": 5.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "I2C Serial Interface Pins (SCL, SDA)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "SCL",
+        "SDA"
+      ],
+      "applies_to": "I2C clock and data pins (MCP23017 only)",
+      "VIH_min": 0.8,
+      "VIL_max": 0.2,
+      "VOH_min": null,
+      "VOL_max": 0.6,
+      "absolute_max_voltage": 5.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Characteristics (D041) - Schmitt Trigger",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "SPI Serial Interface Pins (SCK, SI, SO)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "SCK",
+        "SI",
+        "SO"
+      ],
+      "applies_to": "SPI clock, data input, and data output pins (MCP23S17 only)",
+      "VIH_min": 0.8,
+      "VIL_max": 0.2,
+      "VOH_min": null,
+      "VOL_max": 0.6,
+      "absolute_max_voltage": 5.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Characteristics (D041) - Schmitt Trigger",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Chip Select Pin (CS)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "CS"
+      ],
+      "applies_to": "Chip select pin (MCP23S17 only)",
+      "VIH_min": 0.8,
+      "VIL_max": 0.2,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Characteristics (D041) - Schmitt Trigger",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Hardware Address Pins (A0, A1, A2)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "A0",
+        "A1",
+        "A2"
+      ],
+      "applies_to": "Hardware address selection pins",
+      "VIH_min": 0.25,
+      "VIL_max": 0.15,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Characteristics (D040) - TTL buffer",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Reset Pin (RESET)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "RESET"
+      ],
+      "applies_to": "Hardware reset input pin",
+      "VIH_min": 0.8,
+      "VIL_max": 0.2,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Characteristics (D041) - Schmitt Trigger",
+      "abs_max_source": "Absolute Maximum Ratings"
+    }
+  ],
+  "default_group": "GPIO Bidirectional I/O Pins",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T16:00:42+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "65d5583bf6a7ec1e4d83379631eb547a571396b7bb2c3c79b5cb933e117201bd",
+    "source_pdf_sha256": "63cb5f2bec44434cdeeada1790d0316c9dc06b33febb489ad87bb0e2d540496a",
+    "pdf_size": 1019348,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T16:00:42+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 3,
+      "depth": 1,
+      "ratio": 0.786
+    }
+  }
+}

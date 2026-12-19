@@ -1,0 +1,155 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VCC Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "VCC"
+      ],
+      "applies_to": "Digital supply pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 2.7,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VCC",
+      "VIH_source": null,
+      "abs_max_source": "Section 26.1 Absolute Maximum Ratings: Maximum Operating Voltage 6.0V"
+    },
+    {
+      "group_name": "AVCC Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "AVCC"
+      ],
+      "applies_to": "Analog supply pin for Analog Comparator and PLL; connected via low-pass filter to VCC",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 2.7,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "AVCC",
+      "VIH_source": null,
+      "abs_max_source": "Section 26.1 Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "UVCC Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "UVCC"
+      ],
+      "applies_to": "USB transceiver supply input; drives internal 3.3V regulator",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 4.0,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "UVCC",
+      "VIH_source": null,
+      "abs_max_source": "Section 26.1: Voltage on UVcc -0.5V to +6.0V; Section 26.2: UVcc 4\u20135.5V operating"
+    },
+    {
+      "group_name": "Standard I/O Pins",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PC0",
+        "PC1",
+        "PC2",
+        "PC3",
+        "PC4",
+        "PC5",
+        "PD0",
+        "PD1",
+        "PD2",
+        "PD3",
+        "PD4",
+        "PD5",
+        "PD6",
+        "PD7"
+      ],
+      "applies_to": "All general-purpose I/O pins (ports B, C, D) except XTAL1 and RESET; fixed LVTTL-compatible thresholds",
+      "VIH_min": 2.0,
+      "VIL_max": 0.8,
+      "VOH_min": 2.3,
+      "VOL_max": 0.7,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Section 26.2 DC Characteristics, VIH Standard IOs (fixed 2V min); VIL 0.8V max",
+      "abs_max_source": "Section 26.1: Voltage on any pin -0.5V to VCC+0.5V; max at VCC=5.5V gives 6.0V"
+    },
+    {
+      "group_name": "RESET Pin",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "RESET"
+      ],
+      "applies_to": "Active-low reset input; higher abs max due to programming voltage",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 13.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Section 26.1: Voltage on RESET -0.5V to +13.0V"
+    }
+  ],
+  "default_group": "Standard I/O Pins",
+  "extraction_meta": {
+    "extractor": "unknown",
+    "model": null,
+    "extracted_at": null,
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "638b5244c23e65bde03255b74c278b497ee0ed13aca040fbfe442a191e1a26c0",
+    "source_pdf_sha256": "182d44b3834632028e2258ee410b3ad33ee89c692695b6dc3e68cbdd08a5d03a",
+    "pdf_size": 4533398,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "full_precap",
+    "stamped_at": "2026-06-30T16:56:58+00:00",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

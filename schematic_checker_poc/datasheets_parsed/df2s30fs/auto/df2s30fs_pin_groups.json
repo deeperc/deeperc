@@ -1,0 +1,79 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Cathode (Pin 1)",
+      "pin_type": "power",
+      "example_pins": [
+        "1"
+      ],
+      "applies_to": "Cathode terminal of ESD protection diode",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 32.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Electrical Characteristics - Zener voltage (V_Z)"
+    },
+    {
+      "group_name": "Anode (Pin 2)",
+      "pin_type": "power",
+      "example_pins": [
+        "2"
+      ],
+      "applies_to": "Anode terminal of ESD protection diode",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 32.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Electrical Characteristics - Zener voltage (V_Z)"
+    }
+  ],
+  "default_group": "Anode (Pin 2)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-21T02:21:20+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "ef1463a00a51bc733b8fe0bca036f3b3fdfc0c28eb5be470338a9e8e2f7a7476",
+    "source_pdf_sha256": "9423376887736fac95c2c7989964179dafd0ef629f64e443356187aefffc4fbd",
+    "pdf_size": 211375,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-21T02:21:20+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

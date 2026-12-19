@@ -1,0 +1,61 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Resistor Termination Pins (AC0402)",
+      "pin_type": "analog",
+      "example_pins": [
+        "Pin 1",
+        "Pin 2"
+      ],
+      "applies_to": "Both termination pads of the AC0402 chip resistor",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 100.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "N/A - passive component",
+      "abs_max_source": "Table 2 - Electrical Characteristics (Max. Overload Voltage for AC0402 1/16W)"
+    }
+  ],
+  "default_group": "Resistor Termination Pins (AC0402)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-08-01T20:39:18+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "8894417e45c7b754ae8cfdeb677ff6220817065c7d9320f66da6b67e156a0e52",
+    "source_pdf_sha256": "dc6648aefe53a86640b032859cd1f6c2ad1e32b74cf0f795b41a0c3a654ed70c",
+    "pdf_size": 586669,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-08-01T20:39:18+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "WEAK",
+      "tier": 3,
+      "depth": 1,
+      "ratio": 0.533
+    }
+  }
+}

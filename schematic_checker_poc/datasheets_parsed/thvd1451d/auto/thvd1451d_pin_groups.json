@@ -1,0 +1,570 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Power Supply VCC",
+      "pin_type": "power",
+      "example_pins": [
+        "8|VCC",
+        "1|VCC",
+        "13|VCC",
+        "14|VCC",
+        "10|VCC"
+      ],
+      "applies_to": "All VCC pins across THVD1410, THVD1450, THVD1451, THVD1452 devices in all packages",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 7.0,
+      "supply_min": 3.0,
+      "supply_max": 5.5,
+      "supply_abs_max": 7.0,
+      "supply_rail_name": "VCC",
+      "citations": {
+        "absolute_max_voltage": {
+          "quote": "Supplyvoltage VCC -0.5 7 V",
+          "page": 8,
+          "section": "7.1 Absolute Maximum Ratings",
+          "match": "verbatim"
+        },
+        "supply_min": {
+          "quote": "VCC Supplyvoltage 3 5.5 V",
+          "page": 9,
+          "section": "7.4 Recommended Operating Conditions",
+          "match": "verbatim"
+        },
+        "supply_max": {
+          "quote": "VCC Supplyvoltage 3 5.5 V",
+          "page": 9,
+          "section": "7.4 Recommended Operating Conditions",
+          "match": "verbatim"
+        },
+        "supply_abs_max": {
+          "quote": "Supplyvoltage VCC -0.5 7 V",
+          "page": 8,
+          "section": "7.1 Absolute Maximum Ratings",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "7.1 Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Ground GND",
+      "pin_type": "power",
+      "example_pins": [
+        "5|GND",
+        "4|GND",
+        "6|GND",
+        "7|GND"
+      ],
+      "applies_to": "All GND pins across THVD1410, THVD1450, THVD1451, THVD1452 devices",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Bus I/O Pins (A, B, Y, Z)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "6|A",
+        "7|B",
+        "5|Y",
+        "6|Z",
+        "12|A",
+        "11|B",
+        "9|Y",
+        "10|Z",
+        "8|A",
+        "7|B",
+        "9|A",
+        "8|B"
+      ],
+      "applies_to": "Bus I/O pins A, B (THVD1410, THVD1450, THVD1452) and Y, Z (THVD1451, THVD1452) across all packages",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 18.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "absolute_max_voltage": {
+          "quote": "Rangeatanybuspin(A,B,Y,orZ)asdifferential Busvoltage -18 18 V",
+          "page": 8,
+          "section": "7.1 Absolute Maximum Ratings",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "7.1 Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Driver Data Input (D)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "4|D",
+        "3|D",
+        "5|D",
+        "4|D"
+      ],
+      "applies_to": "Driver data input pin D on THVD1410, THVD1450, THVD1451, THVD1452",
+      "VIH_min": 2.0,
+      "VIL_max": 0.8,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.7,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min": {
+          "quote": "High-levelinputvoltage(driver,driver V 2 V V",
+          "page": 9,
+          "section": "7.4 Recommended Operating Conditions",
+          "match": "verbatim"
+        },
+        "VIL_max": {
+          "quote": "Low-levelinputvoltage(driver,driver V 0 0.8 V",
+          "page": 9,
+          "section": "7.4 Recommended Operating Conditions",
+          "match": "verbatim"
+        },
+        "absolute_max_voltage": {
+          "quote": "Inputvoltage Rangeatanylogicpin(D,DE,orRE) -0.3 5.7 V",
+          "page": 8,
+          "section": "7.1 Absolute Maximum Ratings",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": "7.4 Recommended Operating Conditions",
+      "abs_max_source": "7.1 Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Driver Enable (DE)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "3|DE",
+        "3|DE",
+        "4|DE",
+        "3|DE"
+      ],
+      "applies_to": "Driver enable pin DE on THVD1410, THVD1450, THVD1452 (active high with 2-M\u03a9 internal pull-down)",
+      "VIH_min": 2.0,
+      "VIL_max": 0.8,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.7,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min": {
+          "quote": "High-levelinputvoltage(driver,driver V 2 V V",
+          "page": 9,
+          "section": "7.4 Recommended Operating Conditions",
+          "match": "verbatim"
+        },
+        "VIL_max": {
+          "quote": "Low-levelinputvoltage(driver,driver V 0 0.8 V",
+          "page": 9,
+          "section": "7.4 Recommended Operating Conditions",
+          "match": "verbatim"
+        },
+        "absolute_max_voltage": {
+          "quote": "Inputvoltage Rangeatanylogicpin(D,DE,orRE) -0.3 5.7 V",
+          "page": 8,
+          "section": "7.1 Absolute Maximum Ratings",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": "7.4 Recommended Operating Conditions",
+      "abs_max_source": "7.1 Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Receiver Enable (RE)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "2|RE",
+        "2|RE",
+        "3|RE",
+        "2|RE"
+      ],
+      "applies_to": "Receiver enable pin RE on THVD1410, THVD1450, THVD1452 (active low with 2-M\u03a9 internal pull-up)",
+      "VIH_min": 2.0,
+      "VIL_max": 0.8,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.7,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min": {
+          "quote": "High-levelinputvoltage(driver,driver V 2 V V",
+          "page": 9,
+          "section": "7.4 Recommended Operating Conditions",
+          "match": "verbatim"
+        },
+        "VIL_max": {
+          "quote": "Low-levelinputvoltage(driver,driver V 0 0.8 V",
+          "page": 9,
+          "section": "7.4 Recommended Operating Conditions",
+          "match": "verbatim"
+        },
+        "absolute_max_voltage": {
+          "quote": "Inputvoltage Rangeatanylogicpin(D,DE,orRE) -0.3 5.7 V",
+          "page": 8,
+          "section": "7.1 Absolute Maximum Ratings",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": "7.4 Recommended Operating Conditions",
+      "abs_max_source": "7.1 Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Receiver Data Output (R)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "1|R",
+        "1|R",
+        "2|R",
+        "2|R"
+      ],
+      "applies_to": "Receiver data output pin R on THVD1410, THVD1450, THVD1451, THVD1452",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOH_min_expr": "VCC-0.4",
+      "VOL_max": 0.4,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VOL_max": {
+          "quote": "VOL Outputlowvoltage IOL =8mA 0.2 0.4 V",
+          "page": 10,
+          "section": "7.7 Electrical Characteristics",
+          "match": "verbatim"
+        },
+        "VOH_min_expr": {
+          "quote": "V Outputhighvoltage I =-8mA CC CC V",
+          "page": 10,
+          "section": "7.7 Electrical Characteristics",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Thermal Pad",
+      "pin_type": "power",
+      "example_pins": [
+        "?|Thermal Pad"
+      ],
+      "applies_to": "Thermal pad on THVD1450 DRB and THVD1451 DRB packages (no electrical connection, should be connected to GND)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "NC (No Connection)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "1|NC",
+        "8|NC"
+      ],
+      "applies_to": "Internally not connected pins on THVD1452 SOIC package",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "Bus I/O Pins (A, B, Y, Z)",
+  "extraction_meta": {
+    "extractor": "haiku_pdfplumber",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-12-04T15:58:12+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "92adc2cb1214fe2fa8afe7f91ab26c9647fb190ab863c230460459b24dbc3185",
+    "source_pdf_sha256": "6165d2de21674a8fe432e391e5cdaa4bba45f903d96316f2320818959e3e30bf",
+    "pdf_size": 2012885,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-12-04T15:58:12+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    },
+    "extractor_fingerprint": {
+      "fields": {
+        "model": "claude-haiku-4-5-20251001",
+        "temperature_sent": 0,
+        "thinking": "NONE",
+        "max_tokens": 16384,
+        "template_sha256": "7aea41e93251d1a541160ba64e2960c9cdcf84e4ce0dfbc13d6c38282dc5e94d",
+        "slice": {
+          "SLICE_THRESHOLD_CHARS": 390000,
+          "_FRONT_CHARS": 8000,
+          "_WINDOW_CHARS": 5000,
+          "_DENSITY_PROBE": 3500,
+          "_SUPPLY_WINDOW_CHARS": 3000,
+          "_ABS_MAX_RE": {
+            "pattern": "absolute\\s+maximum\\s+ratings?",
+            "flags": 34
+          },
+          "_DC_CHAR_RE": {
+            "pattern": "(dc\\s+characteristics|dc\\s+electrical\\s+characteristics|electrical\\s+characteristics)",
+            "flags": 34
+          },
+          "_SUPPLY_NAME_RE": {
+            "pattern": "\\b(IOVDD|DVDD|AVDD|VDDA|VDD|AVCC|VCCA|VCC|USB_?VDD)\\b",
+            "flags": 32
+          },
+          "_VRANGE_RE": {
+            "pattern": "\\d\\.\\d+\\s*(?:V\\b|to\\b|[\u2013\\-/]\\s*)\\s*\\d\\.?\\d*|nominal\\s+voltage",
+            "flags": 34
+          }
+        },
+        "input_path": "pdfplumber_full",
+        "glue_version": 1,
+        "draws": 1,
+        "aggregate": "single",
+        "validator_version": "3",
+        "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539"
+      },
+      "sha256": "09d71ab37867a6a4e47d848f6325cc6686d034fec752a6737acdcb03006fe1c3"
+    },
+    "pdfplumber_version": "0.11.9",
+    "service_tier": "standard",
+    "request_sha256": "d666c19e4bae206746e5f17a47ad8431f17cafec06a955ad69a2d2960a1b4951",
+    "input_regime": "whole",
+    "validation": {
+      "validator_version": "3",
+      "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539",
+      "stem": "thvd1451d",
+      "counts": {
+        "groups": 9,
+        "malformed_groups": 0,
+        "citations": 16,
+        "sibling_fallback": 0,
+        "nulled_a": 0,
+        "nulled_f": 0,
+        "expr_bare_coerced": 0,
+        "expr_bare_moved": 0,
+        "expr_bare_dropped": 0,
+        "expr_railless_nulled": 0,
+        "retyped": 0,
+        "na_nulled": 0,
+        "rating_nulled": 0,
+        "default_group_nulled": 0,
+        "example_pins_blanket_dropped": 0,
+        "example_pins_null_to_empty": 0,
+        "example_pins_malformed": 0
+      },
+      "match": {
+        "verbatim": 16,
+        "layout": 0,
+        "partial": 0,
+        "foreign": 0,
+        "no-quote": 0
+      },
+      "groups_touched": {
+        "a": [],
+        "f": [],
+        "f4": [],
+        "retype": [],
+        "na": [],
+        "rating": [],
+        "504": []
+      },
+      "nulled": [],
+      "coerced": [],
+      "retyped": [],
+      "b_flags": [
+        {
+          "group": "Receiver Enable (RE)",
+          "field": "absolute_max_voltage",
+          "value": 5.7
+        }
+      ],
+      "f_outcomes": [
+        {
+          "group": "Power Supply VCC",
+          "index": 0,
+          "field": "absolute_max_voltage",
+          "value": 7.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Power Supply VCC",
+          "index": 0,
+          "field": "supply_min",
+          "value": 3.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Power Supply VCC",
+          "index": 0,
+          "field": "supply_max",
+          "value": 5.5,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Power Supply VCC",
+          "index": 0,
+          "field": "supply_abs_max",
+          "value": 7.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Bus I/O Pins (A, B, Y, Z)",
+          "index": 2,
+          "field": "absolute_max_voltage",
+          "value": 18.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Driver Data Input (D)",
+          "index": 3,
+          "field": "VIH_min",
+          "value": 2.0,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Driver Data Input (D)",
+          "index": 3,
+          "field": "VIL_max",
+          "value": 0.8,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Driver Data Input (D)",
+          "index": 3,
+          "field": "absolute_max_voltage",
+          "value": 5.7,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Driver Enable (DE)",
+          "index": 4,
+          "field": "VIH_min",
+          "value": 2.0,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Driver Enable (DE)",
+          "index": 4,
+          "field": "VIL_max",
+          "value": 0.8,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Driver Enable (DE)",
+          "index": 4,
+          "field": "absolute_max_voltage",
+          "value": 5.7,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Receiver Enable (RE)",
+          "index": 5,
+          "field": "VIH_min",
+          "value": 2.0,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Receiver Enable (RE)",
+          "index": 5,
+          "field": "VIL_max",
+          "value": 0.8,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Receiver Enable (RE)",
+          "index": 5,
+          "field": "absolute_max_voltage",
+          "value": 5.7,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Receiver Data Output (R)",
+          "index": 6,
+          "field": "VOL_max",
+          "value": 0.4,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        }
+      ]
+    }
+  }
+}

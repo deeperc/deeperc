@@ -1,0 +1,177 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VCC1 Supply (Side 1)",
+      "pin_type": "power",
+      "example_pins": [
+        "1"
+      ],
+      "applies_to": "Digital-side supply voltage pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 3.0,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VCC1",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "VCC2 Supply (Side 2)",
+      "pin_type": "power",
+      "example_pins": [
+        "16"
+      ],
+      "applies_to": "Transceiver-side supply voltage pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 4.75,
+      "supply_max": 5.25,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VCC2",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "GND1 Ground (Side 1)",
+      "pin_type": "power",
+      "example_pins": [
+        "2",
+        "7"
+      ],
+      "applies_to": "Digital-side ground connection",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "GND2 Ground (Side 2)",
+      "pin_type": "power",
+      "example_pins": [
+        "9",
+        "15"
+      ],
+      "applies_to": "Transceiver-side ground connection",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "TXD Digital Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "6"
+      ],
+      "applies_to": "CAN transmit data input (LOW for dominant, HIGH for recessive)",
+      "VIH_min": 2.0,
+      "VIL_max": 0.8,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Recommended Operating Conditions",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "RXD Digital Output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "3"
+      ],
+      "applies_to": "CAN receive data output (LOW for dominant, HIGH for recessive)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 4.6,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "CANH/CANL Bus Lines",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "13",
+        "12"
+      ],
+      "applies_to": "CAN bus high and low level lines (I/O)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 2.9,
+      "VOL_max": 1.78,
+      "absolute_max_voltage": 40.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    }
+  ],
+  "default_group": "CANH/CANL Bus Lines",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-02T04:16:23+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "bb704bd3c8708d4869395fbdfea8b7bab57c0e0828df1f43544ea9ae0fe6d9eb",
+    "source_pdf_sha256": "092730c137542521f1640b9a1eb613f19adb31a2709f0b0348062daa858cd506",
+    "pdf_size": 2662625,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-02T04:16:23+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

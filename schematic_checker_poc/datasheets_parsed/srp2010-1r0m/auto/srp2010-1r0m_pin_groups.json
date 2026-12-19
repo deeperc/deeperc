@@ -1,0 +1,61 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Power Inductor Terminals",
+      "pin_type": "power",
+      "example_pins": [
+        "1",
+        "2"
+      ],
+      "applies_to": "All inductor terminals (SRP2010-1R0M has 2 terminals)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "Power Inductor Terminals",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-21T04:31:01+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "61563dfbc1a1f20ab32c55ff2dbb6911c2ec6e1f42ce3e902cb77a988e266c11",
+    "source_pdf_sha256": "f58e1633dfffdfc13e0096c2e205259ae8b28e632524ae8d844bb02b58ccddf1",
+    "pdf_size": 232420,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-21T04:31:01+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

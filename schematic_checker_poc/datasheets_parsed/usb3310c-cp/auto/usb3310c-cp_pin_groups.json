@@ -1,0 +1,245 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VBAT Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "VBAT"
+      ],
+      "applies_to": "VBAT pin - regulator input",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 3.1,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VBAT",
+      "VIH_source": null,
+      "abs_max_source": "Table 3-1: Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "VDD33 Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "VDD33"
+      ],
+      "applies_to": "VDD33 pin - 3.3V regulator output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.0,
+      "supply_min": 3.0,
+      "supply_max": 3.6,
+      "supply_abs_max": 4.0,
+      "supply_rail_name": "VDD33",
+      "VIH_source": null,
+      "abs_max_source": "Table 3-1: Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "VDD18 Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "VDD18"
+      ],
+      "applies_to": "VDD18 pin - 1.8V external supply",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.5,
+      "supply_min": 1.6,
+      "supply_max": 2.0,
+      "supply_abs_max": 2.5,
+      "supply_rail_name": "VDD18",
+      "VIH_source": null,
+      "abs_max_source": "Table 3-1: Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Digital Input Pins",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "RESETB",
+        "STP",
+        "REFSEL[0]",
+        "REFSEL[1]"
+      ],
+      "applies_to": "RESETB, STP, REFSEL[1:0] - digital input pins",
+      "VIH_min": 0.68,
+      "VIL_max": 0.4,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 4-4: Digital IO Characteristics (VIH = 0.68 * VDD18)",
+      "abs_max_source": null
+    },
+    {
+      "group_name": "REFCLK Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "REFCLK"
+      ],
+      "applies_to": "REFCLK - reference clock input",
+      "VIH_min": 0.68,
+      "VIL_max": 0.4,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 4-4: Digital IO Characteristics (VIH = 0.68 * VDD18 for REFCLK only)",
+      "abs_max_source": "Section 5.4.1: Reference Clock Requirements (0V to 3.6V)"
+    },
+    {
+      "group_name": "ULPI Data Bus Bidirectional",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "DATA[7]",
+        "DATA[6]",
+        "DATA[5]",
+        "DATA[4]",
+        "DATA[3]",
+        "DATA[2]",
+        "DATA[1]",
+        "DATA[0]"
+      ],
+      "applies_to": "DATA[7:0] - ULPI bidirectional data bus",
+      "VIH_min": 0.68,
+      "VIL_max": 0.4,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 4-4: Digital IO Characteristics (VIH = 0.68 * VDD18)",
+      "abs_max_source": null
+    },
+    {
+      "group_name": "ULPI Control Outputs",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "DIR",
+        "NXT",
+        "CLKOUT"
+      ],
+      "applies_to": "DIR, NXT, CLKOUT - ULPI control outputs",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Analog I/O Pins DP/DM",
+      "pin_type": "analog",
+      "example_pins": [
+        "DP",
+        "DM"
+      ],
+      "applies_to": "DP, DM - USB differential data lines",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Table 3-1: Absolute Maximum Ratings (VBUS, VBAT, ID, DP, DM: -0.5 to +6.0V)"
+    },
+    {
+      "group_name": "Analog I/O Pins ID/VBUS",
+      "pin_type": "analog",
+      "example_pins": [
+        "ID",
+        "VBUS"
+      ],
+      "applies_to": "ID, VBUS - OTG analog pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Table 3-1: Absolute Maximum Ratings (VBUS, VBAT, ID, DP, DM: -0.5 to +6.0V)"
+    },
+    {
+      "group_name": "Analog Bias Pin",
+      "pin_type": "analog",
+      "example_pins": [
+        "RBIAS"
+      ],
+      "applies_to": "RBIAS - bias resistor pin (requires 8.06k\u03a9 \u00b11% to ground)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "Analog I/O Pins DP/DM",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-21T04:36:54+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "32aaafc405198d4e50bf6c1d9c5544e89232e55eb1cf398855113ec1f25e835b",
+    "source_pdf_sha256": "a26ed82b5625186050c2832f9212e9b739b0694bca52c58af53064d78bbb630a",
+    "pdf_size": 1152380,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-21T04:36:54+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

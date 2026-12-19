@@ -1,0 +1,388 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VIN_3V3 Supply Input",
+      "pin_type": "power",
+      "example_pins": [
+        "5"
+      ],
+      "applies_to": "VIN_3V3 pin - main 3.3V supply input",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": 3.135,
+      "supply_max": 3.45,
+      "supply_abs_max": 3.6,
+      "supply_rail_name": "VIN_3V3",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "PP_CABLE Supply Input",
+      "pin_type": "power",
+      "example_pins": [
+        "25",
+        "46"
+      ],
+      "applies_to": "PP1_CABLE, PP2_CABLE - 5V supply for CC/VCONN pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 2.95,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "PP_CABLE",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "PP_HV Supply Input",
+      "pin_type": "power",
+      "example_pins": [
+        "11",
+        "12",
+        "1",
+        "2"
+      ],
+      "applies_to": "PP_HV1, PP_HV2 - high voltage power switch supply",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 24.0,
+      "supply_min": 4.5,
+      "supply_max": 22.0,
+      "supply_abs_max": 24.0,
+      "supply_rail_name": "PP_HV",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "VBUS Supply Input",
+      "pin_type": "power",
+      "example_pins": [
+        "13",
+        "14",
+        "3",
+        "4"
+      ],
+      "applies_to": "VBUS1, VBUS2 - USB PD VBUS power",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 24.0,
+      "supply_min": 4.0,
+      "supply_max": 22.0,
+      "supply_abs_max": 24.0,
+      "supply_rail_name": "VBUS",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "LDO_3V3 Output",
+      "pin_type": "power",
+      "example_pins": [
+        "9"
+      ],
+      "applies_to": "LDO_3V3 - internal 3.3V LDO output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": 3.15,
+      "supply_max": 3.45,
+      "supply_abs_max": 3.6,
+      "supply_rail_name": "LDO_3V3",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "LDO_1V8 Output",
+      "pin_type": "power",
+      "example_pins": [
+        "35"
+      ],
+      "applies_to": "LDO_1V8 - internal 1.8V LDO output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.0,
+      "supply_min": 1.75,
+      "supply_max": 1.85,
+      "supply_abs_max": 2.0,
+      "supply_rail_name": "LDO_1V8",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Ground Pins",
+      "pin_type": "power",
+      "example_pins": [
+        "20",
+        "51",
+        "59"
+      ],
+      "applies_to": "GND, PPAD - ground and thermal pad",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "CC Pin Outputs",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "24",
+        "26",
+        "45",
+        "47"
+      ],
+      "applies_to": "C1_CC1, C1_CC2, C2_CC1, C2_CC2 - USB Type-C CC pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "USB Data Pins",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "50",
+        "53",
+        "54",
+        "55"
+      ],
+      "applies_to": "C1_USB_P, C1_USB_N, C2_USB_P, C2_USB_N - USB D+/D- pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "ADC Input Pins",
+      "pin_type": "analog",
+      "example_pins": [
+        "6",
+        "10"
+      ],
+      "applies_to": "ADCIN1, ADCIN2 - boot and I2C address configuration",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "I2C Slave Ports",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "27",
+        "28",
+        "29",
+        "32",
+        "33",
+        "34"
+      ],
+      "applies_to": "I2C1_SCL, I2C1_SDA, I2C1_IRQ, I2C2_SCL, I2C2_SDA, I2C2_IRQ - I2C interfaces",
+      "VIH_min": 1.3,
+      "VIL_max": 0.54,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "I2C Requirements and Characteristics",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "I2C Master Port",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "21",
+        "22",
+        "23"
+      ],
+      "applies_to": "I2C3_SCL, I2C3_SDA, I2C3_IRQ - I2C master interface",
+      "VIH_min": 1.3,
+      "VIL_max": 0.54,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "I2C Requirements and Characteristics",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "SPI Interface",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "applies_to": "SPI_POCI, SPI_PICO, SPI_CLK, SPI_CS - SPI controller interface",
+      "VIH_min": 1.3,
+      "VIL_max": 0.63,
+      "VOH_min": 2.88,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "I/O Characteristics",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "GPIO Pins",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "16",
+        "17",
+        "18",
+        "30",
+        "31",
+        "40",
+        "41",
+        "42",
+        "43",
+        "48",
+        "49"
+      ],
+      "applies_to": "GPIO0-4, GPIO12-17 - general purpose digital I/O",
+      "VIH_min": 1.3,
+      "VIL_max": 0.63,
+      "VOH_min": 2.88,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "I/O Characteristics",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Hardware Reset Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "44"
+      ],
+      "applies_to": "HRESET - active high hardware reset",
+      "VIH_min": 1.3,
+      "VIL_max": 0.63,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "I/O Characteristics",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Drain Pads",
+      "pin_type": "power",
+      "example_pins": [
+        "7",
+        "8",
+        "15",
+        "19",
+        "52",
+        "56",
+        "57",
+        "58"
+      ],
+      "applies_to": "DRAIN1, DRAIN2 - thermal drain pads for power switches",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "GPIO Pins",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-10T14:15:15+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "936a5a6a5048484ffeb032100f352dabb4dd908063af4b62dc05f6c71ffb4744",
+    "source_pdf_sha256": "5714cd3ab9fe23a6c752dad5a4b531500f7634e9e2079a8c06794bba94a7c9b0",
+    "pdf_size": 5151362,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-10T14:15:15+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

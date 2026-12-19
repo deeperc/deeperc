@@ -166,7 +166,7 @@ def _member_assertions(netlist, net_name, signal_pair, kb, peripheral_routing,
         return out
     for refdes, pin_id in net.pins:
         comp = comps_by_refdes.get(refdes)
-        if comp is None or _is_passive_refdes(refdes):
+        if comp is None or _is_passive_refdes(refdes, comp):
             continue
 
         role_source = "none"

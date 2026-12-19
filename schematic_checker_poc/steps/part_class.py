@@ -6,6 +6,8 @@ admission.
 """
 import re
 
+from steps.component_values import resistance_ohms
+
 
 # ── Provenance-based pseudo-part recognizer (eligibility gate only) ────────────
 # A real test point / solder jumper / connector / crystal whose VALUE is a signal
@@ -192,6 +194,65 @@ def classify_part(comp) -> tuple[str, str] | None:
             if cond():
                 return part_class, evidence
     return None
+
+
+# ── One rule for a part's class from its refdes letters (TODO-748, D1) ─────────
+# The letters at the start of the refdes, up to the first character that is not a
+# letter, ignoring case, must EQUAL a listed name. Anything else (RF1, CPU1, CAN1,
+# LAN1, RST1, CN1, REL1, "R?" read as R, "5.0V/3.3V1" has no letters) is no class.
+_REFDES_LETTERS_RE = re.compile(r"^[A-Za-z]+")
+_RESISTOR_NAMES = frozenset({"R", "RN", "RP", "RA", "RM", "RR"})
+_LED_NAMES = frozenset({"LED", "LD", "DL"})
+_PASSIVE_CLASSES = frozenset({"resistor", "network", "variable", "capacitor",
+                              "inductor", "bead"})
+
+
+def refdes_letters(refdes) -> str:
+    """The upper-cased letters a refdes starts with, up to the first non-letter."""
+    m = _REFDES_LETTERS_RE.match(str(refdes or ""))
+    return m.group(0).upper() if m else ""
+
+
+def refdes_class(refdes, pin_count: int | None = None, value=None) -> str | None:
+    """The class a refdes names, or None.
+
+    "resistor" (R, RN, RP, RA, RM, RR with 2 pins, or a pin count not given or under 2),
+    "network" (the same names with more than 2 pins), "variable" (RV), "capacitor" (C),
+    "inductor" (L), "bead" (FB), "diode" (D, or CR with exactly 2 pins), "led" (LED, LD,
+    DL). Pin-count conditions beyond these stay with each caller.
+
+    R1 (TODO-748 resume): letters that start with R and are not a listed name (RS, RB,
+    RLOAD, RPU ...) name an ordinary "resistor" when ``pin_count`` is exactly 2 AND
+    ``value`` reads as a resistance (component_values.resistance_ohms gives a number).
+    An unreadable value, or any other pin count, leaves such a part with no class
+    (RST1, REL1, RF1). There is no such rule for C or L names.
+    """
+    name = refdes_letters(refdes)
+    if name in _RESISTOR_NAMES:
+        return "network" if (pin_count is not None and pin_count > 2) else "resistor"
+    if name == "RV":
+        return "variable"
+    if name == "C":
+        return "capacitor"
+    if name == "L":
+        return "inductor"
+    if name == "FB":
+        return "bead"
+    if name == "D":
+        return "diode"
+    if name == "CR":
+        return "diode" if pin_count == 2 else None
+    if name in _LED_NAMES:
+        return "led"
+    if (name.startswith("R") and pin_count == 2 and value is not None
+            and resistance_ohms(value) is not None):
+        return "resistor"
+    return None
+
+
+def is_passive_class(cls: str | None) -> bool:
+    """Passive: resistor (also network), variable resistor, capacitor, inductor, bead."""
+    return cls in _PASSIVE_CLASSES
 
 
 # ── Ground / pad pin-name filter (step_08b supply-pin admission) ───────────────

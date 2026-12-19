@@ -272,7 +272,6 @@
         "?|OCP_SEL",
         "?|ILIM",
         "?|VADJ",
-        "?|SENSE+",
         "?|SS/TR",
         "?|STSEL"
       ],
@@ -301,7 +300,6 @@
           "4|OCP_SEL",
           "6|ILIM",
           "26|VADJ",
-          "27|SENSE+",
           "28|SS/TR",
           "29|STSEL"
         ]
@@ -529,6 +527,38 @@
           "9|DNC"
         ]
       }
+    },
+    {
+      "group_name": "Remote Sense Input (SENSE+)",
+      "pin_type": "analog",
+      "example_pins": [
+        "?|SENSE+"
+      ],
+      "applies_to": "Remote output voltage sense pin (connected to VOUT)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "absolute_max_voltage": {
+          "quote": "INH/UVLO,PWRGD,RT/CLK,SENSE+ \u20130.3 6 V",
+          "page": 3,
+          "section": "5.1 Absolute Maximum Ratings(1)",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "5.1 Absolute Maximum Ratings(1)",
+      "example_pins_by_package": {
+        "QFN-36": [
+          "27|SENSE+"
+        ]
+      }
     }
   ],
   "default_group": "Control Signal Inputs (Low Voltage)",
@@ -618,7 +648,7 @@
           "confirmer": null
         },
         {
-          "group": 7,
+          "group": 14,
           "name": "SENSE+",
           "number": "27",
           "package": "QFN-36",

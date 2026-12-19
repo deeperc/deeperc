@@ -1,0 +1,61 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Resistor Terminals (CR0402)",
+      "pin_type": "analog",
+      "example_pins": [
+        "1",
+        "2"
+      ],
+      "applies_to": "Both resistor terminals of CR0402 chip resistor",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 100.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Not applicable - passive component",
+      "abs_max_source": "Electrical Characteristics table - Max. Overload Voltage for CR0402"
+    }
+  ],
+  "default_group": "Resistor Terminals (CR0402)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T16:03:13+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "6537f458d09c820ca608f88830b75d73a79d5535a0239332a7cff65a6e538480",
+    "source_pdf_sha256": "97eac911e95cfefa618eedfbd990c5f2cd0104a1528ddb27eb46fbc79ac919bb",
+    "pdf_size": 244203,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T16:03:13+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "WEAK",
+      "tier": 3,
+      "depth": 2,
+      "ratio": 0.353
+    }
+  }
+}

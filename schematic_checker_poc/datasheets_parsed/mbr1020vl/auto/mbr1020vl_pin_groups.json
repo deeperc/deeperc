@@ -1,0 +1,79 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Cathode (Pin 1)",
+      "pin_type": "power",
+      "example_pins": [
+        "1"
+      ],
+      "applies_to": "Cathode terminal of Schottky rectifier diode",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 20.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": 20.0,
+      "supply_rail_name": "VRRM",
+      "VIH_source": null,
+      "abs_max_source": "MAXIMUM RATINGS"
+    },
+    {
+      "group_name": "Anode (Pin 2)",
+      "pin_type": "power",
+      "example_pins": [
+        "2"
+      ],
+      "applies_to": "Anode terminal of Schottky rectifier diode",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 20.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": 20.0,
+      "supply_rail_name": "VRRM",
+      "VIH_source": null,
+      "abs_max_source": "MAXIMUM RATINGS"
+    }
+  ],
+  "default_group": "Anode (Pin 2)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-02T04:16:23+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "3baa6ce127120648d915dafddd17486b52e23a4160a733bfb5d3662c3e53d7bd",
+    "source_pdf_sha256": "90c83aa8cc1ecdcafd4086a80288e764d071cc8e11a371645008b461ec3a6c00",
+    "pdf_size": 259690,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-02T04:16:23+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

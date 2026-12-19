@@ -1,0 +1,117 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Supply Voltage (Vdd)",
+      "pin_type": "power",
+      "example_pins": [
+        "4"
+      ],
+      "applies_to": "Pin 4 - Vdd supply",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 1.6,
+      "supply_max": 3.6,
+      "supply_abs_max": null,
+      "supply_rail_name": "Vdd",
+      "VIH_source": null,
+      "abs_max_source": "Operating Conditions / Electrical Characteristics"
+    },
+    {
+      "group_name": "Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "2"
+      ],
+      "applies_to": "Pin 2 - Ground",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": "GND",
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Clock Output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "3"
+      ],
+      "applies_to": "Pin 3 - Output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 0.9,
+      "VOL_max": 0.1,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Operating Conditions / Electrical Characteristics (Output voltage Level: VOL 10% Vdd max, VOH 90% Vdd min)"
+    },
+    {
+      "group_name": "Tri-state Control",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "1"
+      ],
+      "applies_to": "Pin 1 - Tri-state control",
+      "VIH_min": 0.7,
+      "VIL_max": 0.3,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Tri State Function table (0.7 * Vdd Min for Active)",
+      "abs_max_source": "Tri State Function table (0.3 * Vdd Max for High Impedance)"
+    }
+  ],
+  "default_group": "Clock Output",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-02T04:16:23+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "c7b34189de8d5bd97b6aa59b3999b8619ad056a4b3df1c3b04c7e144ebbcd67b",
+    "source_pdf_sha256": "f179ffbc8a8257a363abd72fb03ddc445cfae44fed3edb7e32cd938101c61872",
+    "pdf_size": 321962,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-02T04:16:23+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "WEAK",
+      "tier": 3,
+      "depth": 2,
+      "ratio": 0.7
+    }
+  }
+}

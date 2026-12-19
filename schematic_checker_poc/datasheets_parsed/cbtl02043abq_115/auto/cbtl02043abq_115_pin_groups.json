@@ -1,0 +1,160 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VDD Supply Voltage",
+      "pin_type": "power",
+      "example_pins": [
+        "1",
+        "6",
+        "10",
+        "11",
+        "16",
+        "20"
+      ],
+      "applies_to": "VDD pins (CBTL02043A: 1, 6, 10; CBTL02043B: 11, 16, 20)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.6,
+      "supply_min": 3.0,
+      "supply_max": 3.6,
+      "supply_abs_max": 4.6,
+      "supply_rail_name": "VDD",
+      "VIH_source": null,
+      "abs_max_source": "Table 5 - Limiting values"
+    },
+    {
+      "group_name": "GND Supply Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "5",
+        "11",
+        "20",
+        "centerpad",
+        "1",
+        "10",
+        "15"
+      ],
+      "applies_to": "GND pins and exposed center pad (CBTL02043A: 5, 11, 20, centerpad; CBTL02043B: 1, 10, 15, centerpad)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": "GND",
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Differential Signal Pins (A0, A1, B0, B1, C0, C1)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "A0_P",
+        "A0_N",
+        "A1_P",
+        "A1_N",
+        "B0_P",
+        "B0_N",
+        "B1_P",
+        "B1_N",
+        "C0_P",
+        "C0_N",
+        "C1_P",
+        "C1_N"
+      ],
+      "applies_to": "All differential signal input/output pins for channels 0 and 1 on ports A, B, and C",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Table 5 - Limiting values (VDD max = 3.6V applies to signal pins)"
+    },
+    {
+      "group_name": "SEL Control Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "9",
+        "12"
+      ],
+      "applies_to": "SEL pin (CBTL02043A: 9; CBTL02043B: 12) - operation mode select",
+      "VIH_min": 0.65,
+      "VIL_max": 0.35,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 7 - Static characteristics",
+      "abs_max_source": "Table 5 - Limiting values"
+    },
+    {
+      "group_name": "XSD Shutdown Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "2",
+        "19"
+      ],
+      "applies_to": "XSD pin (CBTL02043A: 2; CBTL02043B: 19) - shutdown control",
+      "VIH_min": 0.65,
+      "VIL_max": 0.35,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 7 - Static characteristics",
+      "abs_max_source": "Table 5 - Limiting values"
+    }
+  ],
+  "default_group": "Differential Signal Pins (A0, A1, B0, B1, C0, C1)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-22T05:16:45+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "e711ff52cd4b64a0daf093a139bff042a2c815c4201f17d17f6138b4ccbcd6ee",
+    "source_pdf_sha256": "4331c6a3bcc277ae99f8a7a1e6e3726927d2011ab56e4b2507cb2d1212bfd35f",
+    "pdf_size": 270106,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-22T05:16:45+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 3,
+      "depth": 1,
+      "ratio": 0.75
+    }
+  }
+}

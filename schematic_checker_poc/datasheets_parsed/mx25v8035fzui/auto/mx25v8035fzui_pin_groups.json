@@ -1,0 +1,143 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VCC Power Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "VCC"
+      ],
+      "applies_to": "VCC pin (pin 8)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.0,
+      "supply_min": 2.3,
+      "supply_max": 3.6,
+      "supply_abs_max": 4.0,
+      "supply_rail_name": "VCC",
+      "VIH_source": null,
+      "abs_max_source": "Table 12. Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "GND Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "GND"
+      ],
+      "applies_to": "GND pin (pin 4)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Digital Input Pins",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "CS#",
+        "SCLK",
+        "SI/SIO0",
+        "WP#/SIO2",
+        "HOLD#/SIO3"
+      ],
+      "applies_to": "CS# (pin 1), SCLK (pin 6), SI/SIO0 (pin 5), WP#/SIO2 (pin 3), HOLD#/SIO3 (pin 7)",
+      "VIH_min": 0.8,
+      "VIL_max": 0.2,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 14. DC Characteristics",
+      "abs_max_source": "Table 12. Absolute Maximum Ratings (VCC+0.5V applied to input pins)"
+    },
+    {
+      "group_name": "Digital Output Pin",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "SO/SIO1"
+      ],
+      "applies_to": "SO/SIO1 (pin 2)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 3.4,
+      "VOL_max": 0.2,
+      "absolute_max_voltage": 4.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Table 12. Absolute Maximum Ratings (VCC+0.5V applied to output pins)"
+    },
+    {
+      "group_name": "Bidirectional I/O Pins",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "SI/SIO0",
+        "SO/SIO1",
+        "WP#/SIO2",
+        "HOLD#/SIO3"
+      ],
+      "applies_to": "SI/SIO0 (pin 5), SO/SIO1 (pin 2), WP#/SIO2 (pin 3), HOLD#/SIO3 (pin 7) in multi-I/O modes",
+      "VIH_min": 0.8,
+      "VIL_max": 0.2,
+      "VOH_min": 3.4,
+      "VOL_max": 0.2,
+      "absolute_max_voltage": 4.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 14. DC Characteristics",
+      "abs_max_source": "Table 12. Absolute Maximum Ratings"
+    }
+  ],
+  "default_group": "Digital Input Pins",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-19T04:20:56+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "45902a87ccc1bab68d2f5829bb778c65153fbe82deb951a7b0ffa79d463484cb",
+    "source_pdf_sha256": "9f90206456653b4657c74279409e25fbd0defd41fda3de4c546d8e719f0f7c9a",
+    "pdf_size": 1358059,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-19T04:20:56+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

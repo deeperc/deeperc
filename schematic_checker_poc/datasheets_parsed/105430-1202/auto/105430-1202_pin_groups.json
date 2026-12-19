@@ -1,0 +1,60 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Power Connector Pins",
+      "pin_type": "power",
+      "example_pins": [
+        "All connector pins"
+      ],
+      "applies_to": "All power connector pins in Nano-Fit Power Connectors",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 250.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": 250.0,
+      "supply_rail_name": "Connector Voltage",
+      "VIH_source": "N/A",
+      "abs_max_source": "Specifications - Voltage (Max)"
+    }
+  ],
+  "default_group": "Power Connector Pins",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T16:00:48+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "4eb94b55e921ccb8d3f32e24f9dc00e3a11389932d9bc2ff4ad0274d2661d30b",
+    "source_pdf_sha256": "0a7ab5069acacdb913eb29ca05b7489f3496e3e11b3a758116d113345957d3b5",
+    "pdf_size": 266369,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T16:00:48+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "WEAK",
+      "tier": 3,
+      "depth": 1,
+      "ratio": 0.545
+    }
+  }
+}

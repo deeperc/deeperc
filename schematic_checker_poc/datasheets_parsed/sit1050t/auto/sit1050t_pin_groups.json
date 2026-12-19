@@ -1,0 +1,850 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Supply Voltage (VCC)",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VCC"
+      ],
+      "applies_to": "VCC supply pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 4.5,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VCC",
+      "citations": {
+        "supply_min": {
+          "quote": "Supply voltage V 4.5 5.5 V",
+          "page": 1,
+          "section": "Key parameters (PARAMETER SYMBOL CONDITION MIN. MAX. UNIT)",
+          "match": "hand_correction"
+        },
+        "supply_max": {
+          "quote": "Supply voltage V 4.5 5.5 V",
+          "page": 1,
+          "section": "Key parameters (PARAMETER SYMBOL CONDITION MIN. MAX. UNIT)",
+          "match": "hand_correction"
+        },
+        "supply_abs_max": {
+          "quote": "Supply voltage VCC -0.3~+6 V",
+          "page": 2,
+          "section": "LIMITING VALUES",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "?|GND"
+      ],
+      "applies_to": "GND ground pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "TXD Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "?|TXD"
+      ],
+      "applies_to": "TXD transmit data input pin",
+      "VIH_min": 2.0,
+      "VIL_max": 0.8,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min": {
+          "quote": "VIH 2 VCC+0.3 V",
+          "page": 6,
+          "section": "TXD-PIN CHARACTERISTICS",
+          "match": "hand_correction"
+        },
+        "VIL_max": {
+          "quote": "VIL -0.3 0.8 V",
+          "page": 6,
+          "section": "TXD-PIN CHARACTERISTICS",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage_expr": {
+          "quote": "DC voltage on -0.3~VCC+0.3 V TXD/RXD/S/Vref pins",
+          "page": 2,
+          "section": "LIMITING VALUES",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": "TXD-PIN CHARACTERISTICS",
+      "abs_max_source": "LIMITING VALUES",
+      "VIH_min_expr": null,
+      "absolute_max_voltage_expr": "VCC+0.3"
+    },
+    {
+      "group_name": "S (STB) Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "?|S"
+      ],
+      "applies_to": "S silent mode control input pin",
+      "VIH_min": 2.0,
+      "VIL_max": 0.8,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min": {
+          "quote": "VIH S 2.0 VCC+0.3 V",
+          "page": 6,
+          "section": "STB PIN CHARACTERISTICS",
+          "match": "hand_correction"
+        },
+        "VIL_max": {
+          "quote": "VIL S -0.3 0.8 V",
+          "page": 6,
+          "section": "STB PIN CHARACTERISTICS",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage_expr": {
+          "quote": "DC voltage on -0.3~VCC+0.3 V TXD/RXD/S/Vref pins",
+          "page": 2,
+          "section": "LIMITING VALUES",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": "STB PIN CHARACTERISTICS",
+      "abs_max_source": "LIMITING VALUES",
+      "VIH_min_expr": null,
+      "absolute_max_voltage_expr": "VCC+0.3"
+    },
+    {
+      "group_name": "RXD Output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "?|RXD"
+      ],
+      "applies_to": "RXD receive data output pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 4.0,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VOH_min": {
+          "quote": "VOH IO=-2mA, Fig.6 4 4.6 V",
+          "page": 4,
+          "section": "RECEIVER ELECTRICAL CHARACTERISTICS",
+          "match": "hand_correction"
+        },
+        "VOL_max": {
+          "quote": "VOL IO=2mA, Fig.6 0.2 0.4 V",
+          "page": 4,
+          "section": "RECEIVER ELECTRICAL CHARACTERISTICS",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "CANH Bus Line",
+      "pin_type": "analog",
+      "example_pins": [
+        "?|CANH"
+      ],
+      "applies_to": "CANH HIGH-level CAN bus line",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 2.75,
+      "VOL_max": null,
+      "absolute_max_voltage": 40.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VOH_min": {
+          "quote": "V VI=0V, S=0V, 2.75 3.5 4.5 V OH(D)",
+          "page": 3,
+          "section": "DRIVER ELECTRICAL CHARACTERISTICS",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage": {
+          "quote": "CANL\uff0cCANH -40~40 V",
+          "page": 2,
+          "section": "LIMITING VALUES",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "p. 2"
+    },
+    {
+      "group_name": "CANL Bus Line",
+      "pin_type": "analog",
+      "example_pins": [
+        "?|CANL"
+      ],
+      "applies_to": "CANL LOW-level CAN bus line",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 2.25,
+      "absolute_max_voltage": 40.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VOL_max": {
+          "quote": "V Fig.1, Fig.2 0.5 1.5 2.25 V OL(D)",
+          "page": 3,
+          "section": "DRIVER ELECTRICAL CHARACTERISTICS",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage": {
+          "quote": "CANL\uff0cCANH -40~40 V",
+          "page": 2,
+          "section": "LIMITING VALUES",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "p. 2"
+    },
+    {
+      "group_name": "Vref Output",
+      "pin_type": "analog",
+      "example_pins": [
+        "?|Vref"
+      ],
+      "applies_to": "Vref reference voltage output pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": null,
+  "extraction_meta": {
+    "extractor": "haiku_pdfplumber",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-11-24T01:37:14+00:00",
+    "schema_version": 1,
+    "pin_numbers_removed": {
+      "date": "2026-11-23",
+      "pairs_rewritten": 8,
+      "entries_dropped_as_duplicates": 0,
+      "reason": "NUMBER|NAME pin numbers from a fresh extraction are uncited and unvalidated; rewritten to ?|NAME before the document check (TODO-225)"
+    },
+    "pin_numbers_checked": {
+      "date": "2026-11-23",
+      "checker": [
+        {
+          "module": "steps/pin_number_check.py",
+          "sha256": "30f0344efafbb9bf2a40bc3d84edd7e1bc580b1cb746326c675a7c5783a1f790"
+        },
+        {
+          "module": "steps/package_key.py",
+          "sha256": "b6c2ef0b447f7e421615741905fcf0c17b53f1c4989ebbd162fe88cedc2c3e1c"
+        }
+      ],
+      "pdf": {
+        "path": "netlist_corpus/datasheets/misc/SIT1050T.pdf",
+        "sha256": "32c8f1165b0507ef95c3f44baec5c7272c16f6167840add4e32410a59dd2f49e"
+      },
+      "packages": [],
+      "restored": [],
+      "counts": {
+        "confirmed": 0,
+        "contradicted": 0,
+        "not_shown": 0,
+        "no_table": 0
+      }
+    },
+    "r1_correction": {
+      "date": "2026-11-28",
+      "fields_changed": [
+        "pin_groups[TXD Input].VIH_min",
+        "pin_groups[TXD Input].absolute_max_voltage",
+        "pin_groups[S (STB) Input].VIH_min",
+        "pin_groups[S (STB) Input].absolute_max_voltage",
+        "pin_groups[Vref Output].VOH_min"
+      ],
+      "fields_recited": [
+        "pin_groups[Supply Voltage (VCC)].supply_min",
+        "pin_groups[Supply Voltage (VCC)].supply_max",
+        "pin_groups[Supply Voltage (VCC)].supply_abs_max",
+        "pin_groups[TXD Input].VIL_max",
+        "pin_groups[S (STB) Input].VIL_max",
+        "pin_groups[RXD Output].VOH_min",
+        "pin_groups[RXD Output].VOL_max",
+        "pin_groups[CANH Bus Line].VOH_min",
+        "pin_groups[CANH Bus Line].absolute_max_voltage",
+        "pin_groups[CANL Bus Line].VOL_max",
+        "pin_groups[CANL Bus Line].absolute_max_voltage"
+      ],
+      "previous_values": {
+        "pin_groups[TXD Input].VIH_min": {
+          "form": "expr",
+          "value": "VCC+0.3"
+        },
+        "pin_groups[TXD Input].absolute_max_voltage": {
+          "form": null,
+          "value": null
+        },
+        "pin_groups[S (STB) Input].VIH_min": {
+          "form": "expr",
+          "value": "VCC+0.3"
+        },
+        "pin_groups[S (STB) Input].absolute_max_voltage": {
+          "form": null,
+          "value": null
+        },
+        "pin_groups[Vref Output].VOH_min": {
+          "form": "num",
+          "value": 0.4
+        }
+      },
+      "pdf_table_cites": [
+        "p.1 Key parameters (PARAMETER SYMBOL CONDITION MIN. MAX. UNIT): 'Supply voltage V 4.5 5.5 V' -- the document has no separate operating-conditions table; p.1 parameter table, matching the characteristics tables' condition VCC = 5V +-10%",
+        "p.1 Key parameters (PARAMETER SYMBOL CONDITION MIN. MAX. UNIT): 'Supply voltage V 4.5 5.5 V' -- as supply_min",
+        "p.2 LIMITING VALUES: 'Supply voltage VCC -0.3~+6 V' -- limiting values table",
+        "p.6 TXD-PIN CHARACTERISTICS: 'VIH 2 VCC+0.3 V' -- the row's MIN is 2 V; VCC+0.3 is its MAX column, which the extraction put in VIH_min",
+        "p.6 TXD-PIN CHARACTERISTICS: 'VIL -0.3 0.8 V' -- MAX column of the TXD VIL row",
+        "p.2 LIMITING VALUES: 'DC voltage on -0.3~VCC+0.3 V TXD/RXD/S/Vref pins' -- limiting value for TXD/RXD/S/Vref; null today",
+        "p.6 STB PIN CHARACTERISTICS: 'VIH S 2.0 VCC+0.3 V' -- MIN column 2.0 V; VCC+0.3 is the MAX column",
+        "p.6 STB PIN CHARACTERISTICS: 'VIL S -0.3 0.8 V' -- MAX column of the S VIL row",
+        "p.2 LIMITING VALUES: 'DC voltage on -0.3~VCC+0.3 V TXD/RXD/S/Vref pins' -- limiting value for TXD/RXD/S/Vref; null today",
+        "p.4 RECEIVER ELECTRICAL CHARACTERISTICS: 'VOH IO=-2mA, Fig.6 4 4.6 V' -- MIN column, IO = -2 mA",
+        "p.4 RECEIVER ELECTRICAL CHARACTERISTICS: 'VOL IO=2mA, Fig.6 0.2 0.4 V' -- MAX column, IO = 2 mA",
+        "p.3 DRIVER ELECTRICAL CHARACTERISTICS: 'V VI=0V, S=0V, 2.75 3.5 4.5 V OH(D)' -- CANH dominant output voltage, MIN column",
+        "p.2 LIMITING VALUES: 'CANL\uff0cCANH -40~40 V' -- voltage range at any bus terminal",
+        "p.3 DRIVER ELECTRICAL CHARACTERISTICS: 'V Fig.1, Fig.2 0.5 1.5 2.25 V OL(D)' -- CANL dominant output voltage, MAX column",
+        "p.2 LIMITING VALUES: 'CANL\uff0cCANH -40~40 V' -- voltage range at any bus terminal",
+        "p.7 REFERENCE VOLTAGE OUTPUT: 'Vref -50uA<I <50uA 0.4V 0.6V V' -- Vref is an analog reference output, 0.4*VCC to 0.6*VCC (the CC subscripts are on the next text line); not a logic-level VOH, and 0.4 V is the coefficient without VCC"
+      ],
+      "note": "TODO-611 hand correction (TODO-607 route; TODO-556 decisions 23 and 30); values from each datasheet's limiting-values / absolute maximum ratings, operating-conditions, I/O static and pin tables, each cited to its page",
+      "groups_added": []
+    }
+  },
+  "provenance": {
+    "source_hash": "c14350737cd3830bac9b8bdbe32421103f18adc00c5b0b3a00773f34b886ecd4",
+    "source_pdf_sha256": "32c8f1165b0507ef95c3f44baec5c7272c16f6167840add4e32410a59dd2f49e",
+    "pdf_size": 1041474,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-11-24T01:37:14+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    },
+    "extractor_fingerprint": {
+      "fields": {
+        "model": "claude-haiku-4-5-20251001",
+        "temperature_sent": 0,
+        "thinking": "NONE",
+        "max_tokens": 16384,
+        "template_sha256": "7aea41e93251d1a541160ba64e2960c9cdcf84e4ce0dfbc13d6c38282dc5e94d",
+        "slice": {
+          "SLICE_THRESHOLD_CHARS": 390000,
+          "_FRONT_CHARS": 8000,
+          "_WINDOW_CHARS": 5000,
+          "_DENSITY_PROBE": 3500,
+          "_SUPPLY_WINDOW_CHARS": 3000,
+          "_ABS_MAX_RE": {
+            "pattern": "absolute\\s+maximum\\s+ratings?",
+            "flags": 34
+          },
+          "_DC_CHAR_RE": {
+            "pattern": "(dc\\s+characteristics|dc\\s+electrical\\s+characteristics|electrical\\s+characteristics)",
+            "flags": 34
+          },
+          "_SUPPLY_NAME_RE": {
+            "pattern": "\\b(IOVDD|DVDD|AVDD|VDDA|VDD|AVCC|VCCA|VCC|USB_?VDD)\\b",
+            "flags": 32
+          },
+          "_VRANGE_RE": {
+            "pattern": "\\d\\.\\d+\\s*(?:V\\b|to\\b|[\u2013\\-/]\\s*)\\s*\\d\\.?\\d*|nominal\\s+voltage",
+            "flags": 34
+          }
+        },
+        "input_path": "pdfplumber_full",
+        "glue_version": 1,
+        "draws": 3,
+        "aggregate": "majority_2of3_null_on_disagree; citation=base_replicate; one_entry_alts=plain",
+        "validator_version": "3",
+        "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539"
+      },
+      "sha256": "3a28471514ccd32e802c9542702f1f15db5e80897a1436c47850e7e254f17570"
+    },
+    "pdfplumber_version": "0.11.9",
+    "service_tier": "batch",
+    "request_sha256": "3200d660e6e2920aa1d3bd15a45a949f1db79b02f850bc7b85ac74584ad11cf1",
+    "input_regime": "whole",
+    "validation": {
+      "validator_version": "3",
+      "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539",
+      "stem": "sit1050t",
+      "counts": {
+        "groups": 8,
+        "malformed_groups": 0,
+        "citations": 16,
+        "sibling_fallback": 0,
+        "nulled_a": 0,
+        "nulled_f": 0,
+        "expr_bare_coerced": 0,
+        "expr_bare_moved": 0,
+        "expr_bare_dropped": 0,
+        "expr_railless_nulled": 0,
+        "retyped": 0,
+        "na_nulled": 0,
+        "rating_nulled": 0,
+        "default_group_nulled": 1,
+        "example_pins_blanket_dropped": 0,
+        "example_pins_null_to_empty": 0,
+        "example_pins_malformed": 0
+      },
+      "match": {
+        "verbatim": 1,
+        "layout": 10,
+        "partial": 5,
+        "foreign": 0,
+        "no-quote": 0
+      },
+      "groups_touched": {
+        "a": [],
+        "f": [],
+        "f4": [],
+        "retype": [],
+        "na": [],
+        "rating": [],
+        "504": [
+          "default_group:Ground"
+        ]
+      },
+      "nulled": [],
+      "coerced": [],
+      "retyped": [],
+      "b_flags": [],
+      "f_outcomes": [
+        {
+          "group": "Supply Voltage (VCC)",
+          "index": 0,
+          "field": "supply_min",
+          "value": 4.5,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Supply Voltage (VCC)",
+          "index": 0,
+          "field": "supply_max",
+          "value": 5.5,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Supply Voltage (VCC)",
+          "index": 0,
+          "field": "supply_abs_max",
+          "value": 6.0,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "TXD Input",
+          "index": 2,
+          "field": "VIH_min",
+          "value": 2.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "TXD Input",
+          "index": 2,
+          "field": "VIL_max",
+          "value": 0.8,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "S (STB) Input",
+          "index": 3,
+          "field": "VIH_min",
+          "value": 2.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "S (STB) Input",
+          "index": 3,
+          "field": "VIL_max",
+          "value": 0.8,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "RXD Output",
+          "index": 4,
+          "field": "VOH_min",
+          "value": 4.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "RXD Output",
+          "index": 4,
+          "field": "VOL_max",
+          "value": 0.4,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "CANH Bus Line",
+          "index": 5,
+          "field": "VOH_min",
+          "value": 2.75,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "CANH Bus Line",
+          "index": 5,
+          "field": "absolute_max_voltage",
+          "value": 40.0,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "CANL Bus Line",
+          "index": 6,
+          "field": "VOL_max",
+          "value": 2.25,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "CANL Bus Line",
+          "index": 6,
+          "field": "absolute_max_voltage",
+          "value": 40.0,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "Vref Output",
+          "index": 7,
+          "field": "VOH_min",
+          "value": 0.4,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        }
+      ],
+      "majority": {
+        "valid_draws": [
+          1,
+          2,
+          3
+        ],
+        "n_draws": 3,
+        "base_replicate": 1,
+        "base_without_probe": 1,
+        "probe": {
+          "pin": "mj-probe-0|MJ_FALLBACK_PROBE",
+          "dropped": false,
+          "group_per_draw": {
+            "1": "TXD Input",
+            "2": "TXD Input",
+            "3": "TXD Input"
+          },
+          "agreement": {
+            "1": 8,
+            "2": 8,
+            "3": 8
+          },
+          "base_changed": false
+        },
+        "supply_set": {
+          "kept": [],
+          "nulled": []
+        },
+        "pin_list": {
+          "size": 8,
+          "source": "union_example_pins",
+          "entries_per_replicate": {
+            "1": 8,
+            "2": 8,
+            "3": 8
+          }
+        },
+        "counts": {
+          "DISAGREE": 0,
+          "GROUP-SPLIT": 0,
+          "GROUP-SPLIT_valued": 0,
+          "GROUP-NOVOTE": 0,
+          "GROUP-NOVOTE_valued": 0,
+          "SUPPLY-SET-KEPT": 0,
+          "SUPPLY-SET-NULL": 0,
+          "SUPPLY-SET-NULL_valued": 0,
+          "nulled_disagree": 0,
+          "nulled_majority": 0,
+          "vote_raw_string": 0,
+          "citation_from_other_replicate": 0,
+          "base_unresolved_pin_fields": 0,
+          "written_plain_from_alts": 0
+        },
+        "per_field": {
+          "supply_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "supply_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "supply_abs_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "absolute_max_voltage": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VIH_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VIL_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VOH_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VOL_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          }
+        },
+        "disagree": [],
+        "source_labels": "re-derived with extraction_validator._source_label",
+        "request_sha256s": {
+          "1": "3200d660e6e2920aa1d3bd15a45a949f1db79b02f850bc7b85ac74584ad11cf1",
+          "2": "3200d660e6e2920aa1d3bd15a45a949f1db79b02f850bc7b85ac74584ad11cf1",
+          "3": "3200d660e6e2920aa1d3bd15a45a949f1db79b02f850bc7b85ac74584ad11cf1"
+        },
+        "draw_counts": {
+          "1": {
+            "groups": 8,
+            "malformed_groups": 0,
+            "citations": 16,
+            "sibling_fallback": 0,
+            "nulled_a": 0,
+            "nulled_f": 0,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 0,
+            "rating_nulled": 0,
+            "default_group_nulled": 1,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          },
+          "2": {
+            "groups": 8,
+            "malformed_groups": 0,
+            "citations": 16,
+            "sibling_fallback": 0,
+            "nulled_a": 0,
+            "nulled_f": 0,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 0,
+            "rating_nulled": 0,
+            "default_group_nulled": 1,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          },
+          "3": {
+            "groups": 8,
+            "malformed_groups": 0,
+            "citations": 16,
+            "sibling_fallback": 0,
+            "nulled_a": 0,
+            "nulled_f": 0,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 0,
+            "rating_nulled": 0,
+            "default_group_nulled": 1,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          }
+        }
+      }
+    }
+  }
+}

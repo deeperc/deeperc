@@ -1,18 +1,20 @@
 # Limitations
 
-- Coverage is bounded by what's in `kb/` plus your cached extractions. Anything
+- Coverage is bounded by what's in `kb/` plus your cached extractions (needs `--staging` until promoted). Anything
   outside both is reported `UNRESOLVABLE`, by design — absence of evidence is
   never converted into a verdict.
-- Board verdicts rank `FAIL > WARN > PASS > UNRESOLVABLE`. A board with at
-  least one PASS and no FAIL or WARN reports `all_pass` only when no check was
-  `UNRESOLVABLE`; when some were, it reports `pass_with_unresolvable`, so
-  nothing failed or warned among the checks that could run, but not every
-  check ran. `has_warn` and `has_fail` boards can carry `UNRESOLVABLE` findings
-  too. `main.py` prints the count on an `[UNRESOLVABLE]` line under its
-  `[VERDICT]` line, and the JSON report lists each unevaluated finding.
+- A part number sold by several makers (for example `AMS1117-3.3`) is checked
+  against the one datasheet its cache entry was read from, whoever made the
+  part on your board. The schematic's manufacturer field and datasheet link are
+  not compared with it. A result without a "not locally verified" or "differs
+  from cache source" note means your local PDF is the file the cache was read
+  from, not that it comes from your part's maker.
 - This tool complements KiCad's ERC; it does not replace it. It targets defect
   classes ERC cannot express (role/net-name coherence, per-part voltage limits,
   pull-up presence) and assumes you still run ERC for structural rule checking.
+- Netlists from KiCad 7, 8 and 9 are untested: the gate corpus, the recall
+  seeds and the examples hold exports from KiCad 5, 6 and 10 and a few
+  unversioned development builds only (census of 2026-12-18).
 - MCU-side SPI role checks (MOSI/MISO/SCK on generic pin names such
   as PA6/PA7) come from the peripheral knowledge base, which carries
   SPI roles for STM32 F1, F3, F4 and RP2040 — both fixed
@@ -52,14 +54,29 @@
   between the token and the rail name) is not recognized; and a `PWRBUTTON`-
   class name still matches the bare `PWR` prefix. Affected supply checks
   report `UNRESOLVABLE`, never a guessed `FAIL`/`PASS`.
+- The supply-path walk follows a diode (a `D` part or a two-pin `CR` part) only
+  when its pin names say which end is the anode and which the cathode (`A`/`ANODE`,
+  `K`/`C`/`CATHODE`). A diode whose pins are not named that way (for example pins
+  named `1` and `2`) is not followed: the supply check reports `UNRESOLVABLE`.
+- A part whose only connected pins are power and ground is never looked up online
+  or extracted live; its supply pins are checked only when its datasheet data is
+  already cached. Without cached data a recognized supply pin reads
+  `UNRESOLVABLE`, and a supply pin with an unrecognized name (for example
+  `VCCINT_N11`) gets no row. A part number that looks like a connector (for
+  example one containing `conn` or `usb`) is never looked up.
 - Pull-up presence is decided by a walk that only traverses two-pin passives.
   Resistor networks and arrays (multi-pin `RN*`/`RP*` parts) are not traversed,
   because the netlist does not encode which internal element pairs with which
   package pin — and the checker does not attempt to pair them. On any of the
-  five pull-up presence checks, when a multi-pin resistor package is on the net
+  five pull-up presence checks, and on the peripheral checker's I2C pull-up check,
+  when a multi-pin resistor package is on the net
   and no discrete pull-up is found, the checker reports the pull path as
   indeterminate (`UNRESOLVABLE`, `PULL_PATH_INDETERMINATE`) rather than a
   missing pull-up.
+  A pull-up whose resistor value cannot be read (a bare package size such as
+  `1206`, a value such as `10,000`) is reported as `UNRESOLVABLE`
+  (`PULL_VALUE_UNREADABLE`), not as present and not as missing.
+- The internal `QSPI_SS` pull-up (enabled at reset) is credited for RP2040 and RP2350 by the flash chip-select pull-up check, with any flash part, when the flash CS shares a net directly with that pin; the RP2350 hardware design guide warns that some flash parts may need an external CS pull-up for the power-on window.
 - KiCad names a no-connect pin's net `unconnected-(REFDES-PINNAME-PadN)`, which
   embeds the pin's role text. The net-name classifier reads those names
   truthfully on purpose; each peripheral checker then excludes them with its
@@ -76,8 +93,9 @@
   and the cache file is written as extracted. A cache entry therefore carries
   no mark that it was flagged, and a report built from a clean cache cannot
   show that a value was ever questioned. If you need that audit trail, run
-  the extraction with info-level logging enabled (`main.py` does this by
-  default; `run_checks.py` does not and has no flag to raise it).
+  the extraction with info-level logging enabled (`main.py` logs at INFO by
+  default and has no flag; `run_checks.py` raises logging from WARNING to INFO
+  with `--verbose` / `-v`).
 - The supply check decides which pins are supply pins in two ways. A
   pin whose name is on a fixed list (VCC, VDD, VIN, AVDD and similar,
   with voltage or bank suffixes) is always checked. On a part with
@@ -94,7 +112,7 @@
   a pin can pass but is never reported as a failure or warning,
   because the default group is not evidence for that pin.
 - In v0.4.0 the pin numbers were removed from the shipped extractions
-  for 95 of the 112 parts, because they had not been checked against each
+  for 95 of the 112 parts then shipped, because they had not been checked against each
   datasheet's pin table; each such file carries
   `extraction_meta.pin_numbers_removed`. v0.5.0 restores pin numbers on
   39 of those 95, per package, where each number was checked against the
@@ -109,6 +127,10 @@
   part's default group and loses its direction, and with no pin on the
   net identified as an output the signal check picks the driver by
   highest supply voltage, then by pin order.
+  Counted by the same definition (files carrying `extraction_meta.pin_numbers_removed`),
+  the widened v0.7.0 cache list of 624 parts has 130 such files: 50 of them
+  carry restored pin numbers per package (979 pairs under `example_pins_by_package`) and
+  bind by number as above, and the other 80 bind by name.
 - UART is checked as device-relative capability, not as pin-role coherence: a
   TX or RX signal landing on a KB-known pin with no UART capability is a FAIL,
   and nothing else is evaluated. A TX↔RX swap between two UART-capable
@@ -117,6 +139,38 @@
   The generic output-conflict check can catch a TX-to-TX net only when KiCad
   types both pins strictly as outputs, and then reports it as an output
   conflict, not a UART issue.
+- The output-conflict check does not look for two sources on a supply pin that is
+  passed through between two connectors (the same pin number and name, both typed
+  `power_out`). Only memory parts (flash, PSRAM, SRAM, FRAM and EEPROM, recognised by
+  part number) whose data outputs share a net and have separate chip-select pins are
+  assumed to be selected one at a time; any other part with a chip select and a data
+  output (a MAX7219 or MAX7221 display driver, whose DOUT is never high-impedance) counts
+  alone, so two of them on one net are a conflict.
+- A non-supply pin of an IC tied to a rail is compared with its absolute maximum (over it
+  is a FAIL); pins with no usable limit, or on a rail whose voltage is not confirmed, are
+  listed as not checked.
+
+## Board verdicts
+
+- Board verdicts rank `FAIL > WARN > PASS > UNRESOLVABLE`. A board with at
+  least one PASS and no FAIL or WARN reports `all_pass` only when no check was
+  `UNRESOLVABLE`; when some were, it reports `pass_with_unresolvable`, so
+  nothing failed or warned among the checks that could run, but not every
+  check ran. `has_warn` and `has_fail` boards can carry `UNRESOLVABLE` findings
+  too. `main.py` prints the count on an `[UNRESOLVABLE]` line under its
+  `[VERDICT]` line, and the JSON report lists each unevaluated finding.
+  The seven verdicts, with the exit code each gives for `main.py` and for
+  `run_checks.py --board`:
+  - `all_pass` — at least one PASS, nothing else (exit 0; 0).
+  - `pass_with_unresolvable` — PASS plus some `UNRESOLVABLE`, no WARN or FAIL
+    (exit 0; 0).
+  - `has_warn` — at least one WARN, no FAIL (exit 0; 0).
+  - `has_fail` — at least one FAIL (`main.py` exit 1; `run_checks.py --board`
+    exit 0).
+  - `has_unresolvable_only` — every check was `UNRESOLVABLE` (exit 0; 0).
+  - `no_checkable_nets` — no check produced a result (exit 0; 0).
+  - `pipeline_error` — the run failed before a verdict (`main.py` exit 1 and
+    writes no report; `run_checks.py --board` exit 1).
 
 ## When the shipped cache refuses to serve a part
 
@@ -128,9 +182,12 @@ checked against the manifest. Three outcomes:
 1. **Match** — served as shipped cache. This is every run on a clean clone.
 2. **Mismatch, but the part's datasheet PDF is on disk and its content hash
    matches the cache's recorded source** — served, with a warning, as a
-   legitimate local re-extraction rather than as shipped cache. This is what
-   you get after running `--refresh` on a shipped part.
-3. **Mismatch and no PDF verifies it** — refused. The run log carries:
+   legitimate local re-extraction rather than as shipped cache. (`--refresh`
+   never modifies the canonical file; it extracts into staging for that run.)
+3. **Mismatch and no PDF verifies it** — refused; with a non-matching PDF
+   on disk and a key, the part is extracted live instead of reported
+   UNRESOLVABLE. A refusal never falls through to staging, even with
+   `--staging`. The run log carries:
 
 ```
 [STEP 03] REFUSING cache <path> — shipped-cache manifest integrity check
@@ -144,6 +201,12 @@ published cache file.
    text as a part that was never cached. Nothing is served from a file that
    cannot be traced to either the published manifest or a datasheet you hold.
 
+Damaged files are handled the same fail-closed way. A pin-groups cache that
+cannot be read gives `UNRESOLVABLE` for that part, with a warning on stderr and
+no extraction. A damaged `CACHE_MANIFEST.json` is treated as a mismatch: the
+cache is refused unless a local PDF verifies it. A damaged PDF ends like a
+missing one (`UNRESOLVABLE`).
+
 **What it means.** A shipped cache file was modified — edited by hand, partially
 written, or replaced — and there is no local datasheet to vouch for the new
 contents. It is not a tool fault and not a bad part; it is the check that keeps
@@ -152,15 +215,16 @@ contents. It is not a tool fault and not a bad part; it is the check that keeps
 **How to recover.** Either restores the verdicts:
 
 - Put the published file back:
-  `git checkout -- schematic_checker_poc/datasheets_parsed/<stem>/<stem>_pin_groups.json`
+  `git checkout -- schematic_checker_poc/datasheets_parsed/<stem>/auto/<stem>_pin_groups.json`
 - Or place the part's datasheet PDF under `netlist_corpus/datasheets/` and
   re-run; if the cache was produced from that PDF, outcome 2 applies. If it
-  was not, run with `--refresh <stem>` to re-extract from it (needs an
-  extraction backend; see the README).
+  was not, `--refresh <stem>` re-extracts from it for that run only (needs an
+  extraction backend; see the README) and does not repair the refused file.
 
 **What it never touches.** Only files listed in the manifest are governed.
-Caches you extract for your own parts are unlisted and are served under the
-normal provenance rules, never refused. A tree with no manifest at all (a
+Caches you extract for your own parts are unlisted; they are written to
+staging and are not served by default (`--staging`, and only when no canonical
+entry exists). A tree with no manifest at all (a
 development checkout) runs with no governance and reports `cache_version` as
 null in the report header.
 
@@ -202,12 +266,14 @@ specific part:
 
    There is no separate "extract this one part" command — pointing
    `--netlist` at a board that cites the new part is how it gets extracted.
-   The extraction is cached against the source PDF's content hash
-   (`source_hash`); every subsequent run against that same PDF reads the
-   cache and never calls the API again — key-free thereafter. If a vendor
-   revises the datasheet later, `--refresh <pdf-filename-stem>` forces a
-   fresh extraction without deleting the prior cache (it's kept as a
-   `.pre_reextract` sidecar).
+   The extraction is written to the staging tier, keyed to the source PDF's
+   content hash (`source_hash`); a default run does not read it and calls the
+   API again when the PDF and a key are present (run with `--staging` to read
+   it). If a vendor revises the datasheet later, `--refresh <pdf-filename-stem>`
+   forces a fresh extraction for that run only; the canonical cache is never
+   modified (a `.pre_reextract` sidecar is a copy of an earlier staged file,
+   made only if one existed). Without a key, `--refresh` leaves the part with
+   no pin groups for that run.
 
    See the main [README](README.md#extracting-your-own-parts) for the full
    procedure, including the no-key degradation behavior and the experimental

@@ -1,0 +1,173 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VDD Supply Rail",
+      "pin_type": "power",
+      "example_pins": [
+        "VDD"
+      ],
+      "applies_to": "Pin 1 - Positive PoE input power rail",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 100.0,
+      "supply_min": 0.0,
+      "supply_max": 57.0,
+      "supply_abs_max": 100.0,
+      "supply_rail_name": "VDD",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "VSS/RTN Ground Rails",
+      "pin_type": "power",
+      "example_pins": [
+        "VSS",
+        "RTN"
+      ],
+      "applies_to": "Pin 4 (VSS) and Pin 5 (RTN) - Negative power return paths",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 100.0,
+      "supply_min": 0.0,
+      "supply_max": 57.0,
+      "supply_abs_max": 100.0,
+      "supply_rail_name": "VSS/RTN",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "DEN Detection/Enable Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "DEN"
+      ],
+      "applies_to": "Pin 2 - Detection resistor connection and disable control",
+      "VIH_min": 3.7,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 100.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "VIH_source": "Electrical Characteristics - Disable threshold V_PD_DIS",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "CLS Classification Output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "CLS"
+      ],
+      "applies_to": "Pin 3 - Classification current output to VSS",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "APD Auxiliary Power Detect Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "APD"
+      ],
+      "applies_to": "Pin 8 - Auxiliary power detection input relative to RTN",
+      "VIH_min": 1.5,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 19.0,
+      "supply_min": 0.0,
+      "supply_max": 18.0,
+      "supply_abs_max": 19.0,
+      "supply_rail_name": "APD-RTN",
+      "VIH_source": "Electrical Characteristics - V_APDEN threshold",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "CDB Converter Disable Output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "CDB"
+      ],
+      "applies_to": "Pin 6 - Active-low open-drain converter disable output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.5,
+      "absolute_max_voltage": 100.0,
+      "supply_min": 0.0,
+      "supply_max": 57.0,
+      "supply_abs_max": 100.0,
+      "supply_rail_name": "CDB-RTN",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "T2P Type-2 PSE Indicator Output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "T2P"
+      ],
+      "applies_to": "Pin 7 - Active-low open-drain type-2 PSE indication output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.6,
+      "absolute_max_voltage": 100.0,
+      "supply_min": 0.0,
+      "supply_max": 57.0,
+      "supply_abs_max": 100.0,
+      "supply_rail_name": "T2P-RTN",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    }
+  ],
+  "default_group": "VSS/RTN Ground Rails",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-21T04:28:27+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "65c0f7b4869be7cfc625396c655ae402cd18c3b0ea3c1651a6089d41ad43c7ba",
+    "source_pdf_sha256": "b02cbdaed9dbf26a50a0a7e52c46ceecfe63c6e8072006b27212ed532da4b7b5",
+    "pdf_size": 1904203,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-21T04:28:27+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

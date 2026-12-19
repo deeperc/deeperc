@@ -149,3 +149,25 @@ def test_similarly_named_tracked_file_is_not_excluded(tmp_path):
     other.write_text('{"changed": true}\n')
 
     assert corpus_baseline.git_dirty(cwd=tmp_path) is True
+
+
+# ── TODO-753 (G6) ───────────────────────────────────────────────────────────
+
+def test_g6_default_cwd_is_deeperc_root(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)  # a non-repo cwd must not matter
+    assert corpus_baseline._DEEPERC_ROOT == REPO_ROOT.resolve()
+    assert corpus_baseline.git_sha() == corpus_baseline.git_sha(cwd=REPO_ROOT)
+
+
+def test_g6_nested_repo_returns_none_and_false(tmp_path):
+    outer = tmp_path / "outer"
+    outer.mkdir()
+    _init_repo(outer)
+    (outer / "a.txt").write_text("x\n")
+    _commit_all(outer)
+    nested = outer / "unpacked_export"  # not its own repo: toplevel is `outer`
+    nested.mkdir()
+    (nested / "b.txt").write_text("y\n")
+    assert corpus_baseline.git_sha(cwd=nested) is None
+    assert corpus_baseline.git_dirty(cwd=nested) is False
+    assert corpus_baseline.git_sha(cwd=outer)  # the real toplevel still works

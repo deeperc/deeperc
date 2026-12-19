@@ -1,0 +1,459 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Power Supply VCC",
+      "pin_type": "power",
+      "example_pins": [
+        "1|VCC",
+        "D2|VCC"
+      ],
+      "applies_to": "VCC pins in VSSOP/VSON and DSBGA packages",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 1.65,
+      "supply_max": 3.6,
+      "supply_abs_max": 4.0,
+      "supply_rail_name": "VCC",
+      "citations": {
+        "supply_min": {
+          "quote": "VCC Supply Voltage 1.65 3.6 V",
+          "page": 5,
+          "section": "6.3 Recommended Operating Conditions",
+          "match": "verbatim"
+        },
+        "supply_max": {
+          "quote": "VCC Supply Voltage 1.65 3.6 V",
+          "page": 5,
+          "section": "6.3 Recommended Operating Conditions",
+          "match": "verbatim"
+        },
+        "supply_abs_max": {
+          "quote": "VCC Supply voltage(3) \u20130.5 4 V",
+          "page": 5,
+          "section": "6.1 Absolute Maximum Ratings",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "6|GND",
+        "A2|GND"
+      ],
+      "applies_to": "GND pins in VSSOP/VSON and DSBGA packages",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Analog Signal Paths (NO, NC, COM)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "2|NO1",
+        "3|COM1",
+        "5|NC1",
+        "7|NC2",
+        "9|COM2",
+        "10|NO2",
+        "D1|NO1",
+        "C1|COM1",
+        "A1|NC1",
+        "A3|NC2",
+        "C3|COM2",
+        "D3|NO2"
+      ],
+      "applies_to": "Analog signal pins (NO1, COM1, NC1, NO2, COM2, NC2) in all packages",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "absolute_max_voltage": {
+          "quote": "This value is limited to 5.5 V maximum.",
+          "page": 5,
+          "section": "6.1 Absolute Maximum Ratings",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "6.1 Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Digital Control Inputs (IN1, IN2) at 3V Supply",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "4|IN1",
+        "8|IN2",
+        "B1|IN1",
+        "B3|IN2"
+      ],
+      "applies_to": "Digital control input pins at VCC = 2.7 V to 3.6 V",
+      "VIH_min": 1.4,
+      "VIL_max": 0.5,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min": {
+          "quote": "Input logic high VIH Full 1.4 V",
+          "page": 6,
+          "section": "6.5 Electrical Characteristics for 3-V Supply",
+          "match": "verbatim"
+        },
+        "VIL_max": {
+          "quote": "Input logic low VIL Full 0.5 V",
+          "page": 6,
+          "section": "6.5 Electrical Characteristics for 3-V Supply",
+          "match": "verbatim"
+        },
+        "absolute_max_voltage": {
+          "quote": "VIN Digital input voltage \u20130.5 3.6 V",
+          "page": 5,
+          "section": "6.1 Absolute Maximum Ratings",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": "6.5 Electrical Characteristics for 3-V Supply",
+      "abs_max_source": "6.1 Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Digital Control Inputs (IN1, IN2) at 2.5V Supply",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "4|IN1",
+        "8|IN2",
+        "B1|IN1",
+        "B3|IN2"
+      ],
+      "applies_to": "Digital control input pins at VCC = 2.3 V to 2.7 V",
+      "VIH_min": 1.25,
+      "VIL_max": 0.5,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min": {
+          "quote": "Input logic high VIH Full 1.25 V",
+          "page": 8,
+          "section": null,
+          "match": "verbatim"
+        },
+        "VIL_max": {
+          "quote": "Input logic low VIL Full 0.5 V",
+          "page": 6,
+          "section": "6.5 Electrical Characteristics for 3-V Supply",
+          "match": "verbatim"
+        },
+        "absolute_max_voltage": {
+          "quote": "VIN Digital input voltage \u20130.5 3.6 V",
+          "page": 5,
+          "section": "6.1 Absolute Maximum Ratings",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": "p. 8",
+      "abs_max_source": "6.1 Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Digital Control Inputs (IN1, IN2) at 1.8V Supply",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "4|IN1",
+        "8|IN2",
+        "B1|IN1",
+        "B3|IN2"
+      ],
+      "applies_to": "Digital control input pins at VCC = 1.65 V to 1.95 V",
+      "VIH_min": 1.0,
+      "VIL_max": 0.4,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min": {
+          "quote": "Input logic high VIH Full 1 V",
+          "page": 9,
+          "section": null,
+          "match": "verbatim"
+        },
+        "VIL_max": {
+          "quote": "Input logic low VIL Full 0.4 V",
+          "page": 9,
+          "section": null,
+          "match": "verbatim"
+        },
+        "absolute_max_voltage": {
+          "quote": "VIN Digital input voltage \u20130.5 3.6 V",
+          "page": 5,
+          "section": "6.1 Absolute Maximum Ratings",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": "p. 9",
+      "abs_max_source": "6.1 Absolute Maximum Ratings"
+    }
+  ],
+  "default_group": "Analog Signal Paths (NO, NC, COM)",
+  "extraction_meta": {
+    "extractor": "haiku_pdfplumber",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-12-04T15:58:32+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "dc3ba2b26e764d06d4c92371acf07242c85226f5243a2ee872af2fb37cb32624",
+    "source_pdf_sha256": "651d0e2aeecc31a046036b78c67e2eef47f2c3e61d50d7f348e7b6589e356f17",
+    "pdf_size": 2135131,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-12-04T15:58:32+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    },
+    "extractor_fingerprint": {
+      "fields": {
+        "model": "claude-haiku-4-5-20251001",
+        "temperature_sent": 0,
+        "thinking": "NONE",
+        "max_tokens": 16384,
+        "template_sha256": "7aea41e93251d1a541160ba64e2960c9cdcf84e4ce0dfbc13d6c38282dc5e94d",
+        "slice": {
+          "SLICE_THRESHOLD_CHARS": 390000,
+          "_FRONT_CHARS": 8000,
+          "_WINDOW_CHARS": 5000,
+          "_DENSITY_PROBE": 3500,
+          "_SUPPLY_WINDOW_CHARS": 3000,
+          "_ABS_MAX_RE": {
+            "pattern": "absolute\\s+maximum\\s+ratings?",
+            "flags": 34
+          },
+          "_DC_CHAR_RE": {
+            "pattern": "(dc\\s+characteristics|dc\\s+electrical\\s+characteristics|electrical\\s+characteristics)",
+            "flags": 34
+          },
+          "_SUPPLY_NAME_RE": {
+            "pattern": "\\b(IOVDD|DVDD|AVDD|VDDA|VDD|AVCC|VCCA|VCC|USB_?VDD)\\b",
+            "flags": 32
+          },
+          "_VRANGE_RE": {
+            "pattern": "\\d\\.\\d+\\s*(?:V\\b|to\\b|[\u2013\\-/]\\s*)\\s*\\d\\.?\\d*|nominal\\s+voltage",
+            "flags": 34
+          }
+        },
+        "input_path": "pdfplumber_full",
+        "glue_version": 1,
+        "draws": 1,
+        "aggregate": "single",
+        "validator_version": "3",
+        "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539"
+      },
+      "sha256": "09d71ab37867a6a4e47d848f6325cc6686d034fec752a6737acdcb03006fe1c3"
+    },
+    "pdfplumber_version": "0.11.9",
+    "service_tier": "standard",
+    "request_sha256": "a05a09b3a8d5dc3d1b717dbf4fc31e5b48aef40111516f89a9528703e95ea0df",
+    "input_regime": "whole",
+    "validation": {
+      "validator_version": "3",
+      "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539",
+      "stem": "ts3a24159dgs",
+      "counts": {
+        "groups": 6,
+        "malformed_groups": 0,
+        "citations": 13,
+        "sibling_fallback": 0,
+        "nulled_a": 0,
+        "nulled_f": 0,
+        "expr_bare_coerced": 0,
+        "expr_bare_moved": 0,
+        "expr_bare_dropped": 0,
+        "expr_railless_nulled": 0,
+        "retyped": 0,
+        "na_nulled": 0,
+        "rating_nulled": 0,
+        "default_group_nulled": 0,
+        "example_pins_blanket_dropped": 0,
+        "example_pins_null_to_empty": 0,
+        "example_pins_malformed": 0
+      },
+      "match": {
+        "verbatim": 13,
+        "layout": 0,
+        "partial": 0,
+        "foreign": 0,
+        "no-quote": 0
+      },
+      "groups_touched": {
+        "a": [],
+        "f": [],
+        "f4": [],
+        "retype": [],
+        "na": [],
+        "rating": [],
+        "504": []
+      },
+      "nulled": [],
+      "coerced": [],
+      "retyped": [],
+      "b_flags": [],
+      "f_outcomes": [
+        {
+          "group": "Power Supply VCC",
+          "index": 0,
+          "field": "supply_min",
+          "value": 1.65,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Power Supply VCC",
+          "index": 0,
+          "field": "supply_max",
+          "value": 3.6,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Power Supply VCC",
+          "index": 0,
+          "field": "supply_abs_max",
+          "value": 4.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Analog Signal Paths (NO, NC, COM)",
+          "index": 2,
+          "field": "absolute_max_voltage",
+          "value": 5.5,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "Digital Control Inputs (IN1, IN2) at 3V Supply",
+          "index": 3,
+          "field": "VIH_min",
+          "value": 1.4,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Digital Control Inputs (IN1, IN2) at 3V Supply",
+          "index": 3,
+          "field": "VIL_max",
+          "value": 0.5,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Digital Control Inputs (IN1, IN2) at 3V Supply",
+          "index": 3,
+          "field": "absolute_max_voltage",
+          "value": 3.6,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Digital Control Inputs (IN1, IN2) at 2.5V Supply",
+          "index": 4,
+          "field": "VIH_min",
+          "value": 1.25,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Digital Control Inputs (IN1, IN2) at 2.5V Supply",
+          "index": 4,
+          "field": "VIL_max",
+          "value": 0.5,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Digital Control Inputs (IN1, IN2) at 2.5V Supply",
+          "index": 4,
+          "field": "absolute_max_voltage",
+          "value": 3.6,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Digital Control Inputs (IN1, IN2) at 1.8V Supply",
+          "index": 5,
+          "field": "VIH_min",
+          "value": 1.0,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Digital Control Inputs (IN1, IN2) at 1.8V Supply",
+          "index": 5,
+          "field": "VIL_max",
+          "value": 0.4,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Digital Control Inputs (IN1, IN2) at 1.8V Supply",
+          "index": 5,
+          "field": "absolute_max_voltage",
+          "value": 3.6,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        }
+      ]
+    }
+  }
+}

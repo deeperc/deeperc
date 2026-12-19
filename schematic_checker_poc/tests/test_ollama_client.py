@@ -36,6 +36,7 @@ class _FakeResponse:
 def test_log_write_failure_does_not_raise_or_misreport(monkeypatch, tmp_path, caplog):
     """A log-write failure (unwritable path) must not raise, and must not be
     reported as 'Ollama unreachable' — the call itself succeeds."""
+    monkeypatch.delenv("DEEPERC_NO_LOCAL_LLM", raising=False)
     bogus_log = tmp_path / "no_such_parent_dir_because_a_file_is_there"
     bogus_log.write_text("not a directory")  # makes os.makedirs(dirname) fail if dirname == this path
     unwritable_log_path = str(bogus_log / "gemma.jsonl")  # parent is a file, not a dir
@@ -67,6 +68,7 @@ def test_relative_gemma_log_file_resolved_absolute_at_import(monkeypatch, tmp_pa
     """GEMMA_LOG_FILE set as a relative path must be resolved to an absolute
     path once at import time, so a later os.chdir() elsewhere in the process
     can't break it."""
+    monkeypatch.delenv("DEEPERC_NO_LOCAL_LLM", raising=False)
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("GEMMA_LOG_FILE", "logs/gemma.jsonl")
 

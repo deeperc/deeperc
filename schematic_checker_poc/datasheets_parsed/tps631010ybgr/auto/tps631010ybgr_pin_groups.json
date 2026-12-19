@@ -1,0 +1,175 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Supply Voltage (VIN)",
+      "pin_type": "power",
+      "example_pins": [
+        "A1"
+      ],
+      "applies_to": "VIN supply input pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 1.6,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VIN",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Power Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "C2"
+      ],
+      "applies_to": "GND power ground pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Power Output",
+      "pin_type": "power",
+      "example_pins": [
+        "D1"
+      ],
+      "applies_to": "VOUT power stage output pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 1.2,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VOUT",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Inductor Switching Nodes",
+      "pin_type": "power",
+      "example_pins": [
+        "B1",
+        "C1"
+      ],
+      "applies_to": "LX1 (buck stage) and LX2 (boost stage) inductor switching nodes",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 7.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": 7.0,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings (for pulses < 10 ns)"
+    },
+    {
+      "group_name": "Digital Input - Enable",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "A2"
+      ],
+      "applies_to": "EN device enable pin",
+      "VIH_min": 0.77,
+      "VIL_max": 0.76,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Electrical Characteristics - I/O SIGNALS",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Digital Input - Mode Selection",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "B2"
+      ],
+      "applies_to": "MODE PFM/PWM selection pin",
+      "VIH_min": 0.77,
+      "VIL_max": 0.76,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Electrical Characteristics - I/O SIGNALS",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Analog Input - Feedback",
+      "pin_type": "analog",
+      "example_pins": [
+        "D2"
+      ],
+      "applies_to": "FB voltage feedback sensing pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    }
+  ],
+  "default_group": "Analog Input - Feedback",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-19T04:27:10+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "fa2a515533edaa345e17632c1e924a276ee761fcbba63b4fc6a38c7e8e104986",
+    "source_pdf_sha256": "ee8e3e070a2623e52bc4c89e5dd5108685538ef3ddbdd7f1f0ed17da8a8df39a",
+    "pdf_size": 3821713,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-19T04:27:10+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

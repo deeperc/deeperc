@@ -1,0 +1,136 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Input Supply (VIN)",
+      "pin_type": "power",
+      "example_pins": [
+        "IN"
+      ],
+      "applies_to": "Input power supply pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 24.0,
+      "supply_min": 2.5,
+      "supply_max": 24.0,
+      "supply_abs_max": 24.3,
+      "supply_rail_name": "VIN",
+      "VIH_source": null,
+      "abs_max_source": "Table 2. Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "GND"
+      ],
+      "applies_to": "Power supply ground pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Output (VOUT)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "OUT"
+      ],
+      "applies_to": "Regulated output voltage pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Table 2. Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Enable Input (EN)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "EN"
+      ],
+      "applies_to": "Enable pin for regulator control",
+      "VIH_min": 1.2,
+      "VIL_max": 0.4,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 4. Electrical Characteristics - Enable Input Threshold Voltage (VEN_HI)",
+      "abs_max_source": "Table 2. Absolute Maximum Ratings (VEN: -0.3 to VIN+0.3 V)"
+    },
+    {
+      "group_name": "Feedback/Adjustment (NC/ADJ)",
+      "pin_type": "analog",
+      "example_pins": [
+        "NC/ADJ"
+      ],
+      "applies_to": "Feedback pin for adjustable version or no connection for fixed version",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "Feedback/Adjustment (NC/ADJ)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-02T04:16:23+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "67c474151bea11c05036725802ac52f27b571ae92f8dbb767357f5b63203841e",
+    "source_pdf_sha256": "773a669d1421c7468057ebfbf3d2fe617275cbb32d7fe5860b1ca053b1f7f586",
+    "pdf_size": 415341,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-02T04:16:23+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

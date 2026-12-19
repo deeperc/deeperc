@@ -1,0 +1,1738 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VDDIO - Variable I/O Power Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VDDIO"
+      ],
+      "applies_to": "VDDIO and VDD2A pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": 1.62,
+      "supply_max": 3.6,
+      "supply_abs_max": 3.6,
+      "supply_rail_name": "VDDIO",
+      "citations": {
+        "supply_min": {
+          "quote": "Supply Voltage (VDDIO).........................................................................................................................+1.62V to +3.6V",
+          "page": 54,
+          "section": "5.2 Operating Conditions**",
+          "match": "hand_correction"
+        },
+        "supply_max": {
+          "quote": "Supply Voltage (VDDIO).........................................................................................................................+1.62V to +3.6V",
+          "page": 54,
+          "section": "5.2 Operating Conditions**",
+          "match": "hand_correction"
+        },
+        "supply_abs_max": {
+          "quote": "Supply Voltage (VDDIO, VDD1A, VDD2A) (Note 5-1)...............................................................................-0.5V to +3.6V",
+          "page": 54,
+          "section": "5.1 Absolute Maximum Ratings*",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage": {
+          "quote": "Supply Voltage (VDDIO, VDD1A, VDD2A) (Note 5-1)...............................................................................-0.5V to +3.6V",
+          "page": 54,
+          "section": "5.1 Absolute Maximum Ratings*",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "5.1 Absolute Maximum Ratings*",
+      "example_pins_by_package": {
+        "QFN-32": [
+          "12|VDDIO"
+        ]
+      }
+    },
+    {
+      "group_name": "VDD1A - Analog Port Power Supply Channel 1",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VDD1A"
+      ],
+      "applies_to": "VDD1A pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": 3.0,
+      "supply_max": 3.6,
+      "supply_abs_max": 3.6,
+      "supply_rail_name": "VDD1A",
+      "citations": {
+        "supply_min": {
+          "quote": "Analog Port Supply Voltage (VDD1A, VDD2A).........................................................................................+3.0V to +3.6V",
+          "page": 54,
+          "section": "5.2 Operating Conditions**",
+          "match": "hand_correction"
+        },
+        "supply_max": {
+          "quote": "Analog Port Supply Voltage (VDD1A, VDD2A).........................................................................................+3.0V to +3.6V",
+          "page": 54,
+          "section": "5.2 Operating Conditions**",
+          "match": "hand_correction"
+        },
+        "supply_abs_max": {
+          "quote": "Supply Voltage (VDDIO, VDD1A, VDD2A) (Note 5-1)...............................................................................-0.5V to +3.6V",
+          "page": 54,
+          "section": "5.1 Absolute Maximum Ratings*",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage": {
+          "quote": "Supply Voltage (VDDIO, VDD1A, VDD2A) (Note 5-1)...............................................................................-0.5V to +3.6V",
+          "page": 54,
+          "section": "5.1 Absolute Maximum Ratings*",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "5.1 Absolute Maximum Ratings*"
+    },
+    {
+      "group_name": "VDD2A - Analog Port Power Supply Channel 2",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VDD2A"
+      ],
+      "applies_to": "VDD2A pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 3.0,
+      "supply_max": 3.6,
+      "supply_abs_max": 3.6,
+      "supply_rail_name": "VDD2A",
+      "citations": {
+        "absolute_max_voltage": {
+          "quote": "Supply Voltage (VDDIO, VDD1A, VDD2A) (Note 5-1)...............................................................................-0.5V to +3.6V",
+          "page": 54,
+          "section": "5.1 Absolute Maximum Ratings*",
+          "match": "verbatim",
+          "status": "nulled:group_novote",
+          "rejected_value": 3.6
+        },
+        "supply_min": {
+          "quote": "Analog Port Supply Voltage (VDD1A, VDD2A).........................................................................................+3.0V to +3.6V",
+          "page": 54,
+          "section": "5.2 Operating Conditions**",
+          "match": "hand_correction"
+        },
+        "supply_max": {
+          "quote": "Analog Port Supply Voltage (VDD1A, VDD2A).........................................................................................+3.0V to +3.6V",
+          "page": 54,
+          "section": "5.2 Operating Conditions**",
+          "match": "hand_correction"
+        },
+        "supply_abs_max": {
+          "quote": "Supply Voltage (VDDIO, VDD1A, VDD2A) (Note 5-1)...............................................................................-0.5V to +3.6V",
+          "page": 54,
+          "section": "5.1 Absolute Maximum Ratings*",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "5.1 Absolute Maximum Ratings*",
+      "example_pins_by_package": {
+        "QFN-32": [
+          "1|VDD2A"
+        ]
+      }
+    },
+    {
+      "group_name": "VDDCR - Digital Core Power Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VDDCR"
+      ],
+      "applies_to": "VDDCR pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 1.5,
+      "supply_min": 1.08,
+      "supply_max": 1.32,
+      "supply_abs_max": 1.5,
+      "supply_rail_name": "VDDCR",
+      "citations": {
+        "supply_min": {
+          "quote": "Digital Core Supply Voltage (VDDCR)..................................................................................................+1.08V to +1.32V",
+          "page": 54,
+          "section": "5.2 Operating Conditions**",
+          "match": "hand_correction"
+        },
+        "supply_max": {
+          "quote": "Digital Core Supply Voltage (VDDCR)..................................................................................................+1.08V to +1.32V",
+          "page": 54,
+          "section": "5.2 Operating Conditions**",
+          "match": "hand_correction"
+        },
+        "supply_abs_max": {
+          "quote": "Digital Core Supply Voltage (VDDCR) (Note 5-1)......................................................................................-0.5V to +1.5V",
+          "page": 54,
+          "section": "5.1 Absolute Maximum Ratings*",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage": {
+          "quote": "Digital Core Supply Voltage (VDDCR) (Note 5-1)......................................................................................-0.5V to +1.5V",
+          "page": 54,
+          "section": "5.1 Absolute Maximum Ratings*",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "5.1 Absolute Maximum Ratings*",
+      "example_pins_by_package": {
+        "QFN-32": [
+          "6|VDDCR"
+        ]
+      }
+    },
+    {
+      "group_name": "VSS - Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VSS"
+      ],
+      "applies_to": "VSS ground pins and exposed pad",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Variable Voltage Schmitt Input (VIS) - Configuration Straps with Pull-up",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "?|RXD0/MODE0",
+        "?|RXD1/MODE1",
+        "?|COL/CRS_DV/MODE2",
+        "?|RXD2/RMIISEL",
+        "?|RXER/RXD4/PHYAD0",
+        "?|RXCLK/PHYAD1",
+        "?|RXD3/PHYAD2",
+        "?|nRST",
+        "?|MDIO"
+      ],
+      "applies_to": "VIS type inputs with internal pull-up",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min_alts[0]": {
+          "quote": "Pos-Going Threshold VIHT 0.81 0.99 1.29 1.65 1.90 V Schmitt trigger",
+          "page": 58,
+          "section": "5.5 DC Specifications",
+          "match": "verbatim"
+        },
+        "VIH_min_alts[1]": {
+          "quote": "Pos-Going Threshold VIHT 0.81 0.99 1.29 1.65 1.90 V Schmitt trigger",
+          "page": 58,
+          "section": "5.5 DC Specifications",
+          "match": "verbatim"
+        },
+        "VIH_min_alts[2]": {
+          "quote": "Pos-Going Threshold VIHT 0.81 0.99 1.29 1.65 1.90 V Schmitt trigger",
+          "page": 58,
+          "section": "5.5 DC Specifications",
+          "match": "verbatim"
+        },
+        "VIL_max_alts[0]": {
+          "quote": "Neg-Going Threshold VILT 0.64 0.83 1.15 1.41 1.76 V Schmitt trigger",
+          "page": 58,
+          "section": "5.5 DC Specifications",
+          "match": "verbatim"
+        },
+        "VIL_max_alts[1]": {
+          "quote": "Neg-Going Threshold VILT 0.64 0.83 1.15 1.41 1.76 V Schmitt trigger",
+          "page": 58,
+          "section": "5.5 DC Specifications",
+          "match": "verbatim"
+        },
+        "VIL_max_alts[2]": {
+          "quote": "Neg-Going Threshold VILT 0.64 0.83 1.15 1.41 1.76 V Schmitt trigger",
+          "page": 58,
+          "section": "5.5 DC Specifications",
+          "match": "verbatim"
+        },
+        "absolute_max_voltage": {
+          "quote": "High Input Level VIHI 3.6 V",
+          "page": 58,
+          "section": "TABLE 5-4: VARIABLE I/O BUFFER CHARACTERISTICS",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "5.1 Absolute Maximum Ratings*",
+      "VIH_min_alts": [
+        {
+          "condition": "1.8V VDDIO",
+          "value": 1.15,
+          "expr": null
+        },
+        {
+          "condition": "2.5V VDDIO",
+          "value": 1.65,
+          "expr": null
+        },
+        {
+          "condition": "3.3V VDDIO",
+          "value": 1.9,
+          "expr": null
+        }
+      ],
+      "VIL_max_alts": [
+        {
+          "condition": "1.8V VDDIO",
+          "value": 0.64,
+          "expr": null
+        },
+        {
+          "condition": "2.5V VDDIO",
+          "value": 1.15,
+          "expr": null
+        },
+        {
+          "condition": "3.3V VDDIO",
+          "value": 1.76,
+          "expr": null
+        }
+      ],
+      "example_pins_by_package": {
+        "QFN-32": [
+          "11|RXD0/MODE0",
+          "10|RXD1/MODE1",
+          "15|COL/CRS_DV/MODE2",
+          "9|RXD2/RMIISEL",
+          "13|RXER/RXD4/PHYAD0",
+          "7|RXCLK/PHYAD1",
+          "8|RXD3/PHYAD2",
+          "16|MDIO"
+        ]
+      }
+    },
+    {
+      "group_name": "Variable Voltage Output (VO8) - 8mA sink/source",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "?|RXD0/MODE0",
+        "?|RXD1/MODE1",
+        "?|RXD3/PHYAD2",
+        "?|RXDV",
+        "?|COL/CRS_DV/MODE2",
+        "?|RXER/RXD4/PHYAD0",
+        "?|RXCLK/PHYAD1",
+        "?|TXCLK"
+      ],
+      "applies_to": "VO8 type outputs",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VOL_max": {
+          "quote": "Low Output Level VOL 0.4 V IOL = 8mA",
+          "page": 58,
+          "section": "TABLE 5-4: VARIABLE I/O BUFFER CHARACTERISTICS",
+          "match": "hand_correction"
+        },
+        "VOH_min_expr": {
+          "quote": "High Output Level VOH VDDIO - V IOH = -8mA 0.4",
+          "page": 58,
+          "section": "TABLE 5-4: VARIABLE I/O BUFFER CHARACTERISTICS",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage": {
+          "quote": "High Input Level VIHI 3.6 V",
+          "page": 58,
+          "section": "TABLE 5-4: VARIABLE I/O BUFFER CHARACTERISTICS",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "5.1 Absolute Maximum Ratings*",
+      "VOH_min_expr": "VDDIO-0.4",
+      "example_pins_by_package": {
+        "QFN-32": [
+          "11|RXD0/MODE0",
+          "10|RXD1/MODE1",
+          "8|RXD3/PHYAD2",
+          "15|COL/CRS_DV/MODE2",
+          "13|RXER/RXD4/PHYAD0",
+          "7|RXCLK/PHYAD1"
+        ]
+      }
+    },
+    {
+      "group_name": "Variable Voltage Open-Drain Output (VOD8) - 8mA sink",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "?|MDIO"
+      ],
+      "applies_to": "VOD8 type open-drain output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VOL_max": {
+          "quote": "Low Output Level VOL 0.4 V IOL = 8mA",
+          "page": 58,
+          "section": "TABLE 5-4: VARIABLE I/O BUFFER CHARACTERISTICS",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage": {
+          "quote": "High Input Level VIHI 3.6 V",
+          "page": 58,
+          "section": "TABLE 5-4: VARIABLE I/O BUFFER CHARACTERISTICS",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "5.1 Absolute Maximum Ratings*"
+    },
+    {
+      "group_name": "Output with 12mA sink/source (O12)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "?|LED1/REGOFF",
+        "?|LED2/nINTSEL"
+      ],
+      "applies_to": "O12 type LED outputs",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VOL_max": {
+          "quote": "Low Output Level VOL 0.4 V IOL = 12mA",
+          "page": 57,
+          "section": "TABLE 5-3: NON-VARIABLE I/O BUFFER CHARACTERISTICS",
+          "match": "hand_correction"
+        },
+        "VOH_min_expr": {
+          "quote": "High Output Level VOH VDD2A - V IOH = -12mA 0.4",
+          "page": 57,
+          "section": "TABLE 5-3: NON-VARIABLE I/O BUFFER CHARACTERISTICS",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": null,
+      "VOH_min_expr": "VDD2A-0.4",
+      "example_pins_by_package": {
+        "QFN-32": [
+          "3|LED1/REGOFF",
+          "2|LED2/nINTSEL"
+        ]
+      }
+    },
+    {
+      "group_name": "Interrupt Output (nINT)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "?|nINT/TXER/TXD4"
+      ],
+      "applies_to": "nINT interrupt output pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "absolute_max_voltage": {
+          "quote": "High Input Level VIHI 3.6 V",
+          "page": 58,
+          "section": "TABLE 5-4: VARIABLE I/O BUFFER CHARACTERISTICS",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "5.1 Absolute Maximum Ratings*"
+    },
+    {
+      "group_name": "Schmitt Input (IS) - Non-variable",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "?|IS_type_inputs"
+      ],
+      "applies_to": "IS type Schmitt-triggered inputs",
+      "VIH_min": 1.39,
+      "VIL_max": 1.01,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min": {
+          "quote": "Positive-Going Threshold VIHT 1.39 1.59 1.79 V Schmitt trigger",
+          "page": 57,
+          "section": "5.5 DC Specifications",
+          "match": "verbatim"
+        },
+        "VIL_max": {
+          "quote": "Negative-Going Threshold VILT 1.01 1.19 1.39 V Schmitt trigger",
+          "page": 57,
+          "section": "TABLE 5-3: NON-VARIABLE I/O BUFFER CHARACTERISTICS",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage": {
+          "quote": "High Input Level VIHI 3.6 V",
+          "page": 57,
+          "section": "TABLE 5-3: NON-VARIABLE I/O BUFFER CHARACTERISTICS",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": "5.5 DC Specifications",
+      "abs_max_source": "5.1 Absolute Maximum Ratings*"
+    },
+    {
+      "group_name": "Crystal Oscillator Input (ICLK)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "?|XTAL1/CLKIN"
+      ],
+      "applies_to": "XTAL1/CLKIN crystal or clock input",
+      "VIH_min": 0.9,
+      "VIL_max": 0.35,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min": {
+          "quote": "High Input Level VIHI 0.9 3.6 V",
+          "page": 57,
+          "section": "TABLE 5-3: NON-VARIABLE I/O BUFFER CHARACTERISTICS",
+          "match": "hand_correction"
+        },
+        "VIL_max": {
+          "quote": "Low Input Level VILI -0.3 0.35 V",
+          "page": 57,
+          "section": "TABLE 5-3: NON-VARIABLE I/O BUFFER CHARACTERISTICS",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage": {
+          "quote": "Positive voltage on XTAL1/CLKIN, with respect to ground......................................................................................+3.6V",
+          "page": 54,
+          "section": "5.1 Absolute Maximum Ratings*",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": "5.5 DC Specifications",
+      "abs_max_source": "5.1 Absolute Maximum Ratings*",
+      "example_pins_by_package": {
+        "QFN-32": [
+          "5|XTAL1/CLKIN"
+        ]
+      }
+    },
+    {
+      "group_name": "Crystal Oscillator Output (OCLK)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "?|XTAL2"
+      ],
+      "applies_to": "XTAL2 crystal output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "absolute_max_voltage": {
+          "quote": "Positive voltage on XTAL2, with respect to ground..................................................................................................+2.5V",
+          "page": 54,
+          "section": "5.1 Absolute Maximum Ratings*",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "5.1 Absolute Maximum Ratings*",
+      "example_pins_by_package": {
+        "QFN-32": [
+          "4|XTAL2"
+        ]
+      }
+    },
+    {
+      "group_name": "Analog Bias Resistor Input (AI)",
+      "pin_type": "analog",
+      "example_pins": [
+        "?|RBIAS"
+      ],
+      "applies_to": "RBIAS external bias resistor input",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Ethernet Analog Bidirectional (AIO)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "?|TXP",
+        "?|TXN",
+        "?|RXP",
+        "?|RXN"
+      ],
+      "applies_to": "Ethernet TX/RX differential pairs",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "absolute_max_voltage": {
+          "quote": "Ethernet Magnetics Supply Voltage...........................................................................................................-0.5V to +3.6V",
+          "page": 54,
+          "section": "5.1 Absolute Maximum Ratings*",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "5.1 Absolute Maximum Ratings*"
+    }
+  ],
+  "default_group": "Variable Voltage Schmitt Input (VIS) - Configuration Straps with Pull-up",
+  "extraction_meta": {
+    "extractor": "haiku_pdfplumber",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-11-20T16:27:42+00:00",
+    "schema_version": 1,
+    "pin_numbers_removed": {
+      "date": "2026-11-20",
+      "pairs_rewritten": 32,
+      "entries_dropped_as_duplicates": 0,
+      "reason": "NUMBER|NAME pin numbers from a fresh extraction are uncited and unvalidated; rewritten to ?|NAME before the document check (TODO-225)"
+    },
+    "pin_numbers_checked": {
+      "date": "2026-11-20",
+      "checker": [
+        {
+          "module": "steps/pin_number_check.py",
+          "sha256": "30f0344efafbb9bf2a40bc3d84edd7e1bc580b1cb746326c675a7c5783a1f790"
+        },
+        {
+          "module": "steps/package_key.py",
+          "sha256": "b6c2ef0b447f7e421615741905fcf0c17b53f1c4989ebbd162fe88cedc2c3e1c"
+        }
+      ],
+      "pdf": {
+        "path": "netlist_corpus/datasheets/microchip/lan8710a-ezc.pdf",
+        "sha256": "ea7541d56d63277002403d9ad888d3465ce3061f99e587029b7391a29aab7dd0"
+      },
+      "packages": [
+        "QFN-32"
+      ],
+      "restored": [
+        {
+          "group": 0,
+          "name": "VDDIO",
+          "number": "12",
+          "package": "QFN-32",
+          "source": "pdf_table",
+          "page": 14,
+          "confirmer": null
+        },
+        {
+          "group": 2,
+          "name": "VDD2A",
+          "number": "1",
+          "package": "QFN-32",
+          "source": "pdf_table",
+          "page": 14,
+          "confirmer": null
+        },
+        {
+          "group": 3,
+          "name": "VDDCR",
+          "number": "6",
+          "package": "QFN-32",
+          "source": "pdf_table",
+          "page": 14,
+          "confirmer": null
+        },
+        {
+          "group": 5,
+          "name": "RXD1/MODE1",
+          "number": "10",
+          "package": "QFN-32",
+          "source": "pdf_table",
+          "page": 14,
+          "confirmer": null
+        },
+        {
+          "group": 5,
+          "name": "RXD0/MODE0",
+          "number": "11",
+          "package": "QFN-32",
+          "source": "pdf_table",
+          "page": 14,
+          "confirmer": null
+        },
+        {
+          "group": 5,
+          "name": "RXER/RXD4/PHYAD0",
+          "number": "13",
+          "package": "QFN-32",
+          "source": "pdf_table",
+          "page": 14,
+          "confirmer": null
+        },
+        {
+          "group": 5,
+          "name": "COL/CRS_DV/MODE2",
+          "number": "15",
+          "package": "QFN-32",
+          "source": "pdf_table",
+          "page": 14,
+          "confirmer": null
+        },
+        {
+          "group": 5,
+          "name": "MDIO",
+          "number": "16",
+          "package": "QFN-32",
+          "source": "pdf_table",
+          "page": 14,
+          "confirmer": null
+        },
+        {
+          "group": 5,
+          "name": "RXCLK/PHYAD1",
+          "number": "7",
+          "package": "QFN-32",
+          "source": "pdf_table",
+          "page": 14,
+          "confirmer": null
+        },
+        {
+          "group": 5,
+          "name": "RXD3/PHYAD2",
+          "number": "8",
+          "package": "QFN-32",
+          "source": "pdf_table",
+          "page": 14,
+          "confirmer": null
+        },
+        {
+          "group": 5,
+          "name": "RXD2/RMIISEL",
+          "number": "9",
+          "package": "QFN-32",
+          "source": "pdf_table",
+          "page": 14,
+          "confirmer": null
+        },
+        {
+          "group": 6,
+          "name": "RXD1/MODE1",
+          "number": "10",
+          "package": "QFN-32",
+          "source": "pdf_table",
+          "page": 14,
+          "confirmer": null
+        },
+        {
+          "group": 6,
+          "name": "RXD0/MODE0",
+          "number": "11",
+          "package": "QFN-32",
+          "source": "pdf_table",
+          "page": 14,
+          "confirmer": null
+        },
+        {
+          "group": 6,
+          "name": "RXER/RXD4/PHYAD0",
+          "number": "13",
+          "package": "QFN-32",
+          "source": "pdf_table",
+          "page": 14,
+          "confirmer": null
+        },
+        {
+          "group": 6,
+          "name": "COL/CRS_DV/MODE2",
+          "number": "15",
+          "package": "QFN-32",
+          "source": "pdf_table",
+          "page": 14,
+          "confirmer": null
+        },
+        {
+          "group": 6,
+          "name": "RXCLK/PHYAD1",
+          "number": "7",
+          "package": "QFN-32",
+          "source": "pdf_table",
+          "page": 14,
+          "confirmer": null
+        },
+        {
+          "group": 6,
+          "name": "RXD3/PHYAD2",
+          "number": "8",
+          "package": "QFN-32",
+          "source": "pdf_table",
+          "page": 14,
+          "confirmer": null
+        },
+        {
+          "group": 8,
+          "name": "LED2/nINTSEL",
+          "number": "2",
+          "package": "QFN-32",
+          "source": "pdf_table",
+          "page": 14,
+          "confirmer": null
+        },
+        {
+          "group": 8,
+          "name": "LED1/REGOFF",
+          "number": "3",
+          "package": "QFN-32",
+          "source": "pdf_table",
+          "page": 14,
+          "confirmer": null
+        },
+        {
+          "group": 11,
+          "name": "XTAL1/CLKIN",
+          "number": "5",
+          "package": "QFN-32",
+          "source": "pdf_table",
+          "page": 14,
+          "confirmer": null
+        },
+        {
+          "group": 12,
+          "name": "XTAL2",
+          "number": "4",
+          "package": "QFN-32",
+          "source": "pdf_table",
+          "page": 14,
+          "confirmer": null
+        }
+      ],
+      "counts": {
+        "confirmed": 22,
+        "contradicted": 0,
+        "not_shown": 10,
+        "no_table": 0
+      }
+    },
+    "group_membership_edit": {
+      "date": "2026-11-20",
+      "todo": "TODO-225",
+      "group": 0,
+      "removed_example_pins": [
+        "?|VDD2A"
+      ],
+      "removed_by_package": {
+        "QFN-32": [
+          "1|VDD2A"
+        ]
+      },
+      "removed_restored": [
+        {
+          "group": 0,
+          "name": "VDD2A",
+          "number": "1",
+          "package": "QFN-32",
+          "source": "pdf_table",
+          "page": 14,
+          "confirmer": null
+        }
+      ],
+      "reason": "The extraction listed VDD2A under the VDDIO group; the datasheet does not put it there.",
+      "cites": [
+        "lan8710a-ezc.pdf p54 5.2 Operating Conditions: Supply Voltage (VDDIO) +1.62V to +3.6V is its own row; VDD2A is in the Analog Port Supply Voltage (VDD1A, VDD2A) +3.0V to +3.6V row",
+        "p33: when pulling LED1 and LED2 high they must be tied to VDD2A, NOT VDDIO"
+      ],
+      "unchanged_records": "pin_numbers_checked.counts and pin_numbers_removed.pairs_rewritten are measurement records and were not rewritten"
+    },
+    "r1_correction": {
+      "date": "2026-11-28",
+      "fields_changed": [],
+      "fields_recited": [
+        "pin_groups[VDDIO - Variable I/O Power Supply].supply_min",
+        "pin_groups[VDDIO - Variable I/O Power Supply].supply_max",
+        "pin_groups[VDDIO - Variable I/O Power Supply].supply_abs_max",
+        "pin_groups[VDDIO - Variable I/O Power Supply].absolute_max_voltage",
+        "pin_groups[VDD1A - Analog Port Power Supply Channel 1].supply_min",
+        "pin_groups[VDD1A - Analog Port Power Supply Channel 1].supply_max",
+        "pin_groups[VDD1A - Analog Port Power Supply Channel 1].supply_abs_max",
+        "pin_groups[VDD1A - Analog Port Power Supply Channel 1].absolute_max_voltage",
+        "pin_groups[VDD2A - Analog Port Power Supply Channel 2].supply_min",
+        "pin_groups[VDD2A - Analog Port Power Supply Channel 2].supply_max",
+        "pin_groups[VDD2A - Analog Port Power Supply Channel 2].supply_abs_max",
+        "pin_groups[VDDCR - Digital Core Power Supply].supply_min",
+        "pin_groups[VDDCR - Digital Core Power Supply].supply_max",
+        "pin_groups[VDDCR - Digital Core Power Supply].supply_abs_max",
+        "pin_groups[VDDCR - Digital Core Power Supply].absolute_max_voltage",
+        "pin_groups[Variable Voltage Schmitt Input (VIS) - Configuration Straps with Pull-up].absolute_max_voltage",
+        "pin_groups[Variable Voltage Output (VO8) - 8mA sink/source].VOL_max",
+        "pin_groups[Variable Voltage Output (VO8) - 8mA sink/source].VOH_min",
+        "pin_groups[Variable Voltage Output (VO8) - 8mA sink/source].absolute_max_voltage",
+        "pin_groups[Variable Voltage Open-Drain Output (VOD8) - 8mA sink].VOL_max",
+        "pin_groups[Variable Voltage Open-Drain Output (VOD8) - 8mA sink].absolute_max_voltage",
+        "pin_groups[Output with 12mA sink/source (O12)].VOL_max",
+        "pin_groups[Output with 12mA sink/source (O12)].VOH_min",
+        "pin_groups[Interrupt Output (nINT)].absolute_max_voltage",
+        "pin_groups[Schmitt Input (IS) - Non-variable].VIL_max",
+        "pin_groups[Schmitt Input (IS) - Non-variable].absolute_max_voltage",
+        "pin_groups[Crystal Oscillator Input (ICLK)].VIH_min",
+        "pin_groups[Crystal Oscillator Input (ICLK)].VIL_max",
+        "pin_groups[Crystal Oscillator Input (ICLK)].absolute_max_voltage",
+        "pin_groups[Crystal Oscillator Output (OCLK)].absolute_max_voltage"
+      ],
+      "previous_values": {},
+      "pdf_table_cites": [
+        "p.54 5.2 Operating Conditions**: 'Supply Voltage (VDDIO).........................................................................................................................+1.62V to +3.6V' -- operating range of VDDIO, lower end +1.62V",
+        "p.54 5.2 Operating Conditions**: 'Supply Voltage (VDDIO).........................................................................................................................+1.62V to +3.6V' -- operating range of VDDIO, upper end +3.6V",
+        "p.54 5.1 Absolute Maximum Ratings*: 'Supply Voltage (VDDIO, VDD1A, VDD2A) (Note 5-1)...............................................................................-0.5V to +3.6V' -- absolute maximum of VDDIO, +3.6V",
+        "p.54 5.1 Absolute Maximum Ratings*: 'Supply Voltage (VDDIO, VDD1A, VDD2A) (Note 5-1)...............................................................................-0.5V to +3.6V' -- as supply_abs_max",
+        "p.54 5.2 Operating Conditions**: 'Analog Port Supply Voltage (VDD1A, VDD2A).........................................................................................+3.0V to +3.6V' -- operating range of VDD1A, lower end +3.0V",
+        "p.54 5.2 Operating Conditions**: 'Analog Port Supply Voltage (VDD1A, VDD2A).........................................................................................+3.0V to +3.6V' -- operating range of VDD1A, upper end +3.6V",
+        "p.54 5.1 Absolute Maximum Ratings*: 'Supply Voltage (VDDIO, VDD1A, VDD2A) (Note 5-1)...............................................................................-0.5V to +3.6V' -- absolute maximum of VDD1A, +3.6V",
+        "p.54 5.1 Absolute Maximum Ratings*: 'Supply Voltage (VDDIO, VDD1A, VDD2A) (Note 5-1)...............................................................................-0.5V to +3.6V' -- as supply_abs_max",
+        "p.54 5.2 Operating Conditions**: 'Analog Port Supply Voltage (VDD1A, VDD2A).........................................................................................+3.0V to +3.6V' -- operating range of VDD2A, lower end +3.0V",
+        "p.54 5.2 Operating Conditions**: 'Analog Port Supply Voltage (VDD1A, VDD2A).........................................................................................+3.0V to +3.6V' -- operating range of VDD2A, upper end +3.6V",
+        "p.54 5.1 Absolute Maximum Ratings*: 'Supply Voltage (VDDIO, VDD1A, VDD2A) (Note 5-1)...............................................................................-0.5V to +3.6V' -- absolute maximum of VDD2A, +3.6V",
+        "p.54 5.2 Operating Conditions**: 'Digital Core Supply Voltage (VDDCR)..................................................................................................+1.08V to +1.32V' -- operating range of VDDCR, lower end +1.08V",
+        "p.54 5.2 Operating Conditions**: 'Digital Core Supply Voltage (VDDCR)..................................................................................................+1.08V to +1.32V' -- operating range of VDDCR, upper end +1.32V",
+        "p.54 5.1 Absolute Maximum Ratings*: 'Digital Core Supply Voltage (VDDCR) (Note 5-1)......................................................................................-0.5V to +1.5V' -- absolute maximum of VDDCR, +1.5V",
+        "p.54 5.1 Absolute Maximum Ratings*: 'Digital Core Supply Voltage (VDDCR) (Note 5-1)......................................................................................-0.5V to +1.5V' -- as supply_abs_max",
+        "p.58 TABLE 5-4: VARIABLE I/O BUFFER CHARACTERISTICS: 'High Input Level VIHI 3.6 V' -- VIS input buffer, High Input Level MAX column 3.6 V; the 5.1 signal-pin row is +6V, but 5.1 says device signals are NOT 5 volt tolerant, and 3.6 V is the largest input level the buffer table allows (the stored cite was the +6V row)",
+        "p.58 TABLE 5-4: VARIABLE I/O BUFFER CHARACTERISTICS: 'Low Output Level VOL 0.4 V IOL = 8mA' -- VO8 Type Buffers, Low Output Level MAX 0.4 V at IOL = 8mA",
+        "p.58 TABLE 5-4: VARIABLE I/O BUFFER CHARACTERISTICS: 'High Output Level VOH VDDIO - V IOH = -8mA 0.4' -- VO8 Type Buffers, High Output Level MIN VDDIO - 0.4 V at IOH = -8mA (the 0.4 is on the next line)",
+        "p.58 TABLE 5-4: VARIABLE I/O BUFFER CHARACTERISTICS: 'High Input Level VIHI 3.6 V' -- VO8 pins are VIS/VO8 strap or VO8 pins; as the VIS group: the largest input level in the variable buffer table, 3.6 V (the stored cite was the +6V row)",
+        "p.58 TABLE 5-4: VARIABLE I/O BUFFER CHARACTERISTICS: 'Low Output Level VOL 0.4 V IOL = 8mA' -- VOD8 Type Buffer, Low Output Level MAX 0.4 V at IOL = 8mA",
+        "p.58 TABLE 5-4: VARIABLE I/O BUFFER CHARACTERISTICS: 'High Input Level VIHI 3.6 V' -- MDIO is VIS/VOD8 (Table 2-3, p.12); as the VIS group: 3.6 V (the stored cite was the +6V row)",
+        "p.57 TABLE 5-3: NON-VARIABLE I/O BUFFER CHARACTERISTICS: 'Low Output Level VOL 0.4 V IOL = 12mA' -- O12 Type Buffers, Low Output Level MAX 0.4 V at IOL = 12mA",
+        "p.57 TABLE 5-3: NON-VARIABLE I/O BUFFER CHARACTERISTICS: 'High Output Level VOH VDD2A - V IOH = -12mA 0.4' -- O12 Type Buffers, High Output Level MIN VDD2A - 0.4 V at IOH = -12mA (the 0.4 is on the next line)",
+        "p.58 TABLE 5-4: VARIABLE I/O BUFFER CHARACTERISTICS: 'High Input Level VIHI 3.6 V' -- nINT is a VO8 pin (Table 2-1, p.7: Interrupt Output nINT VO8); as the VO8 group: 3.6 V (the stored cite was the +6V row)",
+        "p.57 TABLE 5-3: NON-VARIABLE I/O BUFFER CHARACTERISTICS: 'Negative-Going Threshold VILT 1.01 1.19 1.39 V Schmitt trigger' -- IS Type Input Buffer, Negative-Going Threshold MIN column 1.01 V",
+        "p.57 TABLE 5-3: NON-VARIABLE I/O BUFFER CHARACTERISTICS: 'High Input Level VIHI 3.6 V' -- IS Type Input Buffer, High Input Level MAX column 3.6 V (the stored cite was the +6V row)",
+        "p.57 TABLE 5-3: NON-VARIABLE I/O BUFFER CHARACTERISTICS: 'High Input Level VIHI 0.9 3.6 V' -- ICLK Type Buffer (XTAL1 Input), High Input Level MIN column 0.9 V",
+        "p.57 TABLE 5-3: NON-VARIABLE I/O BUFFER CHARACTERISTICS: 'Low Input Level VILI -0.3 0.35 V' -- ICLK Type Buffer (XTAL1 Input), Low Input Level MAX column 0.35 V",
+        "p.54 5.1 Absolute Maximum Ratings*: 'Positive voltage on XTAL1/CLKIN, with respect to ground......................................................................................+3.6V' -- absolute maximum on XTAL1/CLKIN, +3.6V",
+        "p.54 5.1 Absolute Maximum Ratings*: 'Positive voltage on XTAL2, with respect to ground..................................................................................................+2.5V' -- absolute maximum on XTAL2, +2.5V",
+        "p.12 TABLE 2-3: SERIAL MANAGEMENT INTERFACE (SMI) PINS: '1 SMI Data MDIO VIS/ Serial Management Interface data input/output' -- [Variable Voltage Schmitt Input (VIS) - Configuration Straps with Pull-up] cite MDIO's buffer type is VIS/VOD8 (Table 2-3), so it is also a VIS input; the VIS group comes before the VOD8 group, so a by-name match resolves MDIO to the input, and the QFN-32 pin-16 pair moves here so the number stage binds pin 16 to the input uniquely",
+        "p.14 TABLE 2-8: 32-QFN PACKAGE PIN ASSIGNMENTS: '16 MDIO 32 RBIAS' -- [Variable Voltage Schmitt Input (VIS) - Configuration Straps with Pull-up] pin_cite MDIO's buffer type is VIS/VOD8 (Table 2-3), so it is also a VIS input; the VIS group comes before the VOD8 group, so a by-name match resolves MDIO to the input, and the QFN-32 pin-16 pair moves here so the number stage binds pin 16 to the input uniquely"
+      ],
+      "note": "TODO-596 hand correction of lan8710a-ezc (TODO-611 route; TODO-596 Rulings 2026-11-28 (after the projection recon) decision 4): MDIO (VIS/VOD8, Table 2-3 p.12) is added to the VIS input group and its QFN-32 pin-16 pair moves there from the VOD8 group; the signal-pin 3.6 V limits are re-cited to the buffer tables' VIHI max instead of the +6V row; every other value the document supports is re-cited to 5.1 / 5.2 (p.54) and Tables 5-3 / 5-4 (p.57-58); four values the document does not support as stored are kept unchanged and listed in fields_kept",
+      "groups_added": [],
+      "fields_kept": [
+        {
+          "path": "pin_groups[Variable Voltage Schmitt Input (VIS) - Configuration Straps with Pull-up].VIH_min",
+          "form": "alts",
+          "value": [
+            {
+              "condition": "1.8V VDDIO",
+              "value": 1.15,
+              "expr": null
+            },
+            {
+              "condition": "2.5V VDDIO",
+              "value": 1.65,
+              "expr": null
+            },
+            {
+              "condition": "3.3V VDDIO",
+              "value": 1.9,
+              "expr": null
+            }
+          ],
+          "why": "column-scrambled: the VIHT row is Min 0.81, typ 0.99 (1.8V) / 1.29 (2.5V) / 1.65 (3.3V), Max 1.90, while the stored alts are 1.15 / 1.65 / 1.90 by VDDIO (1.15 is a VILT value); _alts are never evaluated this era (step_05 resolve_field); left for a cited fix on its own card",
+          "disagrees_with": "p.58 TABLE 5-4: VARIABLE I/O BUFFER CHARACTERISTICS: 'Pos-Going Threshold VIHT 0.81 0.99 1.29 1.65 1.90 V Schmitt trigger'"
+        },
+        {
+          "path": "pin_groups[Variable Voltage Schmitt Input (VIS) - Configuration Straps with Pull-up].VIL_max",
+          "form": "alts",
+          "value": [
+            {
+              "condition": "1.8V VDDIO",
+              "value": 0.64,
+              "expr": null
+            },
+            {
+              "condition": "2.5V VDDIO",
+              "value": 1.15,
+              "expr": null
+            },
+            {
+              "condition": "3.3V VDDIO",
+              "value": 1.76,
+              "expr": null
+            }
+          ],
+          "why": "column-scrambled: the VILT row is Min 0.64, typ 0.83 / 1.15 / 1.41, Max 1.76, while the stored alts are 0.64 / 1.15 / 1.76 by VDDIO; _alts are never evaluated this era; left for a cited fix on its own card",
+          "disagrees_with": "p.58 TABLE 5-4: VARIABLE I/O BUFFER CHARACTERISTICS: 'Neg-Going Threshold VILT 0.64 0.83 1.15 1.41 1.76 V Schmitt trigger'"
+        },
+        {
+          "path": "pin_groups[Schmitt Input (IS) - Non-variable].VIH_min",
+          "form": "num",
+          "value": 1.39,
+          "why": "1.39 V is the VIHT Min column (equal to the VILT Max); the guaranteed input-high level is the VIHT Max, 1.79 V; the group's only example pin is the placeholder IS_type_inputs, so no pin binds to it; left for a cited fix on its own card",
+          "disagrees_with": "p.57 TABLE 5-3: NON-VARIABLE I/O BUFFER CHARACTERISTICS: 'Positive-Going Threshold VIHT 1.39 1.59 1.79 V Schmitt trigger'"
+        },
+        {
+          "path": "pin_groups[Ethernet Analog Bidirectional (AIO)].absolute_max_voltage",
+          "form": "num",
+          "value": 3.6,
+          "why": "no document line gives 3.6 V for TXP / TXN / RXP / RXN: the signal-pin row is +6V (Note 5-2 excludes only XTAL1/CLKIN, XTAL2 and RBIAS) and the AIO pins have no input-level row; left for its own card",
+          "disagrees_with": "p.54 5.1 Absolute Maximum Ratings*: 'Positive voltage on signal pins, with respect to ground (Note 5-2).............................................................................+6V'"
+        }
+      ],
+      "membership": [
+        {
+          "group": "Variable Voltage Schmitt Input (VIS) - Configuration Straps with Pull-up",
+          "group_index": 5,
+          "added_example_pins": [
+            "?|MDIO"
+          ],
+          "added_by_package": {
+            "QFN-32": [
+              "16|MDIO"
+            ]
+          },
+          "removed_by_package": {},
+          "restored_added": [
+            {
+              "group": 5,
+              "name": "MDIO",
+              "number": "16",
+              "package": "QFN-32",
+              "source": "pdf_table",
+              "page": 14,
+              "confirmer": null
+            }
+          ],
+          "restored_removed": [],
+          "why": "MDIO's buffer type is VIS/VOD8 (Table 2-3), so it is also a VIS input; the VIS group comes before the VOD8 group, so a by-name match resolves MDIO to the input, and the QFN-32 pin-16 pair moves here so the number stage binds pin 16 to the input uniquely"
+        },
+        {
+          "group": "Variable Voltage Open-Drain Output (VOD8) - 8mA sink",
+          "group_index": 7,
+          "added_example_pins": [],
+          "added_by_package": {},
+          "removed_by_package": {
+            "QFN-32": [
+              "16|MDIO"
+            ]
+          },
+          "restored_added": [],
+          "restored_removed": [
+            {
+              "group": 7,
+              "name": "MDIO",
+              "number": "16",
+              "package": "QFN-32",
+              "source": "pdf_table",
+              "page": 14,
+              "confirmer": null
+            }
+          ],
+          "why": "the QFN-32 pin-16 pair moves to the VIS group (a pair in both groups would make the number stage ambiguous); MDIO stays a name entry of this group"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "source_hash": "1db143fa2f1d0a2a269a180d9a90d5c0e3e88136993f497eb86eee189377b862",
+    "source_pdf_sha256": "ea7541d56d63277002403d9ad888d3465ce3061f99e587029b7391a29aab7dd0",
+    "pdf_size": 1730693,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-11-20T16:27:42+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    },
+    "extractor_fingerprint": {
+      "fields": {
+        "model": "claude-haiku-4-5-20251001",
+        "temperature_sent": 0,
+        "thinking": "NONE",
+        "max_tokens": 16384,
+        "template_sha256": "7aea41e93251d1a541160ba64e2960c9cdcf84e4ce0dfbc13d6c38282dc5e94d",
+        "slice": {
+          "SLICE_THRESHOLD_CHARS": 390000,
+          "_FRONT_CHARS": 8000,
+          "_WINDOW_CHARS": 5000,
+          "_DENSITY_PROBE": 3500,
+          "_SUPPLY_WINDOW_CHARS": 3000,
+          "_ABS_MAX_RE": {
+            "pattern": "absolute\\s+maximum\\s+ratings?",
+            "flags": 34
+          },
+          "_DC_CHAR_RE": {
+            "pattern": "(dc\\s+characteristics|dc\\s+electrical\\s+characteristics|electrical\\s+characteristics)",
+            "flags": 34
+          },
+          "_SUPPLY_NAME_RE": {
+            "pattern": "\\b(IOVDD|DVDD|AVDD|VDDA|VDD|AVCC|VCCA|VCC|USB_?VDD)\\b",
+            "flags": 32
+          },
+          "_VRANGE_RE": {
+            "pattern": "\\d\\.\\d+\\s*(?:V\\b|to\\b|[\u2013\\-/]\\s*)\\s*\\d\\.?\\d*|nominal\\s+voltage",
+            "flags": 34
+          }
+        },
+        "input_path": "pdfplumber_full",
+        "glue_version": 1,
+        "draws": 3,
+        "aggregate": "majority_2of3_null_on_disagree; citation=base_replicate; one_entry_alts=plain",
+        "validator_version": "3",
+        "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539"
+      },
+      "sha256": "3a28471514ccd32e802c9542702f1f15db5e80897a1436c47850e7e254f17570"
+    },
+    "pdfplumber_version": "0.11.9",
+    "service_tier": "batch",
+    "request_sha256": "e6e88382b0ca158ff0f6e5379a92725f0e72fbeddcf7216a6b0419d657c3f385",
+    "input_regime": "whole",
+    "validation": {
+      "validator_version": "3",
+      "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539",
+      "stem": "lan8710a-ezc",
+      "counts": {
+        "groups": 15,
+        "malformed_groups": 0,
+        "citations": 39,
+        "sibling_fallback": 0,
+        "nulled_a": 0,
+        "nulled_f": 0,
+        "expr_bare_coerced": 0,
+        "expr_bare_moved": 0,
+        "expr_bare_dropped": 0,
+        "expr_railless_nulled": 0,
+        "retyped": 0,
+        "na_nulled": 0,
+        "rating_nulled": 0,
+        "default_group_nulled": 0,
+        "example_pins_blanket_dropped": 0,
+        "example_pins_null_to_empty": 0,
+        "example_pins_malformed": 0
+      },
+      "match": {
+        "verbatim": 39,
+        "layout": 0,
+        "partial": 0,
+        "foreign": 0,
+        "no-quote": 0
+      },
+      "groups_touched": {
+        "a": [],
+        "f": [],
+        "f4": [],
+        "retype": [],
+        "na": [],
+        "rating": [],
+        "504": []
+      },
+      "nulled": [],
+      "coerced": [],
+      "retyped": [],
+      "b_flags": [],
+      "f_outcomes": [
+        {
+          "group": "VDDIO - Variable I/O Power Supply",
+          "index": 0,
+          "field": "absolute_max_voltage",
+          "value": 3.6,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VDDIO - Variable I/O Power Supply",
+          "index": 0,
+          "field": "supply_min",
+          "value": 1.62,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VDDIO - Variable I/O Power Supply",
+          "index": 0,
+          "field": "supply_max",
+          "value": 3.6,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VDDIO - Variable I/O Power Supply",
+          "index": 0,
+          "field": "supply_abs_max",
+          "value": 3.6,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VDD1A - Analog Port Power Supply Channel 1",
+          "index": 1,
+          "field": "absolute_max_voltage",
+          "value": 3.6,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VDD1A - Analog Port Power Supply Channel 1",
+          "index": 1,
+          "field": "supply_min",
+          "value": 3.0,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VDD1A - Analog Port Power Supply Channel 1",
+          "index": 1,
+          "field": "supply_max",
+          "value": 3.6,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VDD1A - Analog Port Power Supply Channel 1",
+          "index": 1,
+          "field": "supply_abs_max",
+          "value": 3.6,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VDD2A - Analog Port Power Supply Channel 2",
+          "index": 2,
+          "field": "absolute_max_voltage",
+          "value": 3.6,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VDD2A - Analog Port Power Supply Channel 2",
+          "index": 2,
+          "field": "supply_min",
+          "value": 3.0,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VDD2A - Analog Port Power Supply Channel 2",
+          "index": 2,
+          "field": "supply_max",
+          "value": 3.6,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VDD2A - Analog Port Power Supply Channel 2",
+          "index": 2,
+          "field": "supply_abs_max",
+          "value": 3.6,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VDDCR - Digital Core Power Supply",
+          "index": 3,
+          "field": "absolute_max_voltage",
+          "value": 1.5,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VDDCR - Digital Core Power Supply",
+          "index": 3,
+          "field": "supply_min",
+          "value": 1.08,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VDDCR - Digital Core Power Supply",
+          "index": 3,
+          "field": "supply_max",
+          "value": 1.32,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VDDCR - Digital Core Power Supply",
+          "index": 3,
+          "field": "supply_abs_max",
+          "value": 1.5,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "Variable Voltage Schmitt Input (VIS) - Configuration Straps with Pull-up",
+          "index": 5,
+          "field": "absolute_max_voltage",
+          "value": 3.6,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Variable Voltage Output (VO8) - 8mA sink/source",
+          "index": 6,
+          "field": "VOL_max",
+          "value": 0.4,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Variable Voltage Output (VO8) - 8mA sink/source",
+          "index": 6,
+          "field": "absolute_max_voltage",
+          "value": 3.6,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Variable Voltage Open-Drain Output (VOD8) - 8mA sink",
+          "index": 7,
+          "field": "VOL_max",
+          "value": 0.4,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Variable Voltage Open-Drain Output (VOD8) - 8mA sink",
+          "index": 7,
+          "field": "absolute_max_voltage",
+          "value": 3.6,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Output with 12mA sink/source (O12)",
+          "index": 8,
+          "field": "VOL_max",
+          "value": 0.4,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Interrupt Output (nINT)",
+          "index": 9,
+          "field": "absolute_max_voltage",
+          "value": 3.6,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Schmitt Input (IS) - Non-variable",
+          "index": 10,
+          "field": "VIH_min",
+          "value": 1.39,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "Schmitt Input (IS) - Non-variable",
+          "index": 10,
+          "field": "VIL_max",
+          "value": 1.01,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "Schmitt Input (IS) - Non-variable",
+          "index": 10,
+          "field": "absolute_max_voltage",
+          "value": 3.6,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Crystal Oscillator Input (ICLK)",
+          "index": 11,
+          "field": "VIH_min",
+          "value": 0.9,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Crystal Oscillator Input (ICLK)",
+          "index": 11,
+          "field": "VIL_max",
+          "value": 0.35,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Crystal Oscillator Input (ICLK)",
+          "index": 11,
+          "field": "absolute_max_voltage",
+          "value": 3.6,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Crystal Oscillator Output (OCLK)",
+          "index": 12,
+          "field": "absolute_max_voltage",
+          "value": 2.5,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Ethernet Analog Bidirectional (AIO)",
+          "index": 14,
+          "field": "absolute_max_voltage",
+          "value": 3.6,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        }
+      ],
+      "majority": {
+        "valid_draws": [
+          1,
+          2,
+          3
+        ],
+        "n_draws": 3,
+        "base_replicate": 1,
+        "base_without_probe": 1,
+        "probe": {
+          "pin": "mj-probe-0|MJ_FALLBACK_PROBE",
+          "dropped": false,
+          "group_per_draw": {
+            "1": "Variable Voltage Schmitt Input (VIS) - Configuration Straps with Pull-up",
+            "2": "Variable Voltage Schmitt Input (VIS) - Configuration Straps with Pull-up",
+            "3": "Variable Voltage Schmitt Input (VIS) - Configuration Straps with Pull-up"
+          },
+          "agreement": {
+            "1": 8,
+            "2": 8,
+            "3": 8
+          },
+          "base_changed": false
+        },
+        "supply_set": {
+          "kept": [
+            {
+              "group": "VDD2A - Analog Port Power Supply Channel 2",
+              "index": 2,
+              "tuple": [
+                3.0,
+                3.6,
+                3.6
+              ],
+              "pins": {
+                "1|VDD2A": 3
+              }
+            }
+          ],
+          "nulled": []
+        },
+        "pin_list": {
+          "size": 27,
+          "source": "union_example_pins",
+          "entries_per_replicate": {
+            "1": 34,
+            "2": 34,
+            "3": 34
+          }
+        },
+        "counts": {
+          "DISAGREE": 0,
+          "GROUP-SPLIT": 0,
+          "GROUP-SPLIT_valued": 0,
+          "GROUP-NOVOTE": 5,
+          "GROUP-NOVOTE_valued": 1,
+          "SUPPLY-SET-KEPT": 3,
+          "SUPPLY-SET-NULL": 0,
+          "SUPPLY-SET-NULL_valued": 0,
+          "nulled_disagree": 0,
+          "nulled_majority": 0,
+          "vote_raw_string": 0,
+          "citation_from_other_replicate": 0,
+          "base_unresolved_pin_fields": 0,
+          "written_plain_from_alts": 0
+        },
+        "per_field": {
+          "supply_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 1,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "supply_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 1,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "supply_abs_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 1,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "absolute_max_voltage": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 1,
+            "GROUP-NOVOTE_valued": 1,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VIH_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 1,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VIL_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 1,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VOH_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 1,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VOL_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 1,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          }
+        },
+        "disagree": [],
+        "source_labels": "re-derived with extraction_validator._source_label",
+        "request_sha256s": {
+          "1": "e6e88382b0ca158ff0f6e5379a92725f0e72fbeddcf7216a6b0419d657c3f385",
+          "2": "e6e88382b0ca158ff0f6e5379a92725f0e72fbeddcf7216a6b0419d657c3f385",
+          "3": "e6e88382b0ca158ff0f6e5379a92725f0e72fbeddcf7216a6b0419d657c3f385"
+        },
+        "draw_counts": {
+          "1": {
+            "groups": 15,
+            "malformed_groups": 0,
+            "citations": 39,
+            "sibling_fallback": 0,
+            "nulled_a": 0,
+            "nulled_f": 0,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 0,
+            "rating_nulled": 0,
+            "default_group_nulled": 0,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          },
+          "2": {
+            "groups": 15,
+            "malformed_groups": 0,
+            "citations": 39,
+            "sibling_fallback": 0,
+            "nulled_a": 0,
+            "nulled_f": 0,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 0,
+            "rating_nulled": 0,
+            "default_group_nulled": 0,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          },
+          "3": {
+            "groups": 15,
+            "malformed_groups": 0,
+            "citations": 39,
+            "sibling_fallback": 0,
+            "nulled_a": 0,
+            "nulled_f": 0,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 0,
+            "rating_nulled": 0,
+            "default_group_nulled": 0,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          }
+        }
+      }
+    }
+  }
+}

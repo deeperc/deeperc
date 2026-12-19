@@ -1,4 +1,11 @@
+import math
+
 from trace.writer import write_trace
+
+
+def _finite_or_none(v: float | None) -> float | None:
+    """TODO-671 D3: a NaN / inf rail voltage is "not confirmed" (None), never a number."""
+    return v if v is None or math.isfinite(v) else None
 
 
 def confirm_voltages(power_rails: list[dict], skip: bool = False) -> dict[str, float | None]:
@@ -10,7 +17,7 @@ def confirm_voltages(power_rails: list[dict], skip: bool = False) -> dict[str, f
             continue
         if v is not None:
             try:
-                confirmed[net] = float(v)
+                confirmed[net] = _finite_or_none(float(v))
             except (TypeError, ValueError):
                 confirmed[net] = None
         else:
@@ -73,14 +80,20 @@ def confirm_voltages(power_rails: list[dict], skip: bool = False) -> dict[str, f
                 try:
                     idx_str, v_str = token.split("=", 1)
                     idx = int(idx_str) - 1
+                    # TODO-751 D4: a number below 1 or above the list is refused
+                    # (a negative index would edit a rail counted from the end).
+                    if idx < 0 or idx >= len(items):
+                        raise IndexError(idx)
                     net = items[idx][0]
                     if _source_by_net.get(net) == "user_confirmed":
                         print(f"  [STEP 07] {net} is user-declared (rail map) — "
                               f"keeping {confirmed[net]}, ignoring override")
                         continue
-                    confirmed[net] = float(v_str)
+                    confirmed[net] = _finite_or_none(float(v_str))
                 except (ValueError, IndexError):
                     print(f"  [STEP 07] Ignoring unrecognised correction: {token!r}")
+            else:
+                print(f"  [STEP 07] Ignoring unrecognised correction: {token!r}")
 
     for net, voltage in confirmed.items():
         write_trace(

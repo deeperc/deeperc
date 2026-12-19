@@ -1,0 +1,101 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VCC Supply Rail",
+      "pin_type": "power",
+      "example_pins": [
+        "VCC"
+      ],
+      "applies_to": "VCC power supply pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": 5.5,
+      "supply_abs_max": 5.5,
+      "supply_rail_name": "VCC",
+      "VIH_source": null,
+      "abs_max_source": "Maximum Ratings"
+    },
+    {
+      "group_name": "VSS Ground Rail",
+      "pin_type": "power",
+      "example_pins": [
+        "VSS"
+      ],
+      "applies_to": "VSS ground reference pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 0.0,
+      "supply_max": 0.0,
+      "supply_abs_max": null,
+      "supply_rail_name": "VSS",
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "I/O Protection Pins",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "I/O1",
+        "I/O2",
+        "I/O3",
+        "I/O4"
+      ],
+      "applies_to": "All four I/O signal pins with ESD protection",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Maximum Ratings - Operating Voltage (DC)"
+    }
+  ],
+  "default_group": "I/O Protection Pins",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-02T04:16:23+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "c65229fd4d33f035134099817fe32177ffbee470919203e342affed893d300a0",
+    "source_pdf_sha256": "cc59b35bf8deea82801c0c1d13da4abd520644bcd9e028dd781697e9f5aa0984",
+    "pdf_size": 583249,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-02T04:16:23+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

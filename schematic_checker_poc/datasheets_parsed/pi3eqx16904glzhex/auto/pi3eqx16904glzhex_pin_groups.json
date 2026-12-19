@@ -1,0 +1,119 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VCC Power Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "VCC"
+      ],
+      "applies_to": "All VCC power supply pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 3.0,
+      "supply_max": 3.6,
+      "supply_abs_max": null,
+      "supply_rail_name": "VCC",
+      "VIH_source": null,
+      "abs_max_source": "Product Brief - Supply Voltage specification"
+    },
+    {
+      "group_name": "CML Differential Input Pairs",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "I+",
+        "I-"
+      ],
+      "applies_to": "CML input buffer differential pairs (4 channels)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "CML Differential Output Pairs",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "O+",
+        "O-"
+      ],
+      "applies_to": "CML output buffer differential pairs (4 channels)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Control and Status Pins",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "PRSNT#"
+      ],
+      "applies_to": "Conditional input detection and control pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "CML Differential Input Pairs",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-21T03:19:21+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "d49bbd274d4976d639759bf2ca6365fd58ca878fbd1b7b93d07a844386b231b3",
+    "source_pdf_sha256": "d3ad8c7071437412139d1ac28cb1c59035fdbce3a3246c7c1da167b5ca240fda",
+    "pdf_size": 510012,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-21T03:19:21+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

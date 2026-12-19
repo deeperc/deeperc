@@ -1,0 +1,155 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VIN Supply Rail",
+      "pin_type": "power",
+      "example_pins": [
+        "2"
+      ],
+      "applies_to": "VIN (Pin 2) - Input supply voltage",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 0.4,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VIN",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings (Table 6.1)"
+    },
+    {
+      "group_name": "VBIAS Supply Rail",
+      "pin_type": "power",
+      "example_pins": [
+        "1"
+      ],
+      "applies_to": "VBIAS (Pin 1) - Bias voltage supply",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 1.5,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VBIAS",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings (Table 6.1)"
+    },
+    {
+      "group_name": "ON Control Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "3"
+      ],
+      "applies_to": "ON (Pin 3) - Enable/control pin",
+      "VIH_min": 0.8,
+      "VIL_max": 0.35,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Recommended Operating Conditions (Table 6.3)",
+      "abs_max_source": "Absolute Maximum Ratings (Table 6.1)"
+    },
+    {
+      "group_name": "CT Timing Pin",
+      "pin_type": "analog",
+      "example_pins": [
+        "6"
+      ],
+      "applies_to": "CT (Pin 6) - Timing capacitor pin for slew rate control",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 15.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings (Table 6.1)"
+    },
+    {
+      "group_name": "VOUT Output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "5"
+      ],
+      "applies_to": "VOUT (Pin 5) - Output voltage",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings (Table 6.1)"
+    },
+    {
+      "group_name": "Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "4"
+      ],
+      "applies_to": "GND (Pin 4) - Ground reference",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "ON Control Input",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-19T04:27:22+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "53e23ca580b806093002c272bf8534d82c525baea3f62cd396f526bb4701f33b",
+    "source_pdf_sha256": "16f5db56f432a06f7f6a0243602f10ba5c5d9650c1eff2c8ac90c789120aca7e",
+    "pdf_size": 1244921,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-19T04:27:22+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

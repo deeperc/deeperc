@@ -5,6 +5,7 @@ import re
 import shutil
 import signal
 import subprocess
+import sys
 import logging
 from pathlib import Path
 from datetime import datetime, timezone
@@ -13,6 +14,7 @@ import pdfplumber
 
 import cache_paths
 from steps import part_bindings
+from steps import datasheet_finder  # TODO-675: the one shared name finder
 from llm.ollama_client import generate_json, MODEL as OLLAMA_MODEL
 
 logger = logging.getLogger(__name__)
@@ -466,19 +468,19 @@ def _find_pdf(part_number: str) -> str | None:
     except FileNotFoundError:
         return None
 
-    base_mpn = BASE_SUFFIX_RE.sub("", part_number)
-
-    for pdf in pdfs:
-        if base_mpn.lower() in pdf.lower():
-            logger.info(f"[STEP 03] Resolved {part_number} → {pdf} (matched base MPN: {base_mpn})")
-            return os.path.join(DATASHEETS_DIR, pdf)
-
-    for pdf in pdfs:
-        if part_number.lower() in pdf.lower():
-            logger.info(f"[STEP 03] Resolved {part_number} → {pdf} (matched full MPN)")
-            return os.path.join(DATASHEETS_DIR, pdf)
-
-    return None
+    # TODO-724: a bound part takes its bound stem's PDF, first and exclusively.
+    bound, bound_path = part_bindings.bound_pdf(
+        part_number, [os.path.join(DATASHEETS_DIR, f) for f in pdfs])
+    if bound:
+        return bound_path
+    # TODO-675: the shared deterministic finder (exact / longest prefix / unique
+    # containing name; ties and passive values bind nothing) -- never listdir order.
+    hit, _outcome = datasheet_finder.pick_path(
+        part_number, [os.path.join(DATASHEETS_DIR, f) for f in pdfs], BASE_SUFFIX_RE,
+        lambda p: os.path.splitext(os.path.basename(p))[0])
+    if hit is not None:
+        logger.info(f"[STEP 03] Resolved {part_number} → {os.path.basename(hit)}")
+    return hit
 
 
 def _scan_cache_root(root, part_number: str) -> tuple[Path | None, str]:
@@ -520,23 +522,22 @@ def _scan_cache_root(root, part_number: str) -> tuple[Path | None, str]:
     except OSError:
         return None, "miss"
 
-    base_mpn = BASE_SUFFIX_RE.sub("", part_number)
-    ambiguous = False
-    for probe in (base_mpn, part_number):
-        candidates = {n for n in names if probe.lower() in n.lower()}
-        if len(candidates) == 1:
-            return Path(root) / next(iter(candidates)), "hit"
-        if len(candidates) > 1:
-            ambiguous = True
-            logger.info(
-                "[STEP 03] PDF-optional cache lookup for %s: %d candidate "
-                "cache dirs matched (%s) — ambiguous, treating as MISS "
-                "(falling through to full resolve_and_parse).",
-                part_number, len(candidates), sorted(candidates),
-            )
-    if ambiguous:
-        # Tiers 1/2 already hold two plausible answers — terminal, never
-        # rescued by a broader tier (same reasoning as the staging refusal).
+    # TODO-675: tiers 1/2 are now the shared deterministic finder (exact name, else
+    # longest stored name the MPN starts with, else a UNIQUE containing name); a
+    # passive-value string binds nothing in any tier.
+    if datasheet_finder.is_value_shaped(part_number):
+        return None, "miss"
+    pick_name, pick_outcome = datasheet_finder.pick(part_number, names, BASE_SUFFIX_RE)
+    if pick_name is not None:
+        return Path(root) / pick_name, "hit"
+    if pick_outcome == datasheet_finder.AMBIGUOUS:
+        logger.info(
+            "[STEP 03] PDF-optional cache lookup for %s: more than one candidate "
+            "cache dir at the deciding tier — ambiguous, treating as MISS "
+            "(falling through to full resolve_and_parse).", part_number,
+        )
+        # Already two plausible answers — terminal, never rescued by a broader
+        # tier (same reasoning as the staging refusal).
         return None, "ambiguous"
 
     # Tier 3: family-prefix fallback (STM32-only). Mirrors the PDF path.
@@ -1010,6 +1011,37 @@ def patch_image_placeholders(markdown_text: str, pdf_path: str, *,
     return patched, patched_pages
 
 
+class DamagedPdfError(FileNotFoundError):
+    """TODO-753 (G5): the PDF is damaged (zero bytes, no %PDF- header, or the
+    resolver's own parse raised). A FileNotFoundError subclass on purpose:
+    pipeline's existing missing-PDF branch ends the part UNRESOLVABLE."""
+
+
+def _pdf_damage_reason(pdf_path: str) -> str | None:
+    try:
+        with open(pdf_path, "rb") as f:
+            head = f.read(1024)
+    except OSError as e:
+        return f"cannot be read ({e.__class__.__name__})"
+    if not head:
+        return "zero bytes"
+    if b"%PDF-" not in head:
+        return 'no "%PDF-" header in the first 1024 bytes'
+    return None
+
+
+def _read_text_or_none(path, what: str = "parse intermediate") -> str | None:
+    """TODO-753 (G4): read failure (OSError / non-UTF-8) is a MISS, with one
+    warning, so the caller parses the PDF again."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            return f.read()
+    except (OSError, UnicodeDecodeError) as e:
+        logger.warning("[STEP 03] %s %s unreadable (%s) — re-parsing the PDF.",
+                       what, path, e.__class__.__name__)
+        return None
+
+
 def _parse_pdf(pdf_path: str, *, skip_sink: list | None = None,
                path_out: dict | None = None) -> tuple[str, bool]:
     """Returns (markdown_text, mineru_used). `skip_sink` (TODO-227 Phase 2b):
@@ -1034,8 +1066,9 @@ def _parse_pdf(pdf_path: str, *, skip_sink: list | None = None,
         logger.info(f"[STEP 03] Using cached MinerU output: {cached_md}")
         if path_out is not None:
             path_out["markdown_path"] = str(cached_md)
-        with open(cached_md) as f:
-            return f.read(), True
+        _txt = _read_text_or_none(cached_md)
+        if _txt is not None:
+            return _txt, True
 
     # Try MinerU — skip for large PDFs (multi-product family sheets)
     pdf_size = os.path.getsize(pdf_path)
@@ -1063,8 +1096,10 @@ def _parse_pdf(pdf_path: str, *, skip_sink: list | None = None,
                 logger.info(f"[STEP 03] MinerU parsed {pdf_path} → {mineru_out}")
                 if path_out is not None:
                     path_out["markdown_path"] = mineru_out
-                with open(mineru_out) as f:
-                    return f.read(), True
+                _txt = _read_text_or_none(mineru_out)
+                if _txt is not None:
+                    return _txt, True
+                logger.warning("[STEP 03] MinerU output unreadable, falling back to pdfplumber")
             else:
                 logger.warning(f"[STEP 03] MinerU failed (rc={result.returncode}), falling back to pdfplumber")
         except FileNotFoundError as e:
@@ -1095,24 +1130,34 @@ def _parse_pdf(pdf_path: str, *, skip_sink: list | None = None,
 
     try:
         import pdfplumber
-        with pdfplumber.open(pdf_path) as pdf:
-            pages_total = len(pdf.pages)
-            skips = skip_sink if skip_sink is not None else []
-            rss_baseline = _read_rss_kb()
-            texts = []
-            truncated = None
-            for i, page in enumerate(pdf.pages):
-                if _cumulative_rss_over_ceiling(rss_baseline):
-                    truncated = {"page": i + 1, "reason": "rss_ceiling"}
-                    logger.warning(
-                        "[STEP 03] pdfplumber cumulative-RSS ceiling (%d KB) reached "
-                        "at page %d of %d for %s — truncating this document's parse",
-                        PDFPLUMBER_RSS_CEILING_DELTA_KB, i + 1, pages_total,
-                        os.path.basename(pdf_path),
-                    )
-                    break
-                texts.append(_extract_page_text_guarded(page, i + 1, pdf_path, skip_sink=skips))
-            text = "\n".join(texts)
+        try:
+            with pdfplumber.open(pdf_path) as pdf:
+                pages_total = len(pdf.pages)
+                skips = skip_sink if skip_sink is not None else []
+                rss_baseline = _read_rss_kb()
+                texts = []
+                truncated = None
+                for i, page in enumerate(pdf.pages):
+                    if _cumulative_rss_over_ceiling(rss_baseline):
+                        truncated = {"page": i + 1, "reason": "rss_ceiling"}
+                        logger.warning(
+                            "[STEP 03] pdfplumber cumulative-RSS ceiling (%d KB) reached "
+                            "at page %d of %d for %s — truncating this document's parse",
+                            PDFPLUMBER_RSS_CEILING_DELTA_KB, i + 1, pages_total,
+                            os.path.basename(pdf_path),
+                        )
+                        break
+                    texts.append(_extract_page_text_guarded(page, i + 1, pdf_path, skip_sink=skips))
+                text = "\n".join(texts)
+        except ImportError:
+            raise
+        except Exception as e:  # TODO-753 (G5): incl. password-protected PDFs
+            # The header/size check classifies the cause; it is not a gate in
+            # front of the parser (existing tests drive _parse_pdf and
+            # resolve_and_parse with placeholder bytes and a stubbed parser).
+            raise DamagedPdfError(
+                f"Damaged datasheet PDF {pdf_path}: parse failed "
+                f"({_pdf_damage_reason(pdf_path) or e.__class__.__name__})") from e
         logger.info(f"[STEP 03] pdfplumber parsed {pdf_path}")
         _save_pdfplumber_cache(
             pdf_path, text, pages_total=pages_total, pages_parsed=len(texts), skips=skips,
@@ -1137,48 +1182,6 @@ def cache_write_target(pdf_path: str) -> Path:
     that can mutate the canonical tree. The canonical tree changes only via
     export/promote_staged.py."""
     return cache_paths.pin_groups_cache_path(STAGING_DIR, canonical_pdf_stem(pdf_path))
-
-
-def persist_provenance_if_missing(pdf_path: str | None, cached: dict,
-                                  cache_path=None) -> str:
-    """Self-healing backfill: if a loaded cache lacks provenance.source_hash and its source PDF
-    resolves, persist a computed provenance block into the cache file. VERDICT-INERT — writes ONLY
-    the `provenance` block; `pin_groups` and `extraction_meta` (the real extractor value) are left
-    byte-identical. Non-destructive: copy-before-write to a `.prebackfill` sidecar. The resolver
-    already computes build_provenance to stamp reports; this just persists it so the null-ratio
-    caveat / export combine-rule / recall data-era coverage close at the root.
-
-    `cache_path` (TODO-386 Phase 3) names the file to heal. It defaults to the
-    CANONICAL path exactly as before; the staging serve path passes its own
-    staged path so a staged serve can never backfill — i.e. write — into the
-    canonical tree.
-
-    Returns 'stamped' | 'already' | 'no_pdf' | 'skipped'."""
-    prov = (cached or {}).get("provenance")
-    if prov and prov.get("source_hash"):
-        return "already"
-    # source_hash needs a resolvable PDF; without one the cache stays legacy_unverified (honest).
-    if _pdf_sha256(pdf_path) is None:
-        return "no_pdf"
-    cache_path = Path(cache_path) if cache_path is not None \
-        else get_pin_groups_cache_path(pdf_path)
-    if not cache_path.exists():
-        return "skipped"
-    try:
-        on_disk = json.loads(cache_path.read_text())
-    except (json.JSONDecodeError, OSError):
-        return "skipped"
-    if (on_disk.get("provenance") or {}).get("source_hash"):
-        return "already"  # already stamped on disk (race)
-    try:
-        shutil.copy2(cache_path, cache_path.with_name(cache_path.name + ".prebackfill"))
-    except OSError:
-        pass  # backup best-effort; the write itself only ADDS a field, never mutates pin_groups
-    on_disk["provenance"] = build_provenance(pdf_path)  # pin_groups + extraction_meta untouched
-    cache_path.write_text(json.dumps(on_disk, indent=2))
-    logger.info("[STEP 03] backfilled provenance for legacy cache %s (extractor preserved)",
-                cache_path.name)
-    return "stamped"
 
 
 def load_cached_pin_groups(pdf_path: str | None, *, stem: str | None = None) -> dict | None:
@@ -1217,6 +1220,38 @@ def load_cached_pin_groups(pdf_path: str | None, *, stem: str | None = None) -> 
     return cached
 
 
+# TODO-753 (G1): stems whose pin-groups cache file was found unreadable this
+# process. pipeline.run_board reads it so an unreadable cache never falls
+# through to a live extractor call (which would write the staging tier).
+_UNREADABLE_CACHE_STEMS: set = set()
+
+
+def cache_was_unreadable(stem: str | None) -> bool:
+    return stem is not None and stem in _UNREADABLE_CACHE_STEMS
+
+
+def _read_pin_groups_json(cache_path) -> tuple[dict | None, str | None]:
+    """TODO-753 (G1): (cached, None) or (None, reason). Unreadable = not UTF-8,
+    cannot be opened, invalid JSON, top level not an object, or a present
+    "pin_groups" that is not a list of objects. A MISSING "pin_groups" key is
+    fine (fs8205a / 9774040960r have none). Decided before any value is used."""
+    try:
+        cached = json.loads(Path(cache_path).read_bytes().decode("utf-8"))
+    except UnicodeDecodeError as e:
+        return None, f"not valid UTF-8 ({e.reason})"
+    except OSError as e:
+        return None, f"cannot be opened ({e.__class__.__name__})"
+    except (ValueError, RecursionError) as e:
+        return None, f"not valid JSON ({e.__class__.__name__})"
+    if not isinstance(cached, dict):
+        return None, f"top level is {type(cached).__name__}, not an object"
+    if "pin_groups" in cached:
+        pg = cached["pin_groups"]
+        if not isinstance(pg, list) or not all(isinstance(g, dict) for g in pg):
+            return None, '"pin_groups" is not a list of objects'
+    return cached, None
+
+
 def _load_pin_groups_from_root(root, resolved_stem: str,
                                pdf_path: str | None) -> tuple[dict | None, str]:
     """load_cached_pin_groups' body, against ONE cache root.
@@ -1225,69 +1260,54 @@ def _load_pin_groups_from_root(root, resolved_stem: str,
     'refused'. Only 'absent' is a clean miss (see the caller)."""
     cache_path = cache_paths.pin_groups_cache_path(root, resolved_stem)
     if cache_path.exists():
-        try:
-            cached = json.loads(cache_path.read_text())
-        except json.JSONDecodeError:
+        cached, _bad = _read_pin_groups_json(cache_path)
+        if _bad is not None:
+            _UNREADABLE_CACHE_STEMS.add(resolved_stem)
+            print(f"[STEP 03] WARNING: pin-groups cache {cache_path} is "
+                  f"unreadable: {_bad} — part will report UNRESOLVABLE "
+                  "(no extraction, nothing written).", file=sys.stderr)
             return None, "unreadable"
-        # Stale-detection: log-only. Does NOT auto-invalidate or re-extract — the
-        # cache is still returned and used. Acting on staleness is M4's targeted
-        # re-extract; this is just the detector (cache-schema-hardening).
-        #
-        # TODO-368 Phase 2: `status` used to be discarded after the self-heal
-        # decision below — computed, consulted for one branch, then dropped. It is
-        # now captured and attached to the returned dict as `cache_currency` so
-        # step_10_report's evidence-tier layer can read it (the only other
-        # existing per-refdes signal, pipeline.run_board's `resolver_provenance`,
-        # is dead code that never reaches build_report — see
-        # investigation/experiments/todo368_label_consumer_survey/report.md §6).
-        # LT-38 Phase 3b: shipped-cache manifest integrity, BEFORE the self-heal
-        # below — a refusal must not be preceded by a write to the very file
-        # being refused.
+        # Currency check: detector only. It does not invalidate or re-extract; the
+        # cache is still served, and the label/tier layer reads `cache_currency`.
+        # TODO-368 Phase 2: `status` is attached to the returned dict as
+        # `cache_currency` so step_10_report's evidence-tier layer can read it.
+        # LT-38 Phase 3b: shipped-cache manifest integrity runs first.
         serve, _manifest_state_reason = verify_against_manifest(
             cache_path, pdf_path, cached)
         if not serve:
             # honest miss -> UNRESOLVABLE / datasheet-required path. NOT 'absent':
             # a refusal must never fall through to the staging tier.
             return None, "refused"
-        governed = manifest_entry_for(cache_path) is not None
         # TODO-386 Phase 3: a staged file lives outside PARSED_DIR, so
         # manifest_entry_for's relative_to() cannot resolve it -> None ->
-        # `unlisted` in verify_against_manifest above (R-A: staged entries ride
-        # the existing unlisted branch; CACHE_MANIFEST.json is untouched).
-        status = None
+        # `unlisted` in verify_against_manifest above.
+        # TODO-723 (D5): loading NEVER writes to a cache file. The TODO-155 stamp
+        # of a missing provenance block on load is gone: a cache with no
+        # source_hash reads legacy_unverified on every load, file untouched.
+        # TODO-723 (D3): if the check itself raises, the cache is still served and
+        # reads legacy_unverified. None is reserved for a fresh extraction (the
+        # report maps None to confirmed_local).
         try:
             status = check_cache_provenance(pdf_path, cached)
-            if status == "legacy_unverified" and governed:
-                # A manifest-governed file is an integrity-pinned artifact: the
-                # backfill would rewrite it and invalidate its own manifest
-                # entry, refusing every subsequent load. Inert on the current
-                # ship-list (all 114 already carry provenance.source_hash, so
-                # this branch cannot be reached by them) — a guard, not a fix.
-                logger.debug("[STEP 03] cache %s is manifest-governed and "
-                             "legacy_unverified; skipping provenance backfill.",
-                             cache_path.name)
-            elif status == "legacy_unverified":
-                # Self-healing: persist computed provenance if a PDF resolves (verdict-inert).
-                # cache_path is passed EXPLICITLY (TODO-386 Phase 3): the default
-                # would heal the canonical path even when serving from staging.
-                outcome = persist_provenance_if_missing(pdf_path, cached,
-                                                        cache_path=cache_path)
-                if outcome == "stamped":
-                    cached = json.loads(cache_path.read_text())  # return the stamped dict
-                else:
-                    logger.debug("[STEP 03] cache %s legacy_unverified (backfill: %s)",
-                                 cache_path.name, outcome)
-        except Exception as e:  # detection/backfill must never break the load path
+        except Exception as e:  # detection must never break the load path
             logger.debug("[STEP 03] provenance check failed for %s: %s", cache_path.name, e)
+            status = "legacy_unverified"
         # Set UNCONDITIONALLY (TODO-368 banked caveat): a missing key reads as
         # None downstream, and _tier_for_status(None) fails OPEN to
         # confirmed_local. Every serve path leaves this key present.
         cached["cache_currency"] = status
-        # TODO-401: sha256 of the served file's bytes (after any self-heal stamp
-        # above), a TOP-LEVEL key like cache_currency — never inside provenance.
+        # TODO-401: sha256 of the served file's bytes, a TOP-LEVEL key like cache_currency — never inside provenance.
         # Lifted by pipeline.run_board into the report's cache_body_sha256s, so a
         # same-PDF re-extraction (unchanged source_hash) still stales the report.
         cached["cache_body_sha256"] = _file_sha256(cache_path)
+        # TODO-718: deterministic cache gate on every disk serve (canonical and staging).
+        # Pure: no write, and cache_body_sha256 above is already taken from the file bytes.
+        # Enforcing: cache_gate.ENFORCE is True.
+        try:
+            from steps import cache_gate
+            cache_gate.gate_loaded(cached, resolved_stem)
+        except Exception as e:  # the gate must never break the load path
+            logger.debug("[STEP 03] cache gate failed for %s: %s", cache_path.name, e)
         return cached, "ok"
     return None, "absent"
 
@@ -1479,8 +1499,8 @@ def _log_stale_copy_note_once(pdf_path: str) -> None:
 def extractor_fingerprint_status(cached: dict) -> str:
     """READ-ONLY extractor-fingerprint reading (TODO-401): 'match' | 'legacy' |
     'mismatch'. Deliberately NOT a check_cache_provenance status: that
-    function's return set feeds the self-heal WRITE ('legacy_unverified') and
-    manifest-mismatch serving ('current'), and neither may change.
+    function's return set feeds the evidence-tier layer and manifest-mismatch
+    serving ('current'), and neither may change.
 
     'legacy'   — no fingerprint stamped (every pre-401 cache, incl. all shipped).
     'match'    — the stamped sha equals one recomputed from CURRENT constants
@@ -1508,10 +1528,12 @@ def extractor_fingerprint_status(cached: dict) -> str:
 
 
 def check_cache_provenance(pdf_path: str | None, cached: dict) -> str:
-    """Load-time stale detector — LOG ONLY (never auto-invalidates/re-extracts).
+    """Load-time stale detector — never auto-invalidates/re-extracts.
     Returns 'current' | 'stale' | 'legacy_unverified' | 'current_no_pdf_verify'.
-    Cheap in the common case: compares parse_config + pdf_size (no hashing)
-    and only full-hashes on a mismatch to confirm.
+    TODO-723: 'current' means the local PDF's sha256 was computed and equals the
+    recorded one (Haiku: source_pdf_sha256; other impls: the source_hash
+    recomputed from the PDF bytes). An unreadable PDF or a missing recorded hash
+    is never 'current'. A differing pdf_size short-circuits Haiku to 'stale'.
 
     pdf_path=None (TODO-362 Phase 1, PDF-optional warm path): no physical PDF
     is on disk for this part to verify against. A stamped source_hash is
@@ -1571,7 +1593,8 @@ def check_cache_provenance(pdf_path: str | None, cached: dict) -> str:
                 "hash equal). Detector only; not auto-invalidated.",
                 os.path.basename(pdf_path), ext,
             )
-        elif prov.get("source_pdf_sha256") == _pdf_sha256(pdf_path):
+        elif (cur_sha := _pdf_sha256(pdf_path)) is not None \
+                and prov.get("source_pdf_sha256") == cur_sha:
             return "current"
         else:
             logger.debug(
@@ -1588,12 +1611,11 @@ def check_cache_provenance(pdf_path: str | None, cached: dict) -> str:
         _log_stale_copy_note_once(pdf_path)
         return "stale"
 
-    # ext == "gemma_mineru" or ext is None: existing fast path + fallback hash,
-    # byte-for-byte unchanged.
+    # ext == "gemma_mineru" or ext is None. TODO-723: the parse_config + pdf_size
+    # shortcut is gone -- "current" needs the PDF's hash, computed and equal.
     cur_cfg = parse_config()
-    if prov.get("parse_config") == cur_cfg and prov.get("pdf_size") == cur_size:
-        return "current"
-    if _source_hash(_pdf_sha256(pdf_path), cur_cfg) == prov.get("source_hash"):
+    cur_sha = _pdf_sha256(pdf_path)
+    if cur_sha is not None and _source_hash(cur_sha, cur_cfg) == prov.get("source_hash"):
         return "current"
     logger.debug(
         "[STEP 03] STALE cache for %s — source_hash mismatch "
@@ -1620,7 +1642,13 @@ def check_cache_provenance(pdf_path: str | None, cached: dict) -> str:
 
 CACHE_MANIFEST_NAME = "CACHE_MANIFEST.json"
 
-_manifest_state = {"dir": None, "data": None, "notice_logged": False}
+_manifest_state = {"dir": None, "data": None, "notice_logged": False,
+                   "damaged": False}
+
+# TODO-753 (G3): expected-hash stand-ins that can never equal a real sha256, so
+# verify_against_manifest takes its existing mismatch path.
+_MANIFEST_DAMAGED = "<manifest unreadable>"
+_MANIFEST_BAD_ENTRY = "<manifest entry not a string>"
 
 
 def load_cache_manifest(parsed_dir=None) -> dict | None:
@@ -1631,13 +1659,33 @@ def load_cache_manifest(parsed_dir=None) -> dict | None:
     if _manifest_state["dir"] != d:
         path = Path(d) / CACHE_MANIFEST_NAME
         data = None
+        damaged = False
         if path.exists():
+            why = None
             try:
-                data = json.loads(path.read_text())
-            except (json.JSONDecodeError, OSError) as e:
-                logger.warning("[STEP 03] cache manifest at %s is unreadable (%s) "
-                               "— treating as absent.", path, e)
-        _manifest_state.update({"dir": d, "data": data, "notice_logged": False})
+                data = json.loads(path.read_bytes().decode("utf-8"))
+            except UnicodeDecodeError:
+                why = "not valid UTF-8"
+            except OSError as e:
+                why = f"cannot be opened ({e.__class__.__name__})"
+            except (ValueError, RecursionError):
+                why = "not valid JSON"
+            if why is None and not isinstance(data, dict):
+                why = "top level is not an object"
+            if why is None and "files" in data and not isinstance(data["files"], dict):
+                why = '"files" is not an object'
+            if why is not None:
+                data = None
+                damaged = True
+                # Exactly one line per run: the load is memoized per directory.
+                print(f"[STEP 03] WARNING: cache manifest {path} is unreadable "
+                      f"({why}) — every cache checked against it is handled as "
+                      "a manifest mismatch (refused unless a local PDF verifies "
+                      "it).", file=sys.stderr)
+        _manifest_state.update({"dir": d, "data": data, "notice_logged": False,
+                                "damaged": damaged})
+        if damaged:
+            _manifest_state["notice_logged"] = True
     if _manifest_state["data"] is None and not _manifest_state["notice_logged"]:
         _manifest_state["notice_logged"] = True
         logger.info("[STEP 03] no shipped-cache manifest at %s/%s — cache "
@@ -1650,13 +1698,18 @@ def load_cache_manifest(parsed_dir=None) -> dict | None:
 def cache_manifest_version(parsed_dir=None) -> str | None:
     """The manifest's version string, or None when no manifest exists. Read by
     step_10_report._cache_manifest_version for the report header."""
-    return (load_cache_manifest(parsed_dir) or {}).get("cache_version")
+    manifest = load_cache_manifest(parsed_dir)
+    if _manifest_state.get("damaged"):
+        return None
+    return (manifest or {}).get("cache_version")
 
 
 def manifest_entry_for(cache_path) -> str | None:
     """The expected sha256 for `cache_path`, or None when the file is not
     manifest-governed (a user-local cache)."""
     manifest = load_cache_manifest()
+    if _manifest_state.get("damaged"):
+        return _MANIFEST_DAMAGED
     if not manifest:
         return None
     try:
@@ -1664,7 +1717,11 @@ def manifest_entry_for(cache_path) -> str | None:
             Path(str(PARSED_DIR)).resolve()).as_posix()
     except ValueError:
         return None
-    return (manifest.get("files") or {}).get(rel)
+    files = manifest.get("files") or {}
+    if rel not in files:
+        return None
+    entry = files[rel]
+    return entry if isinstance(entry, str) else _MANIFEST_BAD_ENTRY
 
 
 def verify_against_manifest(cache_path, pdf_path: str | None,
@@ -1686,6 +1743,20 @@ def verify_against_manifest(cache_path, pdf_path: str | None,
     expected = manifest_entry_for(cache_path)
     if expected is None:
         return (True, "manifest_absent" if not load_cache_manifest() else "unlisted")
+    if expected in (_MANIFEST_DAMAGED, _MANIFEST_BAD_ENTRY):
+        actual = None  # never equals; falls to the existing mismatch handling
+        if pdf_path is not None and check_cache_provenance(pdf_path, cached) == "current":
+            logger.warning(
+                "[STEP 03] manifest unusable for %s (%s) — but the local PDF "
+                "verifies this cache's source_hash, so it is served as a "
+                "legitimate local re-extraction, NOT as shipped cache.",
+                cache_path, expected)
+            return (True, "manifest_mismatch_pdf_verified")
+        logger.error(
+            "[STEP 03] REFUSING cache %s — shipped-cache manifest is unusable "
+            "(%s) and no local PDF verifies it. This part will be reported "
+            "UNRESOLVABLE.", cache_path, expected)
+        return (False, "refused")
     actual = _file_sha256(cache_path)
     if actual == expected:
         return (True, "manifest_verified")
@@ -1791,8 +1862,8 @@ def save_pin_groups_cache(
         _warn_on_case_collision(pdf_path, root=STAGING_DIR)
         # TODO-367 d3: copy-before-write sidecar on the overwrite path only (the
         # quarantine REFUSAL above already returned, so this never fires for a
-        # refused overwrite). Single level, like .prebackfill: each subsequent
-        # overwrite replaces the sidecar rather than accumulating history.
+        # refused overwrite). Single level: each subsequent overwrite
+        # replaces the sidecar rather than accumulating history.
         if cache_path.exists():
             try:
                 shutil.copy2(cache_path, cache_path.with_name(cache_path.name + ".pre_reextract"))
@@ -1942,8 +2013,12 @@ def _load_pdfplumber_cache_from_root(pdf_path: str, output_root) -> tuple[str, d
     if not manifest_path.exists() or not md_path.exists():
         return None
     try:
-        manifest = json.loads(manifest_path.read_text())
-    except (OSError, json.JSONDecodeError):
+        manifest = json.loads(manifest_path.read_bytes().decode("utf-8"))
+    except (OSError, ValueError):
+        manifest = None
+    if not isinstance(manifest, dict):
+        logger.warning("[STEP 03] pdfplumber cache manifest %s unreadable — "
+                       "re-parsing the PDF.", manifest_path)
         return None
 
     current_source_hash = _source_hash(_pdf_sha256(pdf_path), parse_config())
@@ -1955,9 +2030,8 @@ def _load_pdfplumber_cache_from_root(pdf_path: str, output_root) -> tuple[str, d
     if (skips or truncated) and manifest.get("guard_config_hash") != _guard_config_hash():
         return None
 
-    try:
-        text = md_path.read_text(encoding="utf-8")
-    except OSError:
+    text = _read_text_or_none(md_path, "pdfplumber cache .md")
+    if text is None:
         return None
     return text, manifest
 
@@ -1998,9 +2072,13 @@ def _load_patch_state(pdf_path: str) -> dict | None:
     if path is None:
         return None
     try:
-        return json.loads(path.read_text())
-    except (OSError, json.JSONDecodeError):
+        state = json.loads(path.read_bytes().decode("utf-8"))
+    except (OSError, ValueError):
+        state = None
+    if not isinstance(state, dict):
+        logger.warning("[STEP 03] patch_state %s unreadable — re-scanning.", path)
         return None
+    return state
 
 
 def _patch_state_matches(pdf_path: str, raw_placeholder_count: int) -> bool:
@@ -2045,6 +2123,81 @@ def _save_patch_state(pdf_path: str, *, residual_unpatchable: int,
                        json.dumps(state, indent=2))
 
 
+def _cache_only_doc(part_number: str) -> dict | None:
+    """One cache-only lookup of part_number (TODO-259): the cache tiers
+    (find_cached_dir_for_part, else the stem of a local PDF that _find_pdf
+    matches) and a loadable pin-groups cache. None on a miss, an ambiguity,
+    or a cache-dir / PDF stem disagreement."""
+    cache_dir = find_cached_dir_for_part(part_number)
+    pdf_path = _find_pdf(part_number)
+    if cache_dir is not None:
+        stem = cache_dir.name
+        if pdf_path is not None and canonical_pdf_stem(pdf_path) != stem:
+            return None
+    elif pdf_path is not None:
+        stem = canonical_pdf_stem(pdf_path)
+    else:
+        return None
+    if not load_cached_pin_groups(pdf_path, stem=stem):
+        return None
+    return {
+        "part_number": part_number,
+        "pdf_path": pdf_path,
+        "pdf_stem": stem,
+        "markdown_path": None,
+        "markdown_text": None,
+        "mineru_used": False,
+        "placeholder_patches": [],
+        "resolver": "cache_fallback",
+        "resolved_mpn": None,
+        "cache_only": True,
+    }
+
+
+def resolve_cache_only(part_number: str) -> dict | None:
+    """TODO-259 (Rulings D3): resolve a part-number FALLBACK string through the
+    cache tiers and the existing local Digi-Key response cache only. Never a
+    live vendor call, never a PDF parse, never an extraction (the cache load
+    is load_cached_pin_groups, unchanged).
+    Returns a resolve_and_parse-shaped doc (resolver "cache_fallback",
+    cache_only True) when a pin-groups cache serves the string, else None.
+
+    A value-shaped string (datasheet_finder.is_value_shaped) is served only by the
+    direct cache lookup; its saved placeholder expansion is never read.
+
+    The local Digi-Key response cache is read through the same read-only peek
+    resolve_and_parse's warm path uses: a recorded placeholder expansion's
+    concrete MPN is looked up in the cache tiers in the string's place."""
+    part_number = (part_number or "").strip()
+    base_pn = BASE_SUFFIX_RE.sub("", part_number).strip()
+    if len(base_pn) < MIN_MPN_LENGTH:
+        return None
+    doc = _cache_only_doc(part_number)
+    if doc is not None:
+        return doc
+    # TODO-690 fix D3: a passive value string (500mA ...) binds no datasheet, so a
+    # saved expansion record is not read for it (resolve_and_parse refuses it before
+    # the record, :2153). The direct lookup above stays first, so an explicit binding
+    # of such a string works as it does for a kept part.
+    if datasheet_finder.is_value_shaped(part_number):
+        return None
+    if not _l2_import_ok():
+        return None
+    try:
+        from steps import step_03_l2_ext
+        expansion = step_03_l2_ext.peek_cached_placeholder_expansion(part_number)
+    except Exception:
+        return None
+    concrete = (expansion or {}).get("concrete")
+    if not isinstance(concrete, str) or not concrete.strip() \
+            or concrete.strip() == part_number:
+        return None
+    doc = _cache_only_doc(concrete.strip())
+    if doc is not None:
+        doc["resolved_mpn"] = concrete.strip()
+    return doc
+
+
 def resolve_and_parse(part_number: str) -> dict:
     # LT-23: decide L2 network-resolve availability once, at the first
     # resolver call of the run — eager so the disable line (if any) always
@@ -2072,6 +2225,16 @@ def resolve_and_parse(part_number: str) -> dict:
             f"likely a generic value. Add MPN field to schematic component."
         )
 
+    # TODO-675 D2/D3: a passive value string (100K, 220R, 500mA ...) binds no
+    # datasheet and must not reach the L2 vendor lookup either: it reports exactly
+    # what a part with no datasheet reports (after the short-MPN check above, so a
+    # value that was "too short" before still says so).
+    if datasheet_finder.is_value_shaped(part_number):
+        raise FileNotFoundError(
+            f"No datasheet found for '{part_number}'. "
+            f"(passive value string: no datasheet lookup)"
+        )
+
     # Directories are created here, not at function entry -- a short/generic
     # value (the common case: "10k", "100n", ...) exits above via the
     # MIN_MPN_LENGTH raise and never touches the filesystem. Every path past
@@ -2090,6 +2253,16 @@ def resolve_and_parse(part_number: str) -> dict:
     pdf_path = _find_pdf(part_number)
     if pdf_path is None:
         resolver_used = "none"
+        # TODO-728: a bound part with no usable PDF never reaches the vendor lookup: a
+        # file saved under the part's own name cannot satisfy the binding, and a live
+        # extraction could follow. The pipeline sorts this error by its prefix and
+        # tries the part's fallback fields from the cache only.
+        _bound = part_bindings.bound_stem(part_number)
+        if _bound is not None:
+            raise FileNotFoundError(
+                f"No datasheet found for '{part_number}'. The part is bound to "
+                f"'{_bound}', whose datasheet is not in the PDF store."
+            )
     # L2: vendor-lookup fallback — fetch the datasheet on an L1 miss.
     expansion: dict = {}
     if pdf_path is not None and _l2_import_ok():

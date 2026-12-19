@@ -1,0 +1,105 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Drain Pins (D1, D2)",
+      "pin_type": "power",
+      "example_pins": [
+        "D1",
+        "D2",
+        "D5",
+        "D6",
+        "D7"
+      ],
+      "applies_to": "Drain connections for P-Channel MOSFETs",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": -30.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": -30.0,
+      "supply_rail_name": "VDS",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Gate Pins (G1, G2)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "G1",
+        "G2",
+        "G4"
+      ],
+      "applies_to": "Gate control inputs for P-Channel MOSFETs",
+      "VIH_min": -1.0,
+      "VIL_max": -2.5,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 20.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Specifications - Gate-source threshold voltage (VGS(th))",
+      "abs_max_source": "Absolute Maximum Ratings - Gate-source voltage"
+    },
+    {
+      "group_name": "Source Pins (S1, S2)",
+      "pin_type": "power",
+      "example_pins": [
+        "S1",
+        "S2"
+      ],
+      "applies_to": "Source connections for P-Channel MOSFETs",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "Gate Pins (G1, G2)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-22T05:17:00+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "2deb3ee8dd65b200bf8fa153045057e0d70b590259c503c7d15258d59169f70c",
+    "source_pdf_sha256": "b72d5713e59f057b18ddbdc85639fa0465a19a35188bdc61cb07b7daf63c9cbc",
+    "pdf_size": 249274,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-22T05:17:00+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

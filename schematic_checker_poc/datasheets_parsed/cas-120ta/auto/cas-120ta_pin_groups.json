@@ -1,0 +1,62 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Switch Contact Pins (Common, Throw 1, Throw 2)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "1",
+        "2",
+        "3"
+      ],
+      "applies_to": "All switch contact terminals for SPDT configuration",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 50.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Not applicable - mechanical switch contacts",
+      "abs_max_source": "Electrical Characteristics - Contact rating (Non-switching DC50 V, 100 mA)"
+    }
+  ],
+  "default_group": "Switch Contact Pins (Common, Throw 1, Throw 2)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T16:00:05+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "99fdcceeadd926ae41606f144169a8966f48aa8c2c5aae15b95fb8a12318af4d",
+    "source_pdf_sha256": "7f577c412f2d0a0139eae08a35bdf5d41273a29b2ffdc20dd577879f7f2d3529",
+    "pdf_size": 941032,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T16:00:05+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

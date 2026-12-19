@@ -75,7 +75,9 @@ def test_v1_hit_on_clean_miss(roots, part, dirs, want):
 
 
 def test_paren_free_two_dir_case_is_tier12_ambiguous(roots):
-    _mkdirs(roots["canonical"], "lan8710a-ezc", "lan8710a-ezc-abc")
+    # TODO-675: OLD fixture lan8710a-ezc + lan8710a-ezc-abc (ambiguous); the exact
+    # name now wins. NEW fixture: two containing names, none exact.
+    _mkdirs(roots["canonical"], "lan8710a-ezc-abc", "lan8710a-ezc-xyz")
     assert r3.find_cached_dir_for_part("LAN8710A-EZC") is None
     assert r3._scan_cache_root(roots["canonical"], "LAN8710A-EZC") == (None, "ambiguous")
 
@@ -83,8 +85,10 @@ def test_paren_free_two_dir_case_is_tier12_ambiguous(roots):
 # (2) tiers 1-3 ambiguous is terminal; V1 not consulted -----------------------
 
 @pytest.mark.parametrize("part, dirs", [
-    ("BAT54", ["bat54", "bat54a", "bat54c"]),
-    ("TL072", ["tl072", "tl072cd"]),
+    # TODO-675: OLD fixtures included the exact names bat54 / tl072, which now win
+    # outright; NEW fixtures are two containing names with no exact/prefix name.
+    ("BAT54", ["bat54a", "bat54c"]),
+    ("TL072", ["tl072cd", "tl072cx"]),
 ])
 def test_tier123_ambiguous_is_terminal_and_skips_v1(roots, monkeypatch, part, dirs):
     _mkdirs(roots["canonical"], *dirs)

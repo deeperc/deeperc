@@ -491,7 +491,8 @@
       "VIL_max": null,
       "VOH_min": null,
       "VOL_max": 0.4,
-      "absolute_max_voltage": 5.5,
+      "absolute_max_voltage": null,
+      "absolute_max_voltage_expr": "VDD+4.0",
       "supply_min": null,
       "supply_max": null,
       "supply_abs_max": null,
@@ -499,8 +500,8 @@
       "citations": {
         "absolute_max_voltage": {
           "quote": "Input voltage on FT and TC pins(2) 2 V \u2264 VDD \u2264 3.6 V \u20130.3 VDD +4.0 V",
-          "page": 63,
-          "section": "Table 14. General operating conditions",
+          "page": 61,
+          "section": "Table 11. Voltage characteristics",
           "match": "partial",
           "status": "nulled:group_split",
           "rejected_value": 5.5
@@ -531,7 +532,7 @@
         }
       },
       "VIH_source": "Table 53. I/O static characteristics",
-      "abs_max_source": "Table 14. General operating conditions",
+      "abs_max_source": "Table 11. Voltage characteristics, p.61",
       "VIH_min_expr": "0.7*VDD",
       "VIL_max_expr": "0.3*VDD",
       "VOH_min_expr": "VDD-0.4",
@@ -602,7 +603,8 @@
       "VIL_max": null,
       "VOH_min": null,
       "VOL_max": null,
-      "absolute_max_voltage": 5.5,
+      "absolute_max_voltage": null,
+      "absolute_max_voltage_expr": "VDD+4.0",
       "supply_min": null,
       "supply_max": null,
       "supply_abs_max": null,
@@ -610,8 +612,8 @@
       "citations": {
         "absolute_max_voltage": {
           "quote": "Input voltage on FT and TC pins(2) 2 V \u2264 VDD \u2264 3.6 V \u20130.3 VDD +4.0 V",
-          "page": 63,
-          "section": "Table 14. General operating conditions",
+          "page": 61,
+          "section": "Table 11. Voltage characteristics",
           "match": "partial",
           "status": "nulled:group_novote",
           "rejected_value": 5.5
@@ -634,7 +636,7 @@
         }
       },
       "VIH_source": "Table 53. I/O static characteristics",
-      "abs_max_source": "Table 14. General operating conditions",
+      "abs_max_source": "Table 11. Voltage characteristics, p.61",
       "carried_from_shipped": {
         "absolute_max_voltage": {
           "value": 5.5,

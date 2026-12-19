@@ -1,0 +1,179 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Power Supply (VDD)",
+      "pin_type": "power",
+      "example_pins": [
+        "VDD"
+      ],
+      "applies_to": "Power supply pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 2.3,
+      "supply_max": 3.6,
+      "supply_abs_max": 4.1,
+      "supply_rail_name": "VDD",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Stress Ratings"
+    },
+    {
+      "group_name": "Ground (VSS)",
+      "pin_type": "power",
+      "example_pins": [
+        "VSS"
+      ],
+      "applies_to": "Ground pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Serial Clock Input (SCK)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "SCK"
+      ],
+      "applies_to": "Serial clock input pin",
+      "VIH_min": 0.7,
+      "VIL_max": 0.8,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.1,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 7-1: DC Operating Characteristics",
+      "abs_max_source": "Absolute Maximum Stress Ratings"
+    },
+    {
+      "group_name": "Chip Enable Input (CE#)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "CE#"
+      ],
+      "applies_to": "Chip enable active-low input pin",
+      "VIH_min": 0.7,
+      "VIL_max": 0.8,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.1,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 7-1: DC Operating Characteristics",
+      "abs_max_source": "Absolute Maximum Stress Ratings"
+    },
+    {
+      "group_name": "Serial Data Input/Output (SIO[3:0], SI, SO)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "SI",
+        "SO",
+        "SIO0",
+        "SIO1",
+        "SIO2",
+        "SIO3"
+      ],
+      "applies_to": "Serial data input/output pins for SPI and SQI modes",
+      "VIH_min": 0.7,
+      "VIL_max": 0.8,
+      "VOH_min": 2.4,
+      "VOL_max": 0.2,
+      "absolute_max_voltage": 4.1,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 7-1: DC Operating Characteristics",
+      "abs_max_source": "Absolute Maximum Stress Ratings"
+    },
+    {
+      "group_name": "Write Protect Input (WP#)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "WP#"
+      ],
+      "applies_to": "Write protect active-low input pin (SPI/Dual mode only)",
+      "VIH_min": 0.7,
+      "VIL_max": 0.8,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.1,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 7-1: DC Operating Characteristics",
+      "abs_max_source": "Absolute Maximum Stress Ratings"
+    },
+    {
+      "group_name": "Hold Input (HOLD#)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "HOLD#"
+      ],
+      "applies_to": "Hold active-low input pin (SPI/Dual mode only)",
+      "VIH_min": 0.7,
+      "VIL_max": 0.8,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.1,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 7-1: DC Operating Characteristics",
+      "abs_max_source": "Absolute Maximum Stress Ratings"
+    }
+  ],
+  "default_group": "Serial Data Input/Output (SIO[3:0], SI, SO)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-02T04:16:23+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "68c98a07939af3bf904c1a2db759236bbec38b96c60e845f709364b682d4f3ec",
+    "source_pdf_sha256": "39479154baa9ba9ccc5ac52a54ec010cc29d243ec5b81cd313739f41a1cc27f6",
+    "pdf_size": 3175902,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-02T04:16:23+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 3,
+      "depth": 1,
+      "ratio": 0.842
+    }
+  }
+}

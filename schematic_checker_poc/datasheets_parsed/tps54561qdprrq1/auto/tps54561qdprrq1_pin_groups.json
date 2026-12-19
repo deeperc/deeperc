@@ -1,0 +1,231 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Supply Voltage (VDD)",
+      "pin_type": "power",
+      "example_pins": [
+        "VDD"
+      ],
+      "applies_to": "VDD pin - input supply voltage",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 65.0,
+      "supply_min": 4.5,
+      "supply_max": 60.0,
+      "supply_abs_max": 65.0,
+      "supply_rail_name": "VDD",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "GND"
+      ],
+      "applies_to": "GND pin and thermal pad",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Enable Input (EN)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "EN"
+      ],
+      "applies_to": "EN pin - enable control with internal pullup",
+      "VIH_min": 1.1,
+      "VIL_max": 1.3,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 8.4,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Electrical Characteristics - Enable and UVLO",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Feedback Input (FB)",
+      "pin_type": "analog",
+      "example_pins": [
+        "FB"
+      ],
+      "applies_to": "FB pin - feedback voltage input to error amplifier",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Compensation Output (COMP)",
+      "pin_type": "analog",
+      "example_pins": [
+        "COMP"
+      ],
+      "applies_to": "COMP pin - error amplifier output for frequency compensation",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Soft-Start/Tracking Input (SS/TR)",
+      "pin_type": "analog",
+      "example_pins": [
+        "SS/TR"
+      ],
+      "applies_to": "SS/TR pin - soft-start and tracking control",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Timing Resistor/Clock Input (RT/CLK)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "RT/CLK"
+      ],
+      "applies_to": "RT/CLK pin - frequency setting resistor or external clock synchronization",
+      "VIH_min": 1.55,
+      "VIL_max": 1.2,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Electrical Characteristics - External Clock (RT/CLK Pin)",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Switch Node (SW)",
+      "pin_type": "power",
+      "example_pins": [
+        "SW"
+      ],
+      "applies_to": "SW pin - high-side MOSFET source and switching node",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 65.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Bootstrap Voltage (BOOT)",
+      "pin_type": "power",
+      "example_pins": [
+        "BOOT"
+      ],
+      "applies_to": "BOOT pin - bootstrap capacitor connection for high-side gate drive",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 8.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings (BOOT-SW voltage)"
+    },
+    {
+      "group_name": "Power Good Output (PWRGD)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "PWRGD"
+      ],
+      "applies_to": "PWRGD pin - open-drain power-good signal output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    }
+  ],
+  "default_group": "Feedback Input (FB)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T15:04:04+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "e84652e0543856a46822507c4c897e93fad1b64b68cf96f39aa21a2bebd04ddb",
+    "source_pdf_sha256": "b976d6220ad81ca551f903d904fc4351029ec4294a9cc95a81b70318ddb6e2d6",
+    "pdf_size": 2096065,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T15:04:04+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

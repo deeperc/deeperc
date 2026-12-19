@@ -44,14 +44,18 @@ from steps import (
     step_06_power,
     step_07_confirm,
     step_08_checker,          # RailProvenance ctor; the checkers dispatch via checker_registry
+    step_08d_peripheral_checker,  # _is_passive_refdes: TODO-259 fallback passive test
     step_10_report,
 )
 from steps import extractors
+from steps import datasheet_finder  # TODO-675: the one shared name finder
+from steps import part_bindings  # TODO-724: bound parts take their bound stem's PDF
 from steps import rail_map as rail_map_mod
 from steps import passive_traversal
 from steps.passive_traversal import Confidence
 from steps import checker_registry as reg
 from steps import package_key
+from steps import part_class as part_class_mod
 
 logger = logging.getLogger(__name__)
 
@@ -190,9 +194,15 @@ class PipelineContext:
     rail_provenance: dict = field(default_factory=dict)
     pin_specs: dict = field(default_factory=dict)
     seen_parts: dict = field(default_factory=dict)
+    # TODO-690 D3: pin groups of power-only parts served from the cache; read by the
+    # supply adapter only (never by the signal checker), a kept part's entry wins.
+    power_only_groups: dict = field(default_factory=dict)
     extraction_metadata: dict = field(default_factory=dict)
     not_checked_parts: list = field(default_factory=list)  # TODO-554: step_08 NON_IC_PART disclosure
     not_checked_pins: list = field(default_factory=list)  # TODO-556 decision 19: step_08b OWN_SUPPLY_PIN
+    rail_pin_specs: dict = field(default_factory=dict)  # TODO-764 F1: specs of pins on rail nets
+    part_keys: dict = field(default_factory=dict)  # TODO-259: refdes -> extraction_metadata key
+    served_from: dict = field(default_factory=dict)  # TODO-259: refdes -> {source, field}
 
 
 def _step(n: str, msg: str) -> None:
@@ -239,13 +249,21 @@ def _find_pdf_recursive(part_number: str) -> str | None:
         for f in filenames:
             if f.lower().endswith(".pdf"):
                 pdfs.append((f, os.path.join(dirpath, f)))
-    base_mpn = step_03_resolver.BASE_SUFFIX_RE.sub("", part_number)
-    for name, path in pdfs:
-        if base_mpn.lower() in name.lower():
-            return path
-    for name, path in pdfs:
-        if part_number.lower() in name.lower():
-            return path
+    # TODO-724: an explicitly bound part takes its bound stem's PDF, first and
+    # exclusively, so this finder agrees with find_cached_dir_for_part.
+    bound, bound_path = part_bindings.bound_pdf(part_number, [path for _, path in pdfs])
+    if bound:
+        return bound_path
+    # TODO-675: the shared deterministic finder (exact / longest prefix / unique
+    # containing name; ties and passive values bind nothing) -- never walk order.
+    # The STM32 family tier below runs only after a clean miss.
+    hit, outcome = datasheet_finder.pick_path(
+        part_number, [path for _, path in pdfs], step_03_resolver.BASE_SUFFIX_RE,
+        lambda p: os.path.splitext(os.path.basename(p))[0])
+    if hit is not None:
+        return hit
+    if outcome == datasheet_finder.AMBIGUOUS or datasheet_finder.is_value_shaped(part_number):
+        return None
     part_upper = part_number.upper()
     matched_files: set[str] = set()
     for name, path in pdfs:
@@ -376,6 +394,137 @@ def _load_cached_pin_groups_for_doc(doc: dict, pdf_stem: str) -> dict | None:
     return step_03_resolver.load_cached_pin_groups(None, stem=pdf_stem)
 
 
+# ── Step 03 per-part resolution (shipped string, then TODO-259 fallback) ──────
+
+# TODO-259 (Rulings D5): shipped part strings that name no part. Such parts
+# never share a memo entry or an extraction_metadata key with each other.
+_PLACEHOLDER_PART_NUMBERS = frozenset({"", "~"})
+
+
+def _placeholder_key(refdes: str, board_part_strings: set) -> str:
+    """The extraction_metadata / memo key of an unserved placeholder part:
+    "~refdes:<refdes>", with "#" appended until it equals no part_number on
+    the board, so it cannot collide with a real part string (TODO-259 D5)."""
+    key = f"~refdes:{refdes}"
+    while key in board_part_strings:
+        key += "#"
+    return key
+
+
+def _resolve_shipped(comp, memo_key, part_key, resolve_memo, resolve_err_memo,
+                     refresh_wanted, resolved, resolve_errors, resolver_provenance,
+                     short_mpn_values) -> None:
+    """The shipped string's resolution, unchanged: per-board memo, the TODO-362
+    warm-cache shortcut, then resolve_and_parse. memo_key is the shipped string
+    stripped, or a placeholder part's own key (TODO-259 D5)."""
+    if memo_key in resolve_memo:
+        doc = resolve_memo[memo_key]
+        resolved[comp.refdes] = doc
+        comp.resolved_mpn = doc.get("resolved_mpn") if doc else None
+        if doc is not None:
+            resolver_provenance[comp.refdes] = doc.get("resolver", "none")
+        else:
+            resolve_errors[comp.refdes] = resolve_err_memo[memo_key]
+            resolver_provenance[comp.refdes] = "none"
+        return
+
+    # TODO-362 Phase 1: PDF-optional warm-cache shortcut, tried before the
+    # unconditional resolve_and_parse below. A hit skips resolve_and_parse's
+    # PDF-find (bucket C) and PDF-parse (bucket B .md read) entirely.
+    warm_doc = _try_warm_cache_shortcut(comp.part_number, refresh_wanted)
+    if warm_doc is not None:
+        resolve_memo[memo_key] = warm_doc
+        resolved[comp.refdes] = warm_doc
+        comp.resolved_mpn = warm_doc.get("resolved_mpn")
+        resolver_provenance[comp.refdes] = warm_doc.get("resolver", "none")
+        return
+
+    try:
+        doc = step_03_resolver.resolve_and_parse(comp.part_number)
+        resolve_memo[memo_key] = doc
+        resolved[comp.refdes] = doc
+        comp.resolved_mpn = doc.get("resolved_mpn")
+        resolver_provenance[comp.refdes] = doc.get("resolver", "none")
+    except FileNotFoundError as e:
+        msg = str(e)
+        if "is too short to be a real MPN" in msg:
+            short_mpn_values.append(part_key)
+        elif msg.startswith("No datasheet found for"):
+            # LT-21: drop the "PDFs searched: [...]" directory listing from
+            # stdout — `msg` (stored below) keeps it for any file-side logging.
+            print(_format_no_datasheet_warning(part_key), file=sys.stderr)
+        else:
+            print(f"[STEP 03] WARNING: {msg}", file=sys.stderr)
+        resolve_memo[memo_key] = None
+        resolve_err_memo[memo_key] = msg
+        resolved[comp.refdes] = None
+        resolve_errors[comp.refdes] = msg
+        resolver_provenance[comp.refdes] = "none"
+
+
+# TODO-113 (Rulings batch 4, decision 1, D1/D4): passive gate in front of live
+# extraction. Not an era member (pipeline.py is not in CHECKER_SOURCE_FILES).
+# It only ever suppresses a live run_extractor call.
+_PASSIVE_REFDES_RE = re.compile(r"^(C|R|L|FB)\d")
+
+
+def _is_gated_passive(comp) -> bool:
+    """True when comp must not be sent to live extraction: its refdes is C, R,
+    L or FB immediately followed by a digit AND part_class.classify_part gives
+    it no class (a jumper or resistor network is classed, so it is not gated)."""
+    return (_PASSIVE_REFDES_RE.match(comp.refdes or "") is not None
+            and part_class_mod.classify_part(comp) is None)
+
+
+def _try_fallback_fields(comp, fallback_memo: dict):
+    """TODO-259 (Rulings D1-D3): the first of comp.fallback_fields (already in
+    D2 order, DNP / empty / equal-to-shipped values left out by the parser)
+    that the cache serves, as ((source, field, value), doc); else None. Each
+    string goes through step_03_resolver.resolve_cache_only — never a live
+    vendor call or extraction."""
+    for source, field_name, value in comp.fallback_fields:
+        if value not in fallback_memo:
+            fallback_memo[value] = step_03_resolver.resolve_cache_only(value)
+        doc = fallback_memo[value]
+        if doc is not None:
+            return (source, field_name, value), doc
+    return None
+
+
+def _power_only_metadata(doc: dict, pin_groups_result: dict, part: str) -> dict:
+    """TODO-690 D3: the extraction_metadata entry of a power-only part served from
+    the cache: the same shape and fields as a kept part's entry in run_board."""
+    validated_groups = step_05_validator.validate_pin_groups(part, pin_groups_result)
+    groups_meta = []
+    for g in pin_groups_result.get("pin_groups", []):
+        gname = g.get("group_name", "")
+        vspec = validated_groups.get(gname)
+        groups_meta.append({
+            "group_name": gname,
+            "pin_type": g.get("pin_type"),
+            "applies_to": g.get("applies_to"),
+            "example_pins": g.get("example_pins", []),
+            "VIH_min": g.get("VIH_min"),
+            "absolute_max_voltage": g.get("absolute_max_voltage"),
+            "signal_score": vspec.signal_score if vspec else 0,
+            "confidence": vspec.confidence if vspec else "low",
+        })
+    prov = pin_groups_result.get("provenance", {})
+    return {
+        "pdf_path": doc["pdf_path"],
+        "mineru_used": doc["mineru_used"],
+        "extraction_method": "whole_part_groups",
+        "pin_groups": groups_meta,
+        "source_hash": prov.get("source_hash"),
+        "extractor_fingerprint_sha256": (prov.get("extractor_fingerprint") or {}).get("sha256"),
+        "cache_body_sha256": pin_groups_result.get("cache_body_sha256"),
+        "doc_identity": prov.get("doc_identity"),
+        "cache_currency": pin_groups_result.get("cache_currency"),
+        "cache_tier": pin_groups_result.get("cache_tier"),
+        "cache_stem": _pdf_stem_for_doc(doc),
+    }
+
+
 # ── Assembly ────────────────────────────────────────────────────────────────────
 
 def run_board(ctx: PipelineContext):
@@ -383,6 +532,10 @@ def run_board(ctx: PipelineContext):
     success, or a PipelineFailure on a fatal step (parse / rail-map / confirm /
     signal-check / report). Does NOT raise, sys.exit, or compute an exit code — failure
     PRESENTATION is the driver's job (see PipelineFailure)."""
+    # TODO-679 D3: the default (module-loaded) KB must not be empty; a caller-supplied
+    # KB (ctx.peripheral_kb) is never checked.
+    if ctx.peripheral_kb is None and not _PERIPHERAL_KB:
+        return PipelineFailure("internal", "08d", f"ERROR: KB empty or missing: {_KB_ROOT}")
     configure_resolver(ctx.datasheets_dir, staging=ctx.staging)
     # Resolve the KB into the context so the registry's peripheral adapter reads it.
     ctx.peripheral_kb = ctx.peripheral_kb if ctx.peripheral_kb is not None else _PERIPHERAL_KB
@@ -433,13 +586,20 @@ def run_board(ctx: PipelineContext):
     _mark("02_parse")
 
     # ── Step 3: Resolve datasheets ──────────────────────────────────────────
-    # Only process components that appear on signal nets (skip pure connectors)
+    # Only process components that appear on signal nets (skip pure connectors).
+    # A part with only power-typed pins is not queued here either; TODO-690 looks it
+    # up in the caches alone, after the extraction loop, for the supply check only.
     signal_refdes: set[str] = set()
     for net in ir.nets:
         for refdes, _ in net.pins:
             signal_refdes.add(refdes)
 
     receiver_components: list[step_02_parser.ComponentIR] = []
+    # TODO-690 D1: parts whose every wired pin is power-typed and whose part_number is
+    # not connector-like. They are never queued for resolution or extraction and never
+    # reach the signal checker; after the resolve and load loops each is looked up in
+    # the caches only, for the supply check alone.
+    power_only_components: list[step_02_parser.ComponentIR] = []
     for comp in ir.components:
         if comp.refdes in signal_refdes:
             has_non_power_pin = any(
@@ -450,21 +610,22 @@ def run_board(ctx: PipelineContext):
             )
             if has_non_power_pin and comp.part_number not in {"Connector_2Pin"}:
                 receiver_components.append(comp)
-            elif not has_non_power_pin and not _CONNECTOR_LIKE_PART_RE.search(
-                    comp.part_number or ""):
-                # TODO-380 Phase 2 (d) / TODO-381 visibility mitigation: this
-                # part is dropped from resolution entirely (never queued --
-                # root cause 2 of the confirmed_local fail-open, TODO-380
-                # Phase 1 recon) because every wired pin is power-typed, yet
-                # its part_number doesn't look like the connector/mechanical
-                # part this filter's own comment assumes (e.g. a 2-pin supply
-                # supervisor with only GND+VCC wired -- MAX16150AUT+T /
-                # TPS3840PL30DBVR on jetson som_power.net). Debug-only, no
-                # behavior change.
+            elif (not has_non_power_pin
+                    and comp.part_number != "Connector_2Pin"
+                    and not _CONNECTOR_LIKE_PART_RE.search(comp.part_number or "")):
+                # TODO-380 Phase 2 (d) / TODO-381, amended by TODO-690: this part is
+                # not queued for resolution (every wired pin is power-typed, yet its
+                # part_number is not a recognized connector pattern, e.g. a 2-pin
+                # supply supervisor with only GND+VCC wired -- MAX16150AUT+T /
+                # TPS3840PL30DBVR on jetson som_power.net). It is looked up in the
+                # caches only, below, so the supply check can use cached limits; it
+                # gets no signal endpoints.
+                power_only_components.append(comp)
                 logger.debug(
-                    "[STEP 03] %s (%s) dropped from resolution: only "
+                    "[STEP 03] %s (%s) not queued for resolution: only "
                     "power-typed pins wired, not a recognized connector "
-                    "pattern", comp.refdes, comp.part_number)
+                    "pattern; cache-only lookup for the supply check follows",
+                    comp.refdes, comp.part_number)
 
     resolved: dict[str, dict | None] = {}          # keyed by refdes
     resolve_errors: dict[str, str] = {}
@@ -493,51 +654,52 @@ def run_board(ctx: PipelineContext):
     # refuse a --refresh-requested stem — a refresh needs a real PDF parse,
     # which the shortcut deliberately skips.
     _refresh_wanted = frozenset(s.strip().lower() for s in ctx.refresh_stems)
+    # TODO-259 (Rulings D4/D5): refdes -> the key this part's extraction_metadata
+    # entry (and seen_parts entry) is stored under. The shipped part_number for
+    # every part except (a) one served by a part-number field fallback, keyed by
+    # the fallback string, and (b) an unserved placeholder ("~" or empty), keyed
+    # by _placeholder_key(refdes). served_from: refdes -> {source, field} for (a).
+    part_keys: dict[str, str] = {}
+    served_from: dict[str, dict] = {}
+    _fallback_memo: dict[str, dict | None] = {}   # fallback string -> doc | None
+    _board_part_strings = {c.part_number for c in ir.components}
     for comp in receiver_components:
         part_key = comp.part_number.strip()
-        if part_key in _resolve_memo:
-            doc = _resolve_memo[part_key]
-            resolved[comp.refdes] = doc
-            comp.resolved_mpn = doc.get("resolved_mpn") if doc else None
-            if doc is not None:
-                resolver_provenance[comp.refdes] = doc.get("resolver", "none")
-            else:
-                resolve_errors[comp.refdes] = _resolve_err_memo[part_key]
-                resolver_provenance[comp.refdes] = "none"
+        if part_key in _PLACEHOLDER_PART_NUMBERS:
+            # D5: no memo entry shared with other placeholder parts.
+            memo_key = _placeholder_key(comp.refdes, _board_part_strings)
+            part_keys[comp.refdes] = memo_key
+        else:
+            memo_key = part_key
+            part_keys[comp.refdes] = comp.part_number
+        _resolve_shipped(comp, memo_key, part_key, _resolve_memo, _resolve_err_memo,
+                         _refresh_wanted, resolved, resolve_errors,
+                         resolver_provenance, _short_mpn_values)
+        if resolved.get(comp.refdes) is not None:
             continue
-
-        # TODO-362 Phase 1: PDF-optional warm-cache shortcut, tried before the
-        # unconditional resolve_and_parse below. A hit skips resolve_and_parse's
-        # PDF-find (bucket C) and PDF-parse (bucket B .md read) entirely.
-        warm_doc = _try_warm_cache_shortcut(comp.part_number, _refresh_wanted)
-        if warm_doc is not None:
-            _resolve_memo[part_key] = warm_doc
-            resolved[comp.refdes] = warm_doc
-            comp.resolved_mpn = warm_doc.get("resolved_mpn")
-            resolver_provenance[comp.refdes] = warm_doc.get("resolver", "none")
+        # TODO-259 (Rulings D1-D3): fallback only, non-passive only, cache-only.
+        if not comp.fallback_fields or step_08d_peripheral_checker._is_passive_refdes(
+                comp.refdes, comp):
             continue
-
-        try:
-            doc = step_03_resolver.resolve_and_parse(comp.part_number)
-            _resolve_memo[part_key] = doc
-            resolved[comp.refdes] = doc
-            comp.resolved_mpn = doc.get("resolved_mpn")
-            resolver_provenance[comp.refdes] = doc.get("resolver", "none")
-        except FileNotFoundError as e:
-            msg = str(e)
-            if "is too short to be a real MPN" in msg:
-                _short_mpn_values.append(part_key)
-            elif msg.startswith("No datasheet found for"):
-                # LT-21: drop the "PDFs searched: [...]" directory listing from
-                # stdout — `msg` (stored below) keeps it for any file-side logging.
-                print(_format_no_datasheet_warning(part_key), file=sys.stderr)
-            else:
-                print(f"[STEP 03] WARNING: {msg}", file=sys.stderr)
-            _resolve_memo[part_key] = None
-            _resolve_err_memo[part_key] = msg
-            resolved[comp.refdes] = None
-            resolve_errors[comp.refdes] = msg
-            resolver_provenance[comp.refdes] = "none"
+        hit = _try_fallback_fields(comp, _fallback_memo)
+        if hit is None:
+            continue
+        (source, field_name, value), doc = hit
+        resolved[comp.refdes] = doc
+        resolve_errors.pop(comp.refdes, None)
+        resolver_provenance[comp.refdes] = doc.get("resolver", "none")
+        part_keys[comp.refdes] = value
+        served_from[comp.refdes] = {"source": source, "field": field_name}
+        # TODO-764 F6: the part number the fallback served, so effective_mpn (and the
+        # peripheral KB lookup) read it and not the shipped "~". The printed part
+        # string (comp.part_number) stays as shipped.
+        comp.resolved_mpn = doc.get("resolved_mpn") or value
+    ctx.part_keys = part_keys
+    ctx.served_from = served_from
+    # TODO-666 D1: carry each part's key on its ComponentIR for the checkers/report.
+    for comp in receiver_components:
+        if comp.refdes in part_keys:
+            comp.part_key = part_keys[comp.refdes]
     if _short_mpn_values:
         print(_format_short_mpn_warning(_short_mpn_values), file=sys.stderr)
     _step("03", f"Resolved {sum(1 for v in resolved.values() if v is not None)} datasheet(s)")
@@ -564,8 +726,9 @@ def run_board(ctx: PipelineContext):
     except rail_map_mod.RailMapError as e:
         return PipelineFailure("internal", "06", f"RAIL-MAP ERROR: {e}")
     except Exception as e:
-        print(f"[STEP 06] ERROR: {e}", file=sys.stderr)
-        power_rails, ground_nets = [], []
+        # TODO-679 D2: never continue with empty rail/ground lists.
+        return PipelineFailure(
+            "internal", "06", f"ERROR: step 06 failed: {type(e).__name__}: {e}")
     ir.ground_nets = ground_nets
     ir.power_nets = [r.net_name for r in power_rails]
     power_rails_for_confirm = [
@@ -633,6 +796,9 @@ def run_board(ctx: PipelineContext):
 
     # ── Steps 4a + 4b + 5: Per-part group extraction (Option E) ─────────────
     pin_specs: dict[tuple[str, str], step_05_validator.ValidatedPinSpec] = {}
+    # TODO-764 F1: the same specs for pins on rail nets, kept apart so pin_specs (the
+    # signal checkers' input) is unchanged; read by step_08's rail-pin check.
+    rail_pin_specs: dict[tuple[str, str], step_05_validator.ValidatedPinSpec] = {}
     extraction_metadata: dict = {}
     seen_parts: dict[str, dict | None] = {}  # part_number → pin_groups_result
     # d2 --refresh (TODO-367): _refresh_wanted itself now computed above, before
@@ -641,9 +807,14 @@ def run_board(ctx: PipelineContext):
     # (typo'd) name is a clear error below, never a silent no-op.
     _refresh_matched: set[str] = set()
     _stems_seen: set[str] = set()
+    # TODO-113 D1: pin groups are shared per part key, so live extraction for a
+    # key is skipped only when EVERY queued component with that key is gated.
+    _ungated_keys: set[str] = {
+        part_keys.get(c.refdes, c.part_number)
+        for c in receiver_components if not _is_gated_passive(c)}
 
     for comp in receiver_components:
-        part = comp.part_number
+        part = part_keys.get(comp.refdes, comp.part_number)  # TODO-259 D5
         doc = resolved.get(comp.refdes)
 
         if doc is None:
@@ -668,6 +839,22 @@ def run_board(ctx: PipelineContext):
             if cached:
                 print(f"[STEP 04b] Using cached pin groups for {part}")
                 pin_groups_result = cached
+            elif doc.get("cache_only"):
+                # TODO-259 D3: a fallback string is never extracted live.
+                pin_groups_result = None
+            elif step_03_resolver.cache_was_unreadable(pdf_stem):
+                # TODO-753 (G1): a damaged pin-groups cache ends like a manifest
+                # refusal: no live extractor call, nothing written to staging.
+                print(f"[STEP 04b] Skipping live extraction for {part}: its "
+                      f"pin-groups cache ({pdf_stem}) is unreadable — part "
+                      "will report UNRESOLVABLE")
+                pin_groups_result = None
+            elif part not in _ungated_keys:
+                # TODO-113 D1: passive gate; same outcome as the cache_only
+                # branch above (no extraction ran for this part).
+                print(f"[STEP 04b] Skipping live extraction for {part}: "
+                      f"unclassed passive ({comp.refdes})")
+                pin_groups_result = None
             else:
                 if force_refresh:
                     print(f"[STEP 04b] --refresh: re-extracting {part} ({pdf_stem})")
@@ -740,6 +927,10 @@ def run_board(ctx: PipelineContext):
                 # stem, and that is what promote_staged.py operates on).
                 "cache_stem": _pdf_stem_for_doc(doc),
             }
+            # TODO-259 D4: which part-number field served this part (new
+            # optional key; absent when the shipped string served it).
+            if comp.refdes in served_from:
+                extraction_metadata[part]["served_from"] = dict(served_from[comp.refdes])
             if _tw and comp.refdes in _traced_refdes:
                 _cache_hit = bool(_load_cached_pin_groups_for_doc(doc, pdf_stem))
                 _tw.write_trace(
@@ -762,10 +953,10 @@ def run_board(ctx: PipelineContext):
             if (pin_low in {"vdd", "vcc", "gnd", "vss"}
                     or pin_low.startswith("vcc")
                     or pin_low.startswith("vdd")
-                    or pin.net in ir.power_nets
                     or pin.net in ir.ground_nets
                     or not pin.net):
                 continue
+            on_rail = pin.net in ir.power_nets
 
             raw_group = step_04b_extractor.resolve_pin_spec_from_groups(
                 pin_id=pin.pin_id,
@@ -793,15 +984,76 @@ def run_board(ctx: PipelineContext):
                     # step_05 matches a rail by pin name or symbol name.
                     rails=[(p.pin_name, confirmed_voltages.get(p.net),
                             getattr(p, "symbol_name", "")) for p in comp.pins],
+                    # TODO-718: fields the cache gate refused (set only while it enforces).
+                    gate_refused=raw_group.get("cache_gate_refused"),
                 )
+                # TODO-659: carry the group's citations (verdict-inert) to the row build.
+                spec.citations = raw_group.get("citations") or {}
+                spec.expr_fields = frozenset(
+                    f for f in ("VIH_min", "absolute_max_voltage")
+                    if isinstance(raw_group.get(f + "_expr"), str)
+                    and raw_group.get(f + "_expr").strip()
+                    and not raw_group.get(f + "_alts"))
                 spec.pin_type_exact, spec.open_drain = (
                     step_04b_extractor.pin_match_meta(
                         pin.pin_id, pin.pin_name, pin_groups_result,
                         symbol_name=getattr(pin, "symbol_name", ""), part_pins=part_pins,
                         package=package))
-                pin_specs[(comp.refdes, pin.pin_name)] = spec
+                (rail_pin_specs if on_rail else pin_specs)[(comp.refdes, pin.pin_name)] = spec
+
+    # ── TODO-690: power-only parts, cache-only lookup for the supply check ──
+    power_only_groups: dict[str, dict] = {}
+    _power_only_memo: dict[str, dict | None] = {}   # shipped string -> doc | None
+    for comp in power_only_components:
+        shipped = comp.part_number
+        part, hit_from, doc = shipped, None, None
+        if shipped.strip() not in _PLACEHOLDER_PART_NUMBERS:
+            if shipped in seen_parts or shipped in extraction_metadata \
+                    or shipped in power_only_groups:
+                # an entry exists under the shipped string. Only a kept part's FAILED
+                # resolution (no seen_parts entry, extraction_metadata resolved False)
+                # lets the part's own fallback fields be tried (TODO-690 fix D2).
+                failed_only = (shipped not in seen_parts
+                               and shipped not in power_only_groups
+                               and extraction_metadata.get(shipped, {}).get("resolved") is False)
+                if not failed_only:
+                    continue
+            else:
+                if shipped not in _power_only_memo:
+                    _power_only_memo[shipped] = step_03_resolver.resolve_cache_only(shipped)
+                doc = _power_only_memo[shipped]
+        if doc is None and comp.fallback_fields and not step_08d_peripheral_checker\
+                ._is_passive_refdes(comp.refdes, comp):
+            fb = _try_fallback_fields(comp, _fallback_memo)
+            if fb is not None:
+                (source, field_name, value), doc = fb
+                existing = seen_parts.get(value) or power_only_groups.get(value)
+                if existing and existing.get("pin_groups"):
+                    # TODO-690 fix D1: the entry exists with groups; share it, load
+                    # nothing, leave the groups and the metadata entry as they are.
+                    comp.part_key = value
+                    comp.resolved_mpn = doc.get("resolved_mpn") or value  # TODO-764 F6
+                    continue
+                if (value in seen_parts or value in extraction_metadata
+                        or value in power_only_groups):
+                    doc = None   # an entry without groups: no part_key, same row
+                else:
+                    part, hit_from = value, {"source": source, "field": field_name}
+        if doc is None:
+            continue
+        cached = _load_cached_pin_groups_for_doc(doc, _pdf_stem_for_doc(doc))
+        if not cached or not cached.get("pin_groups"):
+            continue   # a miss: no entry anywhere, the row stays UNRESOLVABLE
+        power_only_groups[part] = cached
+        extraction_metadata[part] = _power_only_metadata(doc, cached, part)
+        if hit_from:
+            extraction_metadata[part]["served_from"] = hit_from
+            comp.part_key = part
+            comp.resolved_mpn = doc.get("resolved_mpn") or part  # TODO-764 F6
+    ctx.power_only_groups = power_only_groups
 
     ctx.pin_specs = pin_specs
+    ctx.rail_pin_specs = rail_pin_specs
     ctx.seen_parts = seen_parts
     ctx.extraction_metadata = extraction_metadata
 

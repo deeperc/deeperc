@@ -1,0 +1,909 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Power Supply Input",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VDD"
+      ],
+      "applies_to": "VDD pin - positive PoE input power rail",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 100.0,
+      "supply_min": 0.0,
+      "supply_max": 57.0,
+      "supply_abs_max": 100.0,
+      "supply_rail_name": "VDD",
+      "citations": {
+        "supply_min": {
+          "quote": "RTN,VDD 0 57",
+          "page": 4,
+          "section": "6.3 Recommended Operating Conditions",
+          "match": "verbatim"
+        },
+        "supply_max": {
+          "quote": "RTN,VDD 0 57",
+          "page": 4,
+          "section": "6.3 Recommended Operating Conditions",
+          "match": "verbatim"
+        },
+        "supply_abs_max": {
+          "quote": "VDD ,DEN \u20130.3 100",
+          "page": 4,
+          "section": "6.1 Absolute Maximum Ratings",
+          "match": "verbatim"
+        },
+        "absolute_max_voltage": {
+          "quote": "VDD ,DEN \u20130.3 100",
+          "page": 4,
+          "section": "6.1 Absolute Maximum Ratings",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "6.1 Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Ground/Return",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VSS",
+        "?|RTN"
+      ],
+      "applies_to": "VSS and RTN pins - negative power rails",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 100.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "absolute_max_voltage": {
+          "quote": "RTN(2) \u20130.6 100",
+          "page": 4,
+          "section": "6.1 Absolute Maximum Ratings",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "6.1 Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Detection and Enable Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "?|DEN"
+      ],
+      "applies_to": "DEN pin - detection resistor connection and disable control",
+      "VIH_min": 3.0,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 100.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "absolute_max_voltage": {
+          "quote": "VDD ,DEN \u20130.3 100",
+          "page": 4,
+          "section": "6.1 Absolute Maximum Ratings",
+          "match": "verbatim"
+        },
+        "VIH_min": {
+          "quote": "Disablethreshold DENfalling 3 3.7 5 V",
+          "page": 5,
+          "section": "6.5 Electrical Characteristics",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": "6.5 Electrical Characteristics",
+      "abs_max_source": "6.1 Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Classification Current Output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "?|CLS"
+      ],
+      "applies_to": "CLS pin - classification current output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "absolute_max_voltage": {
+          "quote": "Inputvoltage CLS(3) \u20130.3 6.5 V",
+          "page": 4,
+          "section": "6.1 Absolute Maximum Ratings",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "6.1 Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Auxiliary Power Detect Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "?|APD"
+      ],
+      "applies_to": "APD pin - auxiliary power detection input",
+      "VIH_min": 1.4,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 19.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": "APD-RTN",
+      "citations": {
+        "supply_min": {
+          "quote": "Inputvoltagerange APDtoRTN 0 18 V",
+          "page": 4,
+          "section": "6.3 Recommended Operating Conditions",
+          "match": "verbatim",
+          "status": "nulled:na"
+        },
+        "supply_max": {
+          "quote": "Inputvoltagerange APDtoRTN 0 18 V",
+          "page": 4,
+          "section": "6.3 Recommended Operating Conditions",
+          "match": "verbatim",
+          "status": "nulled:na"
+        },
+        "supply_abs_max": {
+          "quote": "Inputvoltage APDtoRTN \u20130.3 19",
+          "page": 4,
+          "section": "6.1 Absolute Maximum Ratings",
+          "match": "layout",
+          "status": "nulled:na"
+        },
+        "absolute_max_voltage": {
+          "quote": "Inputvoltage APDtoRTN \u20130.3 19",
+          "page": 4,
+          "section": "6.1 Absolute Maximum Ratings",
+          "match": "layout"
+        },
+        "VIH_min": {
+          "quote": "V V rising,measuretoV 1.4 1.5 1.6",
+          "page": 5,
+          "section": "6.5 Electrical Characteristics",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": "6.5 Electrical Characteristics",
+      "abs_max_source": "6.1 Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Converter Disable Output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "?|CDB"
+      ],
+      "applies_to": "CDB pin - active low open-drain converter disable output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.5,
+      "absolute_max_voltage": 100.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": "CDB-RTN",
+      "citations": {
+        "supply_min": {
+          "quote": "CDB,T2PtoRTN 0 57",
+          "page": 4,
+          "section": "6.3 Recommended Operating Conditions",
+          "match": "verbatim",
+          "status": "nulled:na"
+        },
+        "supply_max": {
+          "quote": "CDB,T2PtoRTN 0 57",
+          "page": 4,
+          "section": "6.3 Recommended Operating Conditions",
+          "match": "verbatim",
+          "status": "nulled:na"
+        },
+        "supply_abs_max": {
+          "quote": "[CDB,T2P]toRTN \u20130.3 100",
+          "page": 4,
+          "section": "6.1 Absolute Maximum Ratings",
+          "match": "verbatim",
+          "status": "nulled:na"
+        },
+        "absolute_max_voltage": {
+          "quote": "[CDB,T2P]toRTN \u20130.3 100",
+          "page": 4,
+          "section": "6.1 Absolute Maximum Ratings",
+          "match": "verbatim"
+        },
+        "VOL_max": {
+          "quote": "Outputlowvoltage CDB RTN CDB 0.27 0.5 V",
+          "page": 6,
+          "section": null,
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "6.1 Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Type 2 PSE Indication Output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "?|T2P"
+      ],
+      "applies_to": "T2P pin - active low type 2 PSE indicator output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.6,
+      "absolute_max_voltage": 100.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": "T2P-RTN",
+      "citations": {
+        "supply_min": {
+          "quote": "CDB,T2PtoRTN 0 57",
+          "page": 4,
+          "section": "6.3 Recommended Operating Conditions",
+          "match": "verbatim",
+          "status": "nulled:na"
+        },
+        "supply_max": {
+          "quote": "CDB,T2PtoRTN 0 57",
+          "page": 4,
+          "section": "6.3 Recommended Operating Conditions",
+          "match": "verbatim",
+          "status": "nulled:na"
+        },
+        "supply_abs_max": {
+          "quote": "[CDB,T2P]toRTN \u20130.3 100",
+          "page": 4,
+          "section": "6.1 Absolute Maximum Ratings",
+          "match": "verbatim",
+          "status": "nulled:na"
+        },
+        "absolute_max_voltage": {
+          "quote": "[CDB,T2P]toRTN \u20130.3 100",
+          "page": 4,
+          "section": "6.1 Absolute Maximum Ratings",
+          "match": "verbatim"
+        },
+        "VOL_max": {
+          "quote": "V Outputlowvoltage T2P 0.26 0.6 V",
+          "page": 6,
+          "section": null,
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "6.1 Absolute Maximum Ratings"
+    }
+  ],
+  "default_group": null,
+  "extraction_meta": {
+    "extractor": "haiku_pdfplumber",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-11-28T01:59:16+00:00",
+    "schema_version": 1,
+    "pin_numbers_removed": {
+      "date": "2026-11-27",
+      "pairs_rewritten": 8,
+      "entries_dropped_as_duplicates": 0,
+      "reason": "NUMBER|NAME pin numbers from a fresh extraction are uncited and unvalidated; rewritten to ?|NAME before the document check (TODO-225)"
+    },
+    "pin_numbers_checked": {
+      "date": "2026-11-27",
+      "checker": [
+        {
+          "module": "steps/pin_number_check.py",
+          "sha256": "30f0344efafbb9bf2a40bc3d84edd7e1bc580b1cb746326c675a7c5783a1f790"
+        },
+        {
+          "module": "steps/package_key.py",
+          "sha256": "b6c2ef0b447f7e421615741905fcf0c17b53f1c4989ebbd162fe88cedc2c3e1c"
+        }
+      ],
+      "pdf": {
+        "path": "netlist_corpus/datasheets/ti/TPS2378DDA.pdf",
+        "sha256": "b02cbdaed9dbf26a50a0a7e52c46ceecfe63c6e8072006b27212ed532da4b7b5"
+      },
+      "packages": [
+        "SOIC-6"
+      ],
+      "restored": [],
+      "counts": {
+        "confirmed": 0,
+        "contradicted": 0,
+        "not_shown": 8,
+        "no_table": 0
+      }
+    }
+  },
+  "provenance": {
+    "source_hash": "65c0f7b4869be7cfc625396c655ae402cd18c3b0ea3c1651a6089d41ad43c7ba",
+    "source_pdf_sha256": "b02cbdaed9dbf26a50a0a7e52c46ceecfe63c6e8072006b27212ed532da4b7b5",
+    "pdf_size": 1904203,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-11-28T01:59:16+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    },
+    "extractor_fingerprint": {
+      "fields": {
+        "model": "claude-haiku-4-5-20251001",
+        "temperature_sent": 0,
+        "thinking": "NONE",
+        "max_tokens": 16384,
+        "template_sha256": "7aea41e93251d1a541160ba64e2960c9cdcf84e4ce0dfbc13d6c38282dc5e94d",
+        "slice": {
+          "SLICE_THRESHOLD_CHARS": 390000,
+          "_FRONT_CHARS": 8000,
+          "_WINDOW_CHARS": 5000,
+          "_DENSITY_PROBE": 3500,
+          "_SUPPLY_WINDOW_CHARS": 3000,
+          "_ABS_MAX_RE": {
+            "pattern": "absolute\\s+maximum\\s+ratings?",
+            "flags": 34
+          },
+          "_DC_CHAR_RE": {
+            "pattern": "(dc\\s+characteristics|dc\\s+electrical\\s+characteristics|electrical\\s+characteristics)",
+            "flags": 34
+          },
+          "_SUPPLY_NAME_RE": {
+            "pattern": "\\b(IOVDD|DVDD|AVDD|VDDA|VDD|AVCC|VCCA|VCC|USB_?VDD)\\b",
+            "flags": 32
+          },
+          "_VRANGE_RE": {
+            "pattern": "\\d\\.\\d+\\s*(?:V\\b|to\\b|[\u2013\\-/]\\s*)\\s*\\d\\.?\\d*|nominal\\s+voltage",
+            "flags": 34
+          }
+        },
+        "input_path": "pdfplumber_full",
+        "glue_version": 1,
+        "draws": 3,
+        "aggregate": "majority_2of3_null_on_disagree; citation=base_replicate; one_entry_alts=plain",
+        "validator_version": "3",
+        "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539"
+      },
+      "sha256": "3a28471514ccd32e802c9542702f1f15db5e80897a1436c47850e7e254f17570"
+    },
+    "pdfplumber_version": "0.11.9",
+    "service_tier": "batch",
+    "request_sha256": "2e7ccd22d58707fddd4f0807ab53792019ea90438910c63a3ca6aba98c7beae9",
+    "input_regime": "whole",
+    "validation": {
+      "validator_version": "3",
+      "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539",
+      "stem": "tps2378ddar",
+      "counts": {
+        "groups": 7,
+        "malformed_groups": 0,
+        "citations": 23,
+        "sibling_fallback": 0,
+        "nulled_a": 0,
+        "nulled_f": 0,
+        "expr_bare_coerced": 0,
+        "expr_bare_moved": 0,
+        "expr_bare_dropped": 0,
+        "expr_railless_nulled": 0,
+        "retyped": 0,
+        "na_nulled": 9,
+        "rating_nulled": 0,
+        "default_group_nulled": 1,
+        "example_pins_blanket_dropped": 0,
+        "example_pins_null_to_empty": 0,
+        "example_pins_malformed": 0
+      },
+      "match": {
+        "verbatim": 21,
+        "layout": 2,
+        "partial": 0,
+        "foreign": 0,
+        "no-quote": 0
+      },
+      "groups_touched": {
+        "a": [],
+        "f": [],
+        "f4": [],
+        "retype": [],
+        "na": [
+          "Auxiliary Power Detect Input",
+          "Converter Disable Output",
+          "Type 2 PSE Indication Output"
+        ],
+        "rating": [],
+        "504": [
+          "default_group:Ground/Return"
+        ]
+      },
+      "nulled": [],
+      "coerced": [],
+      "retyped": [],
+      "b_flags": [
+        {
+          "group": "Auxiliary Power Detect Input",
+          "field": "absolute_max_voltage",
+          "value": 19.0
+        },
+        {
+          "group": "Auxiliary Power Detect Input",
+          "field": "supply_abs_max",
+          "value": 19.0
+        }
+      ],
+      "f_outcomes": [
+        {
+          "group": "Power Supply Input",
+          "index": 0,
+          "field": "absolute_max_voltage",
+          "value": 100.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Power Supply Input",
+          "index": 0,
+          "field": "supply_min",
+          "value": 0.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Power Supply Input",
+          "index": 0,
+          "field": "supply_max",
+          "value": 57.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Power Supply Input",
+          "index": 0,
+          "field": "supply_abs_max",
+          "value": 100.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Ground/Return",
+          "index": 1,
+          "field": "absolute_max_voltage",
+          "value": 100.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Detection and Enable Input",
+          "index": 2,
+          "field": "VIH_min",
+          "value": 3.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Detection and Enable Input",
+          "index": 2,
+          "field": "absolute_max_voltage",
+          "value": 100.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Classification Current Output",
+          "index": 3,
+          "field": "absolute_max_voltage",
+          "value": 6.5,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Auxiliary Power Detect Input",
+          "index": 4,
+          "field": "VIH_min",
+          "value": 1.4,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Auxiliary Power Detect Input",
+          "index": 4,
+          "field": "absolute_max_voltage",
+          "value": 19.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Auxiliary Power Detect Input",
+          "index": 4,
+          "field": "supply_min",
+          "value": 0.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Auxiliary Power Detect Input",
+          "index": 4,
+          "field": "supply_max",
+          "value": 18.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Auxiliary Power Detect Input",
+          "index": 4,
+          "field": "supply_abs_max",
+          "value": 19.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Converter Disable Output",
+          "index": 5,
+          "field": "VOL_max",
+          "value": 0.5,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Converter Disable Output",
+          "index": 5,
+          "field": "absolute_max_voltage",
+          "value": 100.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Converter Disable Output",
+          "index": 5,
+          "field": "supply_min",
+          "value": 0.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Converter Disable Output",
+          "index": 5,
+          "field": "supply_max",
+          "value": 57.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Converter Disable Output",
+          "index": 5,
+          "field": "supply_abs_max",
+          "value": 100.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Type 2 PSE Indication Output",
+          "index": 6,
+          "field": "VOL_max",
+          "value": 0.6,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Type 2 PSE Indication Output",
+          "index": 6,
+          "field": "absolute_max_voltage",
+          "value": 100.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Type 2 PSE Indication Output",
+          "index": 6,
+          "field": "supply_min",
+          "value": 0.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Type 2 PSE Indication Output",
+          "index": 6,
+          "field": "supply_max",
+          "value": 57.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Type 2 PSE Indication Output",
+          "index": 6,
+          "field": "supply_abs_max",
+          "value": 100.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        }
+      ],
+      "majority": {
+        "valid_draws": [
+          1,
+          2,
+          3
+        ],
+        "n_draws": 3,
+        "base_replicate": 1,
+        "base_without_probe": 1,
+        "probe": {
+          "pin": "mj-probe-0|MJ_FALLBACK_PROBE",
+          "dropped": false,
+          "group_per_draw": {
+            "1": "Detection and Enable Input",
+            "2": "Detection and Enable Input",
+            "3": "Detection and Enable Input"
+          },
+          "agreement": {
+            "1": 8,
+            "2": 8,
+            "3": 8
+          },
+          "base_changed": false
+        },
+        "supply_set": {
+          "kept": [],
+          "nulled": []
+        },
+        "pin_list": {
+          "size": 8,
+          "source": "union_example_pins",
+          "entries_per_replicate": {
+            "1": 8,
+            "2": 8,
+            "3": 8
+          }
+        },
+        "counts": {
+          "DISAGREE": 0,
+          "GROUP-SPLIT": 0,
+          "GROUP-SPLIT_valued": 0,
+          "GROUP-NOVOTE": 0,
+          "GROUP-NOVOTE_valued": 0,
+          "SUPPLY-SET-KEPT": 0,
+          "SUPPLY-SET-NULL": 0,
+          "SUPPLY-SET-NULL_valued": 0,
+          "nulled_disagree": 0,
+          "nulled_majority": 0,
+          "vote_raw_string": 0,
+          "citation_from_other_replicate": 0,
+          "base_unresolved_pin_fields": 0,
+          "written_plain_from_alts": 0
+        },
+        "per_field": {
+          "supply_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "supply_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "supply_abs_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "absolute_max_voltage": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VIH_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VIL_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VOH_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VOL_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          }
+        },
+        "disagree": [],
+        "source_labels": "re-derived with extraction_validator._source_label",
+        "request_sha256s": {
+          "1": "2e7ccd22d58707fddd4f0807ab53792019ea90438910c63a3ca6aba98c7beae9",
+          "2": "2e7ccd22d58707fddd4f0807ab53792019ea90438910c63a3ca6aba98c7beae9",
+          "3": "2e7ccd22d58707fddd4f0807ab53792019ea90438910c63a3ca6aba98c7beae9"
+        },
+        "draw_counts": {
+          "1": {
+            "groups": 7,
+            "malformed_groups": 0,
+            "citations": 23,
+            "sibling_fallback": 0,
+            "nulled_a": 0,
+            "nulled_f": 0,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 9,
+            "rating_nulled": 0,
+            "default_group_nulled": 1,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          },
+          "2": {
+            "groups": 7,
+            "malformed_groups": 0,
+            "citations": 23,
+            "sibling_fallback": 0,
+            "nulled_a": 0,
+            "nulled_f": 0,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 9,
+            "rating_nulled": 0,
+            "default_group_nulled": 1,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          },
+          "3": {
+            "groups": 7,
+            "malformed_groups": 0,
+            "citations": 23,
+            "sibling_fallback": 0,
+            "nulled_a": 0,
+            "nulled_f": 0,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 9,
+            "rating_nulled": 0,
+            "default_group_nulled": 1,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          }
+        }
+      }
+    }
+  }
+}

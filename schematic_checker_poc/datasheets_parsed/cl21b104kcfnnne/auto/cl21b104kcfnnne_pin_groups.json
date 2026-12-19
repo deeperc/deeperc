@@ -1,0 +1,61 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Capacitor Terminals",
+      "pin_type": "power",
+      "example_pins": [
+        "Terminal 1",
+        "Terminal 2"
+      ],
+      "applies_to": "Both capacitor terminals (anode and cathode)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 100.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "N/A - Passive Component",
+      "abs_max_source": "Product Description - Rated Voltage"
+    }
+  ],
+  "default_group": "Capacitor Terminals",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T16:02:27+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "c8ac1e3fdd2d7363f4d0cd5637407b5abc21831a0c3f2cf9f018f74237fdbb19",
+    "source_pdf_sha256": "c9a1614e3b6ef73d9d31562e39fefa3f5b4571aba7d4dfad106c5b809b78ed7b",
+    "pdf_size": 1431124,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T16:02:27+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

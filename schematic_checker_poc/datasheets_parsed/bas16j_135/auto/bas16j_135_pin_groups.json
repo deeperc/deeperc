@@ -1,0 +1,79 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Cathode (K) - Diode Cathode",
+      "pin_type": "analog",
+      "example_pins": [
+        "1"
+      ],
+      "applies_to": "Pin 1 - Cathode terminal of the diode",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 100.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Limiting values - Table 5 (V_RRM, V_R)"
+    },
+    {
+      "group_name": "Anode (A) - Diode Anode",
+      "pin_type": "analog",
+      "example_pins": [
+        "2"
+      ],
+      "applies_to": "Pin 2 - Anode terminal of the diode",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 100.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Limiting values - Table 5 (V_RRM, V_R)"
+    }
+  ],
+  "default_group": "Diode Terminal",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-11T03:15:51+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "6a34c9a1eeb75da0741fcf65e54d7b1fcd2dcf858824504e3979095ce51657ac",
+    "source_pdf_sha256": "b6a79b731232fae2ad788a683f8f727ef8559182c1d7a9629d4b53e9d595c387",
+    "pdf_size": 219957,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-11T03:15:51+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 3,
+      "depth": 1,
+      "ratio": 0.6
+    }
+  }
+}

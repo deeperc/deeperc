@@ -1,0 +1,80 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Cathode pins (K1, K2) - ESD protection diode cathodes",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "1",
+        "2"
+      ],
+      "applies_to": "K1 (pin 1) and K2 (pin 2) - cathode terminals of the two integrated protection diodes",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 11.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Characteristics table - V_BR (breakdown voltage) max = 11 V"
+    },
+    {
+      "group_name": "Common anode pin (CA) - ESD protection diode anode",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "3"
+      ],
+      "applies_to": "CA (pin 3) - common anode terminal shared by both integrated protection diodes",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 11.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Characteristics table - V_BR (breakdown voltage) max = 11 V"
+    }
+  ],
+  "default_group": "Cathode pins (K1, K2) - ESD protection diode cathodes",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T16:55:10+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "590cd96fd3f86fed6af74f84be7cb10e06947880c90d2e2bf2bd735eaaa47d6c",
+    "source_pdf_sha256": "9e6a35e6d231c213f55893cf03d5745d57626a5bfc90638826363666f0bf3eb8",
+    "pdf_size": 276313,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T16:55:10+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 3,
+      "depth": 1,
+      "ratio": 0.786
+    }
+  }
+}

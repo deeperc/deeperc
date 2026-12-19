@@ -71,7 +71,7 @@ def test_walk_direct_r_to_rail_accept():
     ir = build([
         C("U1", [("1", "OUT", "SIG")]),
         C("U2", [("1", "IN", "SIG")]),
-        C("R1", [("1", "1", "SIG"), ("2", "2", "+3V3")]),
+        C("R1", [("1", "1", "SIG"), ("2", "2", "+3V3")], value="4k7"),
     ])
     assert _walk(ir, "SIG", Direction.UP) is True
 
@@ -121,7 +121,7 @@ def test_walk_up_query_not_satisfied_by_r_to_gnd():
     """Direction guard: an R to GROUND must not satisfy an UP (pull-up) query."""
     ir = build([
         C("U1", [("1", "OUT", "SIG")]),
-        C("R1", [("1", "1", "SIG"), ("2", "2", "GND")]),
+        C("R1", [("1", "1", "SIG"), ("2", "2", "GND")], value="4k7"),
     ], ground_nets=["GND"])
     assert _walk(ir, "SIG", Direction.UP) is False
     assert _walk(ir, "SIG", Direction.DOWN) is True     # same R DOES satisfy a down query
@@ -131,8 +131,8 @@ def test_walk_series_depth_gt1_rejected():
     """Two resistors in series (R→R) exceed the one-element tolerance → reject."""
     ir = build([
         C("U1", [("1", "OUT", "SIG")]),
-        C("R1", [("1", "1", "SIG"), ("2", "2", "MID")]),
-        C("R2", [("1", "1", "MID"), ("2", "2", "+3V3")]),
+        C("R1", [("1", "1", "SIG"), ("2", "2", "MID")], value="4k7"),
+        C("R2", [("1", "1", "MID"), ("2", "2", "+3V3")], value="4k7"),
     ])
     assert _walk(ir, "SIG", Direction.UP) is False
 
@@ -473,17 +473,100 @@ def _run_fam2(ir):
 
 
 def test_fam2_flash_cs_no_pullup_warns():
+    """TODO-650: direct RP2040 QSPI_SS net is exempt (internal pull-up, Table 348)."""
     ir = build([
         C("U1", [("6", "~{CS}", "/QSPI_SS"), ("5", "CLK", "/QSPI_CLK"),
                  ("2", "DI", "/QSPI_DI")], mpn="W25Q128JVS"),
         C("U2", [("50", "QSPI_SS", "/QSPI_SS")], mpn="RP2040"),   # MCU QSPI master
     ])
     f = _run_fam2(ir)
-    assert len(f) == 1
-    assert f[0].family == FAMILY_FLASH_CS
-    assert f[0].violation == VIOLATION_FLASH_CS_NO_PULLUP
-    assert f[0].net == "/QSPI_SS"
-    assert f[0].corroboration      # net-name /QSPI_SS corroborates
+    assert [x for x in f if x.violation == VIOLATION_FLASH_CS_NO_PULLUP] == []
+
+
+def test_fam2_rp2040_exemption_evidence_text():
+    from steps.step_08g_pullup_presence import _rp2040_qspi_ss_exemption
+    ir = build([
+        C("U1", [("6", "~{CS}", "/QSPI_SS")], mpn="W25Q128JVS"),
+        C("U2", [("50", "QSPI_SS", "/QSPI_SS")], mpn="RP2040"),
+    ])
+    ev = _rp2040_qspi_ss_exemption(ir.components[0].pins[0], ir.components[0], ir)
+    assert "Table 348" in ev and "GPIO_QSPI_SS PUE reset 1" in ev
+    assert "Fig. 15" in ev and "boot CSn sampling" in ev
+
+
+def test_fam2_rp2040_qspi_ss_n_spelling_exempt():
+    from steps.step_08g_pullup_presence import _rp2040_qspi_ss_exemption
+    ir = build([
+        C("U1", [("1", "~{CS}", "/QSPI_SS")], mpn="W25Q128JVS"),
+        C("U3", [("56", "QSPI-SS-N", "/QSPI_SS")], mpn="RP2040"),
+    ])
+    assert not _run_fam2(ir)
+    ev = _rp2040_qspi_ss_exemption(ir.components[0].pins[0], ir.components[0], ir)
+    assert "Table 348" in ev and "Fig. 15" in ev
+
+
+def test_fam2_non_rp_mcu_cs_still_warns():
+    ir = build([
+        C("U1", [("6", "~{CS}", "/QSPI_SS")], mpn="W25Q128JVS"),
+        C("U2", [("50", "QSPI_SS", "/QSPI_SS")], mpn="STM32F405"),
+    ])
+    f = _run_fam2(ir)
+    assert len(f) == 1 and f[0].violation == VIOLATION_FLASH_CS_NO_PULLUP
+    assert f[0].corroboration
+
+
+def test_fam2_rp2040_series_resistor_still_warns():
+    ir = build([
+        C("U1", [("6", "~{CS}", "/FLASH_CS")], mpn="W25Q128JVS"),
+        C("U2", [("50", "QSPI_SS", "/QSPI_SS")], mpn="RP2040"),
+        C("R1", [("1", "1", "/QSPI_SS"), ("2", "2", "/FLASH_CS")], value="1k"),
+    ])
+    f = _run_fam2(ir)
+    assert len(f) == 1 and f[0].net == "/FLASH_CS"
+
+
+def test_fam2_rp2040_present_flash_cs_on_gpio_still_warns():
+    ir = build([
+        C("U1", [("6", "~{CS}", "/FLASH_CS")], mpn="W25Q128JVS"),
+        C("U2", [("12", "GPIO5", "/FLASH_CS"), ("50", "QSPI_SS", "/QSPI_SS")],
+          mpn="RP2040"),
+    ])
+    f = _run_fam2(ir)
+    assert len(f) == 1 and f[0].net == "/FLASH_CS"
+
+
+def test_fam2_rp2350_qspi_ss_exempt():
+    """TODO-717: RP2350 QSPI_SS pad pull-up (Table 942 / Table 1675) is credited."""
+    from steps.step_08g_pullup_presence import _rp2040_qspi_ss_exemption
+    ir = build([
+        C("U1", [("6", "~{CS}", "/QSPI_SS")], mpn="W25Q128JVS"),
+        C("U2", [("50", "QSPI_SS", "/QSPI_SS")], mpn="RP2350A"),
+    ])
+    assert _run_fam2(ir) == []
+    ev = _rp2040_qspi_ss_exemption(ir.components[0].pins[0], ir.components[0], ir)
+    assert "RP2350 datasheet Table 942" in ev and "Table 1675" in ev
+    assert "Hardware design with RP2350 section 3.1" in ev
+
+
+def test_fam2_rp2350b_qspi_ss_n_spelling_exempt():
+    from steps.step_08g_pullup_presence import _rp2040_qspi_ss_exemption
+    ir = build([
+        C("U1", [("1", "~{CS}", "/QSPI_SS")], mpn="W25Q128JVS"),
+        C("U3", [("75", "QSPI-SS-N", "/QSPI_SS")], mpn="RP2350B"),
+    ])
+    assert _run_fam2(ir) == []
+    ev = _rp2040_qspi_ss_exemption(ir.components[0].pins[0], ir.components[0], ir)
+    assert "RP2350 datasheet" in ev
+
+
+def test_fam2_rp2350_series_resistor_still_warns():
+    ir = build([
+        C("U1", [("6", "~{CS}", "/FLASH_CS")], mpn="W25Q128JVS"),
+        C("U2", [("50", "QSPI_SS", "/QSPI_SS")], mpn="RP2350A"),
+        C("R1", [("1", "1", "/QSPI_SS"), ("2", "2", "/FLASH_CS")], value="1k"),
+    ])
+    f = _run_fam2(ir)
+    assert len(f) == 1 and f[0].net == "/FLASH_CS"
 
 
 def test_fam2_flash_cs_with_pullup_silent():
@@ -669,7 +752,7 @@ def test_check_entry_combines_families_and_is_warn_only():
     ], pintypes={("U1", "13"): "open_collector"})
     findings = check_pullup_presence(ir, {}, {}, None)
     fams = sorted({f.family for f in findings})
-    assert fams == [FAMILY_FLASH_CS, FAMILY_GENERIC_OD]
+    assert fams == [FAMILY_GENERIC_OD]   # TODO-650: RP2040 QSPI_SS exempt
     assert all(f.severity == "WARN" for f in findings)
 
 

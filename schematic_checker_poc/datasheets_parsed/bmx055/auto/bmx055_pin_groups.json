@@ -1,0 +1,1004 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VDD Supply (Main Power)",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VDD"
+      ],
+      "applies_to": "Main power supply for internal analog and digital domains",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.25,
+      "supply_min": 2.4,
+      "supply_max": 3.6,
+      "supply_abs_max": 4.25,
+      "supply_rail_name": "VDD",
+      "citations": {
+        "supply_min": {
+          "quote": "Supply Voltage V 2.4 3.0 3.6 V Internal Domains DD",
+          "page": 10,
+          "section": "Table 1: Electrical parameter specification",
+          "match": "hand_correction"
+        },
+        "supply_max": {
+          "quote": "Supply Voltage V 2.4 3.0 3.6 V Internal Domains DD",
+          "page": 10,
+          "section": "Table 1: Electrical parameter specification",
+          "match": "hand_correction"
+        },
+        "supply_abs_max": {
+          "quote": "VDD Pin -0.3 4.25 V",
+          "page": 20,
+          "section": "Table 5: Absolute maximum ratings",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage": {
+          "quote": "VDD Pin -0.3 4.25 V",
+          "page": 20,
+          "section": "Table 5: Absolute maximum ratings",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "Table 5: Absolute maximum ratings",
+      "example_pins_by_package": {
+        "LGA-20": [
+          "3|VDD"
+        ]
+      }
+    },
+    {
+      "group_name": "VDDIO Supply (I/O Domain)",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VDDIO"
+      ],
+      "applies_to": "I/O domain power supply",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.25,
+      "supply_min": 1.2,
+      "supply_max": 3.6,
+      "supply_abs_max": 4.25,
+      "supply_rail_name": "VDDIO",
+      "citations": {
+        "supply_min": {
+          "quote": "Supply Voltage V 1.2 2.4 3.6 V I/O Domain DDIO",
+          "page": 10,
+          "section": "Table 1: Electrical parameter specification",
+          "match": "hand_correction"
+        },
+        "supply_max": {
+          "quote": "Supply Voltage V 1.2 2.4 3.6 V I/O Domain DDIO",
+          "page": 10,
+          "section": "Table 1: Electrical parameter specification",
+          "match": "hand_correction"
+        },
+        "supply_abs_max": {
+          "quote": "VDDIO Pin -0.3 4.25 V",
+          "page": 20,
+          "section": "Table 5: Absolute maximum ratings",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage": {
+          "quote": "VDDIO Pin -0.3 4.25 V",
+          "page": 20,
+          "section": "Table 5: Absolute maximum ratings",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "Table 5: Absolute maximum ratings",
+      "example_pins_by_package": {
+        "LGA-20": [
+          "13|VDDIO"
+        ]
+      }
+    },
+    {
+      "group_name": "Ground Pins",
+      "pin_type": "power",
+      "example_pins": [
+        "?|GNDA",
+        "?|GNDIO"
+      ],
+      "applies_to": "Ground connections for analog and I/O domains",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null,
+      "example_pins_by_package": {
+        "LGA-20": [
+          "4|GNDA",
+          "6|GNDIO"
+        ]
+      }
+    },
+    {
+      "group_name": "Digital Input/Output Pins (SPI/I2C)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "?|SCx",
+        "?|SDx",
+        "?|SDO2",
+        "?|SDO1"
+      ],
+      "applies_to": "Serial interface pins for SPI and I2C communication",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VOL_max": {
+          "quote": "Voltage Output Low Level OL,a OL VDDIO I = 3mA, SPI & I\u00b2C 0.23V",
+          "page": 10,
+          "section": "Table 1: Electrical parameter specification",
+          "match": "partial",
+          "status": "nulled:f",
+          "rejected_value": 0.23
+        },
+        "VIH_min_expr": {
+          "quote": "Voltage Input V SPI & I\u00b2C 0.7V - High Level IH,a DDIO",
+          "page": 10,
+          "section": "Table 1: Electrical parameter specification",
+          "match": "hand_correction"
+        },
+        "VIL_max_expr": {
+          "quote": "Voltage Input V SPI & I\u00b2C 0.3V - Low Level IL,a DDIO",
+          "page": 10,
+          "section": "Table 1: Electrical parameter specification",
+          "match": "hand_correction"
+        },
+        "VOH_min_expr": {
+          "quote": "Voltage Output V I = 3mA, SPI 0.8V - High Level OH OH DDIO",
+          "page": 10,
+          "section": "Table 1: Electrical parameter specification",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": "Table 1: Electrical parameter specification",
+      "abs_max_source": null,
+      "VIH_min_expr": "0.7*VDDIO",
+      "VIL_max_expr": "0.3*VDDIO",
+      "VOH_min_expr": "0.8*VDDIO",
+      "example_pins_by_package": {
+        "LGA-20": [
+          "9|SCx",
+          "11|SDx",
+          "12|SDO2",
+          "17|SDO1"
+        ]
+      }
+    },
+    {
+      "group_name": "Chip Select Pins (SPI)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "?|CSB2",
+        "?|CSB1",
+        "?|CSB3"
+      ],
+      "applies_to": "SPI chip select pins for accelerometer, gyroscope, and magnetometer",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min_expr": {
+          "quote": "Voltage Input V SPI & I\u00b2C 0.7V - High Level IH,a DDIO",
+          "page": 10,
+          "section": "Table 1: Electrical parameter specification",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage_expr": {
+          "quote": "Voltage at any Logic Pin Non-Supply Pin -0.3 VDDIO +0.3 V",
+          "page": 20,
+          "section": "Table 5: Absolute maximum ratings",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": "Table 1: Electrical parameter specification",
+      "abs_max_source": "Table 5: Absolute maximum ratings",
+      "example_pins_by_package": {
+        "LGA-20": [
+          "5|CSB2",
+          "16|CSB1",
+          "20|CSB3"
+        ]
+      },
+      "VIH_min_expr": "0.7*VDDIO",
+      "absolute_max_voltage_expr": "VDDIO+0.3"
+    },
+    {
+      "group_name": "Protocol Select Pin",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "?|PS"
+      ],
+      "applies_to": "Protocol selection: GND for SPI, VDDIO for I2C",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min_expr": {
+          "quote": "Voltage Input V SPI & I\u00b2C 0.7V - High Level IH,a DDIO",
+          "page": 10,
+          "section": "Table 1: Electrical parameter specification",
+          "match": "hand_correction"
+        },
+        "absolute_max_voltage_expr": {
+          "quote": "Voltage at any Logic Pin Non-Supply Pin -0.3 VDDIO +0.3 V",
+          "page": 20,
+          "section": "Table 5: Absolute maximum ratings",
+          "match": "hand_correction"
+        }
+      },
+      "VIH_source": "Table 1: Electrical parameter specification",
+      "abs_max_source": "Table 5: Absolute maximum ratings",
+      "example_pins_by_package": {
+        "LGA-20": [
+          "7|PS"
+        ]
+      },
+      "VIH_min_expr": "0.7*VDDIO",
+      "absolute_max_voltage_expr": "VDDIO+0.3"
+    },
+    {
+      "group_name": "Interrupt Output Pins",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "?|INT2",
+        "?|DRDYM",
+        "?|INT5",
+        "?|INT3",
+        "?|INT4",
+        "?|INT1"
+      ],
+      "applies_to": "Interrupt and data ready output pins for all three sensors",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Not Connected Pins",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "?|NC"
+      ],
+      "applies_to": "Pins that should not be connected",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null,
+      "example_pins_by_package": {
+        "LGA-20": [
+          "8|NC",
+          "18|NC"
+        ]
+      }
+    }
+  ],
+  "default_group": "Digital Input/Output Pins (SPI/I2C)",
+  "extraction_meta": {
+    "extractor": "haiku_pdfplumber",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-11-28T01:59:16+00:00",
+    "schema_version": 1,
+    "pin_numbers_removed": {
+      "date": "2026-11-27",
+      "pairs_rewritten": 20,
+      "entries_dropped_as_duplicates": 1,
+      "reason": "NUMBER|NAME pin numbers from a fresh extraction are uncited and unvalidated; rewritten to ?|NAME before the document check (TODO-225)"
+    },
+    "pin_numbers_checked": {
+      "date": "2026-11-27",
+      "checker": [
+        {
+          "module": "steps/pin_number_check.py",
+          "sha256": "30f0344efafbb9bf2a40bc3d84edd7e1bc580b1cb746326c675a7c5783a1f790"
+        },
+        {
+          "module": "steps/package_key.py",
+          "sha256": "b6c2ef0b447f7e421615741905fcf0c17b53f1c4989ebbd162fe88cedc2c3e1c"
+        }
+      ],
+      "pdf": {
+        "path": "netlist_corpus/datasheets/misc/bmx055.pdf",
+        "sha256": "64bab8e184b27729ee3fb74acf8644b68e0cf6eb8e247400039dbb449d09b1ca"
+      },
+      "packages": [
+        "LGA-20"
+      ],
+      "restored": [
+        {
+          "group": 0,
+          "name": "VDD",
+          "number": "3",
+          "package": "LGA-20",
+          "source": "pdf_table",
+          "page": 156,
+          "confirmer": null
+        },
+        {
+          "group": 1,
+          "name": "VDDIO",
+          "number": "13",
+          "package": "LGA-20",
+          "source": "pdf_table",
+          "page": 156,
+          "confirmer": null
+        },
+        {
+          "group": 2,
+          "name": "GNDA",
+          "number": "4",
+          "package": "LGA-20",
+          "source": "pdf_table",
+          "page": 156,
+          "confirmer": null
+        },
+        {
+          "group": 2,
+          "name": "GNDIO",
+          "number": "6",
+          "package": "LGA-20",
+          "source": "pdf_table",
+          "page": 156,
+          "confirmer": null
+        },
+        {
+          "group": 3,
+          "name": "SDx",
+          "number": "11",
+          "package": "LGA-20",
+          "source": "pdf_table",
+          "page": 156,
+          "confirmer": null
+        },
+        {
+          "group": 3,
+          "name": "SDO2",
+          "number": "12",
+          "package": "LGA-20",
+          "source": "pdf_table",
+          "page": 156,
+          "confirmer": null
+        },
+        {
+          "group": 3,
+          "name": "SDO1",
+          "number": "17",
+          "package": "LGA-20",
+          "source": "pdf_table",
+          "page": 156,
+          "confirmer": null
+        },
+        {
+          "group": 3,
+          "name": "SCx",
+          "number": "9",
+          "package": "LGA-20",
+          "source": "pdf_table",
+          "page": 156,
+          "confirmer": null
+        },
+        {
+          "group": 4,
+          "name": "CSB1",
+          "number": "16",
+          "package": "LGA-20",
+          "source": "pdf_table",
+          "page": 156,
+          "confirmer": null
+        },
+        {
+          "group": 4,
+          "name": "CSB3",
+          "number": "20",
+          "package": "LGA-20",
+          "source": "pdf_table",
+          "page": 156,
+          "confirmer": null
+        },
+        {
+          "group": 4,
+          "name": "CSB2",
+          "number": "5",
+          "package": "LGA-20",
+          "source": "pdf_table",
+          "page": 156,
+          "confirmer": null
+        },
+        {
+          "group": 5,
+          "name": "PS",
+          "number": "7",
+          "package": "LGA-20",
+          "source": "pdf_table",
+          "page": 156,
+          "confirmer": null
+        },
+        {
+          "group": 7,
+          "name": "NC",
+          "number": "18",
+          "package": "LGA-20",
+          "source": "pdf_table",
+          "page": 156,
+          "confirmer": null
+        },
+        {
+          "group": 7,
+          "name": "NC",
+          "number": "8",
+          "package": "LGA-20",
+          "source": "pdf_table",
+          "page": 156,
+          "confirmer": null
+        }
+      ],
+      "counts": {
+        "confirmed": 14,
+        "contradicted": 0,
+        "not_shown": 6,
+        "no_table": 0
+      }
+    },
+    "r1_correction": {
+      "date": "2026-11-28",
+      "fields_changed": [
+        "pin_groups[Chip Select Pins (SPI)].VIH_min",
+        "pin_groups[Chip Select Pins (SPI)].absolute_max_voltage",
+        "pin_groups[Protocol Select Pin].VIH_min",
+        "pin_groups[Protocol Select Pin].absolute_max_voltage"
+      ],
+      "fields_recited": [
+        "pin_groups[VDD Supply (Main Power)].supply_min",
+        "pin_groups[VDD Supply (Main Power)].supply_max",
+        "pin_groups[VDD Supply (Main Power)].supply_abs_max",
+        "pin_groups[VDD Supply (Main Power)].absolute_max_voltage",
+        "pin_groups[VDDIO Supply (I/O Domain)].supply_min",
+        "pin_groups[VDDIO Supply (I/O Domain)].supply_max",
+        "pin_groups[VDDIO Supply (I/O Domain)].supply_abs_max",
+        "pin_groups[VDDIO Supply (I/O Domain)].absolute_max_voltage",
+        "pin_groups[Digital Input/Output Pins (SPI/I2C)].VIH_min",
+        "pin_groups[Digital Input/Output Pins (SPI/I2C)].VIL_max",
+        "pin_groups[Digital Input/Output Pins (SPI/I2C)].VOH_min"
+      ],
+      "previous_values": {
+        "pin_groups[Chip Select Pins (SPI)].VIH_min": {
+          "form": null,
+          "value": null
+        },
+        "pin_groups[Chip Select Pins (SPI)].absolute_max_voltage": {
+          "form": null,
+          "value": null
+        },
+        "pin_groups[Protocol Select Pin].VIH_min": {
+          "form": null,
+          "value": null
+        },
+        "pin_groups[Protocol Select Pin].absolute_max_voltage": {
+          "form": null,
+          "value": null
+        }
+      },
+      "pdf_table_cites": [
+        "p.10 Table 1: Electrical parameter specification: 'Supply Voltage V 2.4 3.0 3.6 V Internal Domains DD' -- operating conditions, VDD (internal domains) MIN column",
+        "p.10 Table 1: Electrical parameter specification: 'Supply Voltage V 2.4 3.0 3.6 V Internal Domains DD' -- operating conditions, VDD (internal domains) MAX column",
+        "p.20 Table 5: Absolute maximum ratings: 'VDD Pin -0.3 4.25 V' -- voltage at supply pin, VDD",
+        "p.20 Table 5: Absolute maximum ratings: 'VDD Pin -0.3 4.25 V' -- as supply_abs_max",
+        "p.10 Table 1: Electrical parameter specification: 'Supply Voltage V 1.2 2.4 3.6 V I/O Domain DDIO' -- operating conditions, VDDIO (I/O domain) MIN column",
+        "p.10 Table 1: Electrical parameter specification: 'Supply Voltage V 1.2 2.4 3.6 V I/O Domain DDIO' -- operating conditions, VDDIO (I/O domain) MAX column",
+        "p.20 Table 5: Absolute maximum ratings: 'VDDIO Pin -0.3 4.25 V' -- voltage at supply pin, VDDIO",
+        "p.20 Table 5: Absolute maximum ratings: 'VDDIO Pin -0.3 4.25 V' -- as supply_abs_max",
+        "p.10 Table 1: Electrical parameter specification: 'Voltage Input V SPI & I\u00b2C 0.7V - High Level IH,a DDIO' -- input-high level for the SPI & I2C interface, MIN column 0.7 VDDIO",
+        "p.10 Table 1: Electrical parameter specification: 'Voltage Input V SPI & I\u00b2C 0.3V - Low Level IL,a DDIO' -- input-low level for the SPI & I2C interface, MAX column 0.3 VDDIO",
+        "p.10 Table 1: Electrical parameter specification: 'Voltage Output V I = 3mA, SPI 0.8V - High Level OH OH DDIO' -- output-high level, IOH = 3 mA, SPI, MIN column 0.8 VDDIO",
+        "p.10 Table 1: Electrical parameter specification: 'Voltage Input V SPI & I\u00b2C 0.7V - High Level IH,a DDIO' -- CSB1-3 are SPI interface inputs (Table 69, p.156: Digital in, SPI chip select); the SPI & I2C input-high level applies; null today",
+        "p.20 Table 5: Absolute maximum ratings: 'Voltage at any Logic Pin Non-Supply Pin -0.3 VDDIO +0.3 V' -- absolute maximum for any non-supply logic pin; null today",
+        "p.10 Table 1: Electrical parameter specification: 'Voltage Input V SPI & I\u00b2C 0.7V - High Level IH,a DDIO' -- PS is a digital input tied to GND (SPI) or VDDIO (I2C) (Table 69, p.156); the interface input-high level is the closest stated level; null today",
+        "p.20 Table 5: Absolute maximum ratings: 'Voltage at any Logic Pin Non-Supply Pin -0.3 VDDIO +0.3 V' -- absolute maximum for any non-supply logic pin; null today"
+      ],
+      "note": "TODO-596 hand correction of bmx055 (TODO-611 route; TODO-596 Rulings 2026-11-28 decision 6): the chip-select and protocol-select inputs get the digital input-high level and the logic-pin absolute maximum from the datasheet; every other value is re-cited to Table 1 (p.10) and Table 5 (p.20)",
+      "groups_added": []
+    }
+  },
+  "provenance": {
+    "source_hash": "462792697ba0068e17bf3b1a8f733756e023e42b9f4835e34d77465594cbd5fa",
+    "source_pdf_sha256": "64bab8e184b27729ee3fb74acf8644b68e0cf6eb8e247400039dbb449d09b1ca",
+    "pdf_size": 2350380,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-11-28T01:59:16+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    },
+    "extractor_fingerprint": {
+      "fields": {
+        "model": "claude-haiku-4-5-20251001",
+        "temperature_sent": 0,
+        "thinking": "NONE",
+        "max_tokens": 16384,
+        "template_sha256": "7aea41e93251d1a541160ba64e2960c9cdcf84e4ce0dfbc13d6c38282dc5e94d",
+        "slice": {
+          "SLICE_THRESHOLD_CHARS": 390000,
+          "_FRONT_CHARS": 8000,
+          "_WINDOW_CHARS": 5000,
+          "_DENSITY_PROBE": 3500,
+          "_SUPPLY_WINDOW_CHARS": 3000,
+          "_ABS_MAX_RE": {
+            "pattern": "absolute\\s+maximum\\s+ratings?",
+            "flags": 34
+          },
+          "_DC_CHAR_RE": {
+            "pattern": "(dc\\s+characteristics|dc\\s+electrical\\s+characteristics|electrical\\s+characteristics)",
+            "flags": 34
+          },
+          "_SUPPLY_NAME_RE": {
+            "pattern": "\\b(IOVDD|DVDD|AVDD|VDDA|VDD|AVCC|VCCA|VCC|USB_?VDD)\\b",
+            "flags": 32
+          },
+          "_VRANGE_RE": {
+            "pattern": "\\d\\.\\d+\\s*(?:V\\b|to\\b|[\u2013\\-/]\\s*)\\s*\\d\\.?\\d*|nominal\\s+voltage",
+            "flags": 34
+          }
+        },
+        "input_path": "pdfplumber_full",
+        "glue_version": 1,
+        "draws": 3,
+        "aggregate": "majority_2of3_null_on_disagree; citation=base_replicate; one_entry_alts=plain",
+        "validator_version": "3",
+        "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539"
+      },
+      "sha256": "3a28471514ccd32e802c9542702f1f15db5e80897a1436c47850e7e254f17570"
+    },
+    "pdfplumber_version": "0.11.9",
+    "service_tier": "batch",
+    "request_sha256": "8389165d93b6b79e78aba6728e10171a3a68ece5d08041a464b30692e9756025",
+    "input_regime": "whole",
+    "validation": {
+      "validator_version": "3",
+      "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539",
+      "stem": "bmx055",
+      "counts": {
+        "groups": 8,
+        "malformed_groups": 0,
+        "citations": 12,
+        "sibling_fallback": 0,
+        "nulled_a": 0,
+        "nulled_f": 1,
+        "expr_bare_coerced": 0,
+        "expr_bare_moved": 0,
+        "expr_bare_dropped": 0,
+        "expr_railless_nulled": 0,
+        "retyped": 0,
+        "na_nulled": 0,
+        "rating_nulled": 0,
+        "default_group_nulled": 0,
+        "example_pins_blanket_dropped": 0,
+        "example_pins_null_to_empty": 0,
+        "example_pins_malformed": 0
+      },
+      "match": {
+        "verbatim": 8,
+        "layout": 0,
+        "partial": 4,
+        "foreign": 0,
+        "no-quote": 0
+      },
+      "groups_touched": {
+        "a": [],
+        "f": [
+          "Digital Input/Output Pins (SPI/I2C)"
+        ],
+        "f4": [],
+        "retype": [],
+        "na": [],
+        "rating": [],
+        "504": []
+      },
+      "nulled": [
+        {
+          "group": "Digital Input/Output Pins (SPI/I2C)",
+          "index": 3,
+          "field": "VOL_max",
+          "value": 0.23,
+          "rule": "f"
+        }
+      ],
+      "coerced": [],
+      "retyped": [],
+      "b_flags": [],
+      "f_outcomes": [
+        {
+          "group": "VDD Supply (Main Power)",
+          "index": 0,
+          "field": "absolute_max_voltage",
+          "value": 4.25,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VDD Supply (Main Power)",
+          "index": 0,
+          "field": "supply_min",
+          "value": 2.4,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VDD Supply (Main Power)",
+          "index": 0,
+          "field": "supply_max",
+          "value": 3.6,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VDD Supply (Main Power)",
+          "index": 0,
+          "field": "supply_abs_max",
+          "value": 4.25,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VDDIO Supply (I/O Domain)",
+          "index": 1,
+          "field": "absolute_max_voltage",
+          "value": 4.25,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VDDIO Supply (I/O Domain)",
+          "index": 1,
+          "field": "supply_min",
+          "value": 1.2,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VDDIO Supply (I/O Domain)",
+          "index": 1,
+          "field": "supply_max",
+          "value": 3.6,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "VDDIO Supply (I/O Domain)",
+          "index": 1,
+          "field": "supply_abs_max",
+          "value": 4.25,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Digital Input/Output Pins (SPI/I2C)",
+          "index": 3,
+          "field": "VOL_max",
+          "value": 0.23,
+          "outcome": "NULLED",
+          "a_fail": false
+        }
+      ],
+      "majority": {
+        "valid_draws": [
+          1,
+          2,
+          3
+        ],
+        "n_draws": 3,
+        "base_replicate": 1,
+        "base_without_probe": 1,
+        "probe": {
+          "pin": "mj-probe-0|MJ_FALLBACK_PROBE",
+          "dropped": false,
+          "group_per_draw": {
+            "1": "Digital Input/Output Pins (SPI/I2C)",
+            "2": "Digital Input/Output Pins (SPI/I2C)",
+            "3": "Digital Input/Output Pins (SPI/I2C)"
+          },
+          "agreement": {
+            "1": 8,
+            "2": 8,
+            "3": 8
+          },
+          "base_changed": false
+        },
+        "supply_set": {
+          "kept": [],
+          "nulled": []
+        },
+        "pin_list": {
+          "size": 20,
+          "source": "union_example_pins",
+          "entries_per_replicate": {
+            "1": 20,
+            "2": 20,
+            "3": 20
+          }
+        },
+        "counts": {
+          "DISAGREE": 0,
+          "GROUP-SPLIT": 0,
+          "GROUP-SPLIT_valued": 0,
+          "GROUP-NOVOTE": 0,
+          "GROUP-NOVOTE_valued": 0,
+          "SUPPLY-SET-KEPT": 0,
+          "SUPPLY-SET-NULL": 0,
+          "SUPPLY-SET-NULL_valued": 0,
+          "nulled_disagree": 0,
+          "nulled_majority": 0,
+          "vote_raw_string": 0,
+          "citation_from_other_replicate": 0,
+          "base_unresolved_pin_fields": 0,
+          "written_plain_from_alts": 0
+        },
+        "per_field": {
+          "supply_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "supply_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "supply_abs_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "absolute_max_voltage": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VIH_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VIL_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VOH_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VOL_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          }
+        },
+        "disagree": [],
+        "source_labels": "re-derived with extraction_validator._source_label",
+        "request_sha256s": {
+          "1": "8389165d93b6b79e78aba6728e10171a3a68ece5d08041a464b30692e9756025",
+          "2": "8389165d93b6b79e78aba6728e10171a3a68ece5d08041a464b30692e9756025",
+          "3": "8389165d93b6b79e78aba6728e10171a3a68ece5d08041a464b30692e9756025"
+        },
+        "draw_counts": {
+          "1": {
+            "groups": 8,
+            "malformed_groups": 0,
+            "citations": 12,
+            "sibling_fallback": 0,
+            "nulled_a": 0,
+            "nulled_f": 1,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 0,
+            "rating_nulled": 0,
+            "default_group_nulled": 0,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          },
+          "2": {
+            "groups": 8,
+            "malformed_groups": 0,
+            "citations": 12,
+            "sibling_fallback": 0,
+            "nulled_a": 0,
+            "nulled_f": 1,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 0,
+            "rating_nulled": 0,
+            "default_group_nulled": 0,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          },
+          "3": {
+            "groups": 8,
+            "malformed_groups": 0,
+            "citations": 12,
+            "sibling_fallback": 0,
+            "nulled_a": 0,
+            "nulled_f": 1,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 0,
+            "rating_nulled": 0,
+            "default_group_nulled": 0,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          }
+        }
+      }
+    }
+  }
+}

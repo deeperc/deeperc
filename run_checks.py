@@ -14,6 +14,7 @@ Usage:
 
 import argparse
 import csv
+import hashlib
 import json
 import logging
 import os
@@ -40,6 +41,7 @@ from steps import (                     # noqa: E402
     step_02_parser,
     step_03_resolver,
     part_bindings,
+    datasheet_finder,                   # TODO-675: the one shared name finder
 )
 from steps.part_class import (  # noqa: E402  (moved, TODO-484)
     _REFDES_PREFIX_RE, pseudo_part_provenance,
@@ -240,7 +242,11 @@ def is_eligible(
     except Exception as e:
         return False, [], [f"PARSE_ERROR: {e}"], []
 
-    pdfs: list[Path] = list(datasheets_dir.rglob("*.pdf"))
+    # TODO-728: the .pdf extension in any case, as pipeline._find_pdf_recursive reads it.
+    pdfs: list[Path] = [p for p in datasheets_dir.rglob("*")
+                        if p.suffix.lower() == ".pdf" and p.is_file()]
+    pdf_paths = sorted(str(p) for p in pdfs)
+    pdf_stems = sorted({p.stem for p in pdfs})   # sorted: order never decides (TODO-675)
     resolved:             list[str] = []
     blocking_unresolved:  list[str] = []
     non_blocking_unresolved: list[str] = []
@@ -261,14 +267,20 @@ def is_eligible(
         # heuristic; a genuine unresolved IC (no such provenance) still blocks.
         non_ic = is_non_ic_part(pn) or is_pseudo_part_by_provenance(comp)
 
-        base_pn = PAREN_SUFFIX_RE.sub("", pn).strip()
-        base_pn = step_03_resolver.BASE_SUFFIX_RE.sub("", base_pn).strip()
-        match = next(
-            (p for p in pdfs
-             if len(base_pn) >= MIN_MPN_LENGTH
-             and base_pn.lower() in p.stem.lower()),
-            None,
-        )
+        paren_pn = PAREN_SUFFIX_RE.sub("", pn).strip()
+        base_pn = step_03_resolver.BASE_SUFFIX_RE.sub("", paren_pn).strip()
+        # TODO-675: the shared deterministic finder (same answer as the PDF finder
+        # the pipeline uses); passive values and ambiguous names are not a match.
+        match = None
+        # TODO-728: a bound part (steps/part_bindings.py) takes its bound PDF, first and
+        # exclusively, with the part string the pipeline passes (comp.part_number); no
+        # file means unresolved, as for any other part. Unbound parts keep the finder.
+        bound, bound_path = part_bindings.bound_pdf(pn, pdf_paths)
+        if bound:
+            match = bound_path
+        elif len(base_pn) >= MIN_MPN_LENGTH:
+            match, _outcome = datasheet_finder.pick(
+                paren_pn, pdf_stems, step_03_resolver.BASE_SUFFIX_RE)
 
         if match:
             resolved.append(pn)
@@ -290,17 +302,52 @@ def is_eligible(
 
 # ── Filename derivation ───────────────────────────────────────────────────────
 
+_REPORT_SOURCE_EXTS = (".net", ".kicad_sch", ".sch")
+
+
 def report_filename(netlist_path: Path, corpus_dir: Path) -> str:
+    """Base report name: lower-cased corpus-relative path joined with ``__``, with
+    only the FINAL extension removed (TODO-677 C7a: the old anywhere-in-the-path
+    ``.replace`` also mangled ``a.network/``). Two inputs can still share this base
+    name (``a/b.net`` + ``a__b.net``, ``Board.net`` + ``board.net``); the corpus
+    run disambiguates them with ``assign_report_names``."""
     rel   = netlist_path.relative_to(corpus_dir)
-    parts = [p.lower() for p in rel.parts]
-    stem  = "__".join(parts)
-    return (
-        stem
-        .replace(".net", "")
-        .replace(".kicad_sch", "")
-        .replace(".sch", "")
-        + ".json"
-    )
+    stem  = "__".join(p.lower() for p in rel.parts)
+    for ext in _REPORT_SOURCE_EXTS:
+        if stem.endswith(ext):
+            stem = stem[: -len(ext)]
+            break
+    return stem + ".json"
+
+
+def assign_report_names(netlist_paths: list[Path], corpus_dir: Path) -> dict[Path, str]:
+    """Map every input to a report file name that is unique among ``netlist_paths``
+    (TODO-677 D1). A non-colliding input keeps its ``report_filename`` unchanged;
+    each member of a colliding group (case-insensitive compare) gets ``_`` + the
+    first 8 hex of sha256 of its corpus-relative POSIX path appended before
+    ``.json``. Serial and parallel runs both call this one function."""
+    base = {p: report_filename(p, corpus_dir) for p in netlist_paths}
+    groups: dict[str, list[Path]] = {}
+    for p, name in base.items():
+        groups.setdefault(name.lower(), []).append(p)
+    names: dict[Path, str] = {}
+    for p, name in base.items():
+        if len(groups[name.lower()]) > 1:
+            digest = hashlib.sha256(
+                p.relative_to(corpus_dir).as_posix().encode("utf-8")).hexdigest()[:8]
+            name = f"{name[:-len('.json')]}_{digest}.json"
+        names[p] = name
+    return names
+
+
+def _report_display_path(out_path: Path) -> str:
+    """Report path for summary.json/summary.csv: relative to the project root when
+    under it, else absolute (TODO-677 C7d: an output dir outside the root, or
+    reached through a symlink, used to raise ValueError after the first board)."""
+    try:
+        return str(out_path.relative_to(PROJECT_ROOT.resolve()))
+    except ValueError:
+        return str(out_path)
 
 
 # ── Status classification ─────────────────────────────────────────────────────
@@ -472,6 +519,23 @@ def _result_from_report_dict(report: dict, t0: float) -> dict:
     return stats
 
 
+def _not_checked_pins_line(report: dict, report_path) -> str | None:
+    """TODO-771 decision 4: one console line when the report lists not_checked_pins;
+    None for an empty list. Counts are grouped by the entries' checker field in a
+    fixed order (signal, supply, then any other checker alphabetically)."""
+    pins = report.get("not_checked_pins") or []
+    if not pins:
+        return None
+    counts: dict = {}
+    for e in pins:
+        counts[e.get("checker")] = counts.get(e.get("checker"), 0) + 1
+    order = [c for c in ("signal", "supply") if c in counts]
+    order += sorted((c for c in counts if c not in ("signal", "supply")), key=str)
+    groups = ", ".join(f"{c} {counts[c]}" for c in order)
+    return (f"[NOT CHECKED] {len(pins)} pin(s) not checked ({groups}); "
+            f"see not_checked_pins in {report_path}")
+
+
 def _format_board_console_summary(result: dict) -> str:
     """--board mode console summary: classify_report()'s aggregate status plus each
     VERDICT_MOVING checker's own P/W/F/U counts, registry-driven — the same per-checker
@@ -541,9 +605,12 @@ def _structural_detail(r: dict) -> list[str]:
 def _signal_detail(r: dict) -> list[str]:
     driver = r.get("driver") or {}
     receiver = r.get("receiver") or {}
+    # TODO-673/582: the physical pin number tells same-named pins apart (IC2.3 and
+    # IC2.5, both IN+); a report without it renders as before.
+    pin_id = r.get("receiver_pin_id")
     return [
         f"driver={driver.get('refdes')}  receiver={receiver.get('refdes')} "
-        f"pin={receiver.get('pin_name')}",
+        f"pin={receiver.get('pin_name')}" + (f" (pin {pin_id})" if pin_id is not None else ""),
         f"evidence: {r.get('evidence_label')}",
         f"confidence: {r.get('confidence')}",
     ]
@@ -725,6 +792,9 @@ def _write_summary(
     skipped_corpus_skip = sum(
         1 for s in skipped_details if s["reason"] == "corpus_skip_list"
     )
+    skipped_schematic_net = sum(
+        1 for s in skipped_details if s["reason"] == "schematic_net_present"
+    )
     ran          = len(run_results)
     completed    = sum(1 for r in run_results if r["status"] != "pipeline_error")
     pipe_errors  = ran - completed
@@ -739,6 +809,7 @@ def _write_summary(
         "skipped_unresolvable":    unresolvable,
         "skipped_parse_error":     parse_errs,
         "skipped_corpus_skip_list": skipped_corpus_skip,
+        "skipped_schematic_net_present": skipped_schematic_net,
         "ran":                     ran,
         "pipeline_errors":         pipe_errors,
         "completed":               completed,
@@ -751,7 +822,7 @@ def _write_summary(
     }
 
     with open(output_dir / "summary.json", "w") as f:
-        json.dump(summary, f, indent=2)
+        json.dump(summary, f, indent=2, allow_nan=False)
 
     runs_dir = output_dir / "runs"
     runs_dir.mkdir(exist_ok=True)
@@ -874,7 +945,11 @@ def main() -> None:
     parser.add_argument("--skip-confirm",   action="store_true",
                         help="Auto-accept inferred voltages (Step 07); required for non-interactive runs")
     parser.add_argument("--resume",         action="store_true",
-                        help="Skip netlists whose report file already exists (resume after crash)")
+                        help="Skip netlists whose report is still valid (resume after crash). "
+                             "A report is reused only if newer than the checker code, built from "
+                             "the same netlist hash, and not provenance-stale (cache/code axes); "
+                             "otherwise the board reruns. Not detected: rails sidecar / "
+                             "--rail-map, other CLI flags, PDF content changes.")
     parser.add_argument("--filter",           default=None,
                         help="Regex filter applied to netlist paths (e.g. 'arduino|vme_interface')")
     parser.add_argument("--manifest",         default=None, metavar="FILE",
@@ -981,6 +1056,19 @@ def main() -> None:
             print("WARNING: --trace-net is disabled when --workers > 1. Use --board to scope tracing.")
         reports_dir.mkdir(parents=True, exist_ok=True)
         out_path = reports_dir / (board_path.stem + ".json")
+        # TODO-677 D1: --board names by stem only, so a different board with the same
+        # stem overwrites the earlier report; say so before it happens.
+        if out_path.exists():
+            try:
+                _old_src = json.loads(out_path.read_text()).get("source_netlist")
+            except Exception:
+                _old_src = None
+            if _old_src and str(_old_src) != str(board_path):
+                print(f"WARNING: overwriting {out_path.name}: it was written for "
+                      f"{_old_src}, this run is {board_path}", file=sys.stderr)
+        # TODO-753 (G7): the corpus-mode TODO-677 unlink had no --board counterpart;
+        # a failed --board run must not leave the previous report behind.
+        out_path.unlink(missing_ok=True)
         result = run_one(board_path, corpus_dir, datasheets_dir, out_path,
                          args.skip_confirm, tracer_net=args.trace_net)
         if args.trace_net:
@@ -995,6 +1083,9 @@ def main() -> None:
         print(f"  ({result['wall_time_seconds']}s)")
         with open(out_path) as f:
             _board_report = json.load(f)
+        _nc_line = _not_checked_pins_line(_board_report, out_path)
+        if _nc_line:
+            print(_nc_line)
         findings_text = _render_findings(_board_report)
         if findings_text:
             print(f"\n{findings_text}")
@@ -1023,6 +1114,20 @@ def main() -> None:
 
     for netlist_path in all_netlists:
         rel = str(netlist_path.relative_to(corpus_dir))
+
+        # TODO-677 D2: a schematic beside a same-stem .net is the .net's source, not
+        # a board of its own — skip it with its own reason (it used to fail step_02
+        # and be counted as a parse error).
+        if (netlist_path.suffix.lower() in (".kicad_sch", ".sch")
+                and netlist_path.with_suffix(".net").is_file()):
+            skipped_list.append({
+                "netlist":                  rel,
+                "reason":                   "schematic_net_present",
+                "resolved_ics":             [],
+                "blocking_unresolved":      [],
+                "non_blocking_skipped_count": 0,
+            })
+            continue
 
         if netlist_path.name in CORPUS_SKIP_LIST:
             print(f"[skip] {rel} — CORPUS_SKIP_LIST (see comment at definition / SUMMARY.md)")
@@ -1056,6 +1161,19 @@ def main() -> None:
                 "blocking_unresolved":      blocking_unresolved,
                 "non_blocking_skipped_count": len(non_blocking_unresolved),
             })
+
+    # TODO-677 D1: unique report names. Computed over the whole scan (minus the
+    # schematics skipped under D2, which never produce a report) BEFORE --filter /
+    # --manifest narrow the run, so a board's name does not change with the filter.
+    _skipped_schem = {s["netlist"] for s in skipped_list
+                      if s["reason"] == "schematic_net_present"}
+    _report_names = assign_report_names(
+        [p for p in all_netlists
+         if str(p.relative_to(corpus_dir)) not in _skipped_schem],
+        corpus_dir)
+
+    def _report_name(netlist_path: Path) -> str:
+        return _report_names.get(netlist_path) or report_filename(netlist_path, corpus_dir)
 
     if args.filter:
         filter_re = re.compile(args.filter, re.IGNORECASE)
@@ -1091,13 +1209,17 @@ def main() -> None:
     skipped_corpus_skip = sum(
         1 for s in skipped_list if s["reason"] == "corpus_skip_list"
     )
+    skipped_schematic_net = sum(
+        1 for s in skipped_list if s["reason"] == "schematic_net_present"
+    )
 
     print(f"[SCAN] Found {len(all_netlists)} netlists")
     print(
         f"[SCAN] Eligible: {len(eligible_list)}  |  "
         f"Skipped (unresolvable ICs): {unresolvable}  |  "
         f"Skipped (parse error): {parse_errs}  |  "
-        f"Skipped (skip-list): {skipped_corpus_skip}"
+        f"Skipped (skip-list): {skipped_corpus_skip}  |  "
+        f"Skipped (schematic, net present): {skipped_schematic_net}"
     )
     print()
 
@@ -1148,35 +1270,51 @@ def main() -> None:
     # new as the source tree; re-run stale ones (see newest_checker_source_mtime).
     _resume_src_mtime = newest_checker_source_mtime() if args.resume else 0.0
 
-    def _resume_reuse(out_path: Path, rel: str, i: int) -> bool:
-        """For --resume: if a fresh report exists, count it from disk and return
-        True (skip re-run). Stale/missing reports return False (re-run)."""
+    def _resume_reuse(out_path: Path, netlist_path: Path, rel: str, i: int) -> bool:
+        """For --resume: reuse a report only if it is fresh (mtime), reads into a
+        result, was built from THIS netlist (input hash), and its provenance
+        (cache/code axes) is not stale. Anything else returns False (re-run) with
+        one line naming the reason (TODO-677 C7c). Not covered: the rails sidecar /
+        --rail-map, CLI flags, a PDF re-hash — no report key records them."""
         if not (args.resume and out_path.exists()):
             return False
         if out_path.stat().st_mtime < _resume_src_mtime:
             print(f"[{i}/{total}] {rel}  (re-running — report older than checker code)")
             return False
         try:
+            report = json.loads(out_path.read_text())
+            if not isinstance(report, dict):
+                raise ValueError("report JSON is not an object")
             result = result_from_report(out_path)
-        except (OSError, ValueError) as e:
-            print(f"[{i}/{total}] {rel}  (re-running — unreadable report: {e})")
+        except Exception as e:  # any unreadable / wrong-shaped report -> rerun
+            print(f"[{i}/{total}] {rel}  (re-running — unreadable report: "
+                  f"{type(e).__name__}: {e})")
             return False
-        # Cache-staleness (stale-report guard): LOG/WARN only on --resume — the
-        # mtime guard above already covers code staleness; this surfaces a report
-        # built against a since-changed CACHE without changing resume behavior.
         try:
-            from provenance import check_report_provenance
+            from provenance import check_report_provenance, sha256_file
+            _stamped = (report.get("provenance") or {}).get("input_netlist_sha256")
+            _cur = sha256_file(netlist_path)
+            if _stamped is None or _cur is None or _stamped != _cur:
+                print(f"[{i}/{total}] {rel}  (re-running — input axis: "
+                      f"netlist hash {'unstamped' if _stamped is None else 'changed'})")
+                return False
             _verdict, _issues = check_report_provenance(
-                json.loads(out_path.read_text()), step_03_resolver.PARSED_DIR)
-            if _verdict == "stale":
-                print(f"    [warn] {rel}: report cache-provenance STALE "
-                      f"(parts={[i['part'] for i in _issues][:4]}) — resumed anyway (log-only)")
-        except Exception:
-            pass
+                report, step_03_resolver.PARSED_DIR)
+        except Exception as e:  # cannot confirm currency -> rerun, never reuse blind
+            print(f"[{i}/{total}] {rel}  (re-running — provenance check failed: "
+                  f"{type(e).__name__}: {e})")
+            return False
+        if _verdict == "stale":
+            _axes = sorted({iss.get("axis", "?") for iss in _issues})
+            _what = sorted({str(iss.get("part") or iss.get("reason", "?"))
+                            for iss in _issues})[:4]
+            print(f"[{i}/{total}] {rel}  (re-running — provenance stale on "
+                  f"{'/'.join(_axes)} axis: {_what})")
+            return False
         run_results.append({
             **result,
             "netlist":   rel,
-            "report":    str(out_path.relative_to(PROJECT_ROOT)),
+            "report":    _report_display_path(out_path),
             "components": [],
         })
         print(f"[{i}/{total}] {rel}  (resumed from report — "
@@ -1186,10 +1324,10 @@ def main() -> None:
 
     def _record_result(result: dict, i: int, netlist_path: Path, parts: list[str]) -> None:
         rel      = str(netlist_path.relative_to(corpus_dir))
-        fname    = report_filename(netlist_path, corpus_dir)
+        fname    = _report_name(netlist_path)
         out_path = reports_dir / fname
         result["netlist"]    = rel
-        result["report"]     = str(out_path.relative_to(PROJECT_ROOT))
+        result["report"]     = _report_display_path(out_path)
         result["components"] = parts
         run_results.append(result)
 
@@ -1208,11 +1346,12 @@ def main() -> None:
     if args.workers == 1:
         for i, (netlist_path, resolved, blocking_unresolved, _non_blocking) in enumerate(eligible_list, 1):
             rel      = str(netlist_path.relative_to(corpus_dir))
-            fname    = report_filename(netlist_path, corpus_dir)
+            fname    = _report_name(netlist_path)
             out_path = reports_dir / fname
 
-            if _resume_reuse(out_path, rel, i):
+            if _resume_reuse(out_path, netlist_path, rel, i):
                 continue
+            out_path.unlink(missing_ok=True)   # TODO-677: never leave a stale report behind
 
             print(f"[{i}/{total}] {rel}")
             print(f"       Components: {', '.join(resolved)}")
@@ -1228,10 +1367,12 @@ def main() -> None:
             initargs=(str(datasheets_dir), str(POC_DIR)),
         ) as pool:
             for i, (netlist_path, resolved, blocking_unresolved, _non_blocking) in enumerate(eligible_list, 1):
-                fname    = report_filename(netlist_path, corpus_dir)
+                fname    = _report_name(netlist_path)
                 out_path = reports_dir / fname
-                if _resume_reuse(out_path, str(netlist_path.relative_to(corpus_dir)), i):
+                if _resume_reuse(out_path, netlist_path,
+                                 str(netlist_path.relative_to(corpus_dir)), i):
                     continue
+                out_path.unlink(missing_ok=True)   # TODO-677: never leave a stale report behind
                 future   = pool.submit(
                     run_one, netlist_path, corpus_dir, datasheets_dir, out_path, args.skip_confirm
                 )
@@ -1272,7 +1413,7 @@ def main() -> None:
         if _sha:
             _summary_data["git_sha"]   = _sha
             _summary_data["git_dirty"] = corpus_baseline.git_dirty(cwd=PROJECT_ROOT)
-        summary_path.write_text(json.dumps(_summary_data, indent=2))
+        summary_path.write_text(json.dumps(_summary_data, indent=2, allow_nan=False))
     except Exception:
         pass  # non-fatal — compare will show sha as "unknown"
 

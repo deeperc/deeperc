@@ -1,0 +1,136 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VCC Supply Rail",
+      "pin_type": "power",
+      "example_pins": [
+        "VCC"
+      ],
+      "applies_to": "Pin 5 - Positive supply voltage",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 7.0,
+      "supply_min": 1.6,
+      "supply_max": 5.5,
+      "supply_abs_max": 7.0,
+      "supply_rail_name": "VCC",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "GND Supply Rail",
+      "pin_type": "power",
+      "example_pins": [
+        "GND"
+      ],
+      "applies_to": "Pin 3 - Ground",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": "GND",
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Digital Input - OE",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "OE"
+      ],
+      "applies_to": "Pin 1 - Output Enable (active low)",
+      "VIH_min": 0.95,
+      "VIL_max": 0.8,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 7.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Electrical Characteristics (VCC = 1.65V to 1.8V)",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Digital Input - A",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "A"
+      ],
+      "applies_to": "Pin 2 - Input A",
+      "VIH_min": 0.95,
+      "VIL_max": 0.8,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 7.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Electrical Characteristics (VCC = 1.65V to 1.8V)",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Digital Output - Y",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "Y"
+      ],
+      "applies_to": "Pin 4 - Output Y",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 1.28,
+      "VOL_max": 0.1,
+      "absolute_max_voltage": 7.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    }
+  ],
+  "default_group": "Digital Input - A",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T16:55:45+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "a9d848de191c68b25e260f57cc6e764a8ecf7cb0824e5c165c25a6fdf6cb3f88",
+    "source_pdf_sha256": "9cc084b8b21834b9cc289824db175ac227d92ce4b7bcd165c5153f46883b1e24",
+    "pdf_size": 1208327,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T16:55:45+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

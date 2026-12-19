@@ -1,0 +1,171 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VCCA Supply Rail",
+      "pin_type": "power",
+      "example_pins": [
+        "VCCA"
+      ],
+      "applies_to": "VCCA pin (pin 1 in PW/RHL, pin 24 in RJW)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.2,
+      "supply_min": 0.65,
+      "supply_max": 3.6,
+      "supply_abs_max": 4.2,
+      "supply_rail_name": "VCCA",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "VCCB Supply Rail",
+      "pin_type": "power",
+      "example_pins": [
+        "VCCB"
+      ],
+      "applies_to": "VCCB pins (pins 23-24 in PW/RHL, pins 22-23 in RJW)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.2,
+      "supply_min": 0.65,
+      "supply_max": 3.6,
+      "supply_abs_max": 4.2,
+      "supply_rail_name": "VCCB",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "A-Port Data I/O (Bidirectional)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8"
+      ],
+      "applies_to": "A1-A8 pins, referenced to VCCA",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.2,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Recommended Operating Conditions (varies by VCCA)",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "B-Port Data I/O (Bidirectional)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8"
+      ],
+      "applies_to": "B1-B8 pins, referenced to VCCB",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.2,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Recommended Operating Conditions (varies by VCCB)",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Control Inputs (DIR1, DIR2, OE)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "DIR1",
+        "DIR2",
+        "OE"
+      ],
+      "applies_to": "DIR1 (pin 2 in PW/RHL, pin 1 in RJW), DIR2 (pin 11 in PW/RHL, pin 10 in RJW), OE (pin 22 in PW/RHL, pin 21 in RJW), all referenced to VCCA",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.2,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Recommended Operating Conditions (varies by VCCA)",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "GND"
+      ],
+      "applies_to": "GND pins (pins 12-13 in PW/RHL, pins 11-12 in RJW)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "A-Port Data I/O (Bidirectional)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-02T04:16:23+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "e9e7bd3a4878ecb0a9f8b83588fdbc448c2e23cea05f5a96dc3cd6ef557e482c",
+    "source_pdf_sha256": "004abc1c87abbf314d5c312b05dce85b6af3609cb47462555b74c3fe5cbaf342",
+    "pdf_size": 2168306,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-02T04:16:23+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

@@ -1,0 +1,371 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Supply voltage (VIN)",
+      "pin_type": "power",
+      "example_pins": [
+        "1|IN"
+      ],
+      "applies_to": "Input supply pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 1.45,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VIN",
+      "citations": {
+        "absolute_max_voltage": {
+          "quote": "Supply voltage,VIN \u20130.3 6.0 V",
+          "page": 4,
+          "section": "5.1 Absolute Maximum Ratings",
+          "match": "verbatim"
+        },
+        "supply_min": {
+          "quote": "VIN Input voltage 1.45 5.5 V",
+          "page": 4,
+          "section": "5.3 Recommended Operating Conditions",
+          "match": "verbatim"
+        },
+        "supply_max": {
+          "quote": "VIN Input voltage 1.45 5.5 V",
+          "page": 4,
+          "section": "5.3 Recommended Operating Conditions",
+          "match": "verbatim"
+        },
+        "supply_abs_max": {
+          "quote": "Supply voltage,VIN \u20130.3 6.0 V",
+          "page": 4,
+          "section": "5.1 Absolute Maximum Ratings",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "5.1 Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "2|GND",
+        "3|GND"
+      ],
+      "applies_to": "Ground pins (DBV pin 2, DRV pin 3, DYD pin 2, and thermal pad)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Enable input (EN)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "3|EN"
+      ],
+      "applies_to": "Enable pin (DBV pin 3, DRV pin 4, DYD pin 3)",
+      "VIH_min": 1.0,
+      "VIL_max": 0.3,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min": {
+          "quote": "EN pin high voltage (enabled) 1 V",
+          "page": 6,
+          "section": null,
+          "match": "layout"
+        },
+        "VIL_max": {
+          "quote": "EN pin low voltage (enabled) 0.3 V",
+          "page": 6,
+          "section": null,
+          "match": "layout"
+        },
+        "absolute_max_voltage": {
+          "quote": "Enable voltage, VEN \u20130.3 6.0 V",
+          "page": 4,
+          "section": "5.1 Absolute Maximum Ratings",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": "p. 6",
+      "abs_max_source": "5.1 Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Regulated output (OUT)",
+      "pin_type": "analog",
+      "example_pins": [
+        "5|OUT"
+      ],
+      "applies_to": "Output voltage pin (DBV pin 5, DRV pin 1, DYD pin 5)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "absolute_max_voltage_expr": "VIN+0.3",
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": "VOUT",
+      "citations": {
+        "supply_min": {
+          "quote": "VOUT Output voltage 0.6 5.0 V",
+          "page": 4,
+          "section": "5.3 Recommended Operating Conditions",
+          "match": "verbatim",
+          "status": "nulled:na"
+        },
+        "supply_max": {
+          "quote": "VOUT Output voltage 0.6 5.0 V",
+          "page": 4,
+          "section": "5.3 Recommended Operating Conditions",
+          "match": "verbatim",
+          "status": "nulled:na"
+        },
+        "absolute_max_voltage_expr": {
+          "quote": "Output voltage, VOUT \u20130.3 VIN + 0.3(2) V",
+          "page": 4,
+          "section": "5.1 Absolute Maximum Ratings",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "5.1 Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "No connection (NC)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "4|NC"
+      ],
+      "applies_to": "No internal connection pins (DBV pin 4, DRV pins 2 and 5, DYD pin 4)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "No connection (NC)",
+  "extraction_meta": {
+    "extractor": "haiku_pdfplumber",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-12-04T15:52:43+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "fbb5ece18713df963f4c0a096106ad220e4784336f095b6124da40f68e4d9353",
+    "source_pdf_sha256": "d70a864b4e667722d5bcb7e38c8cc82f52d63f4ddbd9c71e5997efdb688008dc",
+    "pdf_size": 2854902,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-12-04T15:52:43+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    },
+    "extractor_fingerprint": {
+      "fields": {
+        "model": "claude-haiku-4-5-20251001",
+        "temperature_sent": 0,
+        "thinking": "NONE",
+        "max_tokens": 16384,
+        "template_sha256": "7aea41e93251d1a541160ba64e2960c9cdcf84e4ce0dfbc13d6c38282dc5e94d",
+        "slice": {
+          "SLICE_THRESHOLD_CHARS": 390000,
+          "_FRONT_CHARS": 8000,
+          "_WINDOW_CHARS": 5000,
+          "_DENSITY_PROBE": 3500,
+          "_SUPPLY_WINDOW_CHARS": 3000,
+          "_ABS_MAX_RE": {
+            "pattern": "absolute\\s+maximum\\s+ratings?",
+            "flags": 34
+          },
+          "_DC_CHAR_RE": {
+            "pattern": "(dc\\s+characteristics|dc\\s+electrical\\s+characteristics|electrical\\s+characteristics)",
+            "flags": 34
+          },
+          "_SUPPLY_NAME_RE": {
+            "pattern": "\\b(IOVDD|DVDD|AVDD|VDDA|VDD|AVCC|VCCA|VCC|USB_?VDD)\\b",
+            "flags": 32
+          },
+          "_VRANGE_RE": {
+            "pattern": "\\d\\.\\d+\\s*(?:V\\b|to\\b|[\u2013\\-/]\\s*)\\s*\\d\\.?\\d*|nominal\\s+voltage",
+            "flags": 34
+          }
+        },
+        "input_path": "pdfplumber_full",
+        "glue_version": 1,
+        "draws": 1,
+        "aggregate": "single",
+        "validator_version": "3",
+        "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539"
+      },
+      "sha256": "09d71ab37867a6a4e47d848f6325cc6686d034fec752a6737acdcb03006fe1c3"
+    },
+    "pdfplumber_version": "0.11.9",
+    "service_tier": "standard",
+    "request_sha256": "19c7f3449c77d026af0be51b69262d430f38a3ebbf409d6fd66ddea4688d2522",
+    "input_regime": "whole",
+    "validation": {
+      "validator_version": "3",
+      "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539",
+      "stem": "tlv75733pdrvr",
+      "counts": {
+        "groups": 5,
+        "malformed_groups": 0,
+        "citations": 10,
+        "sibling_fallback": 0,
+        "nulled_a": 0,
+        "nulled_f": 0,
+        "expr_bare_coerced": 0,
+        "expr_bare_moved": 0,
+        "expr_bare_dropped": 0,
+        "expr_railless_nulled": 0,
+        "retyped": 0,
+        "na_nulled": 2,
+        "rating_nulled": 0,
+        "default_group_nulled": 0,
+        "example_pins_blanket_dropped": 0,
+        "example_pins_null_to_empty": 0,
+        "example_pins_malformed": 0
+      },
+      "match": {
+        "verbatim": 8,
+        "layout": 2,
+        "partial": 0,
+        "foreign": 0,
+        "no-quote": 0
+      },
+      "groups_touched": {
+        "a": [],
+        "f": [],
+        "f4": [],
+        "retype": [],
+        "na": [
+          "Regulated output (OUT)"
+        ],
+        "rating": [],
+        "504": []
+      },
+      "nulled": [],
+      "coerced": [],
+      "retyped": [],
+      "b_flags": [],
+      "f_outcomes": [
+        {
+          "group": "Supply voltage (VIN)",
+          "index": 0,
+          "field": "absolute_max_voltage",
+          "value": 6.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Supply voltage (VIN)",
+          "index": 0,
+          "field": "supply_min",
+          "value": 1.45,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Supply voltage (VIN)",
+          "index": 0,
+          "field": "supply_max",
+          "value": 5.5,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Supply voltage (VIN)",
+          "index": 0,
+          "field": "supply_abs_max",
+          "value": 6.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Enable input (EN)",
+          "index": 2,
+          "field": "VIH_min",
+          "value": 1.0,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Enable input (EN)",
+          "index": 2,
+          "field": "VIL_max",
+          "value": 0.3,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Enable input (EN)",
+          "index": 2,
+          "field": "absolute_max_voltage",
+          "value": 6.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Regulated output (OUT)",
+          "index": 3,
+          "field": "supply_min",
+          "value": 0.6,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Regulated output (OUT)",
+          "index": 3,
+          "field": "supply_max",
+          "value": 5.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        }
+      ]
+    }
+  }
+}

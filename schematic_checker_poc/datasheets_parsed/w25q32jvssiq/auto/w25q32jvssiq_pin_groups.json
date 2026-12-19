@@ -1,0 +1,158 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Power Supply (VCC)",
+      "pin_type": "power",
+      "example_pins": [
+        "8"
+      ],
+      "applies_to": "VCC pin - positive supply voltage",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.6,
+      "supply_min": 2.7,
+      "supply_max": 3.6,
+      "supply_abs_max": 4.6,
+      "supply_rail_name": "VCC",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Ground (GND)",
+      "pin_type": "power",
+      "example_pins": [
+        "4"
+      ],
+      "applies_to": "GND pin - ground reference",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Digital Input - Chip Select",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "/CS (pin 1)"
+      ],
+      "applies_to": "Chip Select input pin",
+      "VIH_min": 0.7,
+      "VIL_max": 0.3,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Electrical Characteristics",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Digital Input - Clock",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "CLK (pin 6)"
+      ],
+      "applies_to": "Serial Clock input pin",
+      "VIH_min": 0.7,
+      "VIL_max": 0.3,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Electrical Characteristics",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Bidirectional I/O - Standard/Dual/Quad SPI",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "DI/IO0 (pin 5)",
+        "DO/IO1 (pin 2)",
+        "/WP/IO2 (pin 3)",
+        "/HOLD/IO3 (pin 7)"
+      ],
+      "applies_to": "Data input/output pins used in Standard SPI (DI/DO), Dual SPI (IO0/IO1), and Quad SPI (IO0-IO3) modes",
+      "VIH_min": 0.7,
+      "VIL_max": 0.3,
+      "VOH_min": 3.4,
+      "VOL_max": 0.2,
+      "absolute_max_voltage": 4.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Electrical Characteristics",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Digital Input - /RESET (SOIC-16 and TFBGA only)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "/RESET (pin 3 on SOIC-16, ball A4 on TFBGA)"
+      ],
+      "applies_to": "Hardware reset input pin (available only on SOIC-16 and TFBGA packages)",
+      "VIH_min": 0.7,
+      "VIL_max": 0.3,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Electrical Characteristics",
+      "abs_max_source": "Absolute Maximum Ratings"
+    }
+  ],
+  "default_group": "Bidirectional I/O - Standard/Dual/Quad SPI",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-23T23:17:48+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "7983eccc68bfb571cc97394236cd0a23110739172591e1664909725140bedf4e",
+    "source_pdf_sha256": "d4213ea0965d6464c420ad34741dca79439ba69db8412440c3cdbd0051e19c45",
+    "pdf_size": 3146084,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-23T23:17:48+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

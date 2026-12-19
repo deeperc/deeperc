@@ -1,0 +1,79 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Capacitor Positive Terminal (Anode)",
+      "pin_type": "power",
+      "example_pins": [
+        "Anode"
+      ],
+      "applies_to": "Positive terminal of aluminum electrolytic capacitor",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 100.0,
+      "supply_min": 6.3,
+      "supply_max": 100.0,
+      "supply_abs_max": 100.0,
+      "supply_rail_name": "Rated Voltage",
+      "VIH_source": null,
+      "abs_max_source": "Specifications - Rated voltage range"
+    },
+    {
+      "group_name": "Capacitor Negative Terminal (Cathode)",
+      "pin_type": "power",
+      "example_pins": [
+        "Cathode"
+      ],
+      "applies_to": "Negative terminal of aluminum electrolytic capacitor",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 0.0,
+      "supply_min": 0.0,
+      "supply_max": 0.0,
+      "supply_abs_max": 0.0,
+      "supply_rail_name": "Ground Reference",
+      "VIH_source": null,
+      "abs_max_source": "Specifications - Polarity marking"
+    }
+  ],
+  "default_group": "Capacitor Positive Terminal (Anode)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-22T05:13:27+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "2edfbfb14eb1daaed4bac498ad59345ea0ae7fcb174f2c958e08424c3636e6e2",
+    "source_pdf_sha256": "c989bebf316ddeda9565d79c2e519e05bf29bf20f8e17f2291d30a81435fdfc1",
+    "pdf_size": 1018959,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-22T05:13:27+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

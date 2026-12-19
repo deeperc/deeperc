@@ -1,0 +1,82 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Supply Voltage (VCC/VDD)",
+      "pin_type": "power",
+      "example_pins": [
+        "VCC",
+        "VDD"
+      ],
+      "applies_to": "All supply pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.5,
+      "supply_min": 1.7,
+      "supply_max": 3.6,
+      "supply_abs_max": 5.5,
+      "supply_rail_name": "VCC/VDD",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings / Features"
+    },
+    {
+      "group_name": "General Purpose I/O (GPIO)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "P0.0",
+        "P0.1",
+        "P1.0"
+      ],
+      "applies_to": "42 general purpose I/O pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "General Purpose I/O (GPIO)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-19T04:32:09+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "cae4b6c4f8974930fc8db9fd98b574aa8f6e4a7e468b1538842d386b0fb573bc",
+    "source_pdf_sha256": "e8951017beb7a2799d7b3fa775f20ce4e3e67c75331b276cace631967ed93629",
+    "pdf_size": 74649,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-19T04:32:09+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "WEAK",
+      "tier": 3,
+      "depth": 3,
+      "ratio": 0.444
+    }
+  }
+}

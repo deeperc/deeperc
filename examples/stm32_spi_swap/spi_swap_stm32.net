@@ -668,7 +668,7 @@
 	(libraries
 		(library
 			(logical "2026-07-10_13-42-57")
-			(uri "C:/Users/nelso/OneDrive/Desktop/schecker_windows/validation_boards/kicad_parts/ul_ADS8319IBDRCR/KiCADv6/2026-07-10_13-42-57.kicad_sym")
+			(uri "${KIPRJMOD}/ul_ADS8319IBDRCR.kicad_sym")
 		)
 		(library
 			(logical "MCU_ST_STM32F1")

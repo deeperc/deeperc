@@ -57,26 +57,84 @@ def _survey_emit(records: list[dict]) -> None:
 
 # ── Tier 1: deterministic patterns ────────────────────────────────────────────
 
-POWER_NET_RE = re.compile(
+# %(pwr)s / %(vref)s are the PWR and VREF branches: they stay unslashed (TODO-452 F3,
+# TODO-197) -- the sheet-path variant below drops them (TODO-672 D4).
+_POWER_PATTERN_TMPL = (
     r'^(?:'
     r'VCC\w*|/?VDD\w*|AVDD\w*|DVDD\w*|PVDD\w*|'  # VCC, VDD variants (VDD: KiCad leading '/', TODO-452)
     r'VSS\w*|GND\w*|AGND\w*|DGND\w*|PGND\w*|'   # GND variants
-    r'PWR\w*|POWER\w*|SUPPLY\w*|'                 # generic power names
+    r'%(pwr)sPOWER\w*|SUPPLY\w*|'                 # generic power names
     r'V\d+V\d*|P\d+V\d*|'                         # V3V3, P3V3, V1V8, P5V0
     r'\+\d+V\d*|\-\d+V\d*|'                       # +5V, +3V3, -12V
     r'\+\d+\.\d+V\d*|\-\d+\.\d+V\d*|'             # +3.3V, +5.0V, -12.5V
     r'.*_3V3$|.*_5V0?$|.*_1V8$|.*_1V2$|'         # suffix patterns: VCC_3V3
     r'.*_12V$|.*_24V$|.*_48V$|'                   # higher voltage suffixes
-    r'VREF\w*|/?VBAT\w*|/?VBUS\w*|VCAP\w*|'      # special supply names (VBAT/VBUS: KiCad leading '/', TODO-452)
+    r'%(vref)s/?VBAT\w*|/?VBUS\w*|VCAP\w*|'      # special supply names (VBAT/VBUS: KiCad leading '/', TODO-452)
     r'/?VIN\w*|/?VOUT\w*|VREG\w*|/?VSYS\w*|'      # regulator nets (VIN/VOUT/VSYS: KiCad leading '/', TODO-452/F6)
     r'/?\d+V\d*(?:REG|EXT)?|'                     # TODO-581: 3V3, 5V, 5VREG, /12Vext; NOT /5VPG (power-good signal) or 3V3_EN
     r'/?VDD\w*(?:-\w+)+|'                         # TODO-573: hyphenated VDD rail (/VDD1A-2A)
     r'EP|PAD|EPAD'                                 # thermal/exposed pads
-    r')$',
-    re.IGNORECASE
+    r')$'
 )
+_POWER_RE_PLAIN = re.compile(
+    _POWER_PATTERN_TMPL % {"pwr": r'PWR\w*|', "vref": r'VREF\w*|'},
+    re.IGNORECASE)
+# Name under a sheet path: PWR and VREF branches do not apply (TODO-672 D4).
+_POWER_RE_SLASHED = re.compile(
+    _POWER_PATTERN_TMPL % {"pwr": "", "vref": ""}, re.IGNORECASE)
 
-GROUND_NET_RE = re.compile(
+# ── TODO-672 D3/D4: signal-token veto and last-path-element classing ──────────
+_SIGNAL_VETO_TOKENS = frozenset({
+    "SDA", "SCL", "EN", "PG", "PGOOD", "PWRGD", "GOOD", "RST", "RESET", "NRST",
+    "TX", "RX", "IRQ", "CTRL", "SENS", "MON", "ON",
+})
+_NET_TAIL_RE = re.compile(r'(?:^|/)(net-\(.*)$', re.IGNORECASE)
+
+
+def _last_element(name: str) -> str:
+    """The class-bearing part of a net name (TODO-672 D4): the last '/'-path
+    element of a name that starts with '/'; a 'Net-(...)' tail is kept whole
+    (never split inside it); a name without a leading '/' is returned as is."""
+    m = _NET_TAIL_RE.search(name)
+    if m:
+        return m.group(1)
+    if name.startswith("/"):
+        return name.rsplit("/", 1)[-1]
+    return name
+
+
+def _has_signal_token(name: str) -> bool:
+    """TODO-672 D3: a non-synthetic name carrying a signal token is not a rail.
+    Synthetic Net-(...) names are exempt (their rescue rules are unchanged)."""
+    elem = _last_element(name)
+    if elem[:5].lower() == "net-(":
+        return False
+    return any(t in _SIGNAL_VETO_TOKENS for t in re.split(r'[^A-Z0-9]+', elem.upper()))
+
+
+class _PowerNetMatcher:
+    """Drop-in for the former compiled POWER_NET_RE: .match(name) returns a
+    match object or None. Imported by name by step_08_checker, step_08g,
+    m2_output_conflict, so the signal veto and path-element classing reach them."""
+
+    def match(self, name: str):
+        if not name:
+            return None
+        if _has_signal_token(name):
+            return None
+        if name.startswith("/") and not _NET_TAIL_RE.search(name):
+            if name.count("/") == 1:
+                # "/X": the former behaviour (explicit '/?' branches only), plus the
+                # unslashed branches on the element for names the table never saw.
+                m = _POWER_RE_PLAIN.match(name)
+                return m if m else _POWER_RE_SLASHED.match(name[1:])
+            return _POWER_RE_SLASHED.match(_last_element(name))
+        return _POWER_RE_PLAIN.match(name)
+
+
+POWER_NET_RE = _PowerNetMatcher()
+
+_GROUND_RE = re.compile(
     r'^/?(?:'
     r'GND\w*|VSS\w*|AGND\w*|DGND\w*|PGND\w*|'
     r'SGND\w*|CGND\w*|FGND\w*|'                  # signal/chassis/frame GND
@@ -85,6 +143,20 @@ GROUND_NET_RE = re.compile(
     r')$',
     re.IGNORECASE
 )
+
+
+class _GroundNetMatcher:
+    """Drop-in for the former compiled GROUND_NET_RE (.match -> match or None).
+    A name under a sheet path is classed by its last path element (TODO-672 D4):
+    /Power/GND and /Sheet1/GND are ground."""
+
+    def match(self, name: str):
+        if not name:
+            return None
+        return _GROUND_RE.match(_last_element(name))
+
+
+GROUND_NET_RE = _GroundNetMatcher()
 
 # Voltage inference from net name — returns float or None
 VOLTAGE_FROM_NAME_RE = [
@@ -112,13 +184,38 @@ VOLTAGE_FROM_NAME_RE = [
 _DECIMAL_RAIL_RE = re.compile(r'(?<!\d)(\d{1,2})V(\d{1,2})(?!\d)', re.IGNORECASE)
 
 
+# TODO-672 D2: a voltage is read only from a token at a name boundary. A token is an
+# optional rail prefix, an optional sign, then <int>V<frac> (3V3, 12V5, 1V25, 5V0),
+# <int>.<frac>V (3.3V, 12.5V) or <int>V (5V, 12V), with a trailing LETTER suffix allowed
+# (+3.3VLAN, 5VREG, P1V8AUX). <int> is one or two digits (112V reads no voltage).
+_VOLT_PREFIX = r'(?:VCC|VDD|AVDD|DVDD|PVDD|VIN|VBAT|VSYS|P|V)?'
+_VOLT_TOKEN_RES = (
+    re.compile(r'^' + _VOLT_PREFIX + r'([+-]?)(\d{1,2})V(\d{1,2})[A-Z]*$'),
+    re.compile(r'^' + _VOLT_PREFIX + r'([+-]?)(\d{1,2})\.(\d{1,2})V[A-Z]*$'),
+    re.compile(r'^' + _VOLT_PREFIX + r'([+-]?)(\d{1,2})V()[A-Z]*$'),
+)
+_VBUS_TOKEN_RE = re.compile(r'^VBUS\d*$')
+# TODO-764 R2: the start of a voltage token (see _VOLT_TOKEN_RES) followed by more characters.
+_VOLT_LIKE_RE = re.compile(r'^' + _VOLT_PREFIX + r'[+-]?\d{1,2}(?:\.\d{1,2}V|V\d{0,2})')
+# Token split: separators, plus a '-' that follows an alphanumeric. A '-' at the start
+# of a token (start of name, or after a separator) is a sign and stays on the token.
+_VOLT_SPLIT_RE = re.compile(r'[_/\s()]+|(?<=[A-Z0-9])-')
+
+
 def infer_voltage_from_name(net_name: str) -> float | None:
-    for pattern, voltage in VOLTAGE_FROM_NAME_RE:
-        if pattern.search(net_name):
-            return voltage
-    m = _DECIMAL_RAIL_RE.search(net_name)
-    if m:
-        return float(f"{int(m.group(1))}.{m.group(2)}")
+    elem = _last_element(net_name or "").upper()
+    tokens = [t for t in _VOLT_SPLIT_RE.split(elem) if t]
+    for tok in tokens:
+        for rx in _VOLT_TOKEN_RES:
+            m = rx.match(tok)
+            if m:
+                sign, whole, frac = m.group(1), m.group(2), m.group(3)
+                v = float(f"{int(whole)}.{frac}") if frac else float(int(whole))
+                return -v if sign == "-" else v
+    # VBUS: USB bus voltage by labelled convention (nominal 5 V). Only when VBUS is the
+    # whole name (after any sheet path) or VBUS followed by digits only.
+    if len(tokens) == 1 and _VBUS_TOKEN_RE.match(tokens[0]):
+        return 5.0
     return None
 
 
@@ -250,7 +347,31 @@ def _synthetic_rail_voltage(net_name: str) -> tuple[bool, float | None] | None:
     synthetic-with-rail-token net (caller falls through)."""
     if not (_SYNTHETIC_NET_RE.match(net_name) and _RAIL_TOKEN_RE.search(net_name)):
         return None
-    volts = {v for pat, v in VOLTAGE_FROM_NAME_RE if pat.search(net_name)}
+    # TODO-764 F2: a voltage is read only from a WHOLE token, with the same token
+    # reading the explicit-rail-name path uses (_VOLT_TOKEN_RES: 13V3 is 13.3, 1V25 is
+    # 1.25, 12V5 is 12.5). The name is split as infer_voltage_from_name splits it, so
+    # in Net-(U1--12V) the first '-' separates component from pin and the second is
+    # the sign. Signed values stay distinct, so mixed +12V/-12V remains ambiguous.
+    volts = set()
+    voltage_like = False
+    for tok in (t for t in _VOLT_SPLIT_RE.split(net_name.upper()) if t):
+        for rx in _VOLT_TOKEN_RES:
+            m = rx.match(tok)
+            if m:
+                sign, whole, frac = m.group(1), m.group(2), m.group(3)
+                v = float(f"{int(whole)}.{frac}") if frac else float(int(whole))
+                volts.add(-v if sign == "-" else v)
+                break
+        else:
+            if _VBUS_TOKEN_RE.match(tok):
+                volts.add(5.0)
+            elif _VOLT_LIKE_RE.match(tok):
+                # TODO-764 R2: a token that begins like a voltage and goes on (3.3V1,
+                # 5V0A2) is no whole voltage token but is still a candidate: the pad of
+                # a part named "5.0V/3.3V1" must not read as one of its two names.
+                voltage_like = True
+    if voltage_like:
+        return (True, None)
     return (True, next(iter(volts))) if len(volts) == 1 else (True, None)
 
 
@@ -262,9 +383,16 @@ def classify_power_augmented(net_name: str) -> tuple[bool, float | None] | None:
     syn = _synthetic_rail_voltage(net_name)
     if syn is not None:
         return syn
-    if _GAMMA_VOLTAGE_RAIL_RE.match(net_name):
+    if _has_signal_token(net_name):      # TODO-672 D3: signal token -> not a rail
+        return None
+    # TODO-691: the three _GAMMA_* regexes are anchored with ^/?, so they see the
+    # class-bearing last element of a sheet-path name (/Sheet/+5V_USB), as the
+    # signal-token veto and infer_voltage_from_name already do. The synthetic
+    # check above keeps the full name.
+    elem = _last_element(net_name)
+    if _GAMMA_VOLTAGE_RAIL_RE.match(elem):
         return True, infer_voltage_from_name(net_name)
-    if _GAMMA_VCC_RE.match(net_name) or _GAMMA_BATT_RE.match(net_name):
+    if _GAMMA_VCC_RE.match(elem) or _GAMMA_BATT_RE.match(elem):
         return True, infer_voltage_from_name(net_name)
     return None
 

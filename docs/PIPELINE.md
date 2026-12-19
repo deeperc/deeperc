@@ -13,10 +13,11 @@ a finding is measuring.
 
 Three claims this document exists to make checkable:
 
-1. A run on your machine makes **no cloud calls, needs no API key, and makes
-   no outbound network calls; the one optional model call is to a local
-   Ollama on your own machine, for explanation text only, never a
-   verdict.**
+1. A run where every part is served from the cache makes **no cloud call and
+   needs no API key.** A cache miss with an Anthropic API key set calls the
+   Anthropic API for extraction (see the cloud-extraction row below). The one
+   other model call is optional: a local Ollama on localhost (`llm/` ships
+   with the tool), for explanation text only, never a verdict.
 2. An LLM sits **upstream of the cache and downstream of the verdict** — never
    between your netlist and a verdict.
 3. The **evidence label is a measurement**, not a formatting choice.
@@ -103,7 +104,7 @@ graph TD
     IN["your_board.net"]:::data
     SHIPPED["shipped data<br/>pin-group cache + kb/"]:::data
 
-    subgraph RUN["RUN TIME — no key, no PDFs, no outbound network, no LLM in any verdict"]
+    subgraph RUN["RUN TIME — warm cache: no key, no PDFs, no cloud call, no LLM in any verdict"]
         S02["STEP 02 · parse netlist"]:::det
         S03["STEP 03 · resolve parts<br/>cache first, always"]:::det
         S06["STEP 06 · infer power rails"]:::det
@@ -180,7 +181,7 @@ Jump to: [the seven checkers](#the-seven-checkers) ·
 |---|---|
 | Digi-Key / Nexar vendor lookup | Not in the public tree at all — the L2 resolver modules are excluded from the shipped file set. `[STEP 03] L2 vendor lookup: off` prints on every run. |
 | Local LLM extraction (`gemma_mineru`) | Registered but dormant. Selected only by an explicit `SCHECKER_EXTRACTOR=gemma_mineru` override, and even then only on a cache miss with a PDF present. |
-| Cloud extraction (`haiku_pdfplumber`) | Reached only on a **cache miss**. With a warm cache — the shipped demo, and any board whose parts you have already extracted — it is never invoked. Without an API key it returns before any network call. |
+| Cloud extraction (`haiku_pdfplumber`) | Reached only on a **cache miss**. With a warm cache — the shipped demo, and any board whose parts have a canonical cache entry (or a staged one, with `--staging`) — it is never invoked. Without an API key it returns before any network call. |
 | KB authoring | Both lanes are offline and excluded from this release. Nothing in the check path writes `kb/`. |
 | Datasheet download (`download_datasheets.py`) | Ships as a standalone command-line tool. Nothing in the check path imports it. Running it is a deliberate, separate act. |
 
@@ -264,6 +265,13 @@ The report's JSON shape is specified in [`report_schema.json`](report_schema.jso
 their outcome under `status` and which under `severity`, and the known reason
 codes. Within `1.x` only additive changes are made: new optional keys and new
 reason codes, so a reader must tolerate a code it does not know.
+
+A `results` (signal) or `power_supply_results` (supply) row that ended PASS, WARN or
+FAIL may carry an optional `citation` — `{page, section, quote}`, each possibly
+`null` — naming where the datasheet states the bound that decided the row. It
+is read from the part's extraction cache, never changes a verdict, and is absent
+when the cache holds no page or section for that bound. `quote` is `null` when the
+cache could only match it partially.
 
 ---
 

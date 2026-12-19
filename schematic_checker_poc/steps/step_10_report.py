@@ -116,6 +116,38 @@ def _get_part_number(refdes: str | None, components) -> str | None:
     return comp.part_number if comp else None
 
 
+def _comp_key(comp) -> str:
+    f = getattr(comp, "metadata_key", None)
+    return f() if callable(f) else comp.part_number
+
+
+def _get_part_key(refdes: str | None, components) -> str | None:
+    """TODO-666: as _get_part_number, but the part's extraction_metadata key."""
+    if refdes is None:
+        return None
+    comp = next((c for c in components if c.refdes == refdes), None)
+    return _comp_key(comp) if comp else None
+
+
+def _row_key(refdes: str | None, part_number, components):
+    """TODO-666: the extraction_metadata key of a row's (refdes, part_number);
+    part_number itself when no component matches both."""
+    comp = next((c for c in components
+                 if c.refdes == refdes and c.part_number == part_number), None)
+    return _comp_key(comp) if comp else part_number
+
+
+def _report_part_keys(components) -> dict:
+    """TODO-666 D2: refdes -> key for every part whose key differs from its
+    shipped part_number (first record per refdes); the recall harness reads it."""
+    out: dict = {}
+    for c in components:
+        k = _comp_key(c)
+        if c.refdes not in out and k != c.part_number:
+            out[c.refdes] = k
+    return out
+
+
 def _out_pn(part_number):
     """TODO-558: a part number as the report WRITES it — leading and trailing
     whitespace removed. Output only: every cache / tier / doc-identity lookup
@@ -563,9 +595,10 @@ def build_report(
         # the receiver's cache is the one whose currency/doc-identity qualify it.
         # ORDER: tier transform FIRST, doc_identity qualify SECOND.
         _receiver_part = _get_part_number(r.receiver_refdes, components)
+        _receiver_key = _get_part_key(r.receiver_refdes, components)  # TODO-666
         _tiered_label, _tier = _apply_tier_or_never_cached(
-            r.evidence_label, _receiver_part, extraction_metadata, _W_NO_CACHE_RESULTS)
-        emitted = _qualified(_tiered_label, _receiver_part, extraction_metadata)
+            r.evidence_label, _receiver_key, extraction_metadata, _W_NO_CACHE_RESULTS)
+        emitted = _qualified(_tiered_label, _receiver_key, extraction_metadata)
         entry: dict = {
             "net": r.net_name,
             "status": r.status,
@@ -597,8 +630,17 @@ def build_report(
             "explanation": None,
             "explanation_source": None,
             # S3-α: same part whose cache backs evidence_tier above (the RECEIVER).
-            **_staged_marker(_receiver_part, extraction_metadata),
+            **_staged_marker(_receiver_key, extraction_metadata),
         }
+        # TODO-673/582: physical pin numbers, additive optional row keys (schema 1.x).
+        if getattr(r, "receiver_pin_id", None) is not None:
+            entry["receiver_pin_id"] = r.receiver_pin_id
+        if getattr(r, "driver_pin_id", None) is not None:
+            entry["driver_pin_id"] = r.driver_pin_id
+        # TODO-659: optional datasheet citation of the deciding bound (schema 1.x);
+        # never on a row whose final status is not PASS/WARN/FAIL.
+        if getattr(r, "citation", None) is not None and r.status in ("PASS", "WARN", "FAIL"):
+            entry["citation"] = r.citation
 
         if r.status in ("FAIL", "WARN", "UNRESOLVABLE"):
             entry["explanation"], entry["explanation_source"] = _explain(r, emitted)
@@ -617,11 +659,12 @@ def build_report(
         # NOR the evidence-tier rewrite may ever enter a prompt. The
         # checker-written (canned) explanation IS the emitted label, so the two
         # fields cannot disagree. `r.evidence_label` itself is never mutated.
+        _key = _row_key(r.refdes, r.part_number, components)  # TODO-666
         _tiered_label, _tier = _apply_tier_or_never_cached(
-            r.evidence_label, r.part_number, extraction_metadata, _W_NETLIST_EVIDENCE_ONLY)
-        emitted = _qualified(_tiered_label, r.part_number, extraction_metadata)
+            r.evidence_label, _key, extraction_metadata, _W_NETLIST_EVIDENCE_ONLY)
+        emitted = _qualified(_tiered_label, _key, extraction_metadata)
         explanation, explanation_source = _supply_explain(r, emitted)
-        supply_report_results.append({
+        _supply_entry = {
             "refdes": r.refdes,
             "part_number": _out_pn(r.part_number),
             "supply_pin": f"{r.supply_pin_name} (pin {r.supply_pin_id})",
@@ -639,13 +682,18 @@ def build_report(
             "unresolvable_reason": (
                 r.unresolvable_reason.value if r.unresolvable_reason is not None else None
             ),
-            **_staged_marker(r.part_number, extraction_metadata),
-        })
+            **_staged_marker(_key, extraction_metadata),
+        }
+        # TODO-659: optional datasheet citation (see the signal rows above).
+        if getattr(r, "citation", None) is not None and r.status in ("PASS", "WARN", "FAIL"):
+            _supply_entry["citation"] = r.citation
+        supply_report_results.append(_supply_entry)
 
     structural_report_results = []
     for r in structural_results:
+        _key = _row_key(r.refdes, r.part_number, components)  # TODO-666
         _tiered_label, _tier = _apply_tier_or_never_cached(
-            r.evidence_label, r.part_number, extraction_metadata, _W_NETLIST_EVIDENCE_ONLY)
+            r.evidence_label, _key, extraction_metadata, _W_NETLIST_EVIDENCE_ONLY)
         structural_report_results.append({
             "refdes": r.refdes,
             "part_number": _out_pn(r.part_number),
@@ -655,12 +703,12 @@ def build_report(
             "expected_kind": r.expected_kind,
             "status": r.status,
             "confidence": r.confidence,
-            "evidence_label": _qualified(_tiered_label, r.part_number,
+            "evidence_label": _qualified(_tiered_label, _key,
                                          extraction_metadata),
             "evidence_tier": _tier,
             "explanation": r.explanation,
             "finding_code": r.finding_code,
-            **_staged_marker(r.part_number, extraction_metadata),
+            **_staged_marker(_key, extraction_metadata),
         })
 
     # KB/topology-derived buckets (TODO-368 Phase 2 c): no cache backs these
@@ -708,7 +756,7 @@ def build_report(
         # drivers, so it cites >=2 caches (each driver's pintype came from its
         # own). At most ONE tier / ONE doc_identity qualifier is applied — the
         # highest-precedence class present among the cited parts.
-        _driver_parts = [_get_part_number(d.get("refdes"), components)
+        _driver_parts = [_get_part_key(d.get("refdes"), components)  # TODO-666 key
                           for d in (r.drivers or [])]
         _tiered_label, _tier = _apply_tier_many(
             r.evidence_label,
@@ -866,6 +914,11 @@ def build_report(
         report["rail_candidates"] = rail_candidates
     if rail_map_conflicts:
         report["rail_map_conflicts"] = rail_map_conflicts
+    # TODO-666 D2: refdes -> extraction_metadata key, only for parts whose key
+    # differs from the shipped part_number (optional key, absent when none).
+    _pk = _report_part_keys(components)
+    if _pk:
+        report["part_keys"] = _pk
     # TODO-368 Phase 2 (d): one report-level drift_warning field, present only
     # when at least one finding is cache_drift (keeps the common no-drift report
     # shape inert, mirroring the rail_candidates/rail_map_conflicts idiom above).
@@ -884,7 +937,7 @@ def build_report(
         }
 
     with open(output_path, "w") as f:
-        json.dump(report, f, indent=2)
+        json.dump(report, f, indent=2, allow_nan=False)
     logger.info(f"[STEP 10] Report written to {output_path}")
 
     _print_summary(report, output_path)

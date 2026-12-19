@@ -1,0 +1,233 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VDD5 Power Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "30"
+      ],
+      "applies_to": "VDD5 pin - 5V power supply",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 4.5,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VDD5",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "VCC33 Power Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "8"
+      ],
+      "applies_to": "VCC33 pin - 3.3V power supply",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.0,
+      "supply_min": 3.0,
+      "supply_max": 3.6,
+      "supply_abs_max": 4.0,
+      "supply_rail_name": "VCC33",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "13",
+        "28"
+      ],
+      "applies_to": "GND pins and thermal pad",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "CC Pins",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "1",
+        "2"
+      ],
+      "applies_to": "CC1, CC2 - Type-C Configuration channel signals",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Tri-level Input Pins (VDD5-referenced)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "3",
+        "4",
+        "22",
+        "29"
+      ],
+      "applies_to": "CURRENT_MODE, PORT, ADDR, ENn_CC - tri-level inputs",
+      "VIH_min": null,
+      "VIL_max": 0.4,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Electrical Characteristics - 3-Level Input Pins",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "ENn_MUX Input Pin",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "12"
+      ],
+      "applies_to": "ENn_MUX - Active Low MUX Enable",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Electrical Characteristics - Input Pins: ENn_MUX",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "VBUS_DET Input Pin",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "5"
+      ],
+      "applies_to": "VBUS_DET - 5-28V VBUS input voltage detection",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "SuperSpeed Differential Signal Pins",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "6",
+        "7",
+        "9",
+        "10",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21"
+      ],
+      "applies_to": "TXp, TXn, RXp, RXn, TX1p, TX1n, RX1p, RX1n, TX2p, TX2n, RX2p, RX2n - USB SuperSpeed differential signals",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Open Drain Output Pins (VDD5-referenced)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "11",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27"
+      ],
+      "applies_to": "DIR, INT_N/OUT3, VCONN_FAULT_N, SDA/OUT1, SCL/OUT2, ID - open drain outputs",
+      "VIH_min": 1.05,
+      "VIL_max": 0.4,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Electrical Characteristics - I2C\u2013 SDA/OUT1, SCL/OUT2",
+      "abs_max_source": "Electrical Characteristics - Open Drain Output Pins"
+    }
+  ],
+  "default_group": "Open Drain Output Pins (VDD5-referenced)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T17:02:45+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "2b0bd622033fafa8dce7c1357e513a04e798daab7dec86676d1b45d5e9f7f855",
+    "source_pdf_sha256": "44ad645ff24f1bf27915a491df9af6d71812663cb14936a87b1e814ce8eeb108",
+    "pdf_size": 1509507,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T17:02:45+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

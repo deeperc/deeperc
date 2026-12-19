@@ -1,0 +1,137 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "DRAIN Pin (VIN sense)",
+      "pin_type": "analog",
+      "example_pins": [
+        "6"
+      ],
+      "applies_to": "DRAIN pin - VIN sense voltage input",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 40.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings - DRAIN BIAS Voltage"
+    },
+    {
+      "group_name": "SOURCE Pin (VOUT sense)",
+      "pin_type": "analog",
+      "example_pins": [
+        "4"
+      ],
+      "applies_to": "SOURCE pin - VOUT sense voltage input",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 50.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings - SOURCE DRAIN Voltage"
+    },
+    {
+      "group_name": "REF Pin (Reference current)",
+      "pin_type": "analog",
+      "example_pins": [
+        "2"
+      ],
+      "applies_to": "REF pin - Reference current to set VF",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "BIAS Pin (Gate control)",
+      "pin_type": "analog",
+      "example_pins": [
+        "3"
+      ],
+      "applies_to": "BIAS pin - Reference current to set VBE and control Gate",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "NC Pins (No connection)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "1",
+        "5"
+      ],
+      "applies_to": "NC pins - No internal connection",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "NC Pins (No connection)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T16:01:05+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "3c86161214572e1a3a1c3ab01db8cff5d3a80bb13e286470cef7d156d7b9633f",
+    "source_pdf_sha256": "a0d6bc0b5cd660ceb9a275a6c58474127dd128a038e98a45ac30110b47a69f17",
+    "pdf_size": 1151409,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T16:01:05+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

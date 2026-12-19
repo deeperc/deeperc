@@ -1,0 +1,137 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Input Supply Voltage (Vin)",
+      "pin_type": "power",
+      "example_pins": [
+        "3"
+      ],
+      "applies_to": "Pin 3 (Vin) - primary input supply",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 100.0,
+      "supply_min": 18.0,
+      "supply_max": 75.0,
+      "supply_abs_max": 100.0,
+      "supply_rail_name": "Vin",
+      "VIH_source": null,
+      "abs_max_source": "INPUT section - surge voltage"
+    },
+    {
+      "group_name": "Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "2",
+        "6"
+      ],
+      "applies_to": "Pins 2 (GND) and 6 (0V) - ground reference",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Output Voltage (Vo)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "4"
+      ],
+      "applies_to": "Pin 4 (Vo) - regulated output voltage",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 5.0,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Control Input (Ctrl)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "1"
+      ],
+      "applies_to": "Pin 1 (Ctrl) - module enable/disable control",
+      "VIH_min": 3.5,
+      "VIL_max": 1.2,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 12.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "INPUT section - CTRL1 module on",
+      "abs_max_source": "INPUT section - CTRL1 module on max"
+    },
+    {
+      "group_name": "Trim Pin",
+      "pin_type": "analog",
+      "example_pins": [
+        "5"
+      ],
+      "applies_to": "Pin 5 (Trim) - output voltage adjustment",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "Ground",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-22T05:13:34+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "e0cb30bf7f88f9b10f36b4d25a1bf375200ed372ba2341defe933169c557c0d4",
+    "source_pdf_sha256": "072add2275f04328085c43955d21d2a552475f2d31e33afbca393b9cb3cc363f",
+    "pdf_size": 1676568,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-22T05:13:34+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

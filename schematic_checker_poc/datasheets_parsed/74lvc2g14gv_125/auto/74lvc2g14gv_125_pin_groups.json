@@ -1,0 +1,119 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Supply Voltage (VCC)",
+      "pin_type": "power",
+      "example_pins": [
+        "5"
+      ],
+      "applies_to": "VCC supply pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.5,
+      "supply_min": 1.65,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.5,
+      "supply_rail_name": "VCC",
+      "VIH_source": null,
+      "abs_max_source": "Table 5 - Limiting values"
+    },
+    {
+      "group_name": "Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "2"
+      ],
+      "applies_to": "GND ground pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Digital Inputs with Schmitt Trigger",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "1",
+        "3"
+      ],
+      "applies_to": "1A and 2A input pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 8 - Transfer characteristics (VT+ positive-going threshold)",
+      "abs_max_source": "Table 5 - Limiting values"
+    },
+    {
+      "group_name": "Digital Outputs (Inverting)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "4",
+        "6"
+      ],
+      "applies_to": "1Y and 2Y output pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 0.95,
+      "VOL_max": 0.1,
+      "absolute_max_voltage": 6.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Table 5 - Limiting values"
+    }
+  ],
+  "default_group": "Digital Inputs with Schmitt Trigger",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-21T02:24:06+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "9ebd41db935f07617fa8339b6ab9ad788e788e01b4dd1d36ab26ab9131492878",
+    "source_pdf_sha256": "75a755b0502f7437d41269f6fa094d6368eb7980ac8e95d7107eab9e709e0b38",
+    "pdf_size": 275778,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-21T02:24:06+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 3,
+      "depth": 1,
+      "ratio": 0.733
+    }
+  }
+}

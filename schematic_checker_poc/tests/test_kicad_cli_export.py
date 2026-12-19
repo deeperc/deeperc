@@ -22,8 +22,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from preprocess.kicad_cli_export import kicad_cli_export  # noqa: E402
 
 
-FIXTURE_SRC = Path.home() / (
-    "schecker/netlist_corpus/rp2040/raspberrypipress-pico-kicad"
+FIXTURE_SRC = Path(__file__).resolve().parents[2] / (
+    "netlist_corpus/rp2040/raspberrypipress-pico-kicad"
     "/eg/ch11/rp2040_game_con/con_button1.kicad_sch"
 )
 

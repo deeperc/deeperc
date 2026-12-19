@@ -1,0 +1,61 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Zener Diode (1N5248B)",
+      "pin_type": "analog",
+      "example_pins": [
+        "Cathode",
+        "Anode"
+      ],
+      "applies_to": "All pins of the 1N5248B zener diode",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 18.9,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "N/A - Analog device",
+      "abs_max_source": "ELECTRICAL CHARACTERISTICS - VZ (V) Max column for 1N5248B"
+    }
+  ],
+  "default_group": "Zener Diode (1N5248B)",
+  "extraction_meta": {
+    "extractor": "haiku_pdfplumber",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-09-07T23:35:31+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "c3562c024043617f140c1e0e09e31b80760fac0a570321ebee491fbf8e144c7b",
+    "source_pdf_sha256": "77f8045fe2c5ab2107fe3a9096e8d532ebbc55dd3c664ed6a83ae9405902ade6",
+    "pdf_size": 240957,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-09-07T23:35:31+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Supply Voltage (VCC)",
+      "pin_type": "power",
+      "example_pins": [
+        "VCC"
+      ],
+      "applies_to": "Power supply pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 2.97,
+      "supply_max": 3.63,
+      "supply_abs_max": null,
+      "supply_rail_name": "VCC",
+      "VIH_source": null,
+      "abs_max_source": "Electrical Parameters"
+    },
+    {
+      "group_name": "Digital Output (CMOS)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "OUT"
+      ],
+      "applies_to": "Oscillator output pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 2.97,
+      "VOL_max": 0.33,
+      "absolute_max_voltage": 3.63,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Output Voltage Levels (90% Vs min for VOH, 10% Vs max for VOL)"
+    },
+    {
+      "group_name": "Standby Control Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "PAD1"
+      ],
+      "applies_to": "Standby control pad (pad 1)",
+      "VIH_min": 2.31,
+      "VIL_max": 1.089,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.63,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Standby Operation (\u226570% Vs)",
+      "abs_max_source": "Supply Voltage absolute maximum"
+    }
+  ],
+  "default_group": "Digital Output (CMOS)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-08-01T20:40:09+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "7a7218fdd03ad6c27080b3fa1a73b3d91f867380dc5c8302c04de1cd6ccf2fb6",
+    "source_pdf_sha256": "1363ebae2b6af2582d696baf0fb4493c778cfd456c8c7db3ca4b94509e2fea23",
+    "pdf_size": 2562117,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-08-01T20:40:09+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

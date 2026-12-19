@@ -1,0 +1,60 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "M.2 NGFF Connector - All Signal Pins",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "All connector pins"
+      ],
+      "applies_to": "All signal pins in M.2 NGFF connector supporting PCIe, USB, SATA, and other interfaces",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 50.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Not specified in datasheet",
+      "abs_max_source": "Performance Ratings - Rated Voltage 50 VAC (per pin)"
+    }
+  ],
+  "default_group": "M.2 NGFF Connector - All Signal Pins",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-02T04:16:23+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "bc41c424d134ce367d25801310cf3257d1d796099c7458b1aad051af6026209a",
+    "source_pdf_sha256": "d8f58c5892aec2ef9505032a774ee9a4da52c3d9363604440bd3125a76f02012",
+    "pdf_size": 5532784,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-02T04:16:23+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 3,
+      "depth": 1,
+      "ratio": 0.778
+    }
+  }
+}

@@ -188,7 +188,7 @@ def _non_passive_members(net, comps_by_refdes) -> list:
     out = []
     for refdes, _pin_id in net.pins:
         comp = comps_by_refdes.get(refdes)
-        if comp is None or _is_passive_refdes(refdes):
+        if comp is None or _is_passive_refdes(refdes, comp):
             continue
         if refdes not in out:
             out.append(refdes)
@@ -246,7 +246,7 @@ def pair_buses(
             for c in netlist.components for p in c.pins
         }
         for comp in netlist.components:
-            if _is_passive_refdes(comp.refdes):
+            if _is_passive_refdes(comp.refdes, comp):
                 continue
             for pin in comp.pins:
                 if _UNCONNECTED_NET_RE.search(pin.net):

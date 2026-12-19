@@ -18,3 +18,5 @@ pytest==9.0.3
 # without it, and examples_smoke.py prints one "schema check skipped" line.
 # TODO-558.
 jsonschema>=4.18,<5
+# Bad-corpus operator tests import generate_bad_corpus at collection time.
+kiutils==1.4.8

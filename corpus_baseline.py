@@ -21,8 +21,35 @@ from typing import Optional
 
 # ── Git helpers ──────────────────────────────────────────────────────────────
 
+# TODO-753 (G6): the DeepERC root, so a default-cwd call stamps THIS repo's sha
+# whatever directory the process was launched from.
+_DEEPERC_ROOT = Path(__file__).resolve().parent
+
+
+def _is_git_toplevel(cwd: Path) -> bool:
+    """True when `git rev-parse --show-toplevel` run in `cwd` resolves to `cwd`
+    itself. False for an unpacked export nested inside another repository (git
+    would report the OUTER repo, whose sha must never be stamped), or on any
+    git failure."""
+    try:
+        r = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
+            capture_output=True, text=True, timeout=5, cwd=cwd,
+        )
+        if r.returncode != 0 or not r.stdout.strip():
+            return False
+        return Path(r.stdout.strip()).resolve() == Path(cwd).resolve()
+    except Exception:
+        return False
+
+
 def git_sha(cwd: Optional[Path] = None) -> Optional[str]:
-    """Return the short HEAD SHA, or None if git is unavailable."""
+    """Return the short HEAD SHA, or None if git is unavailable or `cwd`
+    (default: the DeepERC root) is not itself a git toplevel (TODO-753 G6)."""
+    if cwd is None:
+        cwd = _DEEPERC_ROOT
+    if not _is_git_toplevel(cwd):
+        return None
     try:
         r = subprocess.run(
             ["git", "rev-parse", "--short", "HEAD"],
@@ -58,7 +85,14 @@ def git_dirty(cwd: Optional[Path] = None) -> bool:
     Changes to ``BASELINE_POINTER_PATHS`` alone do not count as dirty (TODO-489):
     a baseline save rewrites its tracked pointer, so a second save in the same
     cycle would otherwise name its file ``-dirty`` on a tree that is otherwise
-    clean."""
+    clean.
+
+    TODO-753 (G6): default cwd is the DeepERC root; False when `cwd` is not
+    itself a git toplevel (nested export)."""
+    if cwd is None:
+        cwd = _DEEPERC_ROOT
+    if not _is_git_toplevel(cwd):
+        return False
     try:
         r = subprocess.run(
             ["git", "status", "--porcelain", "--untracked-files=no"],
@@ -432,7 +466,7 @@ def compare_baseline(
         "residual_deltas":    residual_deltas,
     }
 
-    result_json = json.dumps(result, indent=2)
+    result_json = json.dumps(result, indent=2, allow_nan=False)
 
     comparisons_dir = output_dir / "comparisons"
     comparisons_dir.mkdir(parents=True, exist_ok=True)

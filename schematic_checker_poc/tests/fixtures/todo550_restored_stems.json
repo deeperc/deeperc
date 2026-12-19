@@ -1,0 +1,79 @@
+{
+  "todo": "TODO-550",
+  "date": "2026-11-19",
+  "restored_stems": {
+    "24aa025e48t-i_ot": 6,
+    "74ahc1g00": 4,
+    "74ahc1g14": 6,
+    "74hc125": 9,
+    "74ls245": 60,
+    "74lvc2g17gv": 3,
+    "ap2112k-1.8trg1": 9,
+    "ap2161w": 8,
+    "at24cm02-sshd-b": 5,
+    "atmega328p-mu": 92,
+    "atmega328p-pu": 92,
+    "bl4054b-42tprn": 4,
+    "bmp280": 6,
+    "bmx055": 14,
+    "ch340t": 14,
+    "dac8562sdsc": 8,
+    "ds-000292-icm-42605-v1.7_0": 15,
+    "espc3fn4": 33,
+    "ft230xq-r": 26,
+    "ina180a1": 19,
+    "irps5401mtrpbf": 42,
+    "lan8710a-ezc": 21,
+    "lmv358idgkr": 34,
+    "lmz31704rvqt": 17,
+    "lp3982ild-3.3": 4,
+    "ltc6957idd-2_pbf": 15,
+    "max3430esa": 8,
+    "mcp2562-e-sn": 24,
+    "mcp73831-2-ot": 6,
+    "mic5219-500ma-peak-output-ldo-regulator-ds20006021a": 6,
+    "mpu-6000 mpu-6050": 7,
+    "opa1641": 30,
+    "pic12c508a": 18,
+    "pmv48xp": 3,
+    "ref5030aid": 12,
+    "sam-m8q": 20,
+    "sn74lvc1g04dbvr": 6,
+    "sn74lvc1g14dbvr": 10,
+    "sn74lvc2g126dct": 14,
+    "sn74lvch16t245dgg": 72,
+    "sn74vmeh22501dggr": 40,
+    "stm32f405 stm32f407": 64,
+    "stm32f411": 74,
+    "tlv1117lv33dcyr": 3,
+    "tlv75533pdbv": 4,
+    "tlv76601qwdrbrq1": 4,
+    "tp4054": 5,
+    "tps3840pl30dbvr": 7,
+    "tps62125dsg": 3,
+    "tps62a02adrlr": 4,
+    "w25q16jvss": 2
+  },
+  "restored_pairs": 1012,
+  "addenda": [
+    {
+      "date": "2026-11-20",
+      "todo": "TODO-550 add-on (ATmega328P figure reads)",
+      "stems": {
+        "atmega328p-mu": 92,
+        "atmega328p-pu": 92
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "todo": "TODO-594 (conflicting pin numbers dropped)",
+      "dropped": {
+        "24aa025e48t-i_ot": 4,
+        "ap2112k-1.8trg1": 4,
+        "ina180a1": 5,
+        "mic5219-500ma-peak-output-ldo-regulator-ds20006021a": 4,
+        "opa1641": 12
+      }
+    }
+  ]
+}

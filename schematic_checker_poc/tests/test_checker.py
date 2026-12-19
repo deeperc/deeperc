@@ -396,7 +396,7 @@ def test_guard_open_drain_like_driver_unresolvable():
     pin_specs = {("U_RCV", "IN"): _recv_absmax_spec()}
     r = _sig_result(ir, pin_specs, confirmed)
     assert r.status == "UNRESOLVABLE"
-    assert "push-pull" in (r.unresolvable_detail or "")
+    assert "on a confirmed rail" in (r.unresolvable_detail or "")  # TODO-673 v3 R1: DRIVER_NO_CONFIRMED_RAIL
 
 
 def test_guard_passive_switch_terminal_unresolvable():
@@ -455,17 +455,19 @@ def test_guard_nonpushpull_pass_is_preserved():
     assert r.status == "PASS"
 
 
-def test_guard_open_drain_output_with_pullup_unresolvable():
-    # AP22615 FLG class: the driver pin is datasheet-typed "output" (priority-1
-    # push-pull path) BUT it is OPEN-DRAIN — the net has a pull-up resistor to a
-    # rail (3.3V) below the driver's VCC (5.0V). The logic-high is the pull-up rail,
-    # not the 5V VIN, so the 5V-over-3.6V FAIL is a false positive → UNRESOLVABLE.
+def test_guard_pushpull_output_with_lower_pullup_still_fails():
+    # TODO-687 (ruled D1): the driver pin is datasheet-typed "output" with an exact
+    # match and is not marked open-drain (priority-1 push-pull path). A pull-up to a
+    # rail (3.3V) below the driver's VCC (5.0V) does not undo that evidence, so the
+    # 5V-over-3.6V FAIL stands. (Was UNRESOLVABLE before TODO-687.) The supply pin is
+    # named VCC: a VIN-named pin is not domain evidence (TODO-673 C5a), which would
+    # leave the driver voltage unresolved regardless of the pull-up.
     ir = NetlistIR(
         source_file="test",
         components=[
             ComponentIR(refdes="U_DRV", part_number="Drv", value="Drv", pins=[
                 PinIR(pin_id="1", pin_name="FLG", net="SIG"),
-                PinIR(pin_id="2", pin_name="VIN", net="VCC_5V"),
+                PinIR(pin_id="2", pin_name="VCC", net="VCC_5V"),
             ]),
             ComponentIR(refdes="U_RCV", part_number="Rcv", value="Rcv", pins=[
                 PinIR(pin_id="1", pin_name="IN", net="SIG"),
@@ -488,7 +490,100 @@ def test_guard_open_drain_output_with_pullup_unresolvable():
     pin_specs = {("U_RCV", "IN"): _recv_absmax_spec(3.6),
                  ("U_DRV", "FLG"): _drv_spec("FLG", "output")}
     r = next(x for x in run(ir, pin_specs, confirmed) if x.net_name == "SIG")
+    assert r.status == "FAIL"
+
+
+def _pullup_circuit(drv_rail_v, drv_type, *, open_drain=False, exact=True):
+    ir = NetlistIR(
+        source_file="test",
+        components=[
+            ComponentIR(refdes="U_DRV", part_number="Drv", value="Drv", pins=[
+                PinIR(pin_id="1", pin_name="FLG", net="SIG"),
+                PinIR(pin_id="2", pin_name="VCC", net="VCC_DRV"),
+            ]),
+            ComponentIR(refdes="U_RCV", part_number="Rcv", value="Rcv", pins=[
+                PinIR(pin_id="1", pin_name="IN", net="SIG"),
+                PinIR(pin_id="2", pin_name="VCC", net="VCC_3V3"),
+            ]),
+            ComponentIR(refdes="R1", part_number="R", value="10k", pins=[
+                PinIR(pin_id="1", pin_name="1", net="SIG"),
+                PinIR(pin_id="2", pin_name="2", net="VCC_3V3"),
+            ]),
+        ],
+        nets=[
+            NetIR(name="SIG", pins=[("U_DRV", "1"), ("U_RCV", "1"), ("R1", "1")]),
+            NetIR(name="VCC_DRV", pins=[("U_DRV", "2")]),
+            NetIR(name="VCC_3V3", pins=[("U_RCV", "2"), ("R1", "2")]),
+        ],
+        power_nets=["VCC_DRV", "VCC_3V3"], ground_nets=[],
+    )
+    confirmed = {"VCC_DRV": drv_rail_v, "VCC_3V3": 3.3}
+    specs = {("U_RCV", "IN"): _recv_absmax_spec(3.6)}
+    if drv_type is not None:
+        specs[("U_DRV", "FLG")] = _drv_spec(
+            "FLG", drv_type, pin_type_exact=exact, open_drain=open_drain)
+    return _sig_result(ir, specs, confirmed)
+
+
+def test_guard_unknown_driver_type_with_lower_pullup_stays_unresolvable():
+    r = _pullup_circuit(5.0, None)
     assert r.status == "UNRESOLVABLE"
+
+
+def test_guard_open_drain_marked_driver_with_lower_pullup_stays_unresolvable():
+    r = _pullup_circuit(5.0, "output", open_drain=True)
+    assert r.status == "UNRESOLVABLE"
+
+
+def test_guard_pushpull_warn_is_kept_with_lower_pullup():
+    # 3.5 V push-pull driver into a 3.6 V abs-max receiver: above 0.95*abs_max -> WARN
+    r = _pullup_circuit(3.5, "output")
+    assert r.status == "WARN"
+
+
+# TODO-687 review follow-up (TODO-688 D7): driver-type, exactness and reason-code
+# coverage for the push-pull guard, all on the 3.3 V pull-up / 3.6 V receiver circuit.
+
+def test_guard_open_drain_marked_driver_receiver_row_is_no_driver_on_net():
+    # _pullup_circuit returns the first SIG row (U_DRV's own RECEIVER_IS_OUTPUT row);
+    # the U_RCV row is the one the guard decides, so select it by receiver refdes.
+    captured = []
+    real = globals()["_sig_result"]
+
+    def _capture(ir, specs, confirmed):
+        captured.extend(r for r in run(ir, specs, confirmed) if r.net_name == "SIG")
+        return real(ir, specs, confirmed)
+
+    globals()["_sig_result"] = _capture
+    try:
+        _pullup_circuit(5.0, "output", open_drain=True)
+    finally:
+        globals()["_sig_result"] = real
+    r = next(x for x in captured if x.receiver_refdes == "U_RCV")
+    assert r.status == "UNRESOLVABLE"
+    assert r.unresolvable_reason.value == "NO_DRIVER_ON_NET"
+
+
+def test_guard_exact_output_variants_fail_at_5v_with_lower_pullup():
+    for drv_type in ("digital_output", "power_output"):
+        assert _pullup_circuit(5.0, drv_type).status == "FAIL", drv_type
+
+
+def test_guard_exact_output_variants_warn_at_3v5_with_lower_pullup():
+    for drv_type in ("digital_output", "power_output"):
+        assert _pullup_circuit(3.5, drv_type).status == "WARN", drv_type
+
+
+def test_guard_inexact_output_with_lower_pullup_is_driver_not_push_pull():
+    r = _pullup_circuit(5.0, "output", exact=False)
+    assert r.status == "UNRESOLVABLE"
+    assert r.unresolvable_reason.value == "DRIVER_NOT_PUSH_PULL"
+
+
+def test_guard_unknown_driver_type_with_lower_pullup_is_driver_not_push_pull():
+    r = _pullup_circuit(5.0, None)
+    assert r.status == "UNRESOLVABLE"
+    assert r.unresolvable_reason.value == "DRIVER_NOT_PUSH_PULL"
 
 
 # ──────────────────────────────────────────────────────────────────────────────

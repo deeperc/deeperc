@@ -1,0 +1,138 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Power Supply (Vs)",
+      "pin_type": "power",
+      "example_pins": [
+        "Vs"
+      ],
+      "applies_to": "Pin 5 (INA293A) / Pin 3 (INA293B)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 22.0,
+      "supply_min": 2.7,
+      "supply_max": 20.0,
+      "supply_abs_max": 22.0,
+      "supply_rail_name": "Vs",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "GND"
+      ],
+      "applies_to": "Pin 2 (both INA293A and INA293B)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Differential Analog Inputs (IN+, IN-)",
+      "pin_type": "analog",
+      "example_pins": [
+        "IN+",
+        "IN-"
+      ],
+      "applies_to": "Pin 3/4 (INA293A) or Pin 4/5 (INA293B) - shunt resistor sense inputs",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 12.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings (Differential for all except INA293x5: \u00b112V; INA293x5: \u00b16V)"
+    },
+    {
+      "group_name": "Differential Analog Inputs (IN+, IN-) - INA293x5 only",
+      "pin_type": "analog",
+      "example_pins": [
+        "IN+",
+        "IN-"
+      ],
+      "applies_to": "Pin 3/4 (INA293A5) or Pin 4/5 (INA293B5) - shunt resistor sense inputs",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings (Differential for INA293x5: \u00b16V)"
+    },
+    {
+      "group_name": "Analog Output (OUT)",
+      "pin_type": "analog",
+      "example_pins": [
+        "OUT"
+      ],
+      "applies_to": "Pin 1 (both INA293A and INA293B)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings (Output: GND - 0.3V to Vs + 0.3V)"
+    }
+  ],
+  "default_group": "Analog Output (OUT)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-19T05:22:57+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "d395c9f5c42c9af7ceba0953c4aecce76000344455fb856a41f866e04cc959b9",
+    "source_pdf_sha256": "48c5dc22a03325c78201e0bea0f176db5abd4428ff1c8189d57462b34b2e5e8c",
+    "pdf_size": 1494704,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-19T05:22:57+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

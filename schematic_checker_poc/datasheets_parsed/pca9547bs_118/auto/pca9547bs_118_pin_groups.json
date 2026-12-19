@@ -1,0 +1,173 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Supply Voltage VDD",
+      "pin_type": "power",
+      "example_pins": [
+        "VDD"
+      ],
+      "applies_to": "Pin 24 (SO24/TSSOP24), Pin 21 (HVQFN24) - positive supply voltage",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 7.0,
+      "supply_min": 2.3,
+      "supply_max": 5.5,
+      "supply_abs_max": 7.0,
+      "supply_rail_name": "VDD",
+      "VIH_source": null,
+      "abs_max_source": "Table 5 - Limiting values"
+    },
+    {
+      "group_name": "Supply Ground VSS",
+      "pin_type": "power",
+      "example_pins": [
+        "VSS"
+      ],
+      "applies_to": "Pin 12 (SO24/TSSOP24), Pin 9 (HVQFN24) - ground",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 0.0,
+      "supply_max": 0.0,
+      "supply_abs_max": null,
+      "supply_rail_name": "VSS",
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "I2C Bus - SCL/SDA (Input/Output)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "SCL",
+        "SDA"
+      ],
+      "applies_to": "Pins 22-23 (SO24/TSSOP24), Pins 19-20 (HVQFN24) - I2C upstream clock and data lines",
+      "VIH_min": 0.7,
+      "VIL_max": 0.3,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 7.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 7/8 - Static characteristics (VIH = 0.7*VDD to 6V)",
+      "abs_max_source": "Table 5 - Limiting values"
+    },
+    {
+      "group_name": "Channel Output - SCx/SDx (Bidirectional)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "SC0",
+        "SD0",
+        "SC1",
+        "SD1",
+        "SC2",
+        "SD2",
+        "SC3",
+        "SD3",
+        "SC4",
+        "SD4",
+        "SC5",
+        "SD5",
+        "SC6",
+        "SD6",
+        "SC7",
+        "SD7"
+      ],
+      "applies_to": "Pins 4-11, 13-20 (SO24/TSSOP24), Pins 1-8, 10-17 (HVQFN24) - downstream I2C channel clock and data lines",
+      "VIH_min": 0.7,
+      "VIL_max": 0.3,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 7.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 7/8 - Static characteristics (VIH = 0.7*VDD to 6V)",
+      "abs_max_source": "Table 5 - Limiting values"
+    },
+    {
+      "group_name": "Address Select Inputs - A0/A1/A2",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "A0",
+        "A1",
+        "A2"
+      ],
+      "applies_to": "Pins 1-2, 21 (SO24/TSSOP24), Pins 22-23, 18 (HVQFN24) - hardware selectable address inputs",
+      "VIH_min": 0.7,
+      "VIL_max": 0.3,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 7.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 7/8 - Static characteristics (VIH = 0.7*VDD to 6V)",
+      "abs_max_source": "Table 5 - Limiting values"
+    },
+    {
+      "group_name": "Reset Input - RESET",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "RESET"
+      ],
+      "applies_to": "Pin 3 (SO24/TSSOP24), Pin 24 (HVQFN24) - active LOW reset input",
+      "VIH_min": 0.7,
+      "VIL_max": 0.3,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 7.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 7/8 - Static characteristics (VIH = 0.7*VDD to 6V)",
+      "abs_max_source": "Table 5 - Limiting values"
+    }
+  ],
+  "default_group": "Channel Output - SCx/SDx (Bidirectional)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T16:54:45+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "35a587ed517ce2628fd9ab89e3c5b14083e8ddf4ccf09e42ec694e8a9a4769d8",
+    "source_pdf_sha256": "b1745afd7e1a6a8488fd5f7c9e5b46fb0b490751a11e504bc7791fda6a33fcf2",
+    "pdf_size": 256269,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T16:54:45+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 3,
+      "depth": 1,
+      "ratio": 0.692
+    }
+  }
+}

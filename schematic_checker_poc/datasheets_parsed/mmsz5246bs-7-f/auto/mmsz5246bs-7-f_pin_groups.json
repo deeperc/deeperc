@@ -1,0 +1,79 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Zener Diode Anode",
+      "pin_type": "analog",
+      "example_pins": [
+        "Anode"
+      ],
+      "applies_to": "Anode terminal of zener diode",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Zener Diode Cathode",
+      "pin_type": "analog",
+      "example_pins": [
+        "Cathode"
+      ],
+      "applies_to": "Cathode terminal of zener diode (marked with band)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "Zener Diode Anode",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-11T03:15:57+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "4634f56f28e81208d57142e83183717811414049fe3b415d23d5f396aa01deb7",
+    "source_pdf_sha256": "16d7043292f7e69c8630f7b421df1ce47fd4bd644ae0a65a0852d055124a6f47",
+    "pdf_size": 182108,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-11T03:15:57+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "WEAK",
+      "tier": 3,
+      "depth": 2,
+      "ratio": 0.714
+    }
+  }
+}

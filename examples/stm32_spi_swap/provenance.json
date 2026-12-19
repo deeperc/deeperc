@@ -17,7 +17,7 @@
     "board_status": "has_fail",
     "peripheral_checks": {"total": 2, "pass": 0, "warn": 0, "fail": 2, "unresolvable": 0},
     "signal_checks": {"total": 4, "pass": 0, "warn": 0, "fail": 0, "unresolvable": 4},
-    "supply_checks": {"total": 5, "pass": 4, "warn": 0, "fail": 0, "unresolvable": 1},
+    "supply_checks": {"total": 7, "pass": 6, "warn": 0, "fail": 0, "unresolvable": 1},
     "structural_checks": {"total": 10, "pass": 10, "warn": 0, "fail": 0},
     "fail_findings": [
       {

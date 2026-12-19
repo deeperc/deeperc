@@ -1,0 +1,61 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "EMI Suppression Bead - Power/Signal Pins",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "Pin 1",
+        "Pin 2"
+      ],
+      "applies_to": "All pins of the WE-MPSB EMI Multilayer Power Suppression Bead",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Not applicable - passive component",
+      "abs_max_source": "Not applicable - passive component"
+    }
+  ],
+  "default_group": "EMI Suppression Bead - Power/Signal Pins",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T16:54:51+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "898704b473be614013ccfb1b9c14e806170dd592a13d995908c184937e561aea",
+    "source_pdf_sha256": "0221953502d77fe115a72dff2b8c78620a2a2edbebe7c69457a97ef0e6e84684",
+    "pdf_size": 754000,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T16:54:51+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

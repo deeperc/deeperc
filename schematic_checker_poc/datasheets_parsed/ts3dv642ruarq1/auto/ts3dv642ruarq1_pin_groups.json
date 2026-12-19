@@ -1,0 +1,133 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VCC Power Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "1"
+      ],
+      "applies_to": "VCC pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.5,
+      "supply_min": 3.0,
+      "supply_max": 3.6,
+      "supply_abs_max": 5.5,
+      "supply_rail_name": "VCC",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Analog Data I/O Pins",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42"
+      ],
+      "applies_to": "All differential data pins (D0+/-, D1+/-, D2+/-, D3+/-), DDC pins (SCL, SDA), HPD, and CEC pins on both ports A and B",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings - VI/O-ABSMAX"
+    },
+    {
+      "group_name": "Digital Control Input Pins",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "2",
+        "16",
+        "17"
+      ],
+      "applies_to": "EN (Enable), SEL1, SEL2 control pins",
+      "VIH_min": 1.4,
+      "VIL_max": 0.5,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Electrical Characteristics - Control Inputs",
+      "abs_max_source": "Absolute Maximum Ratings - VIN-ABSMAX"
+    }
+  ],
+  "default_group": "Analog Data I/O Pins",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-21T02:22:11+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "32dd7e65d297b0e6c2652ce9f0923d659390359eacd5a9775f419a4b01bcd7e3",
+    "source_pdf_sha256": "9a39eeb9e9b70f255bfb3fbb25b37806709bbfe3870d450b8aa25cdc75fb0a6c",
+    "pdf_size": 4589878,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-21T02:22:11+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VDD Supply Rail",
+      "pin_type": "power",
+      "example_pins": [
+        "VDD"
+      ],
+      "applies_to": "VDD pin (Pin 1) - positive PoE input power rail",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 100.0,
+      "supply_min": 0.0,
+      "supply_max": 57.0,
+      "supply_abs_max": 100.0,
+      "supply_rail_name": "VDD",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "VSS/RTN Ground Rail",
+      "pin_type": "power",
+      "example_pins": [
+        "VSS",
+        "RTN"
+      ],
+      "applies_to": "VSS pins (4, 5) and RTN pins (11, 12) - negative power rail and return",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 100.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "DEN Detection/Enable Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "DEN"
+      ],
+      "applies_to": "DEN pin (Pin 2) - detection signature and enable control",
+      "VIH_min": 3.7,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 100.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Electrical Characteristics - Disablethreshold V_PD_DIS",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "CLSA/CLSB Classification Outputs",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "CLSA",
+        "CLSB"
+      ],
+      "applies_to": "CLSA (Pin 3) and CLSB (Pin 6) - classification current outputs",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "REF Internal Voltage Reference Output",
+      "pin_type": "analog",
+      "example_pins": [
+        "REF"
+      ],
+      "applies_to": "REF pin (Pin 7) - internal 1.5V voltage reference",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "AMPS_CTL Automatic MPS Control Output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "AMPS_CTL"
+      ],
+      "applies_to": "AMPS_CTL pin (Pin 8) - automatic MPS control output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 30.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "MPS_DUTY MPS Duty Cycle Select Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "MPS_DUTY"
+      ],
+      "applies_to": "MPS_DUTY pin (Pin 9) - MPS duty cycle selection input",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "AUTCLS Autoclass Enable Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "AUTCLS"
+      ],
+      "applies_to": "AUTCLS pin (Pin 10) - autoclass enable input",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "PG Power Good Output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "PG"
+      ],
+      "applies_to": "PG pin (Pin 13) - power good open-drain output referenced to RTN",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.5,
+      "absolute_max_voltage": 100.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "IRSHDL_EN Inrush Delay Enable Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "IRSHDL_EN"
+      ],
+      "applies_to": "IRSHDL_EN pin (Pin 16) - PSE inrush delay enable input referenced to RTN",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "TPL/TPH/BT PSE Type Indicator Outputs",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "TPL",
+        "TPH",
+        "BT"
+      ],
+      "applies_to": "TPL (Pin 17), TPH (Pin 18), BT (Pin 19) - PSE type and allocated power indicators, open-drain active-low outputs referenced to RTN",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.5,
+      "absolute_max_voltage": 100.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "NC No Connect Pins",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "NC"
+      ],
+      "applies_to": "NC pins (14, 15, 20) - no connect pins, leave open",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "NC No Connect Pins",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T16:03:37+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "55fd0c83c0da57e1f8071f33ef852f443244f1ff2d402a654d0a42d02948772c",
+    "source_pdf_sha256": "98da0188cbbe579d04b880f5947a75238240aca2e88b54327c5ae09b6903ad9d",
+    "pdf_size": 1036005,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T16:03:37+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

@@ -1,0 +1,458 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VDDA2P5 Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "4",
+        "12"
+      ],
+      "applies_to": "2.5V Analog Supply pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.0,
+      "supply_min": 2.375,
+      "supply_max": 2.625,
+      "supply_abs_max": 3.0,
+      "supply_rail_name": "VDDA2P5",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1"
+    },
+    {
+      "group_name": "VDDA1P8 Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "17",
+        "64"
+      ],
+      "applies_to": "1.8V Analog Supply pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.1,
+      "supply_min": 1.71,
+      "supply_max": 1.89,
+      "supply_abs_max": 2.1,
+      "supply_rail_name": "VDDA1P8",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1"
+    },
+    {
+      "group_name": "VDD1P1 Supply (PAP)",
+      "pin_type": "power",
+      "example_pins": [
+        "8",
+        "29",
+        "42",
+        "58"
+      ],
+      "applies_to": "1.1V Analog Supply pins (PAP package only)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 1.3,
+      "supply_min": 1.045,
+      "supply_max": 1.155,
+      "supply_abs_max": 1.3,
+      "supply_rail_name": "VDD1P1",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1"
+    },
+    {
+      "group_name": "VDD1P0 Supply (RGZ)",
+      "pin_type": "power",
+      "example_pins": [
+        "6",
+        "24",
+        "31",
+        "42"
+      ],
+      "applies_to": "1.0V Analog Supply pins (RGZ package only)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 1.3,
+      "supply_min": 0.95,
+      "supply_max": 1.155,
+      "supply_abs_max": 1.3,
+      "supply_rail_name": "VDD1P0",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1"
+    },
+    {
+      "group_name": "VDDIO 3.3V Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "23",
+        "41",
+        "57"
+      ],
+      "applies_to": "3.3V I/O Power Supply pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.8,
+      "supply_min": 3.15,
+      "supply_max": 3.45,
+      "supply_abs_max": 3.8,
+      "supply_rail_name": "VDDIO",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1"
+    },
+    {
+      "group_name": "VDDIO 2.5V Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "23",
+        "41",
+        "57"
+      ],
+      "applies_to": "2.5V I/O Power Supply pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.0,
+      "supply_min": 2.375,
+      "supply_max": 2.625,
+      "supply_abs_max": 3.0,
+      "supply_rail_name": "VDDIO",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1"
+    },
+    {
+      "group_name": "VDDIO 1.8V Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "23",
+        "41",
+        "57"
+      ],
+      "applies_to": "1.8V I/O Power Supply pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.1,
+      "supply_min": 1.71,
+      "supply_max": 1.89,
+      "supply_abs_max": 2.1,
+      "supply_rail_name": "VDDIO",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1"
+    },
+    {
+      "group_name": "MAC Interface Signals (3.3V VDDIO)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "TX_D0",
+        "TX_D1",
+        "TX_D2",
+        "TX_D3",
+        "GTX_CLK",
+        "TX_EN"
+      ],
+      "applies_to": "MAC interface input signals when VDDIO = 3.3V",
+      "VIH_min": 1.7,
+      "VIL_max": 0.7,
+      "VOH_min": 2.0,
+      "VOL_max": 0.6,
+      "absolute_max_voltage": 3.8,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Characteristics, Section 6.5",
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1"
+    },
+    {
+      "group_name": "MAC Interface Signals (2.5V VDDIO)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "TX_D0",
+        "TX_D1",
+        "TX_D2",
+        "TX_D3",
+        "GTX_CLK",
+        "TX_EN"
+      ],
+      "applies_to": "MAC interface input signals when VDDIO = 2.5V",
+      "VIH_min": 1.7,
+      "VIL_max": 0.7,
+      "VOH_min": 2.0,
+      "VOL_max": 0.6,
+      "absolute_max_voltage": 3.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Characteristics, Section 6.5",
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1"
+    },
+    {
+      "group_name": "MAC Interface Signals (1.8V VDDIO)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "TX_D0",
+        "TX_D1",
+        "TX_D2",
+        "TX_D3",
+        "GTX_CLK",
+        "TX_EN"
+      ],
+      "applies_to": "MAC interface input signals when VDDIO = 1.8V",
+      "VIH_min": 1.26,
+      "VIL_max": 0.36,
+      "VOH_min": 1.6,
+      "VOL_max": 0.2,
+      "absolute_max_voltage": 2.1,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Characteristics, Section 6.5",
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1"
+    },
+    {
+      "group_name": "MAC Interface Outputs (3.3V VDDIO)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "RX_D0",
+        "RX_D1",
+        "RX_D2",
+        "RX_D3",
+        "RX_CLK",
+        "RX_DV"
+      ],
+      "applies_to": "MAC interface output signals when VDDIO = 3.3V",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 2.0,
+      "VOL_max": 0.6,
+      "absolute_max_voltage": 3.8,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1"
+    },
+    {
+      "group_name": "MAC Interface Outputs (2.5V VDDIO)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "RX_D0",
+        "RX_D1",
+        "RX_D2",
+        "RX_D3",
+        "RX_CLK",
+        "RX_DV"
+      ],
+      "applies_to": "MAC interface output signals when VDDIO = 2.5V",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 2.0,
+      "VOL_max": 0.6,
+      "absolute_max_voltage": 3.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1"
+    },
+    {
+      "group_name": "MAC Interface Outputs (1.8V VDDIO)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "RX_D0",
+        "RX_D1",
+        "RX_D2",
+        "RX_D3",
+        "RX_CLK",
+        "RX_DV"
+      ],
+      "applies_to": "MAC interface output signals when VDDIO = 1.8V",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 1.6,
+      "VOL_max": 0.2,
+      "absolute_max_voltage": 2.1,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1"
+    },
+    {
+      "group_name": "Management Interface (MDC, MDIO)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "MDC",
+        "MDIO"
+      ],
+      "applies_to": "Serial management interface pins",
+      "VIH_min": 1.4,
+      "VIL_max": 0.45,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Characteristics, Section 6.5",
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Crystal/Oscillator Input (XI)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "XI"
+      ],
+      "applies_to": "25MHz crystal or oscillator input",
+      "VIH_min": 1.4,
+      "VIL_max": 0.45,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.1,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Characteristics, Section 6.5",
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1"
+    },
+    {
+      "group_name": "JTAG Interface",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "JTAG_CLK",
+        "JTAG_TMS",
+        "JTAG_TDI",
+        "JTAG_TRSTN"
+      ],
+      "applies_to": "JTAG test interface pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1"
+    },
+    {
+      "group_name": "Reset and Power Down",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "RESET_N",
+        "INT/PWDN"
+      ],
+      "applies_to": "Reset and power down control pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1"
+    },
+    {
+      "group_name": "MDI Differential Pairs",
+      "pin_type": "analog",
+      "example_pins": [
+        "TD_P_A",
+        "TD_M_A",
+        "TD_P_B",
+        "TD_M_B",
+        "TD_P_C",
+        "TD_M_C",
+        "TD_P_D",
+        "TD_M_D"
+      ],
+      "applies_to": "Media Dependent Interface differential transmit/receive signal pairs",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1"
+    },
+    {
+      "group_name": "Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "GND"
+      ],
+      "applies_to": "Ground pins and die attach pad",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 0.0,
+      "supply_min": 0.0,
+      "supply_max": 0.0,
+      "supply_abs_max": 0.0,
+      "supply_rail_name": "GND",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 6.1"
+    }
+  ],
+  "default_group": "MAC Interface Signals (3.3V VDDIO)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-21T04:35:55+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "2d28892767bfcf250f462abc64a0e7b995a80f06e2fa20ec153c3f0c654bb902",
+    "source_pdf_sha256": "f990ea98eb8339bace34f64f4a55cea057502ed1c8728d3f400b9374bd0976c0",
+    "pdf_size": 3405847,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-21T04:35:55+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

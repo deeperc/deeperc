@@ -1,0 +1,143 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Power Supply Input (IN)",
+      "pin_type": "power",
+      "example_pins": [
+        "1 (TSOP-5)",
+        "6 (WDFN-6)"
+      ],
+      "applies_to": "Input power supply pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 40.0,
+      "supply_min": 2.7,
+      "supply_max": 38.0,
+      "supply_abs_max": 40.0,
+      "supply_rail_name": "VIN",
+      "VIH_source": null,
+      "abs_max_source": "MAXIMUM RATINGS"
+    },
+    {
+      "group_name": "Ground (GND)",
+      "pin_type": "power",
+      "example_pins": [
+        "2 (TSOP-5)",
+        "3 (WDFN-6)",
+        "EP (WDFN-6)"
+      ],
+      "applies_to": "Ground reference pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Enable Input (EN)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "3 (TSOP-5)",
+        "4 (WDFN-6)"
+      ],
+      "applies_to": "Enable control input pin",
+      "VIH_min": 0.9,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "ELECTRICAL CHARACTERISTICS - EN Threshold",
+      "abs_max_source": "MAXIMUM RATINGS - EN Voltage"
+    },
+    {
+      "group_name": "Output (OUT)",
+      "pin_type": "power",
+      "example_pins": [
+        "5 (TSOP-5)",
+        "1 (WDFN-6)"
+      ],
+      "applies_to": "Regulated output voltage pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 40.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "MAXIMUM RATINGS - VOUT Voltage"
+    },
+    {
+      "group_name": "Adjust/Power Good/No Connect (ADJ/PG/NC)",
+      "pin_type": "analog",
+      "example_pins": [
+        "4 (TSOP-5)",
+        "2 (WDFN-6)",
+        "5 (WDFN-6)"
+      ],
+      "applies_to": "Multifunction pin: ADJ for adjustable versions, PG for power good output (version B), NC for fixed versions without PG",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 5.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "MAXIMUM RATINGS - ADJ Voltage / PG Voltage"
+    }
+  ],
+  "default_group": "Adjust/Power Good/No Connect (ADJ/PG/NC)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-21T02:21:30+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "fd0f767679ae965070d281246c6bd8086b9e83fbe409d4fc20bd34b497a0148d",
+    "source_pdf_sha256": "dcbcc7ed092769d6047e61db2af4279c5f1f1fb1751949a2ef5ef9fae98a4f4c",
+    "pdf_size": 6931562,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-21T02:21:30+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

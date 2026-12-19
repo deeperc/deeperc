@@ -1,0 +1,303 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Input Supply Voltage (VIN)",
+      "pin_type": "power",
+      "example_pins": [
+        "1",
+        "2",
+        "22",
+        "26"
+      ],
+      "applies_to": "Input voltage pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 25.0,
+      "supply_min": 3.0,
+      "supply_max": 24.0,
+      "supply_abs_max": 25.0,
+      "supply_rail_name": "VIN",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Logic Supply Voltage (VDD)",
+      "pin_type": "power",
+      "example_pins": [
+        "15"
+      ],
+      "applies_to": "Logic supply voltage pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 4.5,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VDD",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Gate Driver Supply Voltage (VDRV)",
+      "pin_type": "power",
+      "example_pins": [
+        "12"
+      ],
+      "applies_to": "Gate driver supply voltage pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 4.5,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VDRV",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Power Ground (PGND)",
+      "pin_type": "power",
+      "example_pins": [
+        "3",
+        "4",
+        "13",
+        "27"
+      ],
+      "applies_to": "Power signal return ground pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": "PGND",
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Analog Ground (AGND)",
+      "pin_type": "power",
+      "example_pins": [
+        "16",
+        "25"
+      ],
+      "applies_to": "Analog signal return ground pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": "AGND",
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Switching Node (SW/PHASE)",
+      "pin_type": "analog",
+      "example_pins": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "24"
+      ],
+      "applies_to": "Switching node signal and phase pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 30.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings (AC: 100 ns)"
+    },
+    {
+      "group_name": "Bootstrap Pin (BOOT)",
+      "pin_type": "analog",
+      "example_pins": [
+        "23"
+      ],
+      "applies_to": "Bootstrap capacitor connection pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 31.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Low Side Gate Drive (GL)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "10",
+        "11",
+        "28"
+      ],
+      "applies_to": "Low side power MOSFET gate signal pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Feedback Pin (FB)",
+      "pin_type": "analog",
+      "example_pins": [
+        "17"
+      ],
+      "applies_to": "Output voltage feedback pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Output Voltage Sense (VOUT)",
+      "pin_type": "analog",
+      "example_pins": [
+        "18"
+      ],
+      "applies_to": "Output voltage sense pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 22.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Enable Pin (EN)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "19"
+      ],
+      "applies_to": "Enable control pin",
+      "VIH_min": 1.6,
+      "VIL_max": 0.4,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 25.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Electrical Specifications - EN/MODE/Ultrasonic Threshold",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Mode Selection Pins (MODE1, MODE2)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "20",
+        "21"
+      ],
+      "applies_to": "Operating mode and soft start selection pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Power Good Output (PGOOD)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "14"
+      ],
+      "applies_to": "Power good open drain output pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    }
+  ],
+  "default_group": "Analog Ground (AGND)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-02T04:16:23+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "6753ed0ba7d6411120c013c212eecc795f847e427702bc7027ef052ae45f5c44",
+    "source_pdf_sha256": "64d39e500dcae65e0f2e2210905af4f5aede94683505ac3d23d27ae0183e4054",
+    "pdf_size": 2263162,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-02T04:16:23+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Supply Voltage (VDD)",
+      "pin_type": "power",
+      "example_pins": [
+        "VDD"
+      ],
+      "applies_to": "Pin 24 (TSSOP24) / Pin 21 (HWQFN24)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.5,
+      "supply_min": 1.65,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.5,
+      "supply_rail_name": "VDD",
+      "VIH_source": null,
+      "abs_max_source": "Table 14 - Limiting values"
+    },
+    {
+      "group_name": "Ground (VSS)",
+      "pin_type": "power",
+      "example_pins": [
+        "VSS"
+      ],
+      "applies_to": "Pin 12 (TSSOP24) / Pin 9 (HWQFN24)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "I/O Port Pins (P0_0 to P0_7, P1_0 to P1_7)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "P0_0",
+        "P0_1",
+        "P0_2",
+        "P0_3",
+        "P0_4",
+        "P0_5",
+        "P0_6",
+        "P0_7",
+        "P1_0",
+        "P1_1",
+        "P1_2",
+        "P1_3",
+        "P1_4",
+        "P1_5",
+        "P1_6",
+        "P1_7"
+      ],
+      "applies_to": "16 bidirectional I/O port pins",
+      "VIH_min": 0.7,
+      "VIL_max": 0.3,
+      "VOH_min": 1.1,
+      "VOL_max": 0.45,
+      "absolute_max_voltage": 6.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 15 - Recommended operating conditions",
+      "abs_max_source": "Table 14 - Limiting values"
+    },
+    {
+      "group_name": "I2C Bus - SCL",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "SCL"
+      ],
+      "applies_to": "Pin 22 (TSSOP24) / Pin 19 (HWQFN24)",
+      "VIH_min": 0.7,
+      "VIL_max": 0.3,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 15 - Recommended operating conditions",
+      "abs_max_source": "Table 14 - Limiting values"
+    },
+    {
+      "group_name": "I2C Bus - SDA",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "SDA"
+      ],
+      "applies_to": "Pin 23 (TSSOP24) / Pin 20 (HWQFN24)",
+      "VIH_min": 0.7,
+      "VIL_max": 0.3,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 15 - Recommended operating conditions",
+      "abs_max_source": "Table 14 - Limiting values"
+    },
+    {
+      "group_name": "Interrupt Output (INT)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "INT"
+      ],
+      "applies_to": "Pin 1 (TSSOP24) / Pin 22 (HWQFN24)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Table 14 - Limiting values"
+    },
+    {
+      "group_name": "Reset Input (RESET)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "RESET"
+      ],
+      "applies_to": "Pin 3 (TSSOP24) / Pin 24 (HWQFN24)",
+      "VIH_min": 0.7,
+      "VIL_max": 0.3,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 15 - Recommended operating conditions",
+      "abs_max_source": "Table 14 - Limiting values"
+    },
+    {
+      "group_name": "Address Inputs (A0, A1)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "A0",
+        "A1"
+      ],
+      "applies_to": "Pin 21, 2 (TSSOP24) / Pin 18, 23 (HWQFN24)",
+      "VIH_min": 0.7,
+      "VIL_max": 0.3,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 15 - Recommended operating conditions",
+      "abs_max_source": "Table 14 - Limiting values"
+    }
+  ],
+  "default_group": "I/O Port Pins (P0_0 to P0_7, P1_0 to P1_7)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-21T03:15:24+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "4f5264e445d18937f96d3635a5ccdbc28f99bc50e93881de82dbabb1afb21b15",
+    "source_pdf_sha256": "5567e791a122907de284120023fc9cb04204b4565bb9c5c4832804913e66ce9e",
+    "pdf_size": 2481471,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-21T03:15:24+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 3,
+      "depth": 1,
+      "ratio": 0.714
+    }
+  }
+}

@@ -394,10 +394,10 @@
           "match": "verbatim"
         },
         "supply_max": {
-          "quote": "V Positive reference voltage - 1.8(1)(2)(3) - V V REF+ DDA",
-          "page": 135,
-          "section": "Table 67. ADC characteristics",
-          "match": "verbatim"
+          "quote": "VDDA(3)(4) Analog operating voltage (ADC limited to 1.2 M samples) 1.8(2) - 2.4 ... Analog operating voltage (ADC limited to 1.4 M samples) 2.4 - 3.6 V",
+          "page": 81,
+          "section": "Table 14. General operating conditions",
+          "match": "layout"
         },
         "supply_abs_max": {
           "quote": null,
@@ -464,7 +464,8 @@
       "VIL_max": null,
       "VOH_min": null,
       "VOL_max": 0.4,
-      "absolute_max_voltage": 5.5,
+      "absolute_max_voltage": null,
+      "absolute_max_voltage_expr": "VDD+4.0",
       "supply_min": null,
       "supply_max": null,
       "supply_abs_max": null,
@@ -472,8 +473,8 @@
       "citations": {
         "absolute_max_voltage": {
           "quote": "Input voltage on five-volt tolerant pin(2) VSS \u20130.3 VDD +4 V",
-          "page": 82,
-          "section": "Table 14. General operating conditions (continued)",
+          "page": 80,
+          "section": "Table 11. Voltage characteristics",
           "match": "verbatim"
         },
         "VIH_min": {
@@ -518,7 +519,7 @@
         }
       },
       "VIH_source": "Table 48. I/O static characteristics",
-      "abs_max_source": "Table 14. General operating conditions (continued)",
+      "abs_max_source": "Table 11. Voltage characteristics, p.80",
       "VIH_min_expr": "0.45*VDD+0.3",
       "VIL_max_expr": "0.3*VDD",
       "VOH_min_expr": "VDD-0.4",
@@ -623,7 +624,8 @@
       "VIL_max": null,
       "VOH_min": null,
       "VOL_max": null,
-      "absolute_max_voltage": 5.5,
+      "absolute_max_voltage": null,
+      "absolute_max_voltage_expr": "VDD+4.0",
       "supply_min": null,
       "supply_max": null,
       "supply_abs_max": null,
@@ -631,8 +633,8 @@
       "citations": {
         "absolute_max_voltage": {
           "quote": "Input voltage on five-volt tolerant pin(2) VSS \u20130.3 VDD +4 V",
-          "page": 82,
-          "section": "Table 14. General operating conditions (continued)",
+          "page": 80,
+          "section": "Table 11. Voltage characteristics",
           "match": "verbatim"
         },
         "VIH_min": {
@@ -665,7 +667,7 @@
         }
       },
       "VIH_source": "Table 51. NRST pin characteristics",
-      "abs_max_source": "Table 14. General operating conditions (continued)",
+      "abs_max_source": "Table 11. Voltage characteristics, p.80",
       "VIH_min_expr": "0.7*VDD",
       "VIL_max_expr": "0.3*VDD",
       "example_pins_by_package": {
@@ -737,7 +739,8 @@
       "VIL_max": null,
       "VOH_min": null,
       "VOL_max": null,
-      "absolute_max_voltage": 5.5,
+      "absolute_max_voltage": null,
+      "absolute_max_voltage_expr": "VDD+4.0",
       "supply_min": null,
       "supply_max": null,
       "supply_abs_max": null,
@@ -745,8 +748,8 @@
       "citations": {
         "absolute_max_voltage": {
           "quote": "Input voltage on five-volt tolerant pin(2) VSS \u20130.3 VDD +4 V",
-          "page": 82,
-          "section": "Table 14. General operating conditions (continued)",
+          "page": 80,
+          "section": "Table 11. Voltage characteristics",
           "match": "verbatim"
         },
         "VIH_min": {
@@ -779,7 +782,7 @@
         }
       },
       "VIH_source": "Table 48. I/O static characteristics",
-      "abs_max_source": "Table 14. General operating conditions (continued)",
+      "abs_max_source": "Table 11. Voltage characteristics, p.80",
       "VIH_min_expr": "0.45*VDD+0.3",
       "VIL_max_expr": "0.3*VDD"
     },
@@ -794,7 +797,8 @@
       "VIL_max": null,
       "VOH_min": null,
       "VOL_max": null,
-      "absolute_max_voltage": 5.5,
+      "absolute_max_voltage": null,
+      "absolute_max_voltage_expr": "VDD+4.0",
       "supply_min": null,
       "supply_max": null,
       "supply_abs_max": null,
@@ -802,8 +806,8 @@
       "citations": {
         "absolute_max_voltage": {
           "quote": "Input voltage on five-volt tolerant pin(2) VSS \u20130.3 VDD +4 V",
-          "page": 82,
-          "section": "Table 14. General operating conditions (continued)",
+          "page": 80,
+          "section": "Table 11. Voltage characteristics",
           "match": "verbatim"
         },
         "VIH_min": {
@@ -836,7 +840,7 @@
         }
       },
       "VIH_source": "Table 48. I/O static characteristics",
-      "abs_max_source": "Table 14. General operating conditions (continued)",
+      "abs_max_source": "Table 11. Voltage characteristics, p.80",
       "VIH_min_expr": "0.45*VDD+0.3",
       "VIL_max_expr": "0.3*VDD",
       "example_pins_by_package": {

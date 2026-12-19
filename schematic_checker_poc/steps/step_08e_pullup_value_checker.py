@@ -32,6 +32,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 
 from steps.component_values import resistance_ohms
+from steps.part_class import refdes_class
 # Reuse step_08d primitives (import, do not fork) — I2C net-name classification
 # and positive-rail recognition.
 from steps.step_08d_peripheral_checker import (
@@ -94,8 +95,7 @@ def _pullup_sites(netlist):
             comp = comps_by_refdes.get(refdes)
             if comp is None:
                 continue
-            r = comp.refdes.upper()
-            if not (r.startswith("R") or r.startswith("FB")):
+            if refdes_class(comp.refdes, len(comp.pins), comp.value) not in ("resistor", "bead"):
                 continue
             if len(comp.pins) != 2:
                 continue

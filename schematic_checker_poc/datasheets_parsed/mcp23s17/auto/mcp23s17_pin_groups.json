@@ -1,0 +1,568 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Power Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "9|VDD",
+        "10|VSS"
+      ],
+      "applies_to": "VDD and VSS pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 1.8,
+      "supply_max": 5.5,
+      "supply_abs_max": 5.5,
+      "supply_rail_name": "VDD",
+      "citations": {
+        "supply_min": {
+          "quote": "Supply Voltage VDD 1.8 \u2014 5.5 V",
+          "page": 4,
+          "section": "1.1 DC Characteristics",
+          "match": "verbatim"
+        },
+        "supply_max": {
+          "quote": "Supply Voltage VDD 1.8 \u2014 5.5 V",
+          "page": 4,
+          "section": "1.1 DC Characteristics",
+          "match": "verbatim"
+        },
+        "supply_abs_max": {
+          "quote": "Voltage on VDD with respect to VSS .........................................................................................................\u20130.3V to +5.5V",
+          "page": 3,
+          "section": "1.0 ELECTRICAL CHARACTERISTICS",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "GPIO Bidirectional I/O Pins",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "1|GPB0",
+        "2|GPB1",
+        "3|GPB2",
+        "4|GPB3",
+        "5|GPB4",
+        "6|GPB5",
+        "7|GPB6",
+        "8|GPB7",
+        "21|GPA0",
+        "22|GPA1",
+        "23|GPA2",
+        "24|GPA3",
+        "25|GPA4",
+        "26|GPA5",
+        "27|GPA6",
+        "28|GPA7"
+      ],
+      "applies_to": "GPIO port pins (GPA0-GPA7, GPB0-GPB7)",
+      "VIH_min": null,
+      "VIH_min_expr": "0.8*VDD",
+      "VIL_max": null,
+      "VIL_max_expr": "0.2*VDD",
+      "VOH_min": null,
+      "VOH_min_expr": "VDD-0.7",
+      "VOL_max": 0.6,
+      "absolute_max_voltage": null,
+      "absolute_max_voltage_expr": "VDD+0.6",
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VOL_max": {
+          "quote": "GPIO VOL \u2014 \u2014 0.6 V IOL = 8.0mA VDD = 4.5V",
+          "page": 4,
+          "section": "1.1 DC Characteristics",
+          "match": "verbatim"
+        },
+        "VIH_min_expr": {
+          "quote": "CS, GPIO, SCL/SCK, SDA, RESET (Schmitt Trigger) VIH 0.8VDD \u2014 VDD V For entire VDD range",
+          "page": 4,
+          "section": "1.1 DC Characteristics",
+          "match": "foreign"
+        },
+        "VIL_max_expr": {
+          "quote": "CS, GPIO, SCL/SCK, SDA, RESET (Schmitt Trigger) VIL VSS \u2014 0.2VDD V",
+          "page": null,
+          "section": null,
+          "match": "foreign"
+        },
+        "VOH_min_expr": {
+          "quote": "GPIO, INT, SO VOH VDD \u2013 0.7 \u2014 \u2014 V IOH = \u20133.0mA VDD = 4.5V",
+          "page": 4,
+          "section": "1.1 DC Characteristics",
+          "match": "verbatim"
+        },
+        "absolute_max_voltage_expr": {
+          "quote": "Voltage on all other pins with respect to VSS (except VDD )............................................................\u20130.6V to (VDD + 0.6V)",
+          "page": 3,
+          "section": "1.0 ELECTRICAL CHARACTERISTICS",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": "1.1 DC Characteristics",
+      "abs_max_source": "1.0 ELECTRICAL CHARACTERISTICS"
+    },
+    {
+      "group_name": "Interrupt Output Pins",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "20|INTA",
+        "19|INTB"
+      ],
+      "applies_to": "INTA and INTB interrupt output pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOH_min_expr": "VDD-0.7",
+      "VOL_max": 0.6,
+      "absolute_max_voltage": null,
+      "absolute_max_voltage_expr": "VDD+0.6",
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VOL_max": {
+          "quote": "INT VOL \u2014 \u2014 0.6 V IOL = 1.6mA VDD = 4.5V",
+          "page": 4,
+          "section": "1.1 DC Characteristics",
+          "match": "verbatim"
+        },
+        "VOH_min_expr": {
+          "quote": "GPIO, INT, SO VOH VDD \u2013 0.7 \u2014 \u2014 V IOH = \u20133.0mA VDD = 4.5V",
+          "page": 4,
+          "section": "1.1 DC Characteristics",
+          "match": "verbatim"
+        },
+        "absolute_max_voltage_expr": {
+          "quote": "Voltage on all other pins with respect to VSS (except VDD )............................................................\u20130.6V to (VDD + 0.6V)",
+          "page": 3,
+          "section": "1.0 ELECTRICAL CHARACTERISTICS",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "1.0 ELECTRICAL CHARACTERISTICS"
+    },
+    {
+      "group_name": "SPI Serial Interface Pins (MCP23S17)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "12|SCK",
+        "13|SI",
+        "14|SO",
+        "11|CS"
+      ],
+      "applies_to": "SPI interface pins: SCK (serial clock), SI (serial data in), SO (serial data out), CS (chip select)",
+      "VIH_min": null,
+      "VIH_min_expr": "0.8*VDD",
+      "VIL_max": null,
+      "VIL_max_expr": "0.2*VDD",
+      "VOH_min": null,
+      "VOH_min_expr": "VDD-0.7",
+      "VOL_max": 0.6,
+      "absolute_max_voltage": null,
+      "absolute_max_voltage_expr": "VDD+0.6",
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VOL_max": {
+          "quote": "SO, SDA VOL \u2014 \u2014 0.6 V IOL = 3.0mA VDD = 1.8V",
+          "page": 4,
+          "section": "1.1 DC Characteristics",
+          "match": "verbatim"
+        },
+        "VIH_min_expr": {
+          "quote": "CS, GPIO, SCL/SCK, SDA, RESET (Schmitt Trigger) VIH 0.8VDD \u2014 VDD V For entire VDD range",
+          "page": 4,
+          "section": "1.1 DC Characteristics",
+          "match": "foreign"
+        },
+        "VIL_max_expr": {
+          "quote": "CS, GPIO, SCL/SCK, SDA, RESET (Schmitt Trigger) VIL VSS \u2014 0.2VDD V",
+          "page": null,
+          "section": null,
+          "match": "foreign"
+        },
+        "VOH_min_expr": {
+          "quote": "GPIO, INT, SO VOH VDD \u2013 0.7 \u2014 \u2014 V IOH = \u20133.0mA VDD = 4.5V",
+          "page": 4,
+          "section": "1.1 DC Characteristics",
+          "match": "verbatim"
+        },
+        "absolute_max_voltage_expr": {
+          "quote": "Voltage on all other pins with respect to VSS (except VDD )............................................................\u20130.6V to (VDD + 0.6V)",
+          "page": 3,
+          "section": "1.0 ELECTRICAL CHARACTERISTICS",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": "1.1 DC Characteristics",
+      "abs_max_source": "1.0 ELECTRICAL CHARACTERISTICS"
+    },
+    {
+      "group_name": "I2C Serial Interface Pins (MCP23017)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "13|SDA",
+        "12|SCL"
+      ],
+      "applies_to": "I2C interface pins: SCL (serial clock), SDA (serial data)",
+      "VIH_min": null,
+      "VIH_min_expr": "0.8*VDD",
+      "VIL_max": null,
+      "VIL_max_expr": "0.2*VDD",
+      "VOH_min": null,
+      "VOH_min_expr": "VDD-0.7",
+      "VOL_max": null,
+      "VOL_max_alts": [
+        {
+          "condition": "SDA, IOL = 3.0mA, VDD = 1.8V",
+          "value": 0.6
+        },
+        {
+          "condition": "SDA, IOL = 3.0mA, VDD = 4.5V",
+          "value": 0.8
+        }
+      ],
+      "absolute_max_voltage": null,
+      "absolute_max_voltage_expr": "VDD+0.6",
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min_expr": {
+          "quote": "CS, GPIO, SCL/SCK, SDA, RESET (Schmitt Trigger) VIH 0.8VDD \u2014 VDD V For entire VDD range",
+          "page": 4,
+          "section": "1.1 DC Characteristics",
+          "match": "foreign"
+        },
+        "VIL_max_expr": {
+          "quote": "CS, GPIO, SCL/SCK, SDA, RESET (Schmitt Trigger) VIL VSS \u2014 0.2VDD V",
+          "page": null,
+          "section": null,
+          "match": "foreign"
+        },
+        "VOH_min_expr": {
+          "quote": "GPIO, INT, SO VOH VDD \u2013 0.7 \u2014 \u2014 V IOH = \u20133.0mA VDD = 4.5V",
+          "page": 4,
+          "section": "1.1 DC Characteristics",
+          "match": "verbatim"
+        },
+        "VOL_max_alts[0]": {
+          "quote": "SO, SDA VOL \u2014 \u2014 0.6 V IOL = 3.0mA VDD = 1.8V",
+          "page": 4,
+          "section": "1.1 DC Characteristics",
+          "match": "verbatim"
+        },
+        "VOL_max_alts[1]": {
+          "quote": "SDA VOL \u2014 \u2014 0.8 V IOL = 3.0mA VDD = 4.5V",
+          "page": 4,
+          "section": "1.1 DC Characteristics",
+          "match": "verbatim"
+        },
+        "absolute_max_voltage_expr": {
+          "quote": "Voltage on all other pins with respect to VSS (except VDD )............................................................\u20130.6V to (VDD + 0.6V)",
+          "page": 3,
+          "section": "1.0 ELECTRICAL CHARACTERISTICS",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": "1.1 DC Characteristics",
+      "abs_max_source": "1.0 ELECTRICAL CHARACTERISTICS"
+    },
+    {
+      "group_name": "Hardware Address Pins",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "15|A0",
+        "16|A1",
+        "17|A2"
+      ],
+      "applies_to": "Hardware address pins A0, A1, A2",
+      "VIH_min": null,
+      "VIH_min_expr": "0.25*VDD+0.8",
+      "VIL_max": null,
+      "VIL_max_expr": "0.15*VDD",
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "absolute_max_voltage_expr": "VDD+0.6",
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min_expr": {
+          "quote": "A0, A1, A2 (TTL buffer) VIH 0.25VDD + 0.8 \u2014 VDD V",
+          "page": 4,
+          "section": "1.1 DC Characteristics",
+          "match": "verbatim"
+        },
+        "VIL_max_expr": {
+          "quote": "A0, A1, A2 (TTL buffer) VIL VSS \u2014 0.15VDD V",
+          "page": 7,
+          "section": null,
+          "match": "verbatim"
+        },
+        "absolute_max_voltage_expr": {
+          "quote": "Voltage on all other pins with respect to VSS (except VDD )............................................................\u20130.6V to (VDD + 0.6V)",
+          "page": 3,
+          "section": "1.0 ELECTRICAL CHARACTERISTICS",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": "1.1 DC Characteristics",
+      "abs_max_source": "1.0 ELECTRICAL CHARACTERISTICS"
+    },
+    {
+      "group_name": "Reset Pin",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "18|RESET"
+      ],
+      "applies_to": "RESET hardware reset input pin",
+      "VIH_min": null,
+      "VIH_min_expr": "0.8*VDD",
+      "VIL_max": null,
+      "VIL_max_expr": "0.2*VDD",
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "absolute_max_voltage_expr": "VDD+0.6",
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min_expr": {
+          "quote": "CS, GPIO, SCL/SCK, SDA, RESET (Schmitt Trigger) VIH 0.8VDD \u2014 VDD V For entire VDD range",
+          "page": 4,
+          "section": "1.1 DC Characteristics",
+          "match": "foreign"
+        },
+        "VIL_max_expr": {
+          "quote": "CS, GPIO, SCL/SCK, SDA, RESET (Schmitt Trigger) VIL VSS \u2014 0.2VDD V",
+          "page": null,
+          "section": null,
+          "match": "foreign"
+        },
+        "absolute_max_voltage_expr": {
+          "quote": "Voltage on all other pins with respect to VSS (except VDD )............................................................\u20130.6V to (VDD + 0.6V)",
+          "page": 3,
+          "section": "1.0 ELECTRICAL CHARACTERISTICS",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": "1.1 DC Characteristics",
+      "abs_max_source": "1.0 ELECTRICAL CHARACTERISTICS"
+    },
+    {
+      "group_name": "No Connect Pins",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "7|NC",
+        "11|NC",
+        "14|NC"
+      ],
+      "applies_to": "NC (No Connect) pins - not used",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "GPIO Bidirectional I/O Pins",
+  "extraction_meta": {
+    "extractor": "haiku_pdfplumber",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-12-04T15:50:05+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "65d5583bf6a7ec1e4d83379631eb547a571396b7bb2c3c79b5cb933e117201bd",
+    "source_pdf_sha256": "63cb5f2bec44434cdeeada1790d0316c9dc06b33febb489ad87bb0e2d540496a",
+    "pdf_size": 1019348,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-12-04T15:50:05+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    },
+    "extractor_fingerprint": {
+      "fields": {
+        "model": "claude-haiku-4-5-20251001",
+        "temperature_sent": 0,
+        "thinking": "NONE",
+        "max_tokens": 16384,
+        "template_sha256": "7aea41e93251d1a541160ba64e2960c9cdcf84e4ce0dfbc13d6c38282dc5e94d",
+        "slice": {
+          "SLICE_THRESHOLD_CHARS": 390000,
+          "_FRONT_CHARS": 8000,
+          "_WINDOW_CHARS": 5000,
+          "_DENSITY_PROBE": 3500,
+          "_SUPPLY_WINDOW_CHARS": 3000,
+          "_ABS_MAX_RE": {
+            "pattern": "absolute\\s+maximum\\s+ratings?",
+            "flags": 34
+          },
+          "_DC_CHAR_RE": {
+            "pattern": "(dc\\s+characteristics|dc\\s+electrical\\s+characteristics|electrical\\s+characteristics)",
+            "flags": 34
+          },
+          "_SUPPLY_NAME_RE": {
+            "pattern": "\\b(IOVDD|DVDD|AVDD|VDDA|VDD|AVCC|VCCA|VCC|USB_?VDD)\\b",
+            "flags": 32
+          },
+          "_VRANGE_RE": {
+            "pattern": "\\d\\.\\d+\\s*(?:V\\b|to\\b|[\u2013\\-/]\\s*)\\s*\\d\\.?\\d*|nominal\\s+voltage",
+            "flags": 34
+          }
+        },
+        "input_path": "pdfplumber_full",
+        "glue_version": 1,
+        "draws": 1,
+        "aggregate": "single",
+        "validator_version": "3",
+        "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539"
+      },
+      "sha256": "09d71ab37867a6a4e47d848f6325cc6686d034fec752a6737acdcb03006fe1c3"
+    },
+    "pdfplumber_version": "0.11.9",
+    "service_tier": "standard",
+    "request_sha256": "fdc73025bc72ff1a15d1df8354e073d4028ac0c441a701c1f7978183a046eb39",
+    "input_regime": "whole",
+    "validation": {
+      "validator_version": "3",
+      "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539",
+      "stem": "mcp23s17",
+      "counts": {
+        "groups": 8,
+        "malformed_groups": 0,
+        "citations": 28,
+        "sibling_fallback": 0,
+        "nulled_a": 0,
+        "nulled_f": 0,
+        "expr_bare_coerced": 0,
+        "expr_bare_moved": 0,
+        "expr_bare_dropped": 0,
+        "expr_railless_nulled": 0,
+        "retyped": 0,
+        "na_nulled": 0,
+        "rating_nulled": 0,
+        "default_group_nulled": 0,
+        "example_pins_blanket_dropped": 0,
+        "example_pins_null_to_empty": 0,
+        "example_pins_malformed": 0
+      },
+      "match": {
+        "verbatim": 20,
+        "layout": 0,
+        "partial": 0,
+        "foreign": 8,
+        "no-quote": 0
+      },
+      "groups_touched": {
+        "a": [],
+        "f": [],
+        "f4": [],
+        "retype": [],
+        "na": [],
+        "rating": [],
+        "504": []
+      },
+      "nulled": [],
+      "coerced": [],
+      "retyped": [],
+      "b_flags": [],
+      "f_outcomes": [
+        {
+          "group": "Power Supply",
+          "index": 0,
+          "field": "supply_min",
+          "value": 1.8,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "Power Supply",
+          "index": 0,
+          "field": "supply_max",
+          "value": 5.5,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "Power Supply",
+          "index": 0,
+          "field": "supply_abs_max",
+          "value": 5.5,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "GPIO Bidirectional I/O Pins",
+          "index": 1,
+          "field": "VOL_max",
+          "value": 0.6,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "Interrupt Output Pins",
+          "index": 2,
+          "field": "VOL_max",
+          "value": 0.6,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "SPI Serial Interface Pins (MCP23S17)",
+          "index": 3,
+          "field": "VOL_max",
+          "value": 0.6,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1019 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VDD Power Supply Pins",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VDD"
+      ],
+      "applies_to": "Main digital power supply pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 1.65,
+      "supply_max": 3.6,
+      "supply_abs_max": 4.0,
+      "supply_rail_name": "VDD",
+      "citations": {
+        "supply_min": {
+          "quote": "BOR detector disabled 1.65 3.6",
+          "page": 52,
+          "section": "Table 20. General operating conditions",
+          "match": "verbatim"
+        },
+        "supply_max": {
+          "quote": "BOR detector disabled 1.65 3.6",
+          "page": 52,
+          "section": "Table 20. General operating conditions",
+          "match": "verbatim"
+        },
+        "supply_abs_max": {
+          "quote": "External main supply voltage V \u2013V \u20130.3 4.0",
+          "page": 50,
+          "section": "Table 17. Voltage characteristics",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "VSS Ground Pins",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VSS"
+      ],
+      "applies_to": "Ground pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "VDDA Analog Power Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VDDA"
+      ],
+      "applies_to": "Analog power supply pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 1.65,
+      "supply_max": 3.6,
+      "supply_abs_max": 4.0,
+      "supply_rail_name": "VDDA",
+      "citations": {
+        "supply_min": {
+          "quote": "Analog operating voltage Must be the same voltage V 1.65 3.6 V",
+          "page": 52,
+          "section": "Table 20. General operating conditions",
+          "match": "verbatim"
+        },
+        "supply_max": {
+          "quote": "Analog operating voltage Must be the same voltage V 1.65 3.6 V",
+          "page": 52,
+          "section": "Table 20. General operating conditions",
+          "match": "verbatim"
+        },
+        "supply_abs_max": {
+          "quote": "External main supply voltage V \u2013V \u20130.3 4.0",
+          "page": 50,
+          "section": "Table 17. Voltage characteristics",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "VSSA Analog Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "?|VSSA"
+      ],
+      "applies_to": "Analog ground pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Standard CMOS I/O Pins (TC type)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "?|PA0-CK_IN",
+        "?|PA2",
+        "?|PA4",
+        "?|PA5",
+        "?|PA6",
+        "?|PB1"
+      ],
+      "applies_to": "Standard 3.3V CMOS I/O pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 4.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "absolute_max_voltage": {
+          "quote": "Input voltage on TC pins V \u2013 0.3 4.0",
+          "page": 50,
+          "section": "Table 17. Voltage characteristics",
+          "match": "verbatim"
+        },
+        "VIH_min_expr": {
+          "quote": "VIH Input high level voltage All I/Os 0.7 VDD - -",
+          "page": 80,
+          "section": "Table 53. I/O static characteristics",
+          "match": "verbatim"
+        },
+        "VIL_max_expr": {
+          "quote": "VIL Input low level voltage TC, FT, FTf, RST I/Os DD - - 0.3V",
+          "page": 80,
+          "section": "Table 53. I/O static characteristics",
+          "match": "layout"
+        },
+        "VOL_max": {
+          "quote": "Output low level voltage for an I/O pin CMOS port(2), - 0.4",
+          "page": 82,
+          "section": "Table 54. Output voltage characteristics",
+          "match": "layout"
+        }
+      },
+      "VIH_source": "Table 53. I/O static characteristics",
+      "abs_max_source": "Table 17. Voltage characteristics",
+      "VIH_min_expr": "0.7*VDD",
+      "VIL_max_expr": "0.3*VDD"
+    },
+    {
+      "group_name": "5V Tolerant I/O Pins (FT type)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "?|PA1",
+        "?|PA3",
+        "?|PA7",
+        "?|PB0",
+        "?|PB1"
+      ],
+      "applies_to": "5V tolerant standard I/O pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "absolute_max_voltage_expr": {
+          "quote": "Input voltage on FT and FTf pins VSS \u2212 0.3 VDD +4.0",
+          "page": 50,
+          "section": "Table 17. Voltage characteristics",
+          "match": "verbatim"
+        },
+        "VIH_min_expr": {
+          "quote": "VIH Input high level voltage All I/Os 0.7 VDD - -",
+          "page": 80,
+          "section": "Table 53. I/O static characteristics",
+          "match": "verbatim"
+        },
+        "VIL_max_expr": {
+          "quote": "VIL Input low level voltage TC, FT, FTf, RST I/Os DD - - 0.3V",
+          "page": 80,
+          "section": "Table 53. I/O static characteristics",
+          "match": "layout"
+        },
+        "VOL_max": {
+          "quote": "Output low level voltage for an I/O pin CMOS port(2), - 0.4",
+          "page": 82,
+          "section": "Table 54. Output voltage characteristics",
+          "match": "layout"
+        }
+      },
+      "VIH_source": "Table 53. I/O static characteristics",
+      "abs_max_source": "Table 17. Voltage characteristics",
+      "absolute_max_voltage_expr": "VDD+4.0",
+      "VIH_min_expr": "0.7*VDD",
+      "VIL_max_expr": "0.3*VDD"
+    },
+    {
+      "group_name": "5V Tolerant Fast Mode Plus I/O Pins (FTf type)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "?|PA9",
+        "?|PA10",
+        "?|PB6",
+        "?|PB7",
+        "?|PB8",
+        "?|PB9"
+      ],
+      "applies_to": "5V tolerant Fast Mode Plus I/O pins with 20mA output drive",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "absolute_max_voltage_expr": {
+          "quote": "Input voltage on FT and FTf pins VSS \u2212 0.3 VDD +4.0",
+          "page": 50,
+          "section": "Table 17. Voltage characteristics",
+          "match": "verbatim"
+        },
+        "VIH_min_expr": {
+          "quote": "VIH Input high level voltage All I/Os 0.7 VDD - -",
+          "page": 80,
+          "section": "Table 53. I/O static characteristics",
+          "match": "verbatim"
+        },
+        "VIL_max_expr": {
+          "quote": "VIL Input low level voltage TC, FT, FTf, RST I/Os DD - - 0.3V",
+          "page": 80,
+          "section": "Table 53. I/O static characteristics",
+          "match": "layout"
+        },
+        "VOL_max": {
+          "quote": "Output low level voltage for an I/O pin CMOS port(2), - 0.4",
+          "page": 82,
+          "section": "Table 54. Output voltage characteristics",
+          "match": "layout"
+        }
+      },
+      "VIH_source": "Table 53. I/O static characteristics",
+      "abs_max_source": "Table 17. Voltage characteristics",
+      "absolute_max_voltage_expr": "VDD+4.0",
+      "VIH_min_expr": "0.7*VDD",
+      "VIL_max_expr": "0.3*VDD"
+    },
+    {
+      "group_name": "NRST Reset Pin",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "?|NRST"
+      ],
+      "applies_to": "Reset pin with embedded weak pull-up",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VIH_min": {
+          "quote": "V (1) NRST input high level voltage - 1.4 - V",
+          "page": 84,
+          "section": "Table 56. NRST pin characteristics",
+          "match": "verbatim",
+          "status": "nulled:f",
+          "rejected_value": 1.4
+        },
+        "VIL_max": {
+          "quote": "V (1) NRST input low level voltage - V - 0.8",
+          "page": 84,
+          "section": "Table 56. NRST pin characteristics",
+          "match": "verbatim",
+          "status": "nulled:a",
+          "rejected_value": 0.8
+        },
+        "absolute_max_voltage_expr": {
+          "quote": "Input voltage on FT and FTf pins VSS \u2212 0.3 VDD +4.0",
+          "page": 50,
+          "section": "Table 17. Voltage characteristics",
+          "match": "verbatim"
+        },
+        "VOL_max": {
+          "quote": "V (1) NRST output low level 2.7V < VDD < 3.6V 0.4",
+          "page": 84,
+          "section": "Table 56. NRST pin characteristics",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": "Table 56. NRST pin characteristics",
+      "abs_max_source": "Table 17. Voltage characteristics",
+      "absolute_max_voltage_expr": "VDD+4.0"
+    },
+    {
+      "group_name": "BOOT0 Pin",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "?|BOOT0"
+      ],
+      "applies_to": "Boot mode selection pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "absolute_max_voltage_expr": {
+          "quote": "Input voltage on BOOT0 VSS VDD + 4.0",
+          "page": 50,
+          "section": "Table 17. Voltage characteristics",
+          "match": "verbatim"
+        },
+        "VIL_max_expr": {
+          "quote": "BOOT0 pin - - 0.14VDD (1)",
+          "page": 85,
+          "section": "Table 57. ADC characteristics",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "Table 17. Voltage characteristics",
+      "absolute_max_voltage_expr": "VDD+4.0",
+      "VIL_max_expr": "0.14*VDD"
+    },
+    {
+      "group_name": "Oscillator Input Pins (HSE)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "?|OSC_IN"
+      ],
+      "applies_to": "High-speed external oscillator input (LQFP48 only)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "absolute_max_voltage_expr": {
+          "quote": "OSC_IN/CK_IN(2) input pin low V V - 0.3V level voltage SS DD",
+          "page": 68,
+          "section": "Table 37. High-speed external user clock characteristics(1)",
+          "match": "layout"
+        },
+        "VIH_min_expr": {
+          "quote": "OSC_IN/CK_IN(2) input pin high V 0.7V - V level voltage DD DD",
+          "page": 68,
+          "section": "Table 37. High-speed external user clock characteristics(1)",
+          "match": "layout"
+        }
+      },
+      "VIH_source": "Table 37. High-speed external user clock characteristics(1)",
+      "abs_max_source": "Table 37. High-speed external user clock characteristics(1)",
+      "absolute_max_voltage_expr": "VDD+0.3",
+      "VIH_min_expr": "0.7*VDD"
+    },
+    {
+      "group_name": "Oscillator Input Pins (LSE)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "?|PC14-OSC32_IN"
+      ],
+      "applies_to": "Low-speed external oscillator input",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "absolute_max_voltage_expr": {
+          "quote": "OSC32_IN input pin low level V - V - 0.3V voltage LSEL SS DD",
+          "page": 69,
+          "section": "Table 38. Low-speed external user clock characteristics(1)",
+          "match": "layout"
+        },
+        "VIH_min_expr": {
+          "quote": "OSC32_IN input pin high level V 0.7V - V voltage LSEH DD DD",
+          "page": 69,
+          "section": "Table 38. Low-speed external user clock characteristics(1)",
+          "match": "layout"
+        }
+      },
+      "VIH_source": "Table 38. Low-speed external user clock characteristics(1)",
+      "abs_max_source": "Table 38. Low-speed external user clock characteristics(1)",
+      "absolute_max_voltage_expr": "VDD+0.3",
+      "VIH_min_expr": "0.7*VDD"
+    }
+  ],
+  "default_group": "Standard CMOS I/O Pins (TC type)",
+  "extraction_meta": {
+    "extractor": "haiku_pdfplumber",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-11-24T01:37:14+00:00",
+    "schema_version": 1,
+    "pin_numbers_removed": {
+      "date": "2026-11-23",
+      "pairs_rewritten": 28,
+      "entries_dropped_as_duplicates": 4,
+      "reason": "NUMBER|NAME pin numbers from a fresh extraction are uncited and unvalidated; rewritten to ?|NAME before the document check (TODO-225)"
+    },
+    "pin_numbers_checked": {
+      "date": "2026-11-23",
+      "checker": [
+        {
+          "module": "steps/pin_number_check.py",
+          "sha256": "30f0344efafbb9bf2a40bc3d84edd7e1bc580b1cb746326c675a7c5783a1f790"
+        },
+        {
+          "module": "steps/package_key.py",
+          "sha256": "b6c2ef0b447f7e421615741905fcf0c17b53f1c4989ebbd162fe88cedc2c3e1c"
+        }
+      ],
+      "pdf": {
+        "path": "netlist_corpus/datasheets/st/stm32l031g6u6.pdf",
+        "sha256": "9726c48418e03f62aa3f094138a49d51338fc32fce2c4daa31a031d322853b60"
+      },
+      "packages": [
+        "LQFP-32",
+        "LQFP-48",
+        "QFN-28",
+        "QFN-32",
+        "QFN-48",
+        "TSSOP-20"
+      ],
+      "restored": [],
+      "counts": {
+        "confirmed": 0,
+        "contradicted": 0,
+        "not_shown": 168,
+        "no_table": 0
+      }
+    }
+  },
+  "provenance": {
+    "source_hash": "d6f09104af641c3b8fb5015034489a83f13ecccb9b227432c95d698aca9dece4",
+    "source_pdf_sha256": "9726c48418e03f62aa3f094138a49d51338fc32fce2c4daa31a031d322853b60",
+    "pdf_size": 1829263,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-11-24T01:37:14+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 2,
+      "depth": 0,
+      "ratio": 0.846
+    },
+    "extractor_fingerprint": {
+      "fields": {
+        "model": "claude-haiku-4-5-20251001",
+        "temperature_sent": 0,
+        "thinking": "NONE",
+        "max_tokens": 16384,
+        "template_sha256": "7aea41e93251d1a541160ba64e2960c9cdcf84e4ce0dfbc13d6c38282dc5e94d",
+        "slice": {
+          "SLICE_THRESHOLD_CHARS": 390000,
+          "_FRONT_CHARS": 8000,
+          "_WINDOW_CHARS": 5000,
+          "_DENSITY_PROBE": 3500,
+          "_SUPPLY_WINDOW_CHARS": 3000,
+          "_ABS_MAX_RE": {
+            "pattern": "absolute\\s+maximum\\s+ratings?",
+            "flags": 34
+          },
+          "_DC_CHAR_RE": {
+            "pattern": "(dc\\s+characteristics|dc\\s+electrical\\s+characteristics|electrical\\s+characteristics)",
+            "flags": 34
+          },
+          "_SUPPLY_NAME_RE": {
+            "pattern": "\\b(IOVDD|DVDD|AVDD|VDDA|VDD|AVCC|VCCA|VCC|USB_?VDD)\\b",
+            "flags": 32
+          },
+          "_VRANGE_RE": {
+            "pattern": "\\d\\.\\d+\\s*(?:V\\b|to\\b|[\u2013\\-/]\\s*)\\s*\\d\\.?\\d*|nominal\\s+voltage",
+            "flags": 34
+          }
+        },
+        "input_path": "pdfplumber_full",
+        "glue_version": 1,
+        "draws": 3,
+        "aggregate": "majority_2of3_null_on_disagree; citation=base_replicate; one_entry_alts=plain",
+        "validator_version": "3",
+        "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539"
+      },
+      "sha256": "3a28471514ccd32e802c9542702f1f15db5e80897a1436c47850e7e254f17570"
+    },
+    "pdfplumber_version": "0.11.9",
+    "service_tier": "batch",
+    "request_sha256": "dfe2a60cd410f8f6f477488f6e18a813db393fe96dfad971eb0c2cb6afc2c078",
+    "input_regime": "whole",
+    "validation": {
+      "validator_version": "3",
+      "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539",
+      "stem": "stm32l031g6u6",
+      "counts": {
+        "groups": 11,
+        "malformed_groups": 0,
+        "citations": 34,
+        "sibling_fallback": 0,
+        "nulled_a": 1,
+        "nulled_f": 1,
+        "expr_bare_coerced": 0,
+        "expr_bare_moved": 0,
+        "expr_bare_dropped": 0,
+        "expr_railless_nulled": 0,
+        "retyped": 0,
+        "na_nulled": 0,
+        "rating_nulled": 0,
+        "default_group_nulled": 0,
+        "example_pins_blanket_dropped": 0,
+        "example_pins_null_to_empty": 0,
+        "example_pins_malformed": 0
+      },
+      "match": {
+        "verbatim": 21,
+        "layout": 13,
+        "partial": 0,
+        "foreign": 0,
+        "no-quote": 0
+      },
+      "groups_touched": {
+        "a": [
+          "NRST Reset Pin"
+        ],
+        "f": [
+          "NRST Reset Pin"
+        ],
+        "f4": [],
+        "retype": [],
+        "na": [],
+        "rating": [],
+        "504": []
+      },
+      "nulled": [
+        {
+          "group": "NRST Reset Pin",
+          "index": 7,
+          "field": "VIH_min",
+          "value": 1.4,
+          "rule": "f"
+        },
+        {
+          "group": "NRST Reset Pin",
+          "index": 7,
+          "field": "VIL_max",
+          "value": 0.8,
+          "rule": "a"
+        }
+      ],
+      "coerced": [],
+      "retyped": [],
+      "b_flags": [],
+      "f_outcomes": [
+        {
+          "group": "VDD Power Supply Pins",
+          "index": 0,
+          "field": "supply_min",
+          "value": 1.65,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VDD Power Supply Pins",
+          "index": 0,
+          "field": "supply_max",
+          "value": 3.6,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VDD Power Supply Pins",
+          "index": 0,
+          "field": "supply_abs_max",
+          "value": 4.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VDDA Analog Power Supply",
+          "index": 2,
+          "field": "supply_min",
+          "value": 1.65,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VDDA Analog Power Supply",
+          "index": 2,
+          "field": "supply_max",
+          "value": 3.6,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VDDA Analog Power Supply",
+          "index": 2,
+          "field": "supply_abs_max",
+          "value": 4.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Standard CMOS I/O Pins (TC type)",
+          "index": 4,
+          "field": "VIH_min",
+          "value": 0.7,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Standard CMOS I/O Pins (TC type)",
+          "index": 4,
+          "field": "VIL_max",
+          "value": 0.3,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "Standard CMOS I/O Pins (TC type)",
+          "index": 4,
+          "field": "VOL_max",
+          "value": 0.4,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Standard CMOS I/O Pins (TC type)",
+          "index": 4,
+          "field": "absolute_max_voltage",
+          "value": 4.0,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "5V Tolerant I/O Pins (FT type)",
+          "index": 5,
+          "field": "VIH_min",
+          "value": 0.7,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "5V Tolerant I/O Pins (FT type)",
+          "index": 5,
+          "field": "VIL_max",
+          "value": 0.3,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "5V Tolerant I/O Pins (FT type)",
+          "index": 5,
+          "field": "VOL_max",
+          "value": 0.4,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "5V Tolerant Fast Mode Plus I/O Pins (FTf type)",
+          "index": 6,
+          "field": "VIH_min",
+          "value": 0.7,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "5V Tolerant Fast Mode Plus I/O Pins (FTf type)",
+          "index": 6,
+          "field": "VIL_max",
+          "value": 0.3,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        },
+        {
+          "group": "5V Tolerant Fast Mode Plus I/O Pins (FTf type)",
+          "index": 6,
+          "field": "VOL_max",
+          "value": 0.4,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "NRST Reset Pin",
+          "index": 7,
+          "field": "VIH_min",
+          "value": 1.4,
+          "outcome": "NULLED",
+          "a_fail": false
+        },
+        {
+          "group": "NRST Reset Pin",
+          "index": 7,
+          "field": "VIL_max",
+          "value": 0.8,
+          "outcome": "PASS-BOUND",
+          "a_fail": true
+        },
+        {
+          "group": "NRST Reset Pin",
+          "index": 7,
+          "field": "VOL_max",
+          "value": 0.4,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        }
+      ],
+      "majority": {
+        "valid_draws": [
+          1,
+          2,
+          3
+        ],
+        "n_draws": 3,
+        "base_replicate": 1,
+        "base_without_probe": 1,
+        "probe": {
+          "pin": "mj-probe-0|MJ_FALLBACK_PROBE",
+          "dropped": false,
+          "group_per_draw": {
+            "1": "Standard CMOS I/O Pins (TC type)",
+            "2": "Standard CMOS I/O Pins (TC type)",
+            "3": "Standard CMOS I/O Pins (TC type)"
+          },
+          "agreement": {
+            "1": 8,
+            "2": 8,
+            "3": 8
+          },
+          "base_changed": false
+        },
+        "supply_set": {
+          "kept": [],
+          "nulled": []
+        },
+        "pin_list": {
+          "size": 28,
+          "source": "union_example_pins",
+          "entries_per_replicate": {
+            "1": 29,
+            "2": 29,
+            "3": 29
+          }
+        },
+        "counts": {
+          "DISAGREE": 0,
+          "GROUP-SPLIT": 0,
+          "GROUP-SPLIT_valued": 0,
+          "GROUP-NOVOTE": 0,
+          "GROUP-NOVOTE_valued": 0,
+          "SUPPLY-SET-KEPT": 0,
+          "SUPPLY-SET-NULL": 0,
+          "SUPPLY-SET-NULL_valued": 0,
+          "nulled_disagree": 0,
+          "nulled_majority": 0,
+          "vote_raw_string": 0,
+          "citation_from_other_replicate": 0,
+          "base_unresolved_pin_fields": 0,
+          "written_plain_from_alts": 0
+        },
+        "per_field": {
+          "supply_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "supply_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "supply_abs_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "absolute_max_voltage": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VIH_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VIL_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VOH_min": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          },
+          "VOL_max": {
+            "DISAGREE": 0,
+            "GROUP-SPLIT": 0,
+            "GROUP-SPLIT_valued": 0,
+            "GROUP-NOVOTE": 0,
+            "GROUP-NOVOTE_valued": 0,
+            "SUPPLY-SET-KEPT": 0,
+            "SUPPLY-SET-NULL": 0,
+            "SUPPLY-SET-NULL_valued": 0,
+            "nulled_disagree": 0,
+            "nulled_majority": 0,
+            "vote_raw_string": 0,
+            "citation_from_other_replicate": 0,
+            "base_unresolved_pin_fields": 0,
+            "written_plain_from_alts": 0
+          }
+        },
+        "disagree": [],
+        "source_labels": "re-derived with extraction_validator._source_label",
+        "request_sha256s": {
+          "1": "dfe2a60cd410f8f6f477488f6e18a813db393fe96dfad971eb0c2cb6afc2c078",
+          "2": "dfe2a60cd410f8f6f477488f6e18a813db393fe96dfad971eb0c2cb6afc2c078",
+          "3": "dfe2a60cd410f8f6f477488f6e18a813db393fe96dfad971eb0c2cb6afc2c078"
+        },
+        "draw_counts": {
+          "1": {
+            "groups": 11,
+            "malformed_groups": 0,
+            "citations": 34,
+            "sibling_fallback": 0,
+            "nulled_a": 1,
+            "nulled_f": 1,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 0,
+            "rating_nulled": 0,
+            "default_group_nulled": 0,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          },
+          "2": {
+            "groups": 11,
+            "malformed_groups": 0,
+            "citations": 34,
+            "sibling_fallback": 0,
+            "nulled_a": 1,
+            "nulled_f": 1,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 0,
+            "rating_nulled": 0,
+            "default_group_nulled": 0,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          },
+          "3": {
+            "groups": 11,
+            "malformed_groups": 0,
+            "citations": 34,
+            "sibling_fallback": 0,
+            "nulled_a": 1,
+            "nulled_f": 1,
+            "expr_bare_coerced": 0,
+            "expr_bare_moved": 0,
+            "expr_bare_dropped": 0,
+            "expr_railless_nulled": 0,
+            "retyped": 0,
+            "na_nulled": 0,
+            "rating_nulled": 0,
+            "default_group_nulled": 0,
+            "example_pins_blanket_dropped": 0,
+            "example_pins_null_to_empty": 0,
+            "example_pins_malformed": 0
+          }
+        }
+      }
+    }
+  }
+}

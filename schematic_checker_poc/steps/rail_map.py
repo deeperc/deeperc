@@ -18,6 +18,7 @@ Schema (`<netlist>.rails.json` sidecar, or --rail-map <path>):
 from __future__ import annotations
 
 import json
+import math
 import os
 from pathlib import Path
 
@@ -29,11 +30,12 @@ class RailMapError(ValueError):
 
 
 def _basename(norm: str) -> str:
-    """Last '/'-segment of an already-normalized name, leading +/- stripped.
+    """Last '/'-segment of an already-normalized name, leading + stripped (a leading
+    '-' is kept, TODO-672 D1: +12V and -12V are different rails).
     Mirrors the TODO-133 step_08c per-segment reduction so a user key like
     `/CAN bus/CAN12V_prot` or the bare basename `CAN12V_prot` both resolve."""
     seg = norm.rsplit("/", 1)[-1]
-    return seg.lstrip("+-")
+    return seg.lstrip("+")
 
 
 def _norm_key(key: str) -> str:
@@ -69,8 +71,23 @@ def load_rail_map(netlist_path: str | None,
         raw = json.loads(path.read_text())
     except (OSError, json.JSONDecodeError) as e:
         raise RailMapError(f"rail map {path}: not readable/parseable JSON: {e}") from e
+    except (UnicodeDecodeError, RecursionError, OverflowError, ValueError) as e:
+        # TODO-679 D1: non-UTF-8 bytes, absurd nesting or a huge integer must fail the
+        # run loudly, never fall through step 06's broad handler. (JSONDecodeError and
+        # UnicodeDecodeError are ValueErrors; the clause above catches the former.)
+        raise RailMapError(
+            f"rail map {path}: cannot be parsed ({type(e).__name__}: {str(e)[:120]})") from e
 
-    return _validate(raw, path)
+    try:
+        return _validate(raw, path)
+    except (OverflowError, RecursionError, ValueError) as e:
+        if isinstance(e, RailMapError):
+            raise
+        raise RailMapError(
+            f"rail map {path}: invalid value ({type(e).__name__}: {str(e)[:120]})") from e
+
+
+_ALLOWED_FIELDS = ("voltage", "is_rail", "is_ground")
 
 
 def _validate(raw, path) -> dict:
@@ -82,32 +99,64 @@ def _validate(raw, path) -> dict:
             raise RailMapError(f"rail map {path}: net key must be a non-empty string, got {net!r}")
         if not isinstance(decl, dict):
             raise RailMapError(f"rail map {path}: '{net}' value must be an object, got {decl!r}")
+        unknown = sorted(k for k in decl if k not in _ALLOWED_FIELDS)
+        if unknown:
+            raise RailMapError(
+                f"rail map {path}: '{net}' has unknown field {unknown[0]!r}; "
+                f"allowed fields are voltage, is_rail, is_ground")
         v = decl.get("voltage", None)
         if v is not None and not isinstance(v, (int, float)) or isinstance(v, bool):
             raise RailMapError(f"rail map {path}: '{net}'.voltage must be a number or null, got {v!r}")
+        if v is not None:
+            try:
+                v = float(v)
+            except OverflowError as e:
+                raise RailMapError(f"rail map {path}: '{net}'.voltage must be finite") from e
+            if not math.isfinite(v):
+                raise RailMapError(f"rail map {path}: '{net}'.voltage must be finite")
         is_rail = decl.get("is_rail", True)
         is_ground = decl.get("is_ground", False)
         if not isinstance(is_rail, bool):
             raise RailMapError(f"rail map {path}: '{net}'.is_rail must be a bool, got {is_rail!r}")
         if not isinstance(is_ground, bool):
             raise RailMapError(f"rail map {path}: '{net}'.is_ground must be a bool, got {is_ground!r}")
+        if is_ground and v is not None and v != 0:
+            raise RailMapError(
+                f"rail map {path}: '{net}' is a ground (is_ground true) but declares "
+                f"voltage {v}; a ground's voltage must be null or 0")
+        if not is_rail and v is not None:
+            raise RailMapError(
+                f"rail map {path}: '{net}' has is_rail false but declares voltage {v}; "
+                f"a non-rail's voltage must be null")
         out[net] = {
-            "voltage": float(v) if v is not None else None,
+            "voltage": v,
             "is_rail": is_rail,
             "is_ground": is_ground,
         }
+    # TODO-751 D2: two keys that normalise to the same net name (case, leading
+    # '/' or '+', surrounding spaces) must not contradict each other.
+    seen: dict[str, str] = {}
+    for net, decl in out.items():
+        nk = _norm_key(net)
+        other = seen.get(nk)
+        if other is not None and out[other] != decl:
+            raise RailMapError(
+                f"rail map {path}: keys '{other}' and '{net}' name the same net "
+                f"but declare different values")
+        seen.setdefault(nk, net)
     return out
 
 
 def build_index(rail_map: dict) -> dict:
-    """Two lookup indices: by normalized full name and by normalized basename.
+    """Index all full names and only plain keys by normalized basename.
     Each maps to (decl, original_key) so unmatched keys can be reported."""
     by_norm: dict[str, tuple[dict, str]] = {}
     by_base: dict[str, tuple[dict, str]] = {}
     for key, decl in rail_map.items():
         nk = _norm_key(key)
         by_norm[nk] = (decl, key)
-        by_base.setdefault(_basename(nk), (decl, key))
+        if "/" not in key.removeprefix("/"):
+            by_base.setdefault(_basename(nk), (decl, key))
     return {"by_norm": by_norm, "by_base": by_base}
 
 

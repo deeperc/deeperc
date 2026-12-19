@@ -34,13 +34,31 @@ Design (from the recon, not re-derived here):
   - UNRESOLVABLE when a pin's pintype is missing/`unspecified` and no
     pin_specs entry arbitrates it, AND that ambiguity could change the
     verdict (i.e. resolving it either way would cross the ≥2 threshold).
+
+TODO-758 / TODO-241 (ruled D1-D3, 2026-12-17): two shapes of driver pins count as
+ONE driver, in the plain branch and in the TODO-688 branch alike. A group only
+lowers the count that decides the verdict; a FAIL that stays lists the same
+drivers as before.
+  - D1 pass-through connectors: driver pins that are all typed `power_out`, sit on
+    parts `part_class.classify_part` calls a connector, and carry the same pin
+    number and the same pin name (case ignored). A regulator, an output-typed
+    connector pin, or a connector whose pin differs in number or name still counts.
+  - D2 chip-selected data outputs: driver pins named DO/DOUT/SO/SDO/MISO/CIPO (a
+    `/`-separated part of the name once the `_<pin number>` suffix is dropped), on
+    parts with exactly one chip-select pin (step_08g's `_pin_is_cs`) whose net holds
+    another pin and is neither power nor ground, and where no two parts of the group
+    share a chip-select net. KB evidence is not read: both rules are net-name and
+    pin-name facts, so the KB-evidence rule has nothing to condemn or assert.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 from steps.step_02_parser import NetlistIR, NetIR
 from steps.step_06_power import POWER_NET_RE, GROUND_NET_RE
+from steps.part_class import classify_part
+from steps.step_08g_pullup_presence import _pin_is_cs, FLASH_MPN_RE
 
 PUSHPULL_PINTYPES = {"output", "power_out", "power_output"}
 MULTIDRIVE_EXCLUDE_PINTYPES = {"bidirectional", "tri_state", "open_collector", "open_emitter"}
@@ -67,6 +85,10 @@ REASON_BIDIR_TRISTATE_PRESENT = "bidir_tristate_present"
 REASON_POWER_GROUND = "power_ground"
 REASON_GENUINE_MULTIDRIVER = "genuine_pushpull_multidriver"    # the headline WOULD_FAIL case
 REASON_UNRESOLVABLE_AMBIGUOUS = "unresolvable_ambiguous_pintype"
+# TODO-758 / TODO-241: the rule that took the driver count below two. Joined with
+# "+" when both apply, and appended to the reason of a net that stays UNRESOLVABLE.
+REASON_PASSTHROUGH_CONNECTORS = "passthrough_connector_group"   # D1
+REASON_CHIPSELECT_OUTPUTS = "chip_selected_outputs"             # D2
 
 
 @dataclass
@@ -89,10 +111,107 @@ class M2NetResult:
     ambiguous_pins: list[M2PinEvidence] = field(default_factory=list)
 
 
-def _is_power_or_ground_net(net_name: str, power_nets: list[str], ground_nets: list[str]) -> bool:
+def _is_power_or_ground_net(net_name: str, power_nets: list[str], ground_nets: list[str],
+                            nonrail=()) -> bool:
     if net_name in power_nets or net_name in ground_nets:
         return True
+    # TODO-764 F3: a net the user declared not a rail is not a power net by its name.
+    if net_name in nonrail:
+        return bool(GROUND_NET_RE.match(net_name))
     return bool(POWER_NET_RE.match(net_name) or GROUND_NET_RE.match(net_name))
+
+
+# TODO-764 F5: only memory parts join a chip-selected-output group (TODO-241 amended).
+# A part is a memory part when its part number (its value when the part number is empty
+# or "~") matches step_08g's FLASH_MPN_RE or this family pattern. The search is
+# unanchored and case-insensitive, as FLASH_MPN_RE's is, so a manufacturer word before
+# the number does not matter; a prefix must start at a token edge (no letter or digit
+# before it), so "M24" is not read inside another number.
+MEMORY_FAMILY_RE = re.compile(
+    r"(?<![A-Z0-9])(?:"
+    r"ESP-PSRAM|APS1604|APS6404|APS12808|IS66WV|IS67WV|LY68L|"      # PSRAM
+    r"23LC|23A|23K|IS61WV|IS62WV|CY62|AS6C|"                         # SRAM
+    r"FM25|MB85RS|CY15B|"                                            # FRAM
+    r"24AA|24LC|24FC|AT24|M24|CAT24|AT25|M95)",                      # EEPROM
+    re.I)
+
+
+def _is_memory_part(comp) -> bool:
+    pn = (getattr(comp, "part_number", "") or "").strip()
+    text = (getattr(comp, "value", "") or "") if pn in ("", "~") else pn
+    return bool(FLASH_MPN_RE.search(text) or MEMORY_FAMILY_RE.search(text))
+
+
+# ── Shared-driver groups (TODO-758 D1, TODO-241 D2) ───────────────────────────
+
+_DATA_OUT_PARTS = frozenset({"DO", "DOUT", "SO", "SDO", "MISO", "CIPO"})
+_PIN_NUMBER_SUFFIX_RE = re.compile(r"_\d+$")
+
+
+def _is_data_output_name(pin_name: str) -> bool:
+    """True when the pin name, without its `_<pin number>` suffix and split at "/",
+    has DO, DOUT, SO, SDO, MISO or CIPO as a part (case ignored). IO<n> / SIO<n>
+    alone are not enough."""
+    base = _PIN_NUMBER_SUFFIX_RE.sub("", (pin_name or "").strip())
+    return any(seg.strip().upper() in _DATA_OUT_PARTS for seg in base.split("/"))
+
+
+def _collapse_drivers(
+    driver_pins: dict[str, list[M2PinEvidence]],
+    connector_refdes: frozenset,
+    cs_net_by_refdes: dict[str, str],
+) -> tuple[int, list[str]]:
+    """Number of drivers after D1/D2 grouping, and the reasons of the rules that
+    merged anything. `driver_pins` maps each counted refdes to ALL its driver pins on
+    the net. A refdes joins a group only when every one of its driver pins fits the
+    rule; any other refdes keeps counting on its own."""
+    parent = {r: r for r in driver_pins}
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    rules: list[str] = []
+
+    # D1: connector power_out pins with the same pin number and (case-folded) name.
+    by_key: dict[tuple[str, str], set[str]] = {}
+    for refdes, pins in driver_pins.items():
+        if refdes in connector_refdes and all(p.pintype == "power_out" for p in pins):
+            for p in pins:
+                by_key.setdefault((p.pin_id, (p.pin_name or "").casefold()), set()).add(refdes)
+    merged_d1 = False
+    for members in by_key.values():
+        if len(members) >= 2:
+            first, *rest = sorted(members)
+            for other in rest:
+                parent[find(other)] = find(first)
+            merged_d1 = True
+    if merged_d1:
+        rules.append(REASON_PASSTHROUGH_CONNECTORS)
+
+    # D2: data outputs whose parts have one chip select each, on different nets.
+    eligible = [
+        r for r, pins in driver_pins.items()
+        if find(r) == r and r in cs_net_by_refdes
+        and all(_is_data_output_name(p.pin_name) for p in pins)
+    ]
+    per_cs: dict[str, int] = {}
+    for r in eligible:
+        per_cs[cs_net_by_refdes[r]] = per_cs.get(cs_net_by_refdes[r], 0) + 1
+    group = [r for r in eligible if per_cs[cs_net_by_refdes[r]] == 1]
+    if len(group) >= 2:
+        first, *rest = sorted(group)
+        for other in rest:
+            parent[find(other)] = find(first)
+        rules.append(REASON_CHIPSELECT_OUTPUTS)
+
+    return len({find(r) for r in driver_pins}), rules
+
+
+def _with_rules(reason: str, rules: list[str]) -> str:
+    return "+".join([reason, *rules]) if rules else reason
 
 
 def classify_net(
@@ -103,9 +222,17 @@ def classify_net(
     pin_specs: dict,
     power_nets: list[str],
     ground_nets: list[str],
+    connector_refdes: frozenset = frozenset(),
+    cs_net_by_refdes: dict[str, str] | None = None,
+    nonrail=(),
 ) -> M2NetResult:
-    """Classify a single net for the M2 ≥2-push-pull-driver output conflict."""
-    if _is_power_or_ground_net(net.name, power_nets, ground_nets):
+    """Classify a single net for the M2 ≥2-push-pull-driver output conflict.
+
+    `connector_refdes` (D1) and `cs_net_by_refdes` (D2: refdes -> the net of its one
+    chip-select pin, only for parts where that net is usable) come from
+    `classify_netlist`; the defaults switch both rules off."""
+    cs_net_by_refdes = cs_net_by_refdes or {}
+    if _is_power_or_ground_net(net.name, power_nets, ground_nets, nonrail):
         return M2NetResult(
             net_name=net.name,
             classification=CLASSIFICATION_SKIPPED_POWER_GROUND,
@@ -119,14 +246,6 @@ def classify_net(
         pin_name = pin_name_map.get((refdes, pin_id), "")
         pintype = pintypes.get((refdes, pin_id))
         pins.append(M2PinEvidence(refdes=refdes, pin_id=pin_id, pin_name=pin_name, pintype=pintype))
-
-    if any(p.pintype in MULTIDRIVE_EXCLUDE_PINTYPES for p in pins):
-        return M2NetResult(
-            net_name=net.name,
-            classification=CLASSIFICATION_SKIPPED_BIDIR_TRISTATE,
-            reason=REASON_BIDIR_TRISTATE_PRESENT,
-            raw_output_pins=[p for p in pins if p.pintype in PUSHPULL_PINTYPES],
-        )
 
     raw_output_pins = [p for p in pins if p.pintype in PUSHPULL_PINTYPES]
     raw_distinct_refdes = {p.refdes for p in raw_output_pins}
@@ -142,6 +261,7 @@ def classify_net(
             kept.setdefault(p.refdes, []).append(p)
 
     definite_drivers: dict[str, M2PinEvidence] = {refdes: ps[0] for refdes, ps in kept.items()}
+    driver_pins: dict[str, list[M2PinEvidence]] = {refdes: list(ps) for refdes, ps in kept.items()}
 
     ambiguous_pins = [p for p in pins if p.pintype in AMBIGUOUS_PINTYPES]
     unresolved_ambiguous_refdes: set[str] = set()
@@ -153,9 +273,53 @@ def classify_net(
         # Arbitrate via the datasheet-cache pin_type when available.
         if spec.pin_type in PUSHPULL_SPEC_TYPES and not getattr(spec, "open_drain", False):
             definite_drivers.setdefault(p.refdes, p)
+            driver_pins.setdefault(p.refdes, []).append(p)
         # else: arbitrated as a non-driver (input/passive/etc.) — resolved, ignore.
 
     definite_count = len(definite_drivers)
+    rules: list[str] = []
+    if definite_count >= 2 and not any(p.pintype in MULTIDRIVE_EXCLUDE_PINTYPES for p in pins):
+        definite_count, rules = _collapse_drivers(driver_pins, connector_refdes, cs_net_by_refdes)
+
+    # TODO-688 (ruled R1-R3): on a net with an excluded-type pin (bidirectional /
+    # tri-state / open-collector / open-emitter) those pins are set aside and a pin
+    # counts as a driver only if CONFIRMED push-pull: a pin spec whose pin_type is
+    # output/digital_output/power_output, with pin_type_exact set and open_drain
+    # unset (the same test step_08_checker.py applies). A KiCad output type alone
+    # does not count there. >=2 confirmed drivers on distinct refdes -> WOULD_FAIL;
+    # fewer -> SKIPPED, even when an ambiguous pin could have made a second driver.
+    if any(p.pintype in MULTIDRIVE_EXCLUDE_PINTYPES for p in pins):
+        confirmed: dict[str, M2PinEvidence] = {}
+        confirmed_pins: dict[str, list[M2PinEvidence]] = {}
+        for p in pins:
+            if p.pintype in MULTIDRIVE_EXCLUDE_PINTYPES:
+                continue
+            spec = pin_specs.get((p.refdes, p.pin_name))
+            if (spec is not None and spec.pin_type in PUSHPULL_SPEC_TYPES
+                    and getattr(spec, "pin_type_exact", False)
+                    and not getattr(spec, "open_drain", False)):
+                confirmed.setdefault(p.refdes, p)
+                confirmed_pins.setdefault(p.refdes, []).append(p)
+        confirmed_count, confirmed_rules = len(confirmed), []
+        if confirmed_count >= 2:
+            confirmed_count, confirmed_rules = _collapse_drivers(
+                confirmed_pins, connector_refdes, cs_net_by_refdes)
+        if confirmed_count < 2:
+            return M2NetResult(
+                net_name=net.name,
+                classification=CLASSIFICATION_SKIPPED_BIDIR_TRISTATE,
+                reason=_with_rules(REASON_BIDIR_TRISTATE_PRESENT, confirmed_rules),
+                raw_output_pins=raw_output_pins,
+            )
+        return M2NetResult(
+            net_name=net.name,
+            classification=CLASSIFICATION_WOULD_FAIL,
+            reason=REASON_GENUINE_MULTIDRIVER,
+            drivers=list(confirmed.values()),
+            raw_output_pins=raw_output_pins,
+            vetoed_pins=vetoed,
+            ambiguous_pins=ambiguous_pins,
+        )
 
     if unresolved_ambiguous_refdes:
         new_refdes = unresolved_ambiguous_refdes - set(definite_drivers.keys())
@@ -164,7 +328,7 @@ def classify_net(
             return M2NetResult(
                 net_name=net.name,
                 classification=CLASSIFICATION_UNRESOLVABLE,
-                reason=REASON_UNRESOLVABLE_AMBIGUOUS,
+                reason=_with_rules(REASON_UNRESOLVABLE_AMBIGUOUS, rules),
                 drivers=list(definite_drivers.values()),
                 raw_output_pins=raw_output_pins,
                 vetoed_pins=vetoed,
@@ -176,7 +340,9 @@ def classify_net(
         reason = REASON_GENUINE_MULTIDRIVER
     else:
         classification = CLASSIFICATION_CLEAN
-        if len(raw_output_pins) >= 2 and len(raw_distinct_refdes) < 2:
+        if rules:
+            reason = "+".join(rules)
+        elif len(raw_output_pins) >= 2 and len(raw_distinct_refdes) < 2:
             reason = REASON_SAME_REFDES_DEDUP
         elif len(raw_distinct_refdes) >= 2 and definite_count < 2:
             reason = REASON_OPEN_DRAIN_VETO
@@ -203,10 +369,35 @@ def classify_netlist(ir: NetlistIR, pin_specs: dict) -> list[M2NetResult]:
         for pin in comp.pins:
             pin_name_map[(comp.refdes, pin.pin_id)] = pin.pin_name
 
+    connector_refdes = frozenset(
+        c.refdes for c in ir.components
+        if (classify_part(c) or ("",))[0] == "connector")
+
+    # D2: each part's single chip-select pin and its net, kept only when the net
+    # holds another pin and is neither a ground nor a power net.
+    net_of: dict[tuple[str, str], str] = {}
+    net_size: dict[str, int] = {}
+    for n in ir.nets:
+        net_size[n.name] = len(n.pins)
+        for rp in n.pins:
+            net_of[rp] = n.name
+    cs_net_by_refdes: dict[str, str] = {}
+    nonrail = frozenset(getattr(ir, "rail_map_nonrail", None) or ())
+    for comp in ir.components:
+        if not _is_memory_part(comp):
+            continue  # TODO-764 F5: only memory parts can join a chip-selected group
+        cs_pins = [p for p in comp.pins if _pin_is_cs(p.pin_name)]
+        if len(cs_pins) != 1:
+            continue
+        cs_net = net_of.get((comp.refdes, cs_pins[0].pin_id))
+        if (cs_net is not None and net_size.get(cs_net, 0) >= 2
+                and not _is_power_or_ground_net(cs_net, ir.power_nets, ir.ground_nets, nonrail)):
+            cs_net_by_refdes[comp.refdes] = cs_net
+
     return [
         classify_net(
             net, comp_refdes_set, pin_name_map, ir.pintypes, pin_specs,
-            ir.power_nets, ir.ground_nets,
+            ir.power_nets, ir.ground_nets, connector_refdes, cs_net_by_refdes, nonrail,
         )
         for net in ir.nets
     ]

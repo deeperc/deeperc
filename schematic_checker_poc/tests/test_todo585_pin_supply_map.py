@@ -226,7 +226,12 @@ def test_run_mio_rows_pass_at_the_bank_voltage():
     rows = {r.net_name: r for r in run(ir, specs, CV, PROV)}
     q, u = rows["LWR_CLK"], rows["UART_RXD"]
     assert (q.status, q.unresolvable_reason, q.driver_refdes, q.driver_pin_name,
-            q.driver_voltage) == ("PASS", None, "IC14", "PS_MIO0_AG15", 1.8)
+            q.driver_voltage) == ("UNRESOLVABLE", R.RECEIVER_SPECS_NOT_EXTRACTED, "IC14",
+                                  "PS_MIO0_AG15", 1.8)
+    # TODO-673 C5d (E1): the minimum is met but no ceiling is known
+    q_text = f"{q.unresolvable_detail or ''} {q.evidence_label}"
+    assert "minimum threshold 1.26V met=True" in q_text
+    assert "applicable ceiling unknown" in q_text
     assert (u.status, u.driver_pin_name, u.driver_voltage) == ("PASS", "PS_MIO31_H16", 3.3)
     assert "runs from VCCO_PSIO0_500 per the supply map: " + CITE["500"] in q.evidence_label
     assert "runs from VCCO_PSIO1_501 per the supply map: " + CITE["501"] in u.evidence_label

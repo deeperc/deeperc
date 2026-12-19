@@ -1,0 +1,63 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "FPC Connector Contacts",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "1",
+        "2",
+        "3",
+        "50"
+      ],
+      "applies_to": "All 50 connector contact pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 50.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Not specified",
+      "abs_max_source": "Electrical Properties - Working Voltage"
+    }
+  ],
+  "default_group": "FPC Connector Contacts",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-02T04:16:23+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "4a741dc299186fe2f98ee52e45f8faa98ff63b9e570d1d5db2bd5ba95422ab9b",
+    "source_pdf_sha256": "44ed8ca1a24b9cafb619d82c70cf11b4d5b667279d7cbdae8e4d68bd4bd16a37",
+    "pdf_size": 694429,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-02T04:16:23+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

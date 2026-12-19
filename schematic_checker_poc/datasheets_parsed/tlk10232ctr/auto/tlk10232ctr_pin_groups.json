@@ -1,0 +1,654 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "High Speed Transmit Output (CML)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "HSTXAP",
+        "HSTXAN",
+        "HSTXBP",
+        "HSTXBN"
+      ],
+      "applies_to": "High speed differential serial transmit outputs",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 50,
+      "VOL_max": null,
+      "absolute_max_voltage": 1.4,
+      "supply_min": 0.95,
+      "supply_max": 1.05,
+      "supply_abs_max": 1.4,
+      "supply_rail_name": "VDDA_HS",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "High Speed Receive Input (CML)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "HSRXAP",
+        "HSRXAN",
+        "HSRXBP",
+        "HSRXBN"
+      ],
+      "applies_to": "High speed differential serial receive inputs",
+      "VIH_min": 50,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 1.4,
+      "supply_min": 0.95,
+      "supply_max": 1.05,
+      "supply_abs_max": 1.4,
+      "supply_rail_name": "VDDA_HS",
+      "VIH_source": "High Speed Side Serial Receiver Characteristics, Section 9.4",
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "Low Speed Transmit Input (CML)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "INA0P",
+        "INA0N",
+        "INA1P",
+        "INA1N",
+        "INA2P",
+        "INA2N",
+        "INA3P",
+        "INA3N",
+        "INB0P",
+        "INB0N",
+        "INB1P",
+        "INB1N",
+        "INB2P",
+        "INB2N",
+        "INB3P",
+        "INB3N"
+      ],
+      "applies_to": "Low speed differential serial transmit inputs",
+      "VIH_min": 50,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 1.4,
+      "supply_min": 0.95,
+      "supply_max": 1.05,
+      "supply_abs_max": 1.4,
+      "supply_rail_name": "VDDA_LS",
+      "VIH_source": "Low Speed Side Serial Receiver Characteristics, Section 9.6",
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "Low Speed Receive Output (CML)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "OUTA0P",
+        "OUTA0N",
+        "OUTA1P",
+        "OUTA1N",
+        "OUTA2P",
+        "OUTA2N",
+        "OUTA3P",
+        "OUTA3N",
+        "OUTB0P",
+        "OUTB0N",
+        "OUTB1P",
+        "OUTB1N",
+        "OUTB2P",
+        "OUTB2N",
+        "OUTB3P",
+        "OUTB3N"
+      ],
+      "applies_to": "Low speed differential serial receive outputs",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 50,
+      "VOL_max": null,
+      "absolute_max_voltage": 1.4,
+      "supply_min": 0.95,
+      "supply_max": 1.05,
+      "supply_abs_max": 1.4,
+      "supply_rail_name": "VDDA_LS",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "Reference Clock Input (LVDS/LVPECL)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "REFCLK0P",
+        "REFCLK0N",
+        "REFCLK1P",
+        "REFCLK1N"
+      ],
+      "applies_to": "Differential reference clock inputs",
+      "VIH_min": 250,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.2,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": 2.2,
+      "supply_rail_name": "DVDD",
+      "VIH_source": "Reference Clock Characteristics, Section 9.7",
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "Output Clock (CML)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "CLKOUTAP",
+        "CLKOUTAN",
+        "CLKOUTBP",
+        "CLKOUTBN"
+      ],
+      "applies_to": "Differential output clock signals",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 1000,
+      "VOL_max": null,
+      "absolute_max_voltage": 1.4,
+      "supply_min": 0.95,
+      "supply_max": 1.05,
+      "supply_abs_max": 1.4,
+      "supply_rail_name": "DVDD",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "LVCMOS Output - Loss of Signal (LOSA/LOSB)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "LOSA",
+        "LOSB"
+      ],
+      "applies_to": "Loss of signal indicator outputs",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 1.0575,
+      "VOL_max": 0.0,
+      "absolute_max_voltage": 2.2,
+      "supply_min": 1.425,
+      "supply_max": 1.575,
+      "supply_abs_max": 2.2,
+      "supply_rail_name": "VDDO0",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "LVCMOS Output - Lane Alignment Status (LS_OK_OUT_A/B)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "LS_OK_OUT_A",
+        "LS_OK_OUT_B"
+      ],
+      "applies_to": "Lane alignment status outputs",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 1.0575,
+      "VOL_max": 0.0,
+      "absolute_max_voltage": 2.2,
+      "supply_min": 1.425,
+      "supply_max": 1.575,
+      "supply_abs_max": 2.2,
+      "supply_rail_name": "VDDO0",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "LVCMOS Output - PRBS Pass (PRBS_PASS)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "PRBS_PASS"
+      ],
+      "applies_to": "PRBS test pattern pass indicator",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 1.0575,
+      "VOL_max": 0.0,
+      "absolute_max_voltage": 2.2,
+      "supply_min": 1.425,
+      "supply_max": 1.575,
+      "supply_abs_max": 2.2,
+      "supply_rail_name": "VDDO1",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "LVCMOS Output - JTAG TDO",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "TDO"
+      ],
+      "applies_to": "JTAG test data output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 1.0575,
+      "VOL_max": 0.0,
+      "absolute_max_voltage": 2.2,
+      "supply_min": 1.425,
+      "supply_max": 1.575,
+      "supply_abs_max": 2.2,
+      "supply_rail_name": "VDDO0",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "LVCMOS Input - Power Down (PDTRXA_N/PDTRXB_N)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "PDTRXA_N",
+        "PDTRXB_N"
+      ],
+      "applies_to": "Transceiver power down control inputs",
+      "VIH_min": 0.65,
+      "VIL_max": 0.525,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.2,
+      "supply_min": 1.425,
+      "supply_max": 1.575,
+      "supply_abs_max": 2.2,
+      "supply_rail_name": "VDDO0/VDDO1",
+      "VIH_source": "LVCMOS Electrical Characteristics, Section 9.9",
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "LVCMOS Input - Lane Alignment Status (LS_OK_IN_A/B)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "LS_OK_IN_A",
+        "LS_OK_IN_B"
+      ],
+      "applies_to": "Lane alignment status inputs",
+      "VIH_min": 0.65,
+      "VIL_max": 0.525,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.2,
+      "supply_min": 1.425,
+      "supply_max": 1.575,
+      "supply_abs_max": 2.2,
+      "supply_rail_name": "VDDO0",
+      "VIH_source": "LVCMOS Electrical Characteristics, Section 9.9",
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "LVCMOS Input - PRBS Enable (PRBSEN)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "PRBSEN"
+      ],
+      "applies_to": "PRBS test pattern enable input",
+      "VIH_min": 0.65,
+      "VIL_max": 0.525,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.2,
+      "supply_min": 1.425,
+      "supply_max": 1.575,
+      "supply_abs_max": 2.2,
+      "supply_rail_name": "VDDO0",
+      "VIH_source": "LVCMOS Electrical Characteristics, Section 9.9",
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "LVCMOS Input - Mode Select (MODE_SEL)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "MODE_SEL"
+      ],
+      "applies_to": "Device operating mode select input",
+      "VIH_min": 0.65,
+      "VIL_max": 0.525,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.2,
+      "supply_min": 1.425,
+      "supply_max": 1.575,
+      "supply_abs_max": 2.2,
+      "supply_rail_name": "VDDO0/VDDO1",
+      "VIH_source": "LVCMOS Electrical Characteristics, Section 9.9",
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "LVCMOS Input - MDIO Interface (MDC/MDIO)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "MDC",
+        "MDIO"
+      ],
+      "applies_to": "Management data input/output interface",
+      "VIH_min": 0.65,
+      "VIL_max": 0.525,
+      "VOH_min": 1.0575,
+      "VOL_max": 0.0,
+      "absolute_max_voltage": 2.2,
+      "supply_min": 1.425,
+      "supply_max": 1.575,
+      "supply_abs_max": 2.2,
+      "supply_rail_name": "VDDO1",
+      "VIH_source": "LVCMOS Electrical Characteristics, Section 9.9",
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "LVCMOS Input - JTAG Interface (TDI/TMS/TCK/TRST_N)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "TDI",
+        "TMS",
+        "TCK",
+        "TRST_N"
+      ],
+      "applies_to": "JTAG test interface inputs",
+      "VIH_min": 0.65,
+      "VIL_max": 0.525,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.2,
+      "supply_min": 1.425,
+      "supply_max": 1.575,
+      "supply_abs_max": 2.2,
+      "supply_rail_name": "VDDO0",
+      "VIH_source": "LVCMOS Electrical Characteristics, Section 9.9",
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "LVCMOS Input - Port Address (PRTAD[4:0])",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "PRTAD0",
+        "PRTAD1",
+        "PRTAD2",
+        "PRTAD3",
+        "PRTAD4"
+      ],
+      "applies_to": "MDIO port address selection inputs",
+      "VIH_min": 0.65,
+      "VIL_max": 0.525,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.2,
+      "supply_min": 1.425,
+      "supply_max": 1.575,
+      "supply_abs_max": 2.2,
+      "supply_rail_name": "VDDO0/VDDO1",
+      "VIH_source": "LVCMOS Electrical Characteristics, Section 9.9",
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "LVCMOS Input - Reset (RESET_N)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "RESET_N"
+      ],
+      "applies_to": "Device reset input",
+      "VIH_min": 0.65,
+      "VIL_max": 0.525,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.2,
+      "supply_min": 1.425,
+      "supply_max": 1.575,
+      "supply_abs_max": 2.2,
+      "supply_rail_name": "VDDO0",
+      "VIH_source": "LVCMOS Electrical Characteristics, Section 9.9",
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "LVCMOS Input - Clause Select (ST)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "ST"
+      ],
+      "applies_to": "MDIO Clause 22/45 selection input",
+      "VIH_min": 0.65,
+      "VIL_max": 0.525,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.2,
+      "supply_min": 1.425,
+      "supply_max": 1.575,
+      "supply_abs_max": 2.2,
+      "supply_rail_name": "VDDO0/VDDO1",
+      "VIH_source": "LVCMOS Electrical Characteristics, Section 9.9",
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "LVCMOS Input - Test Enable (TESTEN)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "TESTEN"
+      ],
+      "applies_to": "Test enable input",
+      "VIH_min": 0.65,
+      "VIL_max": 0.525,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.2,
+      "supply_min": 1.425,
+      "supply_max": 1.575,
+      "supply_abs_max": 2.2,
+      "supply_rail_name": "VDDO1",
+      "VIH_source": "LVCMOS Electrical Characteristics, Section 9.9",
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "LVCMOS Input - General Purpose Input (GPI0)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "GPI0"
+      ],
+      "applies_to": "General purpose input",
+      "VIH_min": 0.65,
+      "VIL_max": 0.525,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.2,
+      "supply_min": 1.425,
+      "supply_max": 1.575,
+      "supply_abs_max": 2.2,
+      "supply_rail_name": "VDDO1",
+      "VIH_source": "LVCMOS Electrical Characteristics, Section 9.9",
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "Analog Test I/O (AMUXA/AMUXB)",
+      "pin_type": "analog",
+      "example_pins": [
+        "AMUXA",
+        "AMUXB"
+      ],
+      "applies_to": "Analog testability I/O pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 1.4,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": 1.4,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "Power Supply - Core (DVDD/VDDD)",
+      "pin_type": "power",
+      "example_pins": [
+        "DVDD",
+        "VDDD"
+      ],
+      "applies_to": "Digital core power supply",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 1.4,
+      "supply_min": 0.95,
+      "supply_max": 1.05,
+      "supply_abs_max": 1.4,
+      "supply_rail_name": "DVDD/VDDD",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "Power Supply - Analog (VDDA_LS/HS)",
+      "pin_type": "power",
+      "example_pins": [
+        "VDDA_LS",
+        "VDDA_HS"
+      ],
+      "applies_to": "Analog power supply for low/high speed sides",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 1.4,
+      "supply_min": 0.95,
+      "supply_max": 1.05,
+      "supply_abs_max": 1.4,
+      "supply_rail_name": "VDDA_LS/HS",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "Power Supply - Termination (VDDT_LS/HS)",
+      "pin_type": "power",
+      "example_pins": [
+        "VDDT_LS",
+        "VDDT_HS"
+      ],
+      "applies_to": "Termination power supply for low/high speed sides",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 1.4,
+      "supply_min": 0.95,
+      "supply_max": 1.05,
+      "supply_abs_max": 1.4,
+      "supply_rail_name": "VDDT_LS/HS",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "Power Supply - PLL Regulator (VDDRA_LS/HS, VDDRB_LS/HS)",
+      "pin_type": "power",
+      "example_pins": [
+        "VDDRA_LS",
+        "VDDRA_HS",
+        "VDDRB_LS",
+        "VDDRB_HS"
+      ],
+      "applies_to": "PLL regulator power supply",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.2,
+      "supply_min": 1.425,
+      "supply_max": 1.575,
+      "supply_abs_max": 2.2,
+      "supply_rail_name": "VDDRA_LS/HS, VDDRB_LS/HS",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "Power Supply - I/O (VDDO[1:0])",
+      "pin_type": "power",
+      "example_pins": [
+        "VDDO0",
+        "VDDO1"
+      ],
+      "applies_to": "LVCMOS I/O power supply",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.2,
+      "supply_min": 1.425,
+      "supply_max": 1.575,
+      "supply_abs_max": 2.2,
+      "supply_rail_name": "VDDO0/VDDO1",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "Power Supply - Program Voltage (VPP)",
+      "pin_type": "power",
+      "example_pins": [
+        "VPP"
+      ],
+      "applies_to": "Factory program voltage",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 1.4,
+      "supply_min": 0.95,
+      "supply_max": 1.05,
+      "supply_abs_max": 1.4,
+      "supply_rail_name": "VPP",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    },
+    {
+      "group_name": "Ground (VSS)",
+      "pin_type": "power",
+      "example_pins": [
+        "VSS"
+      ],
+      "applies_to": "Common analog and digital ground",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 0.0,
+      "supply_min": 0.0,
+      "supply_max": 0.0,
+      "supply_abs_max": 0.0,
+      "supply_rail_name": "VSS",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Section 9.1"
+    }
+  ],
+  "default_group": "LVCMOS Input - General Purpose",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-21T03:20:02+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "7b8a0787309616f9298115f1ddd025a308fb1a308c9cbb789438cd0fa7cce292",
+    "source_pdf_sha256": "758b27df68773fb4db30c4448ac4b220699a1f626e654b5ade61230fe7ad0f42",
+    "pdf_size": 1731649,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-21T03:20:02+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

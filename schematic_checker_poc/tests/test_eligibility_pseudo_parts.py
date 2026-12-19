@@ -72,6 +72,8 @@ def test_real_ics_with_odd_names_still_block():
 
 # ── Test 4: corrected eligibility arithmetic on the two recon boards ──────────
 @pytest.mark.skipif(not STEMCELL_BOARD.exists(), reason="corpus board fixture not on disk")
+@pytest.mark.skipif(not any(DATASHEETS.rglob("*.pdf")),
+                    reason="datasheet PDFs absent from netlist_corpus/datasheets")
 def test_stemcell_flips_eligible():
     """STeMCell: provenance fix removes 9 jumpers/connectors/crystal so the board
     crosses the 0.80 blocking-ratio threshold → eligible.
@@ -195,6 +197,8 @@ def test_mitayi_stays_blocked_second_axis(tmp_path):
 
 
 # ── Test 5: a 44-set already-eligible board stays eligible (gate-location) ─────
+@pytest.mark.skipif(not any(DATASHEETS.rglob("*.pdf")),
+                    reason="datasheet PDFs absent from netlist_corpus/datasheets")
 def test_already_eligible_board_with_pseudo_parts_unchanged():
     """An already-eligible board that carries pseudo-parts stays eligible; the
     classifier only ever REMOVES things from the blocking numerator, so an

@@ -1,0 +1,246 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Power Supply Rails (VIN_Bx, VANA)",
+      "pin_type": "power",
+      "example_pins": [
+        "VIN_B0",
+        "VIN_B1",
+        "VIN_B2",
+        "VIN_B3",
+        "VANA"
+      ],
+      "applies_to": "Input power pins for buck regulators and analog/digital blocks",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 2.8,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VIN_Bx, VANA",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Power Ground Pins",
+      "pin_type": "power",
+      "example_pins": [
+        "PGND_B01",
+        "PGND_B23",
+        "AGND"
+      ],
+      "applies_to": "Ground pins for buck regulators and analog blocks",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Buck Switch Nodes",
+      "pin_type": "analog",
+      "example_pins": [
+        "SW_B0",
+        "SW_B1",
+        "SW_B2",
+        "SW_B3"
+      ],
+      "applies_to": "Switching nodes for buck converters",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings (VANA+0.3V with 6V maximum)"
+    },
+    {
+      "group_name": "Feedback Pins",
+      "pin_type": "analog",
+      "example_pins": [
+        "FB_B0",
+        "FB_B1",
+        "FB_B2",
+        "FB_B3"
+      ],
+      "applies_to": "Output voltage feedback pins for buck regulators",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings (VANA+0.3V with 6V maximum)"
+    },
+    {
+      "group_name": "I2C Interface Pins (SCL, SDA)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "SCL",
+        "SDA"
+      ],
+      "applies_to": "Serial clock and data lines for I2C communication",
+      "VIH_min": 1.2,
+      "VIL_max": 0.4,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 1.65,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VANA",
+      "VIH_source": "Electrical Characteristics - Digital Input Signals",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Enable/GPIO Pins (EN1, EN2, EN3)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "EN1",
+        "EN2",
+        "EN3"
+      ],
+      "applies_to": "Programmable enable signals for buck regulators, can be configured as GPIO",
+      "VIH_min": 1.2,
+      "VIL_max": 0.4,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 0.0,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VANA",
+      "VIH_source": "Electrical Characteristics - Digital Input Signals",
+      "abs_max_source": "Absolute Maximum Ratings (VANA+0.3V with 6V maximum)"
+    },
+    {
+      "group_name": "Reset Pin (NRST)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "NRST"
+      ],
+      "applies_to": "Device reset signal input",
+      "VIH_min": 1.2,
+      "VIL_max": 0.4,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 1.65,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VANA",
+      "VIH_source": "Electrical Characteristics - Digital Input Signals",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Clock Input (CLKIN)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "CLKIN"
+      ],
+      "applies_to": "External clock input for synchronization",
+      "VIH_min": 1.2,
+      "VIL_max": 0.4,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 1.65,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VANA",
+      "VIH_source": "Electrical Characteristics - Digital Input Signals",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Interrupt Output (nINT)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "nINT"
+      ],
+      "applies_to": "Open-drain interrupt output, active LOW",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Power Good Output (PGOOD)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "PGOOD"
+      ],
+      "applies_to": "Power good indication signal, configurable as push-pull or open-drain",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings (VANA+0.3V with 6V maximum)"
+    }
+  ],
+  "default_group": "Enable/GPIO Pins (EN1, EN2, EN3)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-19T05:07:21+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "790b1d307b59f3e2888f73b068d42f01b276a01991a4b302cb880c41421311b1",
+    "source_pdf_sha256": "cb47bc818e554955e155e94a91a5af7a007cbff01e0e4208b92cb9147189e804",
+    "pdf_size": 2056974,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-19T05:07:21+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Anode (+) and Cathode (-) Terminals",
+      "pin_type": "power",
+      "example_pins": [
+        "Anode (+)",
+        "Cathode (-)"
+      ],
+      "applies_to": "All capacitor terminals",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 2.0,
+      "supply_max": 75.0,
+      "supply_abs_max": 97.5,
+      "supply_rail_name": "Rated Voltage (VDC)",
+      "VIH_source": null,
+      "abs_max_source": "Surge Voltage table"
+    }
+  ],
+  "default_group": "Anode (+) and Cathode (-) Terminals",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-21T03:14:21+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "8708af71b8d3ac554446e9afb8a52d0132ea76ec8437e3538ad7848ce8618360",
+    "source_pdf_sha256": "d4066b10a9d05d213a98de223b9a3ebdad2d668ee63b325fe49be288d4bd28d8",
+    "pdf_size": 7473922,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-21T03:14:21+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

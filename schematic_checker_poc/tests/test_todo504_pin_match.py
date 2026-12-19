@@ -72,7 +72,11 @@ def _shipped_caches():
 
 def test_u1_s1_unchanged_on_every_shipped_example_pin():
     files = _shipped_caches()
-    assert len(files) == 112
+    # TODO-617: the count is the ship-list's own length, not a literal.
+    stems_file = POC.parent / "export" / "shipped_cache_stems.txt"
+    stems = [l for l in stems_file.read_text().splitlines()
+             if l.strip() and not l.lstrip().startswith("#")]
+    assert len(files) == len(stems) > 0
     checked, diffs = 0, []
     for rel in files:
         d = json.loads((POC / "datasheets_parsed" / rel).read_text())

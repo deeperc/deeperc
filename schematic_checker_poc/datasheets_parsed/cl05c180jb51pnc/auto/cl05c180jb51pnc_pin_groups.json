@@ -1,0 +1,61 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Capacitor Terminals (Power/Signal)",
+      "pin_type": "power",
+      "example_pins": [
+        "1",
+        "2"
+      ],
+      "applies_to": "All capacitor terminals",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 50.0,
+      "supply_min": 0.0,
+      "supply_max": 50.0,
+      "supply_abs_max": 75.0,
+      "supply_rail_name": "Rated Voltage / Operating Voltage",
+      "VIH_source": "Not applicable - passive component",
+      "abs_max_source": "Product Description and Dielectric Strength Test (300% of rated voltage)"
+    }
+  ],
+  "default_group": "Capacitor Terminals (Power/Signal)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T14:55:46+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "a59c6e4755c264d83708c407dff9a092e27e8ed7a0f6b036dae7317ce68e798a",
+    "source_pdf_sha256": "fbf4b4538440d21e606b94d82c987be7aa33e919326b8f05e6255447cabf78d2",
+    "pdf_size": 1347316,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T14:55:46+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

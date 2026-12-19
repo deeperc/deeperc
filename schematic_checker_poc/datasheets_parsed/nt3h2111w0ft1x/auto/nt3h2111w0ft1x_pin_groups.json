@@ -1,0 +1,557 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VCC Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "6|VCC"
+      ],
+      "applies_to": "VCC pin (SO8 package pin 6)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.6,
+      "supply_min": 1.67,
+      "supply_max": 3.6,
+      "supply_abs_max": 4.6,
+      "supply_rail_name": "VCC",
+      "citations": {
+        "absolute_max_voltage": {
+          "quote": "VDD supply voltage on pin VCC -0.5 4.6 V",
+          "page": 67,
+          "section": "Table 41. Limiting values",
+          "match": "verbatim"
+        },
+        "supply_min": {
+          "quote": "VCC supply voltage supplied via VCC only 1.67 - 3.6 V",
+          "page": 68,
+          "section": "Table 42. Characteristics",
+          "match": "verbatim"
+        },
+        "supply_max": {
+          "quote": "VCC supply voltage supplied via VCC only 1.67 - 3.6 V",
+          "page": 68,
+          "section": "Table 42. Characteristics",
+          "match": "verbatim"
+        },
+        "supply_abs_max": {
+          "quote": "VDD supply voltage on pin VCC -0.5 4.6 V",
+          "page": 67,
+          "section": "Table 41. Limiting values",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "Table 41. Limiting values"
+    },
+    {
+      "group_name": "Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "2|VSS"
+      ],
+      "applies_to": "VSS/GND pin (SO8 package pin 2)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {},
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "I2C Clock",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "3|SCL"
+      ],
+      "applies_to": "SCL pin (SO8 package pin 3)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 4.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_min_expr": "0.7*VCC",
+      "VIL_max_expr": "0.3*VCC",
+      "VOL_max_alts": [
+        {
+          "condition": "IOL = 3 mA; VCC > 2 V",
+          "value": 0.4,
+          "expr": null
+        },
+        {
+          "condition": "IOL = 2 mA; VCC < 2 V",
+          "value": null,
+          "expr": "0.2*VCC"
+        }
+      ],
+      "citations": {
+        "VOL_max": {
+          "quote": null,
+          "page": null,
+          "section": null,
+          "match": "no-quote"
+        },
+        "absolute_max_voltage": {
+          "quote": "V input voltage on pin FD, SDA, SCL -0.5 4.6 V",
+          "page": 67,
+          "section": "Table 41. Limiting values",
+          "match": "verbatim"
+        },
+        "VIH_min_expr": {
+          "quote": "VIH HIGH-level input voltage 0.7*VCC - - V",
+          "page": 68,
+          "section": "Table 42. Characteristics",
+          "match": "verbatim"
+        },
+        "VIL_max_expr": {
+          "quote": "VIL LOW-level input voltage - - 0.3*VCC V",
+          "page": 68,
+          "section": "Table 42. Characteristics",
+          "match": "verbatim"
+        },
+        "VOL_max_alts[0]": {
+          "quote": "VOL LOW-level output voltage IOL = 3 mA; VCC > 2 V - - 0.4 V",
+          "page": 68,
+          "section": "Table 42. Characteristics",
+          "match": "verbatim"
+        },
+        "VOL_max_alts[1]": {
+          "quote": "IOL = 2 mA; VCC < 2 V - - 0.2*VCC V",
+          "page": 68,
+          "section": "Table 42. Characteristics",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": "Table 42. Characteristics",
+      "abs_max_source": "Table 41. Limiting values"
+    },
+    {
+      "group_name": "I2C Data",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "5|SDA"
+      ],
+      "applies_to": "SDA pin (SO8 package pin 5)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 4.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_min_expr": "0.7*VCC",
+      "VIL_max_expr": "0.3*VCC",
+      "VOL_max_alts": [
+        {
+          "condition": "IOL = 3 mA; VCC > 2 V",
+          "value": 0.4,
+          "expr": null
+        },
+        {
+          "condition": "IOL = 2 mA; VCC < 2 V",
+          "value": null,
+          "expr": "0.2*VCC"
+        }
+      ],
+      "citations": {
+        "VOL_max": {
+          "quote": null,
+          "page": null,
+          "section": null,
+          "match": "no-quote"
+        },
+        "absolute_max_voltage": {
+          "quote": "V input voltage on pin FD, SDA, SCL -0.5 4.6 V",
+          "page": 67,
+          "section": "Table 41. Limiting values",
+          "match": "verbatim"
+        },
+        "VIH_min_expr": {
+          "quote": "VIH HIGH-level input voltage 0.7*VCC - - V",
+          "page": 68,
+          "section": "Table 42. Characteristics",
+          "match": "verbatim"
+        },
+        "VIL_max_expr": {
+          "quote": "VIL LOW-level input voltage - - 0.3*VCC V",
+          "page": 68,
+          "section": "Table 42. Characteristics",
+          "match": "verbatim"
+        },
+        "VOL_max_alts[0]": {
+          "quote": "VOL LOW-level output voltage IOL = 3 mA; VCC > 2 V - - 0.4 V",
+          "page": 68,
+          "section": "Table 42. Characteristics",
+          "match": "verbatim"
+        },
+        "VOL_max_alts[1]": {
+          "quote": "IOL = 2 mA; VCC < 2 V - - 0.2*VCC V",
+          "page": 68,
+          "section": "Table 42. Characteristics",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": "Table 42. Characteristics",
+      "abs_max_source": "Table 41. Limiting values"
+    },
+    {
+      "group_name": "Field Detection",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "4|FD"
+      ],
+      "applies_to": "FD pin (SO8 package pin 4)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": 4.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VOL_max_alts": [
+        {
+          "condition": "IOL = 4 mA; VCC > 2 V",
+          "value": 0.4,
+          "expr": null
+        },
+        {
+          "condition": "IOL = 3 mA; VCC < 2 V",
+          "value": null,
+          "expr": "0.2*VCC"
+        }
+      ],
+      "citations": {
+        "VOL_max": {
+          "quote": null,
+          "page": null,
+          "section": null,
+          "match": "no-quote"
+        },
+        "absolute_max_voltage": {
+          "quote": "V input voltage on pin FD, SDA, SCL -0.5 4.6 V",
+          "page": 67,
+          "section": "Table 41. Limiting values",
+          "match": "verbatim"
+        },
+        "VOL_max_alts[0]": {
+          "quote": "VOL LOW-level output voltage IOL = 4 mA; VCC > 2 V - - 0.4 V",
+          "page": 68,
+          "section": "Table 42. Characteristics",
+          "match": "verbatim"
+        },
+        "VOL_max_alts[1]": {
+          "quote": "IOL = 3 mA; VCC < 2 V - - 0.2*VCC V",
+          "page": 68,
+          "section": "Table 42. Characteristics",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "Table 41. Limiting values"
+    },
+    {
+      "group_name": "Energy Harvesting Output",
+      "pin_type": "analog",
+      "example_pins": [
+        "7|VOUT"
+      ],
+      "applies_to": "VOUT pin (SO8 package pin 7)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "VOH_min": {
+          "quote": "V output voltage generated at the V pin, Class 5 - 3.3 V",
+          "page": 68,
+          "section": "Table 42. Characteristics",
+          "match": "verbatim",
+          "status": "nulled:f",
+          "rejected_value": 3.3
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "NFC Antenna",
+      "pin_type": "analog",
+      "example_pins": [
+        "1|LA",
+        "8|LB"
+      ],
+      "applies_to": "LA and LB antenna pins (SO8 package pins 1 and 8)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "citations": {
+        "absolute_max_voltage": {
+          "quote": "V RF input voltage on pin LA, LB - 4.6 V",
+          "page": 67,
+          "section": "Table 41. Limiting values",
+          "match": "verbatim"
+        }
+      },
+      "VIH_source": null,
+      "abs_max_source": "Table 41. Limiting values"
+    }
+  ],
+  "default_group": "I2C Data",
+  "extraction_meta": {
+    "extractor": "haiku_pdfplumber",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-12-04T16:00:12+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "46fde1b77a6f9b2e6740102f36438653a691c9e56b818d7fa69d849637229312",
+    "source_pdf_sha256": "44a7cbee1220999138538341392aacde5a87aed7a284974328e8297b132a20c8",
+    "pdf_size": 881999,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-12-04T16:00:12+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    },
+    "extractor_fingerprint": {
+      "fields": {
+        "model": "claude-haiku-4-5-20251001",
+        "temperature_sent": 0,
+        "thinking": "NONE",
+        "max_tokens": 16384,
+        "template_sha256": "7aea41e93251d1a541160ba64e2960c9cdcf84e4ce0dfbc13d6c38282dc5e94d",
+        "slice": {
+          "SLICE_THRESHOLD_CHARS": 390000,
+          "_FRONT_CHARS": 8000,
+          "_WINDOW_CHARS": 5000,
+          "_DENSITY_PROBE": 3500,
+          "_SUPPLY_WINDOW_CHARS": 3000,
+          "_ABS_MAX_RE": {
+            "pattern": "absolute\\s+maximum\\s+ratings?",
+            "flags": 34
+          },
+          "_DC_CHAR_RE": {
+            "pattern": "(dc\\s+characteristics|dc\\s+electrical\\s+characteristics|electrical\\s+characteristics)",
+            "flags": 34
+          },
+          "_SUPPLY_NAME_RE": {
+            "pattern": "\\b(IOVDD|DVDD|AVDD|VDDA|VDD|AVCC|VCCA|VCC|USB_?VDD)\\b",
+            "flags": 32
+          },
+          "_VRANGE_RE": {
+            "pattern": "\\d\\.\\d+\\s*(?:V\\b|to\\b|[\u2013\\-/]\\s*)\\s*\\d\\.?\\d*|nominal\\s+voltage",
+            "flags": 34
+          }
+        },
+        "input_path": "pdfplumber_full",
+        "glue_version": 1,
+        "draws": 1,
+        "aggregate": "single",
+        "validator_version": "3",
+        "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539"
+      },
+      "sha256": "09d71ab37867a6a4e47d848f6325cc6686d034fec752a6737acdcb03006fe1c3"
+    },
+    "pdfplumber_version": "0.11.9",
+    "service_tier": "standard",
+    "request_sha256": "aae401d543b4198c92e8a21b4782d8cc462706cebff7e2d1466d6047d46bb485",
+    "input_regime": "whole",
+    "validation": {
+      "validator_version": "3",
+      "validator_sha256": "32e66704712f46b19d0d4ff2bb9ed3f6fe269ec9b4d897d0ce1d3b24df79b539",
+      "stem": "nt3h2111w0ft1x",
+      "counts": {
+        "groups": 7,
+        "malformed_groups": 0,
+        "citations": 22,
+        "sibling_fallback": 0,
+        "nulled_a": 0,
+        "nulled_f": 1,
+        "expr_bare_coerced": 0,
+        "expr_bare_moved": 0,
+        "expr_bare_dropped": 0,
+        "expr_railless_nulled": 0,
+        "retyped": 0,
+        "na_nulled": 0,
+        "rating_nulled": 0,
+        "default_group_nulled": 0,
+        "example_pins_blanket_dropped": 0,
+        "example_pins_null_to_empty": 0,
+        "example_pins_malformed": 0
+      },
+      "match": {
+        "verbatim": 19,
+        "layout": 0,
+        "partial": 0,
+        "foreign": 0,
+        "no-quote": 3
+      },
+      "groups_touched": {
+        "a": [],
+        "f": [
+          "Energy Harvesting Output"
+        ],
+        "f4": [],
+        "retype": [],
+        "na": [],
+        "rating": [],
+        "504": []
+      },
+      "nulled": [
+        {
+          "group": "Energy Harvesting Output",
+          "index": 5,
+          "field": "VOH_min",
+          "value": 3.3,
+          "rule": "f"
+        }
+      ],
+      "coerced": [],
+      "retyped": [],
+      "b_flags": [],
+      "f_outcomes": [
+        {
+          "group": "VCC Supply",
+          "index": 0,
+          "field": "absolute_max_voltage",
+          "value": 4.6,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VCC Supply",
+          "index": 0,
+          "field": "supply_min",
+          "value": 1.67,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VCC Supply",
+          "index": 0,
+          "field": "supply_max",
+          "value": 3.6,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "VCC Supply",
+          "index": 0,
+          "field": "supply_abs_max",
+          "value": 4.6,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "I2C Clock",
+          "index": 2,
+          "field": "VOL_max",
+          "value": 0.4,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "I2C Clock",
+          "index": 2,
+          "field": "absolute_max_voltage",
+          "value": 4.6,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "I2C Data",
+          "index": 3,
+          "field": "VOL_max",
+          "value": 0.4,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "I2C Data",
+          "index": 3,
+          "field": "absolute_max_voltage",
+          "value": 4.6,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Field Detection",
+          "index": 4,
+          "field": "VOL_max",
+          "value": 0.4,
+          "outcome": "UNDECIDABLE",
+          "a_fail": false
+        },
+        {
+          "group": "Field Detection",
+          "index": 4,
+          "field": "absolute_max_voltage",
+          "value": 4.6,
+          "outcome": "PASS-BOUND",
+          "a_fail": false
+        },
+        {
+          "group": "Energy Harvesting Output",
+          "index": 5,
+          "field": "VOH_min",
+          "value": 3.3,
+          "outcome": "NULLED",
+          "a_fail": false
+        },
+        {
+          "group": "NFC Antenna",
+          "index": 6,
+          "field": "absolute_max_voltage",
+          "value": 4.6,
+          "outcome": "PASS-SINGLE",
+          "a_fail": false
+        }
+      ]
+    }
+  }
+}

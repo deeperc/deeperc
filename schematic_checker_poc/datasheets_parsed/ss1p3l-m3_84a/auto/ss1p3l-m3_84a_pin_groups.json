@@ -1,0 +1,79 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Anode (Forward Biased Input)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "Anode"
+      ],
+      "applies_to": "Anode terminal of Schottky diode",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 30.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "MAXIMUM RATINGS (SS1P3L: VRRM = 30V)"
+    },
+    {
+      "group_name": "Cathode (Reverse Biased Output)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "Cathode"
+      ],
+      "applies_to": "Cathode terminal of Schottky diode",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 40.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "MAXIMUM RATINGS (SS1P4L: VRRM = 40V)"
+    }
+  ],
+  "default_group": "Anode (Forward Biased Input)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-02T04:16:23+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "ffd3b1165e77b4fd8c802c39c5367e81bcaf3c2ca1f7270bb0b37c0764e262e3",
+    "source_pdf_sha256": "1a381fec8a8616c4cc31c2d90280d8a3181f8c481d88388d3489e39e73872514",
+    "pdf_size": 136045,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-02T04:16:23+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 3,
+      "depth": 1,
+      "ratio": 0.692
+    }
+  }
+}

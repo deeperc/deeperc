@@ -1,0 +1,191 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VBUS Power Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "A4",
+        "A9",
+        "B4",
+        "B9"
+      ],
+      "applies_to": "VBUS pins (power supply pins)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 0.0,
+      "supply_max": 48.0,
+      "supply_abs_max": null,
+      "supply_rail_name": "VBUS",
+      "VIH_source": null,
+      "abs_max_source": "Electrical Properties - Working Voltage"
+    },
+    {
+      "group_name": "Ground",
+      "pin_type": "power",
+      "example_pins": [
+        "A1",
+        "A12",
+        "B1",
+        "B12"
+      ],
+      "applies_to": "GND pins (ground/return)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 0.0,
+      "supply_max": 0.0,
+      "supply_abs_max": null,
+      "supply_rail_name": "GND",
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "VCONN Power Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "B5"
+      ],
+      "applies_to": "VCONN pin (configuration channel power)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 0.0,
+      "supply_max": 48.0,
+      "supply_abs_max": null,
+      "supply_rail_name": "VCONN",
+      "VIH_source": null,
+      "abs_max_source": "Electrical Properties - Working Voltage"
+    },
+    {
+      "group_name": "USB 3.1 SuperSpeed Differential Pairs",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "A2",
+        "A3",
+        "A10",
+        "A11",
+        "B2",
+        "B3",
+        "B10",
+        "B11"
+      ],
+      "applies_to": "SSTXp1, SSTXn1, SSRXn2, SSRXp2, SSTXn2, SSTXp2, SSRXp1, SSRXn1 (high-speed differential signal pairs)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Configuration Channel (CC)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "A5"
+      ],
+      "applies_to": "CC pin (configuration channel)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "USB 2.0 Data Lines",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "A6",
+        "A7",
+        "B6",
+        "B7"
+      ],
+      "applies_to": "Dp1, Dn1, Dp2, Dn2 (USB 2.0 differential data pairs)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Sideband Use (SBU)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "A8",
+        "B8"
+      ],
+      "applies_to": "SBU1, SBU2 (sideband use pins)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "USB 3.1 SuperSpeed Differential Pairs",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-02T04:16:23+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "aafd6254556133c11b9465afc88f614e68daa83b0ead1170e52aa40539690e50",
+    "source_pdf_sha256": "3c504f51cf0f241b3d81d1c6b022029473e1e5e5a414e66eb0f5ad66182bfb05",
+    "pdf_size": 1043519,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-02T04:16:23+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

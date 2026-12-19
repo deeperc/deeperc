@@ -1,0 +1,268 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VBAT Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "VBAT"
+      ],
+      "applies_to": "VBAT pin - regulator input",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": 3.1,
+      "supply_max": 5.5,
+      "supply_abs_max": 6.0,
+      "supply_rail_name": "VBAT",
+      "VIH_source": null,
+      "abs_max_source": "Table 3-1: Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "VDD33 Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "VDD33"
+      ],
+      "applies_to": "VDD33 pin - 3.3V regulator output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.0,
+      "supply_min": 3.0,
+      "supply_max": 3.6,
+      "supply_abs_max": 4.0,
+      "supply_rail_name": "VDD33",
+      "VIH_source": null,
+      "abs_max_source": "Table 3-1: Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "VDD18 Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "VDD18"
+      ],
+      "applies_to": "VDD18 pins (28, 30) - 1.8V external supply",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.5,
+      "supply_min": 1.6,
+      "supply_max": 2.0,
+      "supply_abs_max": 2.5,
+      "supply_rail_name": "VDD18",
+      "VIH_source": null,
+      "abs_max_source": "Table 3-1: Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "VDDIO Supply",
+      "pin_type": "power",
+      "example_pins": [
+        "VDDIO"
+      ],
+      "applies_to": "VDDIO pin (32) - 1.8V to 3.3V ULPI supply",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 4.0,
+      "supply_min": 1.6,
+      "supply_max": 3.6,
+      "supply_abs_max": 4.0,
+      "supply_rail_name": "VDDIO",
+      "VIH_source": null,
+      "abs_max_source": "Table 3-1: Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Digital Input Pins",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "RESETB",
+        "STP",
+        "REFSEL[0]",
+        "REFSEL[1]",
+        "REFSEL[2]"
+      ],
+      "applies_to": "RESETB, STP, REFSEL[2:0] - digital input pins",
+      "VIH_min": 0.68,
+      "VIL_max": 0.4,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 4-4: Digital IO Characteristics (VIH = 0.68 * VDDIO)",
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Digital Output Pins",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "CLKOUT",
+        "NXT",
+        "DIR"
+      ],
+      "applies_to": "CLKOUT, NXT, DIR - digital output pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "ULPI Data Bus",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "DATA[0]",
+        "DATA[1]",
+        "DATA[2]",
+        "DATA[3]",
+        "DATA[4]",
+        "DATA[5]",
+        "DATA[6]",
+        "DATA[7]"
+      ],
+      "applies_to": "DATA[7:0] - 8-bit ULPI bi-directional data bus",
+      "VIH_min": 0.68,
+      "VIL_max": 0.4,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 4-4: Digital IO Characteristics (VIH = 0.68 * VDDIO)",
+      "abs_max_source": null
+    },
+    {
+      "group_name": "USB Analog I/O Pins",
+      "pin_type": "analog",
+      "example_pins": [
+        "DP",
+        "DM",
+        "ID",
+        "CPEN",
+        "SPK_L",
+        "SPK_R"
+      ],
+      "applies_to": "DP, DM, ID, CPEN, SPK_L, SPK_R - analog I/O pins",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 6.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Table 3-1: Absolute Maximum Ratings (V_MAX_5V = 6.0V)"
+    },
+    {
+      "group_name": "VBUS Pin",
+      "pin_type": "analog",
+      "example_pins": [
+        "VBUS"
+      ],
+      "applies_to": "VBUS pin - OTG VBUS monitoring",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.5,
+      "supply_min": 0.0,
+      "supply_max": 5.5,
+      "supply_abs_max": null,
+      "supply_rail_name": "VBUS",
+      "VIH_source": null,
+      "abs_max_source": "Table 3-2: Recommended Operating Conditions (V_MAX = 5.5V)"
+    },
+    {
+      "group_name": "Reference Clock Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "REFCLK"
+      ],
+      "applies_to": "REFCLK pin - reference clock input",
+      "VIH_min": 0.68,
+      "VIL_max": 0.4,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Table 4-4: Digital IO Characteristics (VIH = 0.68 * VDD18 for REFCLK)",
+      "abs_max_source": null
+    },
+    {
+      "group_name": "CPEN Output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "CPEN"
+      ],
+      "applies_to": "CPEN pin - external VBUS enable control",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": 0.4,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "USB Analog I/O Pins",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-19T05:06:54+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "d4b4b0ebc83b2173b892a7c86cfcdfcc66e76eb4d108c29eeb22cf08fe19aade",
+    "source_pdf_sha256": "3f0404ef4097969756ad0abfc800c8731c3602e7acf274c0223c88a939cfc0db",
+    "pdf_size": 1011525,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-19T05:06:54+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

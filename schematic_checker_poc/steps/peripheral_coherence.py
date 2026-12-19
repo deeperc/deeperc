@@ -26,6 +26,7 @@ from dataclasses import dataclass
 
 from .peripheral_kb import Peripheral, PeripheralRouting, Signal
 from .peripheral_roles import instance_from_net_name
+from .part_class import is_passive_class, refdes_class
 
 # Reuse gate #0a role recognition (peripheral_roles regex + DI/DO SPI alias). The
 # pipeline runs with only schematic_checker_poc/ on sys.path, so bootstrap the repo
@@ -61,9 +62,12 @@ _KB_SIGNAL_TO_ROLE = {
 }
 
 
-def _is_passive(refdes: str) -> bool:
-    r = (refdes or "").upper()
-    return r.startswith("FB") or r[:1] in ("R", "C", "L")
+def _is_passive(refdes: str, comp=None) -> bool:
+    # TODO-748 D1: the refdes letters must equal a passive's name (R, RN, RP, RA, RM,
+    # RR, RV, C, L, FB); LED1, CPU1 and RF1 are not passives. R1/R2: a 2-pin part whose
+    # R-letters are not listed but whose value reads as a resistance is a resistor.
+    pins = len(getattr(comp, "pins", ()) or ()) if comp is not None else None
+    return is_passive_class(refdes_class(refdes, pins, getattr(comp, "value", None)))
 
 
 # KiCad synthetic net name for a floating (unconnected) pin, e.g.
@@ -137,7 +141,7 @@ def find_coherence_violations(
     """
     out: list[CoherenceViolation] = []
     for comp in netlist.components:
-        if _is_passive(comp.refdes):
+        if _is_passive(comp.refdes, comp):
             continue
         for pin in comp.pins:
             if _UNCONNECTED_NET_RE.search(pin.net):

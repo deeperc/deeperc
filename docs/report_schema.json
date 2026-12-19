@@ -300,9 +300,10 @@
                   "explicit_output",
                   "highest_rail",
                   "first_pin",
-                  "none"
+                  "none",
+                  "rail_net"
                 ],
-                "description": "How the driver was chosen (closed list). none when no driver is on the net (refdes null)."
+                "description": "How the driver was chosen (closed list). none when no driver is on the net (refdes null). rail_net marks a row whose driver is the rail net itself (a rail-pin row)."
               },
               "voltage_v": {
                 "type": [
@@ -381,7 +382,7 @@
           },
           "unresolvable_reason": {
             "$ref": "#/$defs/reason_code_or_null",
-            "description": "Why the row is UNRESOLVABLE; null otherwise (signal checker, step_08). Open code list: a reader must tolerate a code it does not know. Known codes: NO_DRIVER_VOLTAGE_NO_RECEIVER_SPECS, DRIVER_NO_DATASHEET, DRIVER_NO_CONFIRMED_RAIL, DRIVER_DOMAIN_AMBIGUOUS, RECEIVER_SPECS_NOT_EXTRACTED, DRIVER_NOT_PUSH_PULL, RECEIVER_DEFAULT_GROUP, RECEIVER_SPECS_UNRESOLVED, NO_DRIVER_ON_NET, MERGED_REFDES, RECEIVER_IS_OUTPUT.",
+            "description": "Why the row is UNRESOLVABLE; null otherwise (signal checker, step_08). Open code list: a reader must tolerate a code it does not know. Known codes: NO_DRIVER_VOLTAGE_NO_RECEIVER_SPECS, DRIVER_NO_DATASHEET, DRIVER_NO_CONFIRMED_RAIL, DRIVER_DOMAIN_AMBIGUOUS, RECEIVER_SPECS_NOT_EXTRACTED, DRIVER_NOT_PUSH_PULL, RECEIVER_DEFAULT_GROUP, RECEIVER_SPECS_UNRESOLVED, NO_DRIVER_ON_NET, MERGED_REFDES, RECEIVER_IS_OUTPUT, CACHE_GATE_REJECTED.",
             "x-known-codes": [
               "NO_DRIVER_VOLTAGE_NO_RECEIVER_SPECS",
               "DRIVER_NO_DATASHEET",
@@ -393,7 +394,8 @@
               "RECEIVER_SPECS_UNRESOLVED",
               "NO_DRIVER_ON_NET",
               "MERGED_REFDES",
-              "RECEIVER_IS_OUTPUT"
+              "RECEIVER_IS_OUTPUT",
+              "CACHE_GATE_REJECTED"
             ]
           },
           "explanation": {
@@ -412,6 +414,9 @@
           "cache_tier": {
             "type": "string",
             "description": "Present only when the cited cache was served from the unpromoted staging tier; value \"staged\"."
+          },
+          "citation": {
+            "$ref": "#/$defs/citation"
           }
         },
         "required": [
@@ -500,7 +505,7 @@
           },
           "unresolvable_reason": {
             "$ref": "#/$defs/reason_code_or_null",
-            "description": "Why the row is UNRESOLVABLE; null otherwise (supply checker, step_08b). Open code list: a reader must tolerate a code it does not know. Known codes: VALIDATOR_REJECTED, SPEC_NOT_EXTRACTED, NEGATIVE_RAIL, CONVERTER_VIN_IMPLAUSIBLE, RAIL_NAME_MISMATCH, SIBLING_RAIL_MISMATCH, WEAK_BRIDGE_PROPAGATION, NET_VOLTAGE_NOT_CONFIRMED, NO_RATED_CEILING, MERGED_REFDES.",
+            "description": "Why the row is UNRESOLVABLE; null otherwise (supply checker, step_08b). Open code list: a reader must tolerate a code it does not know. Known codes: VALIDATOR_REJECTED, SPEC_NOT_EXTRACTED, NEGATIVE_RAIL, CONVERTER_VIN_IMPLAUSIBLE, RAIL_NAME_MISMATCH, SIBLING_RAIL_MISMATCH, WEAK_BRIDGE_PROPAGATION, NET_VOLTAGE_NOT_CONFIRMED, NO_RATED_CEILING, MERGED_REFDES, CACHE_GATE_REJECTED.",
             "x-known-codes": [
               "VALIDATOR_REJECTED",
               "SPEC_NOT_EXTRACTED",
@@ -511,12 +516,16 @@
               "WEAK_BRIDGE_PROPAGATION",
               "NET_VOLTAGE_NOT_CONFIRMED",
               "NO_RATED_CEILING",
-              "MERGED_REFDES"
+              "MERGED_REFDES",
+              "CACHE_GATE_REJECTED"
             ]
           },
           "cache_tier": {
             "type": "string",
             "description": "Present only when the cited cache was served from the unpromoted staging tier; value \"staged\"."
+          },
+          "citation": {
+            "$ref": "#/$defs/citation"
           }
         },
         "required": [
@@ -645,7 +654,7 @@
           },
           "reason": {
             "$ref": "#/$defs/reason_code_or_null",
-            "description": "Structured cause; null on some rows (peripheral checker, step_08d). Open code list: a reader must tolerate a code it does not know. Known codes: KB_MISSING, PIN_NOT_IN_KB, NO_MPN, PERIPHERAL_UNCONSTRAINED, COHERENCE_MATRIX_GUARD, COHERENCE_KB_INSTANCE_GUARD, M14_TIE_UNRESOLVABLE, M14_CONSENSUS_MINORITY, UART_CLEARED_UNRESOLVABLE, SPI_DIRECTION_UNCORROBORATED, MERGED_REFDES.",
+            "description": "Structured cause; null on some rows (peripheral checker, step_08d). Open code list: a reader must tolerate a code it does not know. Known codes: KB_MISSING, PIN_NOT_IN_KB, NO_MPN, PERIPHERAL_UNCONSTRAINED, COHERENCE_MATRIX_GUARD, COHERENCE_KB_INSTANCE_GUARD, M14_TIE_UNRESOLVABLE, M14_CONSENSUS_MINORITY, UART_CLEARED_UNRESOLVABLE, SPI_DIRECTION_UNCORROBORATED, MERGED_REFDES, PULL_VALUE_UNREADABLE, PULL_PATH_INDETERMINATE.",
             "x-known-codes": [
               "KB_MISSING",
               "PIN_NOT_IN_KB",
@@ -657,7 +666,9 @@
               "M14_CONSENSUS_MINORITY",
               "UART_CLEARED_UNRESOLVABLE",
               "SPI_DIRECTION_UNCORROBORATED",
-              "MERGED_REFDES"
+              "MERGED_REFDES",
+              "PULL_VALUE_UNREADABLE",
+              "PULL_PATH_INDETERMINATE"
             ]
           }
         },
@@ -855,10 +866,11 @@
           },
           "reason": {
             "$ref": "#/$defs/reason_code_or_null",
-            "description": "Structured cause; null on every WARN (pull-up presence checker, step_08g). Open code list: a reader must tolerate a code it does not know. Known codes: PULL_PATH_INDETERMINATE, MERGED_REFDES.",
+            "description": "Structured cause; null on every WARN (pull-up presence checker, step_08g). Open code list: a reader must tolerate a code it does not know. Known codes: PULL_PATH_INDETERMINATE, MERGED_REFDES, PULL_VALUE_UNREADABLE.",
             "x-known-codes": [
               "PULL_PATH_INDETERMINATE",
-              "MERGED_REFDES"
+              "MERGED_REFDES",
+              "PULL_VALUE_UNREADABLE"
             ]
           },
           "evidence_tier": {
@@ -1118,13 +1130,16 @@
           },
           "checker": {
             "type": "string",
-            "description": "Which checker did not check the pin. Open string; known values: supply."
+            "description": "Which checker did not check the pin. Open string; known values: supply, signal."
           },
           "reason": {
             "$ref": "#/$defs/reason_code",
-            "description": "Why the pin was not checked. Open code list: a reader must tolerate a code it does not know. Known codes: OWN_SUPPLY_PIN.",
+            "description": "Why the pin was not checked. Open code list: a reader must tolerate a code it does not know. Known codes: OWN_SUPPLY_PIN, RAIL_PIN_UNCONFIRMED_RAIL, RAIL_PIN_NO_ABS_MAX, RAIL_PIN_IMPLAUSIBLE_ABS_MAX.",
             "x-known-codes": [
-              "OWN_SUPPLY_PIN"
+              "OWN_SUPPLY_PIN",
+              "RAIL_PIN_UNCONFIRMED_RAIL",
+              "RAIL_PIN_NO_ABS_MAX",
+              "RAIL_PIN_IMPLAUSIBLE_ABS_MAX"
             ]
           },
           "token": {
@@ -1231,6 +1246,35 @@
     "count": {
       "type": "integer",
       "minimum": 0
+    },
+    "citation": {
+      "type": "object",
+      "description": "TODO-659: optional datasheet citation of the bound that decided a PASS/WARN/FAIL row (verdict-inert). Absent when no citation applies. quote is null when the cache match was partial or foreign.",
+      "properties": {
+        "page": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "section": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "page",
+        "section",
+        "quote"
+      ]
     }
   }
 }

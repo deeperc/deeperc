@@ -1,0 +1,58 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "LDCFDLT_A",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "LDCFDLT_A"
+      ],
+      "applies_to": "Output signal",
+      "VIH_min": 2.0,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 5.5,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Absolute Maximum Ratings",
+      "abs_max_source": "Absolute Maximum Ratings"
+    }
+  ],
+  "default_group": "group_name to use when pin not found in any group",
+  "extraction_meta": {
+    "extractor": "unknown",
+    "model": null,
+    "extracted_at": "2026-06-03T05:00:56+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "c12100892e7fd19f830c85b40d4fac413a0bae68a337926d23f8f4fb8a915aa7",
+    "source_pdf_sha256": "32ba8bbc4913280259314eaa43d1ab19c134ebd8d486dc5c2ae26f26ab0ba32f",
+    "pdf_size": 241780,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-04T15:27:59+00:00",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

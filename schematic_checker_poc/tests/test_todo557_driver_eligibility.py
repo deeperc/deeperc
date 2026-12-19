@@ -272,13 +272,13 @@ def test_code_expr_notes_no_driver_voltage():
         "receiver specs unresolved: N1")
 
 
-def test_enum_has_exactly_eleven_members_value_equals_name():
+def test_enum_has_exactly_the_pinned_members_value_equals_name():
     assert [m.name for m in R] == [
         "NO_DRIVER_VOLTAGE_NO_RECEIVER_SPECS", "DRIVER_NO_DATASHEET",
         "DRIVER_NO_CONFIRMED_RAIL", "DRIVER_DOMAIN_AMBIGUOUS",
         "RECEIVER_SPECS_NOT_EXTRACTED", "DRIVER_NOT_PUSH_PULL",
         "RECEIVER_DEFAULT_GROUP", "RECEIVER_SPECS_UNRESOLVED", "NO_DRIVER_ON_NET",
-        "MERGED_REFDES", "RECEIVER_IS_OUTPUT"]
+        "MERGED_REFDES", "RECEIVER_IS_OUTPUT", "CACHE_GATE_REJECTED"]
     assert all(m.value == m.name for m in R)
 
 

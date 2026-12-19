@@ -1,4 +1,5 @@
 import logging
+import math
 import re
 from dataclasses import dataclass, field
 
@@ -30,6 +31,25 @@ def validate_supply_group(group: dict) -> SupplyGroupValidation:
     """
     supply_min = group.get("supply_min")
     supply_max = group.get("supply_max")
+    # TODO-671 D3: a non-finite bound (NaN, inf, -inf, or the strings that parse to them)
+    # compares False against every voltage, so it would read as PASS; reject it here.
+    for key in ("supply_min", "supply_max", "supply_abs_max"):
+        raw = group.get(key)
+        if raw is None:
+            continue
+        try:
+            finite = math.isfinite(float(raw))
+        except (TypeError, ValueError):
+            continue
+        if not finite:
+            return SupplyGroupValidation(
+                ok=False,
+                reason="supply_value_not_finite",
+                evidence=(
+                    f"Extracted {key} is {raw!r}, not a finite number; the supply "
+                    f"range cannot be evaluated."
+                ),
+            )
     if supply_min is not None and supply_max is not None:
         try:
             smin, smax = float(supply_min), float(supply_max)
@@ -59,6 +79,17 @@ def validate_supply_group(group: dict) -> SupplyGroupValidation:
                 f"was misread."
             ),
         )
+    # TODO-718: a supply field the cache gate refused refuses the whole group, like the
+    # rules above. The key is set only while cache_gate.ENFORCE is True.
+    refused = group.get("cache_gate_refused")
+    if isinstance(refused, dict):
+        hit = [k for k in ("supply_min", "supply_max", "supply_abs_max", "absolute_max_voltage") if refused.get(k)]
+        if hit:
+            return SupplyGroupValidation(
+                ok=False,
+                reason="cache_gate_rejected",
+                evidence="; ".join(f"{k}: {refused[k]}" for k in hit),
+            )
     return SupplyGroupValidation(ok=True, reason=None, evidence=None)
 
 
@@ -95,6 +126,35 @@ class ValidatedPinSpec:
     # non-numeric field that validate() evaluated or left unresolved. Empty for
     # a plain numeric group. step_08 appends these to its evidence labels.
     expr_notes: list[str] = field(default_factory=list)
+    # TODO-659: the resolved group's `citations` object ({key: {quote, page, section,
+    # match}}) and the fields whose value came from their <field>_expr. Verdict-inert:
+    # read only by citation_for() when a row is built.
+    citations: dict = field(default_factory=dict)
+    expr_fields: frozenset = frozenset()
+
+
+def citation_for(citations, field_name: str, use_expr: bool = False) -> "dict | None":
+    """TODO-659: the datasheet citation {page, section, quote} for one compared field,
+    or None. use_expr selects the `<field>_expr` entry (the value was evaluated from
+    it). Rules: no entry, or an entry carrying a `status` (nulled:*), gives None; with
+    both page and section null gives None; a `partial` / `foreign` match keeps page and
+    section and nulls the quote (it may be stitched or wrong). All three keys are
+    always written."""
+    if not isinstance(citations, dict):
+        return None
+    entry = citations.get(f"{field_name}_expr" if use_expr else field_name)
+    if not isinstance(entry, dict) or "status" in entry:
+        return None
+    page, section, quote = entry.get("page"), entry.get("section"), entry.get("quote")
+    if isinstance(page, bool) or not isinstance(page, int):
+        page = None
+    if not isinstance(section, str) or not section:
+        section = None
+    if page is None and section is None:
+        return None
+    if entry.get("match") in ("partial", "foreign") or not isinstance(quote, str):
+        quote = None
+    return {"page": page, "section": section, "quote": quote}
 
 
 # ── Rail-relative expressions (TODO-336) ─────────────────────────────────────
@@ -109,6 +169,9 @@ RAIL_VOLTAGE_UNKNOWN = "RAIL_VOLTAGE_UNKNOWN"
 RAIL_AMBIGUOUS = "RAIL_AMBIGUOUS"
 CONDITIONAL_ALTERNATIVES = "CONDITIONAL_ALTERNATIVES"
 NON_NUMERIC_VALUE = "NON_NUMERIC_VALUE"
+# TODO-718: a field the cache gate (steps/cache_gate.py) refused. Reached only while
+# cache_gate.ENFORCE is True; the gate sets the group key "cache_gate_refused".
+CACHE_GATE_REJECTED = "CACHE_GATE_REJECTED"
 
 # A digit-led alphanumeric rail name ("3V3", "1V8": digits, letters, a digit) is ONE
 # symbol, tried before num so it never lexes as num+sym; "0.7VDD" (no digit after the
@@ -271,13 +334,16 @@ def _fmt_v(v: float) -> str:
     return str(round(float(v), 6))
 
 
-def resolve_field(name: str, raw, expr=None, alts=None, rails=None
+def resolve_field(name: str, raw, expr=None, alts=None, rails=None, refused: str | None = None
                   ) -> tuple[float | None, str | None]:
     """Resolve one signal field to (value, note). A legacy numeric (or numeric
     string) with no _expr/_alts returns (float, None) exactly as _to_float did.
     Precedence: _alts (never evaluated this era) > _expr (the numeric is ignored
     even when non-null) > the numeric field itself; a numeric field holding an
-    expression string is evaluated as a legacy in-field expression."""
+    expression string is evaluated as a legacy in-field expression. refused (TODO-718):
+    the cache gate's reason for this field; it serves the field as unresolved."""
+    if refused:
+        return None, f"{name} unevaluated: {CACHE_GATE_REJECTED} ({refused})"
     if alts:
         n = len(alts) if isinstance(alts, list) else 1
         note = f"{name} unevaluated: {CONDITIONAL_ALTERNATIVES} ({n} row{'s' if n != 1 else ''})"
@@ -329,6 +395,7 @@ def validate(
     absolute_max_voltage_expr: str | None = None,
     absolute_max_voltage_alts: list | None = None,
     rails: list[tuple] | None = None,
+    gate_refused: dict | None = None,
 ) -> ValidatedPinSpec:
     """VIH_min / absolute_max_voltage take the raw extracted value (a float, a
     string, or None); step_05 owns the string→number decision (TODO-336). The
@@ -337,12 +404,15 @@ def validate(
     entries are (pin_name, voltage) or (pin_name, voltage, symbol_name)
     (resolve_rail_voltage)."""
     expr_notes: list[str] = []
-    VIH_min, note = resolve_field("VIH_min", VIH_min, VIH_min_expr, VIH_min_alts, rails)
+    gate_refused = gate_refused if isinstance(gate_refused, dict) else {}
+    VIH_min, note = resolve_field("VIH_min", VIH_min, VIH_min_expr, VIH_min_alts, rails,
+                                  refused=gate_refused.get("VIH_min"))
     if note:
         expr_notes.append(note)
     absolute_max_voltage, note = resolve_field(
         "absolute_max_voltage", absolute_max_voltage,
-        absolute_max_voltage_expr, absolute_max_voltage_alts, rails)
+        absolute_max_voltage_expr, absolute_max_voltage_alts, rails,
+        refused=gate_refused.get("absolute_max_voltage"))
     if note:
         expr_notes.append(note)
 

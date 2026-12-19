@@ -1,0 +1,193 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "VDD Supply (1.8V variant)",
+      "pin_type": "power",
+      "example_pins": [
+        "2"
+      ],
+      "applies_to": "VDD supply pin at 1.8V nominal",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 1.65,
+      "supply_max": 1.95,
+      "supply_abs_max": 4.0,
+      "supply_rail_name": "VDD",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "VDD Supply (2.5V variant)",
+      "pin_type": "power",
+      "example_pins": [
+        "2"
+      ],
+      "applies_to": "VDD supply pin at 2.5V nominal",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 2.3,
+      "supply_max": 2.7,
+      "supply_abs_max": 4.0,
+      "supply_rail_name": "VDD",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "VDD Supply (3.3V variant)",
+      "pin_type": "power",
+      "example_pins": [
+        "2"
+      ],
+      "applies_to": "VDD supply pin at 3.3V nominal",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 3.0,
+      "supply_max": 3.6,
+      "supply_abs_max": 4.0,
+      "supply_rail_name": "VDD",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "GND",
+      "pin_type": "power",
+      "example_pins": [
+        "4"
+      ],
+      "applies_to": "Ground pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Clock Output (1.8V)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "3"
+      ],
+      "applies_to": "Clock output at 1.8V supply",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 1.44,
+      "VOL_max": 0.36,
+      "absolute_max_voltage": 2.1,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Clock Output (2.5V)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "3"
+      ],
+      "applies_to": "Clock output at 2.5V supply",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 2.0,
+      "VOL_max": 0.25,
+      "absolute_max_voltage": 2.8,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Clock Output (3.3V)",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "3"
+      ],
+      "applies_to": "Clock output at 3.3V supply",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 2.64,
+      "VOL_max": 0.33,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Tri-state Control Input",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "1"
+      ],
+      "applies_to": "Tri-state function control input (OE/Standby pin)",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Key Electrical Specifications",
+      "abs_max_source": "Absolute Maximum Ratings"
+    }
+  ],
+  "default_group": "Tri-state Control Input",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T14:57:33+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "298f773452213464d35233d7986c00b3acb08b8cb25b581665f5e82e1111f85f",
+    "source_pdf_sha256": "a58fb19a38a847e79d3e972f523518e2a1d3f116d0caf4cef955c9367509700a",
+    "pdf_size": 601791,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T14:57:33+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "WEAK",
+      "tier": 3,
+      "depth": 3,
+      "ratio": 0.25
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Capacitor Terminals (Positive and Negative)",
+      "pin_type": "power",
+      "example_pins": [
+        "Terminal 1",
+        "Terminal 2"
+      ],
+      "applies_to": "Both capacitor terminals",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 15.75,
+      "supply_min": 0.0,
+      "supply_max": 6.3,
+      "supply_abs_max": 15.75,
+      "supply_rail_name": "Rated Voltage / Absolute Maximum",
+      "VIH_source": "N/A",
+      "abs_max_source": "Absolute Maximum Ratings (250% of rated voltage: 6.3V \u00d7 2.5 = 15.75V)"
+    }
+  ],
+  "default_group": "Capacitor Terminals (Positive and Negative)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-19T04:27:45+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "5c36f6b0f0848eac32f8f6e7287a81fce386bb54ba2294740e749b3239c1eb38",
+    "source_pdf_sha256": "8c488ed4fc7be5a52637a5b11e02ea92b13cd90fe1f3bc25c53a98905ed7ce0c",
+    "pdf_size": 1478001,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-19T04:27:45+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

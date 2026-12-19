@@ -79,6 +79,7 @@ class RepoClassification:
     root: Path | None = None
     candidates: list = field(default_factory=list)
     tally: dict = field(default_factory=dict)
+    skipped: list = field(default_factory=list)  # true-orphan .kicad_sch files (TODO-657)
 
 
 def _walk_files(root: Path, suffixes: set, exclude_dirs: set = EXCLUDE_DIRS) -> Iterator[Path]:
@@ -120,21 +121,44 @@ def _parse_sheet_refs(path: Path) -> set:
     return {os.path.basename(m) for m in _SHEETFILE_RE.findall(text)}
 
 
-def _topology_root(kicad_sch_files: list) -> tuple:
-    """Return (root_path_or_None, reason). Root is the unique file with zero
+def _topology_root(kicad_sch_files: list, stem_root=None) -> tuple:
+    """Return (root_path_or_None, reason, skipped). Root is the unique file with zero
     incoming Sheetfile references whose transitive closure covers every file in
     kicad_sch_files. Dedups by FILE IDENTITY, not per-instance reference count —
     RECON's acruxcz finding: `.kicad_pro`'s `sheets` array counts per-placement
-    instances (27 for 20 files), never usable as a file/sheet count."""
+    instances (27 for 20 files), never usable as a file/sheet count.
+
+    TODO-657 tie-break (TODO-651 Rulings, 2026-12-04, decision 3): when several files
+    have zero incoming references, `stem_root` (the sheet the .kicad_pro stem names)
+    is the root only if it is one of them and every OTHER zero-incoming file is a true
+    orphan: it references no sheet at all, and no sheet references it under another
+    letter case of its file name. The true orphans are returned as `skipped` and are
+    excluded from the reach check; any other unreached file still fails it."""
     by_name = {f.name: f for f in kicad_sch_files}
     refs_by_file = {f: _parse_sheet_refs(f) for f in kicad_sch_files}
     referenced = set().union(*refs_by_file.values()) if refs_by_file else set()
 
     roots = [f for f in kicad_sch_files if f.name not in referenced]
+    skipped = []
     if len(roots) != 1:
-        return None, "topology found %d file(s) with zero incoming Sheetfile references (need exactly 1): %s" % (
+        need_one = "topology found %d file(s) with zero incoming Sheetfile references (need exactly 1): %s" % (
             len(roots), sorted(r.name for r in roots))
-    root = roots[0]
+        if len(roots) < 2 or stem_root not in roots:
+            return None, need_one, []
+        others = [r for r in roots if r != stem_root]
+        for o in others:
+            mismatched = sorted(r for r in referenced if r != o.name and r.lower() == o.name.lower())
+            if mismatched:
+                return None, ("zero-incoming sheet %s is referenced under another letter case "
+                              "(%s): case-mismatched Sheetfile reference, root not decided" % (
+                                  o.name, ", ".join(mismatched))), []
+        non_orphans = [o for o in others if refs_by_file[o]]
+        if non_orphans:
+            return None, need_one, []
+        root = stem_root
+        skipped = others
+    else:
+        root = roots[0]
 
     seen = set()
     stack = [root]
@@ -148,11 +172,14 @@ def _topology_root(kicad_sch_files: list) -> tuple:
             if child is not None and child not in seen:
                 stack.append(child)
 
-    missing = set(kicad_sch_files) - seen
+    missing = set(kicad_sch_files) - seen - set(skipped)
     if missing:
         return None, "topology root %s does not reach %d file(s): %s" % (
-            root.name, len(missing), sorted(m.name for m in missing))
-    return root, "topology: %s has zero incoming refs and reaches all %d file(s)" % (root.name, len(kicad_sch_files))
+            root.name, len(missing), sorted(m.name for m in missing)), []
+    if skipped:
+        return root, "topology: %s reaches all %d file(s) except %d true orphan(s): %s" % (
+            root.name, len(kicad_sch_files) - len(skipped), len(skipped), sorted(s.name for s in skipped)), skipped
+    return root, "topology: %s has zero incoming refs and reaches all %d file(s)" % (root.name, len(kicad_sch_files)), []
 
 
 def classify_repo(repo_root) -> RepoClassification:
@@ -194,7 +221,7 @@ def classify_repo(repo_root) -> RepoClassification:
             )
         filename_root = stem_matches[0]
 
-        topology_root, topo_reason = _topology_root(kicad_sch_files)
+        topology_root, topo_reason, skipped = _topology_root(kicad_sch_files, stem_root=filename_root)
         if topology_root is None:
             return RepoClassification(status="AMBIGUOUS", reason=topo_reason)
 
@@ -213,8 +240,10 @@ def classify_repo(repo_root) -> RepoClassification:
             return RepoClassification(status="EAGLE_FORMAT",
                                        reason="resolved root %s is Eagle XML format" % filename_root.name)
 
-        return RepoClassification(status="CLEAR", root=filename_root,
-                                   reason="filename-match + topology agree: %s" % filename_root.name)
+        reason = "filename-match + topology agree: %s" % filename_root.name
+        if skipped:
+            reason += " (%d true-orphan sheet(s) skipped: %s)" % (len(skipped), sorted(s.name for s in skipped))
+        return RepoClassification(status="CLEAR", root=filename_root, reason=reason, skipped=skipped)
 
     # len(kicad_pro_files) == 0 — no modern KiCad project. Sniff bare .sch files for
     # the two non-convertible legacy classes; per-class tally regardless of verdict.
@@ -247,6 +276,10 @@ def classify_repo(repo_root) -> RepoClassification:
                                tally=tally)
 
 
+def _rel_paths(paths, repo_root: Path) -> list:
+    return [str(Path(p).relative_to(repo_root)) for p in paths]
+
+
 def _count_components_and_nets(net_path) -> tuple:
     try:
         text = Path(net_path).read_text(encoding="utf-8", errors="replace")
@@ -269,6 +302,8 @@ def export_repo(repo_root, output_dir) -> dict:
         result["candidates"] = classification.candidates
     if classification.tally:
         result["tally"] = classification.tally
+    if classification.skipped:
+        result["skipped"] = _rel_paths(classification.skipped, repo_root)
     if classification.status != "CLEAR":
         return result
 
@@ -313,6 +348,8 @@ def ingest_repos(repo_roots, output_dir, dry_run: bool = False) -> dict:
                 result["candidates"] = classification.candidates
             if classification.tally:
                 result["tally"] = classification.tally
+            if classification.skipped:
+                result["skipped"] = _rel_paths(classification.skipped, repo_root.resolve())
         else:
             result = export_repo(repo_root, output_dir / repo_root.name)
         results.append(result)

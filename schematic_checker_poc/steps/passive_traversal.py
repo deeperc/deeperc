@@ -15,6 +15,9 @@ from enum import Enum
 from typing import Optional
 
 from steps.net_name_utils import normalize_net_name
+# TODO-748: both import only `re`, so the no-cycle property in the note below holds.
+from steps.part_class import refdes_class
+from steps.component_values import PACKAGE_SIZE_TOKENS, comma_to_point, small_m_read, value_core
 
 
 # ── Power-pin function names ───────────────────────────────────────────────────
@@ -149,17 +152,57 @@ _E_DECIMAL_RE = re.compile(r"^(\d+)[Ee](\d*)$")
 
 
 def parse_resistor_value(value_str: str) -> Optional[float]:
+    """TODO-749: a small m is milli (component_values.small_m_read); then
+    _parse_resistor_value_core."""
+    kind, text = small_m_read(value_str)
+    if kind == "milli":
+        v = _parse_resistor_value_core(text)
+        return None if v is None else v / 1000.0
+    return _parse_resistor_value_core(value_str)
+
+
+def _parse_resistor_value_core(value_str: str) -> Optional[float]:
+    """TODO-750 D4: parse_resistor_value_plain, then, when it reads nothing (or lost a
+    separate multiplier: "10 kOhm" read as 10), the value of an ordinary value text
+    with a unit and tails (component_values.value_core)."""
+    base = _parse_resistor_value_plain(value_str)
+    whole = str(value_str or "").strip()
+    core = value_core(whole)
+    if core is None:
+        return base
+    new = _parse_resistor_value_plain(core)
+    if base is None:
+        return new
+    if new is not None and new != base and re.search(r"\d\s+[kKMG]", whole):
+        return new
+    return base
+
+
+def _parse_resistor_value_plain(value_str: str) -> Optional[float]:
     """Parse a resistor value string to ohms. Returns None if unparseable.
 
     The whole string is read first (unchanged rules); only when that fails is the
-    TODO-612 decision-10 token form tried (see _VALUE_TOKEN_SPLIT_RE above)."""
-    v = _parse_resistor_plain(value_str)
-    if v is not None:
-        return v
-    for tok in _VALUE_TOKEN_SPLIT_RE.split(str(value_str or "").strip()):
-        if not tok or _R_FOOTPRINT_TOKEN_RE.match(tok):
+    TODO-612 decision-10 token form tried (see _VALUE_TOKEN_SPLIT_RE above).
+    TODO-748 D4, the same rule as component_values.resistance_ohms: a comma followed
+    by exactly three digits is unreadable, any other decimal comma is a point; a token
+    that is exactly a package size (0402, 1206 ...) is never a value."""
+    whole = str(value_str or "").strip()
+    if whole in PACKAGE_SIZE_TOKENS:
+        return None
+    tokens = _VALUE_TOKEN_SPLIT_RE.split(whole)
+    # A package-size token among the tokens sends the string to the token form: the
+    # whole-string read would take "0402_10k" as one number (float() accepts "_").
+    if not any(t in PACKAGE_SIZE_TOKENS for t in tokens):
+        v = _parse_resistor_plain(comma_to_point(whole))
+        if v is not None:
+            return v
+    for tok in tokens:
+        if not tok or _R_FOOTPRINT_TOKEN_RE.match(tok) or tok in PACKAGE_SIZE_TOKENS:
             continue
         if not tok[0].isdigit() or tok.endswith("%"):
+            return None
+        tok = comma_to_point(tok)
+        if tok is None:
             return None
         tok = _E_DECIMAL_RE.sub(lambda m: m.group(1) + "R" + m.group(2), tok)
         return _parse_resistor_plain(tok)
@@ -174,6 +217,9 @@ def _parse_resistor_plain(value_str: str) -> Optional[float]:
     s = s.rstrip('Ω')
     if not s:
         return None
+
+    # TODO-749 D3: digits, E, digits is a decimal point ("4E7" is 4.7, "0E" is 0)
+    s = _E_DECIMAL_RE.sub(lambda m: m.group(1) + "R" + m.group(2), s)
 
     # "4k7" style: integer + k/K + digits  → 4.7 kΩ = 4700 Ω
     m = _K_STYLE_RE.match(s)
@@ -222,18 +268,19 @@ def classify_component(component) -> Optional[ComponentRef]:
     if not refdes or refdes.startswith("#"):
         return None
 
-    upper = refdes.upper()
+    # TODO-748 D1/D3: the class comes from the refdes letters (part_class.refdes_class).
+    # A D and a 2-pin CR are diodes; LED, LD, DL and RV are not bridges, like a part
+    # this function does not know.
+    cls = refdes_class(refdes, len(getattr(component, "pins", ()) or ()),
+                       getattr(component, "value", None))
 
-    if upper.startswith("FB"):
+    if cls in ("bead", "inductor"):
         return ComponentRef(refdes=refdes, bridge_type=BridgeType.INDUCTOR, value=component.value)
 
-    if upper.startswith("L"):
-        return ComponentRef(refdes=refdes, bridge_type=BridgeType.INDUCTOR, value=component.value)
-
-    if upper.startswith("D"):
+    if cls == "diode":
         return ComponentRef(refdes=refdes, bridge_type=BridgeType.DIODE, value=component.value)
 
-    if upper.startswith("R"):
+    if cls in ("resistor", "network"):
         val = parse_resistor_value(component.value)
         bridge_type = BridgeType.JUMPER if (val is not None and val == 0.0) else BridgeType.RESISTOR
         return ComponentRef(refdes=refdes, bridge_type=bridge_type, value=component.value)

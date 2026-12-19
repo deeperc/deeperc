@@ -183,7 +183,7 @@ def test_resolve_and_rank_the_tps_gpio_at_ldo_3v3():
     assert _resolve_power_domain("U30", ir, CV, {}, pin_name="I2C1_SCL") is None
     assert _rank_voltage("U30", "I2C1_SCL", ir, CV) == 5.0
     code, text = _unresolved_driver_voltage_reason("U30", ir, CV, pin_name="I2C1_SCL")
-    assert code is R.DRIVER_DOMAIN_AMBIGUOUS and "power domain ambiguous" in text
+    assert code is R.DRIVER_NO_CONFIRMED_RAIL and "on a confirmed rail" in text  # TODO-673 v3 R1
 
 
 def test_run_tps_gpio_into_tusb1046_passes_at_3v3():
@@ -199,7 +199,7 @@ def test_run_tps_gpio_into_tusb1046_passes_at_3v3():
     assert f"runs from LDO_3V3 per the supply map: {TPS_GPIO}" in r.evidence_label
     s = rows["SCL"]   # no I2C rule: still ambiguous
     assert (s.status, s.unresolvable_reason, s.driver_refdes) == (
-        "UNRESOLVABLE", R.DRIVER_DOMAIN_AMBIGUOUS, "U30")
+        "UNRESOLVABLE", R.DRIVER_NO_CONFIRMED_RAIL, "U30")  # TODO-673 v3 R1
 
 
 def test_run_usb7252_pf_into_an_enable_input_passes_at_3v3():
@@ -210,5 +210,10 @@ def test_run_usb7252_pf_into_an_enable_input_passes_at_3v3():
     specs = {("U20", "EN"): _spec("EN", pin_type="digital_input", VIH_min=1.2)}
     rows = [r for r in run(ir, specs, CV, PROV) if r.net_name == "PRT_CTL1"]
     assert [(r.status, r.driver_refdes, r.driver_pin_name, r.driver_voltage,
-             r.driver_selection) for r in rows] == [("PASS", "U21", "PF17", 3.3, "highest_rail")]
+             r.driver_selection) for r in rows] == [("UNRESOLVABLE", "U21", "PF17", 3.3,
+                                                     "highest_rail")]
+    # TODO-673 C5d (E1): the minimum is met but no ceiling is known
+    en_text = f"{rows[0].unresolvable_detail or ''} {rows[0].evidence_label}"
+    assert "minimum threshold 1.2V met=True" in en_text
+    assert "applicable ceiling unknown" in en_text
     assert f"runs from VDD33 per the supply map: {USB_PF}" in rows[0].evidence_label

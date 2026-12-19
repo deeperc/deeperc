@@ -1,0 +1,220 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Power Supply (VCC)",
+      "pin_type": "power",
+      "example_pins": [
+        "8",
+        "B4"
+      ],
+      "applies_to": "VCC pins across all packages",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.5,
+      "supply_min": 1.7,
+      "supply_max": 1.95,
+      "supply_abs_max": 2.5,
+      "supply_rail_name": "VCC",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Ground (GND)",
+      "pin_type": "power",
+      "example_pins": [
+        "4",
+        "B3"
+      ],
+      "applies_to": "GND pins across all packages",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": null
+    },
+    {
+      "group_name": "Chip Select Input (/CS)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "1",
+        "C2"
+      ],
+      "applies_to": "/CS pin",
+      "VIH_min": 0.7,
+      "VIL_max": 0.3,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.35,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Electrical Characteristics",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Serial Clock Input (CLK)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "6",
+        "B2"
+      ],
+      "applies_to": "CLK pin",
+      "VIH_min": 0.7,
+      "VIL_max": 0.3,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.35,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Electrical Characteristics",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Serial Data Input (DI/IO0)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "5",
+        "D3"
+      ],
+      "applies_to": "DI (IO0) pin - used for standard SPI input and Dual/Quad I/O",
+      "VIH_min": 0.7,
+      "VIL_max": 0.3,
+      "VOH_min": 1.75,
+      "VOL_max": 0.2,
+      "absolute_max_voltage": 2.35,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Electrical Characteristics",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Serial Data Output (DO/IO1)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "2",
+        "D2"
+      ],
+      "applies_to": "DO (IO1) pin - used for standard SPI output and Dual/Quad I/O",
+      "VIH_min": 0.7,
+      "VIL_max": 0.3,
+      "VOH_min": 1.75,
+      "VOL_max": 0.2,
+      "absolute_max_voltage": 2.35,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Electrical Characteristics",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Write Protect / Quad I/O2 (/WP/IO2)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "3",
+        "C4"
+      ],
+      "applies_to": "/WP (IO2) pin - Write Protect in Standard/Dual SPI, IO2 in Quad SPI",
+      "VIH_min": 0.7,
+      "VIL_max": 0.3,
+      "VOH_min": 1.75,
+      "VOL_max": 0.2,
+      "absolute_max_voltage": 2.35,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Electrical Characteristics",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Hold / Reset / Quad I/O3 (/HOLD or /RESET/IO3)",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "7",
+        "D4"
+      ],
+      "applies_to": "/HOLD or /RESET (IO3) pin - Hold/Reset in Standard/Dual SPI, IO3 in Quad SPI",
+      "VIH_min": 0.7,
+      "VIL_max": 0.3,
+      "VOH_min": 1.75,
+      "VOL_max": 0.2,
+      "absolute_max_voltage": 2.35,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Electrical Characteristics",
+      "abs_max_source": "Absolute Maximum Ratings"
+    },
+    {
+      "group_name": "Hardware Reset (/RESET - TFBGA only)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "A4"
+      ],
+      "applies_to": "/RESET pin on TFBGA packages only",
+      "VIH_min": 0.7,
+      "VIL_max": 0.3,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 2.35,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "DC Electrical Characteristics",
+      "abs_max_source": "Absolute Maximum Ratings"
+    }
+  ],
+  "default_group": "Serial Data Input (DI/IO0)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-16T14:55:37+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "80eb170c89c6e74d81da49ba2cd53bd52461009c1287d5e8444616ce6458db47",
+    "source_pdf_sha256": "cc812bfef3cdaf83fdaf816666bbbf0fb8aff134d8bc9f9d2ad100652e41c99a",
+    "pdf_size": 3220774,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-16T14:55:37+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

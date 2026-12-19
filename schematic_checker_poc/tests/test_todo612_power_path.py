@@ -95,12 +95,13 @@ def _row(results, refdes="U2"):
     ("0E", 0.0), ("4E7/R0402", 4.7), ("R_0R_0402", 0.0), ("R0402_2R2_1%", 2.2),
     ("10k/R0603", 10000.0), ("10R/R0603", 10.0), ("0.03R/1%/R1206", 0.03),
     ("2k/1%", 2000.0), ("4k7", 4700.0), ("0R", 0.0), ("100", 100.0),
+    ("5,1K", 5100.0),   # TODO-748 D4: a decimal comma is a point
 ])
 def test_parse_resistor_value_spellings(value, ohms):
     assert parse_resistor_value(value) == pytest.approx(ohms)
 
 
-@pytest.mark.parametrize("value", ["NA/R0603", "NA", "5,1K", "FB0805/600R/2A", "R", "",
+@pytest.mark.parametrize("value", ["NA/R0603", "NA", "FB0805/600R/2A", "R", "",
                                    None, "1%/10k", "unknown"])
 def test_parse_resistor_value_unread(value):
     assert parse_resistor_value(value) is None

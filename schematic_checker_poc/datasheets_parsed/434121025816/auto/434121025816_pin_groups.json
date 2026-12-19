@@ -1,0 +1,61 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Tact Switch Contacts",
+      "pin_type": "bidirectional",
+      "example_pins": [
+        "1",
+        "2"
+      ],
+      "applies_to": "Switch contact terminals",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 250.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Electrical Properties - Withstanding Voltage"
+    }
+  ],
+  "default_group": "Tact Switch Contacts",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-08-01T20:39:35+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "c5091054a29926a465bef15c320210bd58549f2a13b44da90e7f0d3ea1058d95",
+    "source_pdf_sha256": "2aba2f2097997c56163ea2b1012c11e27b77761e29322af999ca46164499e264",
+    "pdf_size": 716251,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-08-01T20:39:35+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

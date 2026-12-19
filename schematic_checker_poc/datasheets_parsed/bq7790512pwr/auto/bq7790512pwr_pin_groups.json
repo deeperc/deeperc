@@ -1,0 +1,313 @@
+{
+  "pin_groups": [
+    {
+      "group_name": "Supply Voltage (VDD)",
+      "pin_type": "power",
+      "example_pins": [
+        "VDD"
+      ],
+      "applies_to": "Main supply voltage pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 36.0,
+      "supply_min": 3.0,
+      "supply_max": 25.0,
+      "supply_abs_max": 36.0,
+      "supply_rail_name": "VDD",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Table 7.1"
+    },
+    {
+      "group_name": "Cell Voltage Inputs (VC1-VC5)",
+      "pin_type": "analog",
+      "example_pins": [
+        "VC1",
+        "VC2",
+        "VC3",
+        "VC4",
+        "VC5"
+      ],
+      "applies_to": "Cell voltage sense inputs",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 36.0,
+      "supply_min": 0.0,
+      "supply_max": 5.0,
+      "supply_abs_max": 36.0,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Table 7.1"
+    },
+    {
+      "group_name": "Analog Supply (AVDD)",
+      "pin_type": "power",
+      "example_pins": [
+        "AVDD"
+      ],
+      "applies_to": "Analog supply voltage",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": 2.1,
+      "supply_max": 3.25,
+      "supply_abs_max": 3.6,
+      "supply_rail_name": "AVDD",
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Table 7.1"
+    },
+    {
+      "group_name": "Current Sense Inputs (SRP, SRN)",
+      "pin_type": "analog",
+      "example_pins": [
+        "SRP",
+        "SRN"
+      ],
+      "applies_to": "Current sense resistor connections",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": -0.2,
+      "supply_max": 0.8,
+      "supply_abs_max": 3.6,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Table 7.1"
+    },
+    {
+      "group_name": "Thermistor Input (TS)",
+      "pin_type": "analog",
+      "example_pins": [
+        "TS"
+      ],
+      "applies_to": "Thermistor measurement input",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": 0.0,
+      "supply_max": null,
+      "supply_abs_max": 3.6,
+      "supply_rail_name": null,
+      "VIH_source": "Recommended Operating Conditions, Table 7.3",
+      "abs_max_source": "Absolute Maximum Ratings, Table 7.1"
+    },
+    {
+      "group_name": "Thermistor Bias Output (VTB)",
+      "pin_type": "analog",
+      "example_pins": [
+        "VTB"
+      ],
+      "applies_to": "Thermistor bias output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": 0.0,
+      "supply_max": 3.0,
+      "supply_abs_max": 3.6,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Table 7.1"
+    },
+    {
+      "group_name": "Configuration Input (CCFG)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "CCFG"
+      ],
+      "applies_to": "Cell count configuration input",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 3.6,
+      "supply_min": 0.0,
+      "supply_max": null,
+      "supply_abs_max": 3.6,
+      "supply_rail_name": null,
+      "VIH_source": "Recommended Operating Conditions, Table 7.3",
+      "abs_max_source": "Absolute Maximum Ratings, Table 7.1"
+    },
+    {
+      "group_name": "Load Detection Input (LD)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "LD"
+      ],
+      "applies_to": "Load removal detection pin",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": 20.0,
+      "supply_min": 0.0,
+      "supply_max": 16.0,
+      "supply_abs_max": 20.0,
+      "supply_rail_name": null,
+      "VIH_source": "Recommended Operating Conditions, Table 7.3",
+      "abs_max_source": "Absolute Maximum Ratings, Table 7.1"
+    },
+    {
+      "group_name": "CHG FET Driver Output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "CHG"
+      ],
+      "applies_to": "Charge FET driver output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 11.0,
+      "VOL_max": 0.5,
+      "absolute_max_voltage": 20.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": 20.0,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Table 7.1; Electrical Characteristics, Table 7.5"
+    },
+    {
+      "group_name": "CHGU FET Signal Output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "CHGU"
+      ],
+      "applies_to": "Charge FET signal for stacked configuration",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 11.0,
+      "VOL_max": 0.5,
+      "absolute_max_voltage": 20.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": 20.0,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Table 7.1; Electrical Characteristics, Table 7.5"
+    },
+    {
+      "group_name": "DSG FET Driver Output",
+      "pin_type": "digital_output",
+      "example_pins": [
+        "DSG"
+      ],
+      "applies_to": "Discharge FET driver output",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": 11.0,
+      "VOL_max": 0.5,
+      "absolute_max_voltage": 20.0,
+      "supply_min": null,
+      "supply_max": null,
+      "supply_abs_max": 20.0,
+      "supply_rail_name": null,
+      "VIH_source": null,
+      "abs_max_source": "Absolute Maximum Ratings, Table 7.1; Electrical Characteristics, Table 7.5"
+    },
+    {
+      "group_name": "CHG Override Control Input (CTRC)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "CTRC"
+      ],
+      "applies_to": "CHG FET override control input",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 0.0,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Recommended Operating Conditions, Table 7.3",
+      "abs_max_source": "Absolute Maximum Ratings, Table 7.1"
+    },
+    {
+      "group_name": "DSG Override Control Input (CTRD)",
+      "pin_type": "digital_input",
+      "example_pins": [
+        "CTRD"
+      ],
+      "applies_to": "DSG FET override control input",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 0.0,
+      "supply_max": null,
+      "supply_abs_max": null,
+      "supply_rail_name": null,
+      "VIH_source": "Recommended Operating Conditions, Table 7.3",
+      "abs_max_source": "Absolute Maximum Ratings, Table 7.1"
+    },
+    {
+      "group_name": "Ground Pins (AVSS, DVSS)",
+      "pin_type": "power",
+      "example_pins": [
+        "AVSS",
+        "DVSS"
+      ],
+      "applies_to": "Analog and digital ground",
+      "VIH_min": null,
+      "VIL_max": null,
+      "VOH_min": null,
+      "VOL_max": null,
+      "absolute_max_voltage": null,
+      "supply_min": 0.0,
+      "supply_max": 0.0,
+      "supply_abs_max": null,
+      "supply_rail_name": "VSS/Ground",
+      "VIH_source": null,
+      "abs_max_source": null
+    }
+  ],
+  "default_group": "Cell Voltage Inputs (VC1-VC5)",
+  "extraction_meta": {
+    "extractor": "claude-code",
+    "model": "claude-haiku-4-5-20251001",
+    "extracted_at": "2026-07-11T03:16:27+00:00",
+    "schema_version": 1
+  },
+  "provenance": {
+    "source_hash": "2ac2ad44a41efacc435f3f999d00e47b4e761dda7994b0d1d198997cd9101395",
+    "source_pdf_sha256": "64ca68bf087f8f6d5f5a244a5c16f607b8b5391bb5026259afc8b01f12de4f5c",
+    "pdf_size": 1953513,
+    "parse_config": {
+      "max_pdf_size_for_mineru": 3145728,
+      "target_phrases": [
+        "Absolute maximum ratings",
+        "Current characteristics",
+        "General operating conditions",
+        "I/O port characteristics",
+        "Input voltage",
+        "VIH",
+        "VIL",
+        "Voltage characteristics"
+      ],
+      "mineru_version": "1.3.12",
+      "provenance_schema_version": 1
+    },
+    "parse_quality": "current_code_full",
+    "stamped_at": "2026-07-11T03:16:27+00:00",
+    "extractor_impl": "haiku_pdfplumber",
+    "input_path": "pdfplumber_full",
+    "doc_identity": {
+      "class": "STRONG",
+      "tier": 1,
+      "depth": 0,
+      "ratio": 1.0
+    }
+  }
+}

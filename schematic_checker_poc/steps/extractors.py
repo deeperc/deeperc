@@ -213,6 +213,7 @@ def run_extractor(impl: ExtractorImpl, ctx: PartContext, *,
         raw, model_input=model_input if isinstance(model_input, str) else "",
         source_text=ctx.source_text,
         stem=step_03_resolver.canonical_pdf_stem(ctx.pdf_path))
+    _cache_gate_extracted(raw, ctx, model_input)
 
     _advisory_guard(raw, ctx)
 
@@ -1520,6 +1521,19 @@ def majority_validation(reports: dict, majority_report: dict, request_sha256s: d
     return out
 
 
+def _cache_gate_extracted(raw: dict, ctx: "PartContext", model_input) -> None:
+    """TODO-718: the deterministic cache gate on a fresh extraction, after extraction_validator.
+    Called here, not inside extraction_validator.py: that file's bytes are a fingerprint field
+    (VALIDATOR_SHA256), and any edit to it marks every fingerprinted cache stale. Log-only while
+    cache_gate.ENFORCE is False; enforcing, it nulls the refused values before the write."""
+    try:
+        from steps import cache_gate, step_03_resolver
+        cache_gate.gate_extracted(raw, step_03_resolver.canonical_pdf_stem(ctx.pdf_path) or "",
+                                  model_input if isinstance(model_input, str) else None)
+    except Exception as e:  # the gate must never break an extraction
+        logger.debug("[extract] cache gate failed for %s: %s", getattr(ctx, "part_number", "?"), e)
+
+
 def write_majority_cache(ctx: PartContext, cache: dict, *, validation: dict,
                          dest_path: str | None = None, request_sha256s: dict | None = None) -> None:
     """run_extractor's tail on a materialised majority cache (TODO-531). The 3-draw fingerprint
@@ -1541,6 +1555,7 @@ def write_majority_cache(ctx: PartContext, cache: dict, *, validation: dict,
     if request_sha256s:
         maj["request_sha256s"] = {str(r): s for r, s in request_sha256s.items()}
     rs = (maj.get("request_sha256s") or {}).get(str(maj.get("base_replicate"))) or ctx.request_sha256
+    _cache_gate_extracted(raw, ctx, None)
     _advisory_guard(raw, ctx)
     di = _doc_identity_verdict(ctx, ctx.source_text)
     step_03_resolver.save_pin_groups_cache(
